@@ -47,18 +47,20 @@ test.describe("3.6 Web and HTTP", () => {
     await expect(page.getByTestId("ua-details")).toContainText("Mobile · Apple · iPhone");
   });
 
-  test("Semver checks a range and sorts versions", async ({ page }) => {
-    await openTool(page, "/es/comprobar-semver");
-    await loadExample(page);
-    await expect(page.getByTestId("semver-check")).toContainText("1.4.0 cumple ^1.2.3");
-    await expect(page.getByTestId("semver-check")).toContainText(">=1.2.3 <2.0.0-0");
-    await expect(page.getByTestId("semver-sorted").locator("li")).toHaveText([
-      "0.9.12",
-      "1.2.0-beta.2",
-      "1.2.0",
-      "1.9.3",
-      "1.10.0",
-      "2.0.0-rc.1",
-    ]);
-  });
+  // add-doc:off semver start
+  // test("Semver checks a range and sorts versions", async ({ page }) => {
+  //   await openTool(page, "/es/comprobar-semver");
+  //   await loadExample(page);
+  //   await expect(page.getByTestId("semver-check")).toContainText("1.4.0 cumple ^1.2.3");
+  //   await expect(page.getByTestId("semver-check")).toContainText(">=1.2.3 <2.0.0-0");
+  //   await expect(page.getByTestId("semver-sorted").locator("li")).toHaveText([
+  //     "0.9.12",
+  //     "1.2.0-beta.2",
+  //     "1.2.0",
+  //     "1.9.3",
+  //     "1.10.0",
+  //     "2.0.0-rc.1",
+  //   ]);
+  // });
+  // add-doc:off semver end
 });

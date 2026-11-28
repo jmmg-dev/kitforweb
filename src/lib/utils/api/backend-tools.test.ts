@@ -3,7 +3,9 @@ import { formatSql, minifySql } from "../sql/format";
 import { parseSchema, toMermaidEr, unquote } from "../sql/er";
 import { formatXml, jsonToXml, minifyXml, validateXml, xmlToJson } from "../xml/xml";
 import { generateSchema, inferSchema, validateJsonSchema } from "./json-schema";
-import { deref, parseOpenApi, resolveRef } from "./openapi";
+// add-doc:off openapi-viewer start
+// import { deref, parseOpenApi, resolveRef } from "./openapi";
+// add-doc:off openapi-viewer end
 
 const out = (r: { ok: boolean; output?: string }) => (r.ok ? (r as { output: string }).output : "");
 
@@ -234,129 +236,131 @@ describe("JSON Schema", () => {
   });
 });
 
-describe("OpenAPI", () => {
-  const spec = `
-openapi: 3.0.3
-info:
-  title: Shop API
-  version: "1.2.0"
-servers:
-  - url: https://api.shop.test/v1
-tags:
-  - name: orders
-paths:
-  /orders/{orderId}:
-    parameters:
-      - $ref: "#/components/parameters/OrderId"
-    get:
-      tags: [orders]
-      summary: Get an order
-      operationId: getOrder
-      responses:
-        "200":
-          description: The order
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Order"
-        "404":
-          description: Not found
-  /orders:
-    post:
-      tags: [orders]
-      operationId: createOrder
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/Order"
-      responses:
-        "201":
-          description: Created
-  /items/{id}:
-    get:
-      operationId: getOrder
-      responses: {}
-components:
-  parameters:
-    OrderId:
-      name: orderId
-      in: path
-      required: true
-      schema: { type: string, format: uuid }
-  schemas:
-    Order:
-      type: object
-      properties:
-        id: { type: string }
-        parent: { $ref: "#/components/schemas/Order" }
-        customer: { $ref: "#/components/schemas/Missing" }
-`;
-
-  it("builds a navigable model", () => {
-    const r = parseOpenApi(spec);
-    if (!r.ok) throw new Error(r.error);
-    const { doc } = r;
-    expect(doc).toMatchObject({
-      version: "openapi-3",
-      title: "Shop API",
-      apiVersion: "1.2.0",
-      servers: ["https://api.shop.test/v1"],
-      schemas: ["Order"],
-    });
-    const get = doc.operations.find((o) => o.operationId === "getOrder" && o.path === "/orders/{orderId}")!;
-    expect(get.parameters).toEqual([
-      { name: "orderId", in: "path", required: true, type: "string (uuid)", description: undefined },
-    ]);
-    expect(get.responses.map((x) => x.status)).toEqual(["200", "404"]);
-    expect((get.responses[0].schema as { properties: { id: unknown } }).properties.id).toEqual({ type: "string" });
-    const post = doc.operations.find((o) => o.method === "post")!;
-    expect(post.requestBody).toMatchObject({ required: true, contentTypes: ["application/json"] });
-  });
-
-  it("lists problems: undeclared path params, duplicates, empty responses, broken refs", () => {
-    const r = parseOpenApi(spec);
-    if (!r.ok) throw new Error();
-    const messages = r.doc.issues.map((i) => i.message);
-    expect(messages).toEqual(
-      expect.arrayContaining([
-        "Path parameter “id” is not declared.",
-        "Duplicate operationId “getOrder”.",
-        "Every operation needs at least one response.",
-        "Broken reference: #/components/schemas/Missing",
-      ]),
-    );
-  });
-
-  it("resolves refs and stops at cycles", () => {
-    const root = { components: { schemas: { A: { properties: { self: { $ref: "#/components/schemas/A" } } } } } };
-    expect(resolveRef(root, "#/components/schemas/A")).toBe(root.components.schemas.A);
-    expect(deref(root, { $ref: "#/components/schemas/A" })).toEqual({
-      properties: { self: { $ref: "#/components/schemas/A" } },
-    });
-  });
-
-  it("supports Swagger 2.0 and JSON input", () => {
-    const r = parseOpenApi(
-      JSON.stringify({
-        swagger: "2.0",
-        info: { title: "Old", version: "1" },
-        host: "api.test",
-        basePath: "/v1",
-        schemes: ["https"],
-        paths: { "/ping": { get: { responses: { 200: { description: "ok" } } } } },
-      }),
-    );
-    expect(r.ok && r.doc).toMatchObject({
-      version: "swagger-2",
-      servers: ["https://api.test/v1"],
-      operations: [expect.objectContaining({ path: "/ping" })],
-    });
-  });
-
-  it("rejects documents that are not OpenAPI", () => {
-    expect(parseOpenApi("name: hello").ok).toBe(false);
-    expect(parseOpenApi("openapi: [unclosed")).toMatchObject({ ok: false, line: 1 });
-  });
-});
+// add-doc:off openapi-viewer start
+// describe("OpenAPI", () => {
+//   const spec = `
+// openapi: 3.0.3
+// info:
+//   title: Shop API
+//   version: "1.2.0"
+// servers:
+//   - url: https://api.shop.test/v1
+// tags:
+//   - name: orders
+// paths:
+//   /orders/{orderId}:
+//     parameters:
+//       - $ref: "#/components/parameters/OrderId"
+//     get:
+//       tags: [orders]
+//       summary: Get an order
+//       operationId: getOrder
+//       responses:
+//         "200":
+//           description: The order
+//           content:
+//             application/json:
+//               schema:
+//                 $ref: "#/components/schemas/Order"
+//         "404":
+//           description: Not found
+//   /orders:
+//     post:
+//       tags: [orders]
+//       operationId: createOrder
+//       requestBody:
+//         required: true
+//         content:
+//           application/json:
+//             schema:
+//               $ref: "#/components/schemas/Order"
+//       responses:
+//         "201":
+//           description: Created
+//   /items/{id}:
+//     get:
+//       operationId: getOrder
+//       responses: {}
+// components:
+//   parameters:
+//     OrderId:
+//       name: orderId
+//       in: path
+//       required: true
+//       schema: { type: string, format: uuid }
+//   schemas:
+//     Order:
+//       type: object
+//       properties:
+//         id: { type: string }
+//         parent: { $ref: "#/components/schemas/Order" }
+//         customer: { $ref: "#/components/schemas/Missing" }
+// `;
+//
+//   it("builds a navigable model", () => {
+//     const r = parseOpenApi(spec);
+//     if (!r.ok) throw new Error(r.error);
+//     const { doc } = r;
+//     expect(doc).toMatchObject({
+//       version: "openapi-3",
+//       title: "Shop API",
+//       apiVersion: "1.2.0",
+//       servers: ["https://api.shop.test/v1"],
+//       schemas: ["Order"],
+//     });
+//     const get = doc.operations.find((o) => o.operationId === "getOrder" && o.path === "/orders/{orderId}")!;
+//     expect(get.parameters).toEqual([
+//       { name: "orderId", in: "path", required: true, type: "string (uuid)", description: undefined },
+//     ]);
+//     expect(get.responses.map((x) => x.status)).toEqual(["200", "404"]);
+//     expect((get.responses[0].schema as { properties: { id: unknown } }).properties.id).toEqual({ type: "string" });
+//     const post = doc.operations.find((o) => o.method === "post")!;
+//     expect(post.requestBody).toMatchObject({ required: true, contentTypes: ["application/json"] });
+//   });
+//
+//   it("lists problems: undeclared path params, duplicates, empty responses, broken refs", () => {
+//     const r = parseOpenApi(spec);
+//     if (!r.ok) throw new Error();
+//     const messages = r.doc.issues.map((i) => i.message);
+//     expect(messages).toEqual(
+//       expect.arrayContaining([
+//         "Path parameter “id” is not declared.",
+//         "Duplicate operationId “getOrder”.",
+//         "Every operation needs at least one response.",
+//         "Broken reference: #/components/schemas/Missing",
+//       ]),
+//     );
+//   });
+//
+//   it("resolves refs and stops at cycles", () => {
+//     const root = { components: { schemas: { A: { properties: { self: { $ref: "#/components/schemas/A" } } } } } };
+//     expect(resolveRef(root, "#/components/schemas/A")).toBe(root.components.schemas.A);
+//     expect(deref(root, { $ref: "#/components/schemas/A" })).toEqual({
+//       properties: { self: { $ref: "#/components/schemas/A" } },
+//     });
+//   });
+//
+//   it("supports Swagger 2.0 and JSON input", () => {
+//     const r = parseOpenApi(
+//       JSON.stringify({
+//         swagger: "2.0",
+//         info: { title: "Old", version: "1" },
+//         host: "api.test",
+//         basePath: "/v1",
+//         schemes: ["https"],
+//         paths: { "/ping": { get: { responses: { 200: { description: "ok" } } } } },
+//       }),
+//     );
+//     expect(r.ok && r.doc).toMatchObject({
+//       version: "swagger-2",
+//       servers: ["https://api.test/v1"],
+//       operations: [expect.objectContaining({ path: "/ping" })],
+//     });
+//   });
+//
+//   it("rejects documents that are not OpenAPI", () => {
+//     expect(parseOpenApi("name: hello").ok).toBe(false);
+//     expect(parseOpenApi("openapi: [unclosed")).toMatchObject({ ok: false, line: 1 });
+//   });
+// });
+// add-doc:off openapi-viewer end

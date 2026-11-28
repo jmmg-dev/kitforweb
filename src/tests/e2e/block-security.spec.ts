@@ -15,14 +15,16 @@ test.describe("3.3 Security", () => {
     await expect(page.getByText("Matches the SHA-256 hash")).toBeVisible();
   });
 
-  test("HMAC signs a webhook body and checks the received signature", async ({ page }) => {
-    await openTool(page, "/en/hmac-generator");
-    await loadExample(page);
-    const hex = "ca5a82e97850f2e4aaee54a1ff855afba6539309d597b6e94e8784ba789bb07a";
-    await expect(page.getByTestId("hmac-hex")).toHaveText(hex);
-    await page.getByLabel("Signature received (optional)").fill(`sha256=${hex}`);
-    await expect(page.getByText("Signature matches")).toBeVisible();
-  });
+  // add-doc:off hmac start
+  // test("HMAC signs a webhook body and checks the received signature", async ({ page }) => {
+  //   await openTool(page, "/en/hmac-generator");
+  //   await loadExample(page);
+  //   const hex = "ca5a82e97850f2e4aaee54a1ff855afba6539309d597b6e94e8784ba789bb07a";
+  //   await expect(page.getByTestId("hmac-hex")).toHaveText(hex);
+  //   await page.getByLabel("Signature received (optional)").fill(`sha256=${hex}`);
+  //   await expect(page.getByText("Signature matches")).toBeVisible();
+  // });
+  // add-doc:off hmac end
 
   test("UUID generates in bulk and inspects a v7", async ({ page }) => {
     await openTool(page, "/es/generador-uuid");
@@ -50,20 +52,24 @@ test.describe("3.3 Security", () => {
     await expect(page.getByTestId("env-line")).toHaveText(/^SECRET_KEY=[0-9a-f]{64}$/);
   });
 
-  test("Keys converts PEM to JWK and generates new pairs", async ({ page }) => {
-    await openTool(page, "/en/rsa-ec-key-generator");
-    await loadExample(page);
-    await expect(page.getByTestId("converted-key")).toContainText('"crv": "P-256"');
-    await page.getByRole("radio", { name: "Generate" }).click();
-    await page.getByRole("button", { name: "Generate key pair" }).click();
-    await expect(page.getByTestId("public-pem")).toContainText("-----BEGIN PUBLIC KEY-----");
-  });
+  // add-doc:off keypair start
+  // test("Keys converts PEM to JWK and generates new pairs", async ({ page }) => {
+  //   await openTool(page, "/en/rsa-ec-key-generator");
+  //   await loadExample(page);
+  //   await expect(page.getByTestId("converted-key")).toContainText('"crv": "P-256"');
+  //   await page.getByRole("radio", { name: "Generate" }).click();
+  //   await page.getByRole("button", { name: "Generate key pair" }).click();
+  //   await expect(page.getByTestId("public-pem")).toContainText("-----BEGIN PUBLIC KEY-----");
+  // });
+  // add-doc:off keypair end
 
-  test("X.509 decodes subject, SAN and validity", async ({ page }) => {
-    await openTool(page, "/en/x509-certificate-decoder");
-    await loadExample(page);
-    await expect(page.getByRole("heading", { name: "kitforweb.example" })).toBeVisible();
-    await expect(page.getByText("www.kitforweb.example")).toBeVisible();
-    await expect(page.getByText(/Valid · \d+ days left/)).toBeVisible();
-  });
+  // add-doc:off x509 start
+  // test("X.509 decodes subject, SAN and validity", async ({ page }) => {
+  //   await openTool(page, "/en/x509-certificate-decoder");
+  //   await loadExample(page);
+  //   await expect(page.getByRole("heading", { name: "kitforweb.example" })).toBeVisible();
+  //   await expect(page.getByText("www.kitforweb.example")).toBeVisible();
+  //   await expect(page.getByText(/Valid · \d+ days left/)).toBeVisible();
+  // });
+  // add-doc:off x509 end
 });

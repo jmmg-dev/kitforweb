@@ -37,7 +37,7 @@ export default function ColorScale() {
       copyText={code}
       toolbar={
         <>
-          <ToolbarField label={t("name")} value={name} onChange={setName} width="w-24" />
+          <ToolbarField label={t("scaleName")} value={name} onChange={setName} width="w-24" />
           <Segmented
             label={t("format")}
             value={format}

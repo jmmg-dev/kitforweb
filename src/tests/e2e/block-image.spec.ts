@@ -11,15 +11,17 @@ test.describe("3.11 Images", () => {
     await expect(out).not.toContainText("<!--");
   });
 
-  test("SVG → React builds a typed component from the brand icon", async ({ page }) => {
-    await openTool(page, "/es/svg-a-react");
-    await loadExample(page);
-    const out = converterOutput(page);
-    await expect(out).toContainText("export default function LogoIcon({ size = 24, ...props }");
-    // Multicolor logo: the example keeps its colors and camel-cases the attributes.
-    await expect(out).toContainText('fill="#22D3EE"');
-    await expect(out).toContainText('strokeOpacity=".35" strokeWidth="3"');
-  });
+  // add-doc:off svg-to-react start
+  // test("SVG → React builds a typed component from the brand icon", async ({ page }) => {
+  //   await openTool(page, "/es/svg-a-react");
+  //   await loadExample(page);
+  //   const out = converterOutput(page);
+  //   await expect(out).toContainText("export default function LogoIcon({ size = 24, ...props }");
+  //   // Multicolor logo: the example keeps its colors and camel-cases the attributes.
+  //   await expect(out).toContainText('fill="#22D3EE"');
+  //   await expect(out).toContainText('strokeOpacity=".35" strokeWidth="3"');
+  // });
+  // add-doc:off svg-to-react end
 
   test("Favicon generator renders every icon and the tags", async ({ page }) => {
     await openTool(page, "/en/favicon-generator");

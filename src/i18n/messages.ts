@@ -1,5 +1,5 @@
 import type { AbstractIntlMessages } from "next-intl";
-import { toolIds, type ToolId } from "@/config/tools";
+import { tools, type ToolId } from "@/config/tools";
 import { defaultLocale, type Locale } from "./routing";
 import { toolMessageFiles } from "./tools";
 
@@ -30,12 +30,24 @@ export function toolMessages(id: ToolId, locale: Locale): Messages {
   return locale === defaultLocale ? en : deepMerge(en, file[locale]);
 }
 
+/** Only tools in the registry: a tool commented out there (not released yet) must not reach the HTML. */
 export function withToolMessages(base: Messages, locale: Locale): Messages {
-  return { ...base, tools: Object.fromEntries(toolIds.map((id) => [id, toolMessages(id, locale)])) };
+  return { ...base, tools: Object.fromEntries(tools.map(({ id }) => [id, toolMessages(id, locale)])) };
 }
 
 // Namespaces the client-side shell needs on every page.
-const SHELL_NAMESPACES = ["nav", "explorer", "common", "status", "palette", "settings", "kinds", "detector", "donate"];
+const SHELL_NAMESPACES = [
+  "nav",
+  "explorer",
+  "groups",
+  "common",
+  "status",
+  "palette",
+  "settings",
+  "kinds",
+  "detector",
+  "donate",
+];
 
 /**
  * Subset sent to the browser: the shell, every tool's name and summary (menu,

@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { toolIds } from "@/config/tools";
+import { toolGroups, toolIds } from "@/config/tools";
 import { dataKinds } from "@/lib/utils/detect/detectors";
 import { clientMessages, deepMerge, toolMessages, withToolMessages } from "./messages";
 import en from "./messages/en.json";
@@ -29,6 +31,10 @@ describe("shell messages", () => {
   it("names every detectable kind", () => {
     for (const kind of dataKinds) expect(reference).toContain(`kinds.${kind}`);
   });
+
+  it("titles every menu section", () => {
+    for (const group of toolGroups) expect(reference).toContain(`groups.${group}`);
+  });
 });
 
 describe.each(toolIds)("tool messages: %s", (id) => {
@@ -53,6 +59,25 @@ describe.each(toolIds)("tool messages: %s", (id) => {
 
   it("fr falls back to English for untranslated keys", () => {
     expect(keys(toolMessages(id, "fr")).sort()).toEqual(enKeys);
+  });
+
+  // JSON.parse keeps the last of two equal keys silently: a field label called
+  // "name" once replaced the tool name in the menu.
+  it("never repeats a key in the same object", () => {
+    const text = readFileSync(join(process.cwd(), "src/i18n/tools", `${id}.json`), "utf8");
+    const stack: Set<string>[] = [];
+    for (const [n, line] of text.split("\n").entries()) {
+      const key = line.match(/^\s*"([^"]+)":/)?.[1];
+      if (key !== undefined) {
+        const level = stack.at(-1)!;
+        expect(level.has(key), `line ${n + 1}: "${key}" repeated`).toBe(false);
+        level.add(key);
+      }
+      for (const ch of line.replace(/"(?:[^"\\]|\\.)*"/g, "")) {
+        if (ch === "{") stack.push(new Set());
+        else if (ch === "}") stack.pop();
+      }
+    }
   });
 });
 

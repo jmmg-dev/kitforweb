@@ -39,43 +39,53 @@ test.describe("3.2 Encoding and tokens", () => {
     await expect(page.getByTestId("encoded-uri")).toContainText("https://example.com/b%C3%BAsqueda?q=caf%C3%A9%20con");
   });
 
-  test("HTML Entities escapes markup", async ({ page }) => {
-    await openTool(page, "/en/html-entities");
-    await loadExample(page);
-    await expect(converterOutput(page)).toContainText("&lt;p class=&quot;note&quot;&gt;Tom &amp; Jerry&#39;s");
-  });
+  // add-doc:off html-entities start
+  // test("HTML Entities escapes markup", async ({ page }) => {
+  //   await openTool(page, "/en/html-entities");
+  //   await loadExample(page);
+  //   await expect(converterOutput(page)).toContainText("&lt;p class=&quot;note&quot;&gt;Tom &amp; Jerry&#39;s");
+  // });
+  // add-doc:off html-entities end
 
-  test("Unicode flags invisible characters", async ({ page }) => {
-    await openTool(page, "/en/unicode-inspector");
-    await loadExample(page);
-    await expect(page.getByRole("cell", { name: "U+200B" })).toBeVisible();
-    await expect(page.getByRole("cell", { name: "ZERO WIDTH SPACE" })).toBeVisible();
-    await expect(page.getByText("1 invisible character")).toBeVisible();
-  });
+  // add-doc:off unicode start
+  // test("Unicode flags invisible characters", async ({ page }) => {
+  //   await openTool(page, "/en/unicode-inspector");
+  //   await loadExample(page);
+  //   await expect(page.getByRole("cell", { name: "U+200B" })).toBeVisible();
+  //   await expect(page.getByRole("cell", { name: "ZERO WIDTH SPACE" })).toBeVisible();
+  //   await expect(page.getByText("1 invisible character")).toBeVisible();
+  // });
+  // add-doc:off unicode end
 
-  test("Hex ↔ Binary converts numbers and text", async ({ page }) => {
-    await openTool(page, "/en/hex-binary-converter");
-    await loadExample(page);
-    await expect(page.getByTestId("number-summary")).toContainText("12648430");
-    await expect(page.getByLabel("BIN (2)")).toHaveValue("110000001111111111101110");
-    await page.getByRole("radio", { name: "Text ↔ bytes" }).click();
-    await loadExample(page);
-    await expect(converterOutput(page)).toHaveText("48 6f 6c 61 20 f0 9f 91 8b");
-  });
+  // add-doc:off number-base start
+  // test("Hex ↔ Binary converts numbers and text", async ({ page }) => {
+  //   await openTool(page, "/en/hex-binary-converter");
+  //   await loadExample(page);
+  //   await expect(page.getByTestId("number-summary")).toContainText("12648430");
+  //   await expect(page.getByLabel("BIN (2)")).toHaveValue("110000001111111111101110");
+  //   await page.getByRole("radio", { name: "Text ↔ bytes" }).click();
+  //   await loadExample(page);
+  //   await expect(converterOutput(page)).toHaveText("48 6f 6c 61 20 f0 9f 91 8b");
+  // });
+  // add-doc:off number-base end
 
-  test("Punycode converts international domains", async ({ page }) => {
-    await openTool(page, "/es/convertir-punycode");
-    await loadExample(page);
-    await expect(converterOutput(page)).toContainText("xn--espaa-rta.com");
-    await expect(converterOutput(page)).toContainText("info@xn--nio-8ma.com");
-  });
+  // add-doc:off punycode start
+  // test("Punycode converts international domains", async ({ page }) => {
+  //   await openTool(page, "/es/convertir-punycode");
+  //   await loadExample(page);
+  //   await expect(converterOutput(page)).toContainText("xn--espaa-rta.com");
+  //   await expect(converterOutput(page)).toContainText("info@xn--nio-8ma.com");
+  // });
+  // add-doc:off punycode end
 
-  test("Gzip compresses to Base64 and back", async ({ page }) => {
-    await openTool(page, "/en/gzip-compress-decompress");
-    await loadExample(page);
-    await expect(converterOutput(page)).toContainText("H4sI");
-    await expect(page.getByText(/% smaller/)).toBeVisible();
-    await page.getByRole("button", { name: "Swap" }).click();
-    await expect(converterOutput(page)).toContainText('"users": [');
-  });
+  // add-doc:off gzip start
+  // test("Gzip compresses to Base64 and back", async ({ page }) => {
+  //   await openTool(page, "/en/gzip-compress-decompress");
+  //   await loadExample(page);
+  //   await expect(converterOutput(page)).toContainText("H4sI");
+  //   await expect(page.getByText(/% smaller/)).toBeVisible();
+  //   await page.getByRole("button", { name: "Swap" }).click();
+  //   await expect(converterOutput(page)).toContainText('"users": [');
+  // });
+  // add-doc:off gzip end
 });

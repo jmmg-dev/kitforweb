@@ -107,12 +107,17 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           {t("home.toolsTitle")}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">{t("home.toolsLead")}</p>
-        <div className="mt-6 space-y-6">
-          {groupedTools().map((group, i) => (
-            <Fragment key={i}>
-              {i > 0 && <hr className="border-border/70" />}
+        <div className="mt-6 space-y-8">
+          {groupedTools().map(({ group, tools: list }) => (
+            <section key={group} aria-labelledby={`home-${group}`}>
+              <h3
+                id={`home-${group}`}
+                className="mb-3 font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase"
+              >
+                {t(`groups.${group}`)}
+              </h3>
               <ul className="grid gap-3 sm:grid-cols-2">
-                {group.map((tool) => {
+                {list.map((tool) => {
                   const Icon = tool.icon;
                   return (
                     <li key={tool.id}>
@@ -138,7 +143,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   );
                 })}
               </ul>
-            </Fragment>
+            </section>
           ))}
         </div>
       </section>

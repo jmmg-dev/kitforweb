@@ -12,7 +12,7 @@
     "invalid": "This is not a valid CSS color.",
     "swatch": "Color preview",
     "hint": "Type or pick a color to see it in every format.",
-    "name": "Name",
+    "colorName": "Name",
     "nearest": "closest: {name}",
     "outOfGamut": "This color is outside sRGB: screens that cannot show it use the closest color, and HEX, RGB and HSL show that fallback."
   },
@@ -29,7 +29,7 @@
     "invalid": "No es un color CSS válido.",
     "swatch": "Vista previa del color",
     "hint": "Escribe o elige un color para verlo en todos los formatos.",
-    "name": "Nombre",
+    "colorName": "Nombre",
     "nearest": "más cercano: {name}",
     "outOfGamut": "Este color está fuera de sRGB: las pantallas que no pueden mostrarlo usan el más parecido, y HEX, RGB y HSL muestran ese sustituto."
   },

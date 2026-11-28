@@ -3,7 +3,9 @@ import { tokenize } from "../shell/tokenize";
 import { parseCurl, toAngular, toAxios, toFetch } from "./curl";
 import { analyzeHeaders, parseHeaders } from "./headers";
 import { breadcrumbUrl, generateMetaTags, lengthStatus, truncate, type MetaInput } from "./meta";
-import { bump, checkRange, sortVersions, versionDiff } from "./semver";
+// add-doc:off semver start
+// import { bump, checkRange, sortVersions, versionDiff } from "./semver";
+// add-doc:off semver end
 import { findStatus, statusClass, statusCodes } from "./status";
 import { parseUserAgent } from "./user-agent";
 
@@ -227,49 +229,51 @@ describe("User-Agent", () => {
   });
 });
 
-describe("Semver", () => {
-  it("checks ranges and expands them", () => {
-    expect(checkRange("1.4.0", "^1.2.3")).toMatchObject({
-      ok: true,
-      satisfies: true,
-      comparators: [[">=1.2.3", "<2.0.0-0"]],
-      min: "1.2.3",
-    });
-    expect(checkRange("2.0.0", "^1.2.3")).toMatchObject({ ok: true, satisfies: false });
-    expect(checkRange("1.2.9", "~1.2.3")).toMatchObject({ satisfies: true });
-    expect(checkRange("1.3.0", "~1.2.3")).toMatchObject({ satisfies: false });
-    expect(checkRange("0.2.5", "^0.2.3")).toMatchObject({ satisfies: true, comparators: [[">=0.2.3", "<0.3.0-0"]] });
-    expect(checkRange("1.5.0", ">=1.0.0 <2.0.0 || 3.x")).toMatchObject({
-      satisfies: true,
-      comparators: [
-        [">=1.0.0", "<2.0.0"],
-        [">=3.0.0", "<4.0.0-0"],
-      ],
-    });
-  });
-
-  it("handles prereleases and coerces loose versions", () => {
-    expect(checkRange("1.3.0-beta.1", "^1.2.0")).toMatchObject({ satisfies: false });
-    expect(checkRange("1.3.0-beta.1", "^1.2.0", true)).toMatchObject({ satisfies: true });
-    expect(checkRange("v1.4", "^1.2.0")).toMatchObject({ satisfies: true });
-  });
-
-  it("rejects invalid input", () => {
-    expect(checkRange("1.0.0", "not a range!!")).toEqual({ ok: false, error: "range" });
-    expect(checkRange("banana", "^1.0.0")).toEqual({ ok: false, error: "version" });
-  });
-
-  it("sorts versions semantically and diffs them", () => {
-    expect(sortVersions(["1.10.0", "1.2.0", "v1.9.0", "1.2.0-beta", "nope"])).toEqual({
-      ok: true,
-      sorted: ["1.2.0-beta", "1.2.0", "1.9.0", "1.10.0"],
-      invalid: ["nope"],
-    });
-    expect(sortVersions(["1.0.0", "2.0.0"], true).sorted).toEqual(["2.0.0", "1.0.0"]);
-    expect(versionDiff("1.2.3", "2.0.0")).toBe("major");
-    expect(versionDiff("1.2.3", "1.2.4")).toBe("patch");
-    expect(versionDiff("1.2.3", "x")).toBe("invalid");
-    expect(bump("1.2.3", "minor")).toBe("1.3.0");
-    expect(bump("1.2.3", "prerelease")).toBe("1.2.4-beta.0");
-  });
-});
+// add-doc:off semver start
+// describe("Semver", () => {
+//   it("checks ranges and expands them", () => {
+//     expect(checkRange("1.4.0", "^1.2.3")).toMatchObject({
+//       ok: true,
+//       satisfies: true,
+//       comparators: [[">=1.2.3", "<2.0.0-0"]],
+//       min: "1.2.3",
+//     });
+//     expect(checkRange("2.0.0", "^1.2.3")).toMatchObject({ ok: true, satisfies: false });
+//     expect(checkRange("1.2.9", "~1.2.3")).toMatchObject({ satisfies: true });
+//     expect(checkRange("1.3.0", "~1.2.3")).toMatchObject({ satisfies: false });
+//     expect(checkRange("0.2.5", "^0.2.3")).toMatchObject({ satisfies: true, comparators: [[">=0.2.3", "<0.3.0-0"]] });
+//     expect(checkRange("1.5.0", ">=1.0.0 <2.0.0 || 3.x")).toMatchObject({
+//       satisfies: true,
+//       comparators: [
+//         [">=1.0.0", "<2.0.0"],
+//         [">=3.0.0", "<4.0.0-0"],
+//       ],
+//     });
+//   });
+//
+//   it("handles prereleases and coerces loose versions", () => {
+//     expect(checkRange("1.3.0-beta.1", "^1.2.0")).toMatchObject({ satisfies: false });
+//     expect(checkRange("1.3.0-beta.1", "^1.2.0", true)).toMatchObject({ satisfies: true });
+//     expect(checkRange("v1.4", "^1.2.0")).toMatchObject({ satisfies: true });
+//   });
+//
+//   it("rejects invalid input", () => {
+//     expect(checkRange("1.0.0", "not a range!!")).toEqual({ ok: false, error: "range" });
+//     expect(checkRange("banana", "^1.0.0")).toEqual({ ok: false, error: "version" });
+//   });
+//
+//   it("sorts versions semantically and diffs them", () => {
+//     expect(sortVersions(["1.10.0", "1.2.0", "v1.9.0", "1.2.0-beta", "nope"])).toEqual({
+//       ok: true,
+//       sorted: ["1.2.0-beta", "1.2.0", "1.9.0", "1.10.0"],
+//       invalid: ["nope"],
+//     });
+//     expect(sortVersions(["1.0.0", "2.0.0"], true).sorted).toEqual(["2.0.0", "1.0.0"]);
+//     expect(versionDiff("1.2.3", "2.0.0")).toBe("major");
+//     expect(versionDiff("1.2.3", "1.2.4")).toBe("patch");
+//     expect(versionDiff("1.2.3", "x")).toBe("invalid");
+//     expect(bump("1.2.3", "minor")).toBe("1.3.0");
+//     expect(bump("1.2.3", "prerelease")).toBe("1.2.4-beta.0");
+//   });
+// });
+// add-doc:off semver end

@@ -2,7 +2,7 @@
   "meta": {
     "title": "kitforweb · Ferramentas para desenvolvedores que rodam no seu navegador",
     "homeTitle": "kitforweb · Ferramentas grátis para desenvolvedores web, 100% no seu navegador",
-    "description": "Ferramentas online grátis para desenvolvedores web: formatador e validador de JSON, decodificador de JWT, gerador de clamp() CSS, editor Mermaid e mais. Tudo roda localmente: seus dados nunca saem do navegador."
+    "description": "Ferramentas online grátis para desenvolvedores web: formatador e validador de JSON, decodificador de JWT, testador de regex, editor Mermaid e mais. Tudo roda localmente: seus dados nunca saem do navegador."
   },
   "nav": {
     "activity": "Navegação principal",
@@ -25,6 +25,21 @@
     "collapse": "Recolher menu",
     "expand": "Expandir menu",
     "favoritesOnly": "Mostrar só favoritos"
+  },
+  "groups": {
+    "json": "JSON",
+    "data": "Formatos de dados",
+    "encoding": "Codificação",
+    "security": "Segurança e tokens",
+    "regex": "Regex",
+    "time": "Data e hora",
+    "web": "Web e HTTP",
+    "backend": "Back-end e DevOps",
+    "text": "Texto e documentos",
+    "frontend": "Front-end",
+    "css": "CSS",
+    "colors": "Cores",
+    "images": "Imagens"
   },
   "common": {
     "copy": "Copiar",
@@ -138,7 +153,7 @@
   },
   "home": {
     "title": "Um kit. Todas as ferramentas. Zero uploads.",
-    "lead": "Formate JSON, decodifique JWTs, crie CSS fluido ou desenhe diagramas. Tudo é processado no seu navegador: o que você cola nunca é enviado a um servidor e fica no seu dispositivo.",
+    "lead": "Formate JSON, decodifique JWTs, teste expressões regulares ou desenhe diagramas. Tudo é processado no seu navegador: o que você cola nunca é enviado a um servidor e fica no seu dispositivo.",
     "point1Title": "Privado por design",
     "point1Text": "Nenhum servidor processa o que você digita. 0 bytes do que você cola são enviados.",
     "point2Title": "Funciona offline",
@@ -151,7 +166,7 @@
     "aboutText": "kitforweb é um projeto pessoal gratuito e de código aberto, sem anúncios nem rastreadores. Se ele te poupa tempo, você pode me pagar um café.",
     "aboutLink": "Quem está por trás?",
     "source": "Ver o código-fonte",
-    "ogSubtitle": "JSON, JWT, CSS, Mermaid e mais · 100% no seu navegador"
+    "ogSubtitle": "JSON, JWT, Regex, Mermaid e mais · 100% no seu navegador"
   },
   "about": {
     "title": "Sobre mim",

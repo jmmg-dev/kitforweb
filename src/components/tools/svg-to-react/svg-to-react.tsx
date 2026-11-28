@@ -47,7 +47,7 @@ export default function SvgToReact() {
       fileAccept=".svg,image/svg+xml"
       toolbar={
         <>
-          <ToolbarField label={t("name")} value={options.name} onChange={(v) => set("name", v)} width="w-28" />
+          <ToolbarField label={t("componentName")} value={options.name} onChange={(v) => set("name", v)} width="w-28" />
           <ToolbarSwitch label="TypeScript" checked={options.typescript} onChange={(v) => set("typescript", v)} />
           <ToolbarSwitch label="currentColor" checked={options.currentColor} onChange={(v) => set("currentColor", v)} />
           <ToolbarSwitch label={t("size")} checked={options.sizeProp} onChange={(v) => set("sizeProp", v)} />

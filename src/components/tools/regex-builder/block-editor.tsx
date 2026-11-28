@@ -88,7 +88,7 @@ export function BlockEditor({
           <ToolbarSwitch label={t("capture")} checked={node.capture} onChange={(capture) => patch({ capture }, true)} />
           {node.capture && (
             <Field
-              label={t("name")}
+              label={t("groupName")}
               value={node.name ?? ""}
               onChange={(name) => patch({ name: name.replace(/[^\w]/g, "") || undefined })}
             />

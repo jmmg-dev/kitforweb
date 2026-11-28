@@ -3,7 +3,9 @@ import { outputName, savings, scaledSize } from "./convert";
 import { buildIco, fitRect, ICON_SPECS, linkTags, webManifest } from "./favicon";
 import { qrMatrix, qrSvg, vcardPayload, wifiPayload } from "./qr";
 import { DEFAULT_SVG_OPTIONS, optimizeSvg } from "./svg-optimize";
-import { DEFAULT_REACT_OPTIONS, svgToReact } from "./svg-to-react";
+// add-doc:off svg-to-react start
+// import { DEFAULT_REACT_OPTIONS, svgToReact } from "./svg-to-react";
+// add-doc:off svg-to-react end
 
 const ICON = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generator: Illustrator -->
@@ -50,47 +52,49 @@ describe("SVG optimizer", () => {
   });
 });
 
-describe("SVG → React", () => {
-  it("builds a typed component with size and currentColor", () => {
-    const r = svgToReact(ICON, { ...DEFAULT_REACT_OPTIONS, name: "CheckIcon" });
-    if (!r.ok) throw new Error(r.error);
-    expect(r.output).toContain('import { type SVGProps } from "react";');
-    expect(r.output).toContain(
-      "export default function CheckIcon({ size = 24, ...props }: SVGProps<SVGSVGElement> & { size?: number | string }) {",
-    );
-    expect(r.output).toContain(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={size} height={size} {...props}>',
-    );
-    expect(r.output).toContain('fill="currentColor" strokeWidth="2.000000"');
-    expect(r.output).not.toContain("xmlns:xlink");
-    expect(r.output).not.toContain("<!--");
-    expect(r.colors).toEqual(["#1e293b"]);
-  });
-
-  it("writes plain JSX, keeps colors and wraps in memo on demand", () => {
-    const r = svgToReact('<svg width="10" style="fill: red"><circle fill="url(#g)" r="2"/></svg>', {
-      name: "Dot",
-      typescript: false,
-      currentColor: false,
-      sizeProp: false,
-      memo: true,
-    });
-    if (!r.ok) throw new Error(r.error);
-    expect(r.output).toBe(
-      'import { memo } from "react";\n\nfunction Dot(props) {\n  return (\n    <svg width="10" style={{ fill: "red" }} {...props}>\n      <circle fill="url(#g)" r="2" />\n    </svg>\n  );\n}\n\nexport default memo(Dot);\n',
-    );
-  });
-
-  it("replaces colors inside style attributes", () => {
-    const r = svgToReact('<svg><path style="fill:#000;stroke:none"/></svg>');
-    expect(r.ok && r.output).toContain('style={{ fill: "currentColor", stroke: "none" }}');
-  });
-
-  it("rejects non-SVG input and bad names", () => {
-    expect(svgToReact("<div/>")).toEqual({ ok: false, error: "not-svg" });
-    expect(svgToReact(ICON, { ...DEFAULT_REACT_OPTIONS, name: "check-icon" })).toEqual({ ok: false, error: "name" });
-  });
-});
+// add-doc:off svg-to-react start
+// describe("SVG → React", () => {
+//   it("builds a typed component with size and currentColor", () => {
+//     const r = svgToReact(ICON, { ...DEFAULT_REACT_OPTIONS, name: "CheckIcon" });
+//     if (!r.ok) throw new Error(r.error);
+//     expect(r.output).toContain('import { type SVGProps } from "react";');
+//     expect(r.output).toContain(
+//       "export default function CheckIcon({ size = 24, ...props }: SVGProps<SVGSVGElement> & { size?: number | string }) {",
+//     );
+//     expect(r.output).toContain(
+//       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={size} height={size} {...props}>',
+//     );
+//     expect(r.output).toContain('fill="currentColor" strokeWidth="2.000000"');
+//     expect(r.output).not.toContain("xmlns:xlink");
+//     expect(r.output).not.toContain("<!--");
+//     expect(r.colors).toEqual(["#1e293b"]);
+//   });
+//
+//   it("writes plain JSX, keeps colors and wraps in memo on demand", () => {
+//     const r = svgToReact('<svg width="10" style="fill: red"><circle fill="url(#g)" r="2"/></svg>', {
+//       name: "Dot",
+//       typescript: false,
+//       currentColor: false,
+//       sizeProp: false,
+//       memo: true,
+//     });
+//     if (!r.ok) throw new Error(r.error);
+//     expect(r.output).toBe(
+//       'import { memo } from "react";\n\nfunction Dot(props) {\n  return (\n    <svg width="10" style={{ fill: "red" }} {...props}>\n      <circle fill="url(#g)" r="2" />\n    </svg>\n  );\n}\n\nexport default memo(Dot);\n',
+//     );
+//   });
+//
+//   it("replaces colors inside style attributes", () => {
+//     const r = svgToReact('<svg><path style="fill:#000;stroke:none"/></svg>');
+//     expect(r.ok && r.output).toContain('style={{ fill: "currentColor", stroke: "none" }}');
+//   });
+//
+//   it("rejects non-SVG input and bad names", () => {
+//     expect(svgToReact("<div/>")).toEqual({ ok: false, error: "not-svg" });
+//     expect(svgToReact(ICON, { ...DEFAULT_REACT_OPTIONS, name: "check-icon" })).toEqual({ ok: false, error: "name" });
+//   });
+// });
+// add-doc:off svg-to-react end
 
 describe("favicon", () => {
   it("packs PNGs into an ICO with a valid directory", () => {

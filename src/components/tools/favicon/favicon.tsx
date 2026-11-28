@@ -146,7 +146,7 @@ export default function Favicon() {
           <ColorField label={t("theme")} value={theme} onChange={setTheme} />
           <div className="space-y-1">
             <Label htmlFor="favicon-name" className="text-xs text-muted-foreground">
-              {t("name")}
+              {t("appName")}
             </Label>
             <Input id="favicon-name" value={name} onChange={(e) => setName(e.target.value)} />
           </div>

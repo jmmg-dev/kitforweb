@@ -1,14 +1,22 @@
-import "reflect-metadata";
-import { webcrypto } from "node:crypto";
-import * as x509 from "@peculiar/x509";
+// add-doc:off x509 start
+// import "reflect-metadata";
+// import { webcrypto } from "node:crypto";
+// import * as x509 from "@peculiar/x509";
+// add-doc:off x509 end
 import { describe, expect, it } from "vitest";
 import { bcryptCompare, bcryptHash, exceedsBcryptLimit, parseBcrypt } from "./bcrypt";
 import { findMatch, hashAll, sriFromDigest } from "./hash";
-import { decodeKey, hmac, signatureMatches } from "./hmac";
-import { generateKeyPairPem, jwkToPem, pemToJwk } from "./keys";
+// add-doc:off hmac start
+// import { decodeKey, hmac, signatureMatches } from "./hmac";
+// add-doc:off hmac end
+// add-doc:off keypair start
+// import { generateKeyPairPem, jwkToPem, pemToJwk } from "./keys";
+// add-doc:off keypair end
 import { activeSets, entropyBits, generatePassword, generateSecret, randomInt, strength } from "./password";
 import { formatUuid, generateUuids, inspectUuid } from "./uuid";
-import { parseCertificates, splitPem } from "./x509";
+// add-doc:off x509 start
+// import { parseCertificates, splitPem } from "./x509";
+// add-doc:off x509 end
 
 describe("Hash", () => {
   it("computes the standard test vectors for 'abc'", async () => {
@@ -39,35 +47,37 @@ describe("Hash", () => {
   });
 });
 
-describe("HMAC", () => {
-  it("matches RFC 4231 test case 2", async () => {
-    const r = await hmac("what do ya want for nothing?", "Jefe", "SHA-256");
-    expect(r.ok && r.hex).toBe("5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843");
-  });
-
-  it("accepts hex and Base64 keys, and an empty key", async () => {
-    const a = await hmac("msg", "Jefe", "SHA-256");
-    const b = await hmac("msg", "4a656665", "SHA-256", "hex");
-    const c = await hmac("msg", "SmVmZQ==", "SHA-256", "base64");
-    expect(b).toEqual(a);
-    expect(c).toEqual(a);
-    expect((await hmac("msg", "", "SHA-256")).ok).toBe(true);
-  });
-
-  it("rejects malformed keys", async () => {
-    expect(decodeKey("xyz", "hex")).toBeNull();
-    expect(await hmac("m", "abc", "SHA-256", "hex")).toEqual({ ok: false, error: "key" });
-  });
-
-  it("compares webhook signatures in GitHub and Stripe formats", async () => {
-    const r = await hmac("payload", "secret", "SHA-256");
-    if (!r.ok) throw new Error();
-    expect(signatureMatches(`sha256=${r.hex}`, r)).toBe(true);
-    expect(signatureMatches(`t=1700000000,v1=${r.hex}`, r)).toBe(true);
-    expect(signatureMatches(r.base64, r)).toBe(true);
-    expect(signatureMatches("sha256=00", r)).toBe(false);
-  });
-});
+// add-doc:off hmac start
+// describe("HMAC", () => {
+//   it("matches RFC 4231 test case 2", async () => {
+//     const r = await hmac("what do ya want for nothing?", "Jefe", "SHA-256");
+//     expect(r.ok && r.hex).toBe("5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843");
+//   });
+//
+//   it("accepts hex and Base64 keys, and an empty key", async () => {
+//     const a = await hmac("msg", "Jefe", "SHA-256");
+//     const b = await hmac("msg", "4a656665", "SHA-256", "hex");
+//     const c = await hmac("msg", "SmVmZQ==", "SHA-256", "base64");
+//     expect(b).toEqual(a);
+//     expect(c).toEqual(a);
+//     expect((await hmac("msg", "", "SHA-256")).ok).toBe(true);
+//   });
+//
+//   it("rejects malformed keys", async () => {
+//     expect(decodeKey("xyz", "hex")).toBeNull();
+//     expect(await hmac("m", "abc", "SHA-256", "hex")).toEqual({ ok: false, error: "key" });
+//   });
+//
+//   it("compares webhook signatures in GitHub and Stripe formats", async () => {
+//     const r = await hmac("payload", "secret", "SHA-256");
+//     if (!r.ok) throw new Error();
+//     expect(signatureMatches(`sha256=${r.hex}`, r)).toBe(true);
+//     expect(signatureMatches(`t=1700000000,v1=${r.hex}`, r)).toBe(true);
+//     expect(signatureMatches(r.base64, r)).toBe(true);
+//     expect(signatureMatches("sha256=00", r)).toBe(false);
+//   });
+// });
+// add-doc:off hmac end
 
 describe("UUID", () => {
   it("generates valid v4 and v7 UUIDs in bulk", () => {
@@ -183,103 +193,107 @@ describe("Password generator", () => {
   });
 });
 
-describe("RSA / EC keys", () => {
-  it.each([
-    { type: "RSA" as const, rsaSize: 2048 as const },
-    { type: "EC" as const, curve: "P-384" as const },
-    { type: "Ed25519" as const },
-  ])(
-    "generates $type keys and converts PEM ↔ JWK",
-    async (o) => {
-      const pair = await generateKeyPairPem(o);
-      expect(pair.privatePem).toContain("BEGIN PRIVATE KEY");
-      expect(pair.publicPem).toContain("BEGIN PUBLIC KEY");
-      expect(pair.privateJwk.d).toBeDefined();
-      expect(pair.publicJwk.d).toBeUndefined();
+// add-doc:off keypair start
+// describe("RSA / EC keys", () => {
+//   it.each([
+//     { type: "RSA" as const, rsaSize: 2048 as const },
+//     { type: "EC" as const, curve: "P-384" as const },
+//     { type: "Ed25519" as const },
+//   ])(
+//     "generates $type keys and converts PEM ↔ JWK",
+//     async (o) => {
+//       const pair = await generateKeyPairPem(o);
+//       expect(pair.privatePem).toContain("BEGIN PRIVATE KEY");
+//       expect(pair.publicPem).toContain("BEGIN PUBLIC KEY");
+//       expect(pair.privateJwk.d).toBeDefined();
+//       expect(pair.publicJwk.d).toBeUndefined();
+//
+//       const pub = await pemToJwk(pair.publicPem);
+//       expect(pub.ok && pub.kind).toBe("public");
+//       if (!pub.ok) return;
+//       const back = await jwkToPem(pub.output);
+//       expect(back).toEqual({ ok: true, output: pair.publicPem, kind: "public" });
+//
+//       const priv = await jwkToPem(JSON.stringify(pair.privateJwk));
+//       expect(priv.ok && priv.kind).toBe("private");
+//     },
+//     30_000,
+//   );
+//
+//   it("rejects things that are not keys", async () => {
+//     expect(await pemToJwk("hello")).toEqual({ ok: false, error: "format" });
+//     expect(await pemToJwk("-----BEGIN PUBLIC KEY-----\nAAAA\n-----END PUBLIC KEY-----")).toEqual({
+//       ok: false,
+//       error: "key",
+//     });
+//     expect(await jwkToPem("{oops")).toEqual({ ok: false, error: "format" });
+//     expect(await jwkToPem('{"kty":"oct","k":"abc"}')).toEqual({ ok: false, error: "key" });
+//   });
+// });
+// add-doc:off keypair end
 
-      const pub = await pemToJwk(pair.publicPem);
-      expect(pub.ok && pub.kind).toBe("public");
-      if (!pub.ok) return;
-      const back = await jwkToPem(pub.output);
-      expect(back).toEqual({ ok: true, output: pair.publicPem, kind: "public" });
-
-      const priv = await jwkToPem(JSON.stringify(pair.privateJwk));
-      expect(priv.ok && priv.kind).toBe("private");
-    },
-    30_000,
-  );
-
-  it("rejects things that are not keys", async () => {
-    expect(await pemToJwk("hello")).toEqual({ ok: false, error: "format" });
-    expect(await pemToJwk("-----BEGIN PUBLIC KEY-----\nAAAA\n-----END PUBLIC KEY-----")).toEqual({
-      ok: false,
-      error: "key",
-    });
-    expect(await jwkToPem("{oops")).toEqual({ ok: false, error: "format" });
-    expect(await jwkToPem('{"kty":"oct","k":"abc"}')).toEqual({ ok: false, error: "key" });
-  });
-});
-
-describe("X.509 certificates", () => {
-  x509.cryptoProvider.set(webcrypto as unknown as Crypto);
-
-  async function makeCert(notBefore: Date, notAfter: Date) {
-    const alg = { name: "ECDSA", namedCurve: "P-256", hash: "SHA-256" };
-    const keys = await webcrypto.subtle.generateKey(alg, true, ["sign", "verify"]);
-    const cert = await x509.X509CertificateGenerator.createSelfSigned({
-      serialNumber: "01ab",
-      name: "CN=kitforweb.test, O=kitforweb",
-      notBefore,
-      notAfter,
-      signingAlgorithm: alg,
-      keys: keys as CryptoKeyPair,
-      extensions: [
-        new x509.SubjectAlternativeNameExtension([
-          { type: "dns", value: "kitforweb.test" },
-          { type: "dns", value: "*.kitforweb.test" },
-          { type: "ip", value: "127.0.0.1" },
-        ]),
-        new x509.BasicConstraintsExtension(false),
-        new x509.KeyUsagesExtension(x509.KeyUsageFlags.digitalSignature | x509.KeyUsageFlags.keyEncipherment),
-      ],
-    });
-    return cert.toString("pem");
-  }
-
-  const now = new Date("2026-01-01T00:00:00Z");
-
-  it("extracts subject, SANs, validity, algorithm and fingerprints", async () => {
-    const pem = await makeCert(new Date("2025-06-01T00:00:00Z"), new Date("2026-03-01T00:00:00Z"));
-    const r = await parseCertificates(pem, now);
-    if (!r.ok) throw new Error(r.error);
-    const [c] = r.certs;
-    expect(c.commonName).toBe("kitforweb.test");
-    expect(c.selfSigned).toBe(true);
-    expect(c.dnsNames).toEqual(["kitforweb.test", "*.kitforweb.test"]);
-    expect(c.ipAddresses).toEqual(["127.0.0.1"]);
-    expect(c.status).toBe("valid");
-    expect(c.daysLeft).toBe(59);
-    expect(c.publicKeyAlgorithm).toContain("ECDSA");
-    expect(c.isCA).toBe(false);
-    expect(c.keyUsages).toEqual(expect.arrayContaining(["digitalSignature", "keyEncipherment"]));
-    expect(c.sha256).toMatch(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
-    expect(c.serialNumber).toBe("01AB");
-  }, 20_000);
-
-  it("flags expired certificates and parses chains", async () => {
-    const expired = await makeCert(new Date("2024-01-01T00:00:00Z"), new Date("2025-01-01T00:00:00Z"));
-    const valid = await makeCert(new Date("2025-01-01T00:00:00Z"), new Date("2027-01-01T00:00:00Z"));
-    const r = await parseCertificates(`${valid}\n${expired}`, now);
-    expect(r.ok && r.certs.map((c) => c.status)).toEqual(["valid", "expired"]);
-    expect(splitPem(`junk ${valid} more`)).toHaveLength(1);
-  }, 20_000);
-
-  it("reports missing and corrupt certificates", async () => {
-    expect(await parseCertificates("hello")).toEqual({ ok: false, error: "none" });
-    expect(await parseCertificates("-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----")).toEqual({
-      ok: false,
-      error: "invalid",
-      index: 1,
-    });
-  });
-});
+// add-doc:off x509 start
+// describe("X.509 certificates", () => {
+//   x509.cryptoProvider.set(webcrypto as unknown as Crypto);
+//
+//   async function makeCert(notBefore: Date, notAfter: Date) {
+//     const alg = { name: "ECDSA", namedCurve: "P-256", hash: "SHA-256" };
+//     const keys = await webcrypto.subtle.generateKey(alg, true, ["sign", "verify"]);
+//     const cert = await x509.X509CertificateGenerator.createSelfSigned({
+//       serialNumber: "01ab",
+//       name: "CN=kitforweb.test, O=kitforweb",
+//       notBefore,
+//       notAfter,
+//       signingAlgorithm: alg,
+//       keys: keys as CryptoKeyPair,
+//       extensions: [
+//         new x509.SubjectAlternativeNameExtension([
+//           { type: "dns", value: "kitforweb.test" },
+//           { type: "dns", value: "*.kitforweb.test" },
+//           { type: "ip", value: "127.0.0.1" },
+//         ]),
+//         new x509.BasicConstraintsExtension(false),
+//         new x509.KeyUsagesExtension(x509.KeyUsageFlags.digitalSignature | x509.KeyUsageFlags.keyEncipherment),
+//       ],
+//     });
+//     return cert.toString("pem");
+//   }
+//
+//   const now = new Date("2026-01-01T00:00:00Z");
+//
+//   it("extracts subject, SANs, validity, algorithm and fingerprints", async () => {
+//     const pem = await makeCert(new Date("2025-06-01T00:00:00Z"), new Date("2026-03-01T00:00:00Z"));
+//     const r = await parseCertificates(pem, now);
+//     if (!r.ok) throw new Error(r.error);
+//     const [c] = r.certs;
+//     expect(c.commonName).toBe("kitforweb.test");
+//     expect(c.selfSigned).toBe(true);
+//     expect(c.dnsNames).toEqual(["kitforweb.test", "*.kitforweb.test"]);
+//     expect(c.ipAddresses).toEqual(["127.0.0.1"]);
+//     expect(c.status).toBe("valid");
+//     expect(c.daysLeft).toBe(59);
+//     expect(c.publicKeyAlgorithm).toContain("ECDSA");
+//     expect(c.isCA).toBe(false);
+//     expect(c.keyUsages).toEqual(expect.arrayContaining(["digitalSignature", "keyEncipherment"]));
+//     expect(c.sha256).toMatch(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+//     expect(c.serialNumber).toBe("01AB");
+//   }, 20_000);
+//
+//   it("flags expired certificates and parses chains", async () => {
+//     const expired = await makeCert(new Date("2024-01-01T00:00:00Z"), new Date("2025-01-01T00:00:00Z"));
+//     const valid = await makeCert(new Date("2025-01-01T00:00:00Z"), new Date("2027-01-01T00:00:00Z"));
+//     const r = await parseCertificates(`${valid}\n${expired}`, now);
+//     expect(r.ok && r.certs.map((c) => c.status)).toEqual(["valid", "expired"]);
+//     expect(splitPem(`junk ${valid} more`)).toHaveLength(1);
+//   }, 20_000);
+//
+//   it("reports missing and corrupt certificates", async () => {
+//     expect(await parseCertificates("hello")).toEqual({ ok: false, error: "none" });
+//     expect(await parseCertificates("-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----")).toEqual({
+//       ok: false,
+//       error: "invalid",
+//       index: 1,
+//     });
+//   });
+// });
+// add-doc:off x509 end

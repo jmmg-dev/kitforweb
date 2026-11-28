@@ -14,7 +14,9 @@ import {
 } from "./blocks";
 import { describeQuantifier, explain } from "./explain";
 import { exportRegex, toHtmlPattern, toLiteral } from "./export";
-import { libraryPatterns } from "./library";
+// add-doc:off regex-library start
+// import { libraryPatterns } from "./library";
+// add-doc:off regex-library end
 import { parseRegex } from "./parse";
 import { normalizeFlags, runRegexTest, segments } from "./tester";
 
@@ -199,17 +201,19 @@ describe("tester", () => {
   });
 });
 
-describe("library patterns", () => {
-  it.each(libraryPatterns.map((p) => [p.id, p] as const))(
-    "%s accepts its valid examples and rejects the invalid ones",
-    (_, p) => {
-      const re = new RegExp(p.source, p.flags);
-      for (const v of p.valid) expect(re.test(v), `${p.id} should accept "${v}"`).toBe(true);
-      for (const v of p.invalid) expect(re.test(v), `${p.id} should reject "${v}"`).toBe(false);
-    },
-  );
-
-  it("every pattern can be opened in the builder", () => {
-    for (const p of libraryPatterns) expect(parseRegex(p.source, p.flags).ok, p.id).toBe(true);
-  });
-});
+// add-doc:off regex-library start
+// describe("library patterns", () => {
+//   it.each(libraryPatterns.map((p) => [p.id, p] as const))(
+//     "%s accepts its valid examples and rejects the invalid ones",
+//     (_, p) => {
+//       const re = new RegExp(p.source, p.flags);
+//       for (const v of p.valid) expect(re.test(v), `${p.id} should accept "${v}"`).toBe(true);
+//       for (const v of p.invalid) expect(re.test(v), `${p.id} should reject "${v}"`).toBe(false);
+//     },
+//   );
+//
+//   it("every pattern can be opened in the builder", () => {
+//     for (const p of libraryPatterns) expect(parseRegex(p.source, p.flags).ok, p.id).toBe(true);
+//   });
+// });
+// add-doc:off regex-library end

@@ -50,19 +50,21 @@ test.describe("JWT decoder", () => {
 });
 
 test.describe("clamp() generator", () => {
-  test("builds a fluid clamp() and shares it through the hash", async ({ page }) => {
-    await page.goto("/en/css-clamp-generator");
-    const output = page.getByTestId("clamp-output");
-    await expect(output).toContainText("clamp(1rem, ");
-    await page.getByLabel("Maximum size").fill("32");
-    await expect(output).toContainText("2rem)");
-
-    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.getByRole("button", { name: "Share" }).click();
-    await expect(page).toHaveURL(/#.+/);
-    await page.reload();
-    await expect(page.getByLabel("Maximum size")).toHaveValue("32");
-  });
+  // add-doc:off css-clamp start
+  // test("builds a fluid clamp() and shares it through the hash", async ({ page }) => {
+  //   await page.goto("/en/css-clamp-generator");
+  //   const output = page.getByTestId("clamp-output");
+  //   await expect(output).toContainText("clamp(1rem, ");
+  //   await page.getByLabel("Maximum size").fill("32");
+  //   await expect(output).toContainText("2rem)");
+  //
+  //   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  //   await page.getByRole("button", { name: "Share" }).click();
+  //   await expect(page).toHaveURL(/#.+/);
+  //   await page.reload();
+  //   await expect(page.getByLabel("Maximum size")).toHaveValue("32");
+  // });
+  // add-doc:off css-clamp end
 });
 
 test.describe("Mermaid editor", () => {

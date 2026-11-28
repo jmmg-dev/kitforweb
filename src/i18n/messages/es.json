@@ -2,7 +2,7 @@
   "meta": {
     "title": "kitforweb · Herramientas para desarrolladores que funcionan en tu navegador",
     "homeTitle": "kitforweb · Utilidades gratis para desarrolladores web, 100% en tu navegador",
-    "description": "Herramientas online gratis para desarrolladores web: formateador y validador de JSON, decodificador de JWT, generador de clamp() CSS, editor de Mermaid y más. Todo se ejecuta en local: tus datos nunca salen de tu navegador."
+    "description": "Herramientas online gratis para desarrolladores web: formateador y validador de JSON, decodificador de JWT, tester de regex, editor de Mermaid y más. Todo se ejecuta en local: tus datos nunca salen de tu navegador."
   },
   "nav": {
     "activity": "Navegación principal",
@@ -25,6 +25,21 @@
     "collapse": "Contraer menú",
     "expand": "Expandir menú",
     "favoritesOnly": "Mostrar solo favoritos"
+  },
+  "groups": {
+    "json": "JSON",
+    "data": "Formatos de datos",
+    "encoding": "Codificación",
+    "security": "Seguridad y tokens",
+    "regex": "Regex",
+    "time": "Fecha y hora",
+    "web": "Web y HTTP",
+    "backend": "Back-end y DevOps",
+    "text": "Texto y documentos",
+    "frontend": "Front-end",
+    "css": "CSS",
+    "colors": "Colores",
+    "images": "Imágenes"
   },
   "common": {
     "copy": "Copiar",
@@ -138,7 +153,7 @@
   },
   "home": {
     "title": "Un kit. Todas las herramientas. Cero subidas.",
-    "lead": "Formatea JSON, decodifica JWT, crea CSS fluido o dibuja diagramas. Todo se procesa en tu navegador: lo que pegas nunca se envía a un servidor y se queda en tu equipo.",
+    "lead": "Formatea JSON, decodifica JWT, prueba expresiones regulares o dibuja diagramas. Todo se procesa en tu navegador: lo que pegas nunca se envía a un servidor y se queda en tu equipo.",
     "point1Title": "Privada por diseño",
     "point1Text": "Ningún servidor procesa lo que escribes. Se envían 0 bytes de lo que pegas.",
     "point2Title": "Funciona sin conexión",
@@ -151,7 +166,7 @@
     "aboutText": "kitforweb es un proyecto personal gratuito y de código abierto, sin anuncios ni rastreadores. Si te ahorra tiempo, puedes invitarme a un café para mantenerlo.",
     "aboutLink": "¿Quién está detrás?",
     "source": "Ver el código fuente",
-    "ogSubtitle": "JSON, JWT, CSS, Mermaid y más · 100% en tu navegador"
+    "ogSubtitle": "JSON, JWT, Regex, Mermaid y más · 100% en tu navegador"
   },
   "about": {
     "title": "Sobre mí",

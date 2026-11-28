@@ -7,7 +7,7 @@
         "http://localhost:3300/en",
         "http://localhost:3300/es/formatear-json",
         "http://localhost:3300/en/jwt-decoder",
-        "http://localhost:3300/en/css-clamp-generator",
+        "http://localhost:3300/en/qr-code-generator",
         "http://localhost:3300/en/mermaid-editor"
       ],
       "numberOfRuns": 3

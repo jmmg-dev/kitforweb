@@ -7,7 +7,7 @@
     "h1": "SVG to React component",
     "lead": "Paste an icon and get a component you can style with className and color.",
     "placeholder": "Paste SVG code…",
-    "name": "Component",
+    "componentName": "Component",
     "size": "size prop",
     "multicolor": "The icon had several colors ({colors}) and all became currentColor. Turn off currentColor to keep them.",
     "errors": {
@@ -23,7 +23,7 @@
     "h1": "SVG a componente React",
     "lead": "Pega un icono y obtén un componente que puedes estilar con className y color.",
     "placeholder": "Pega código SVG…",
-    "name": "Componente",
+    "componentName": "Componente",
     "size": "prop size",
     "multicolor": "El icono tenía varios colores ({colors}) y todos han pasado a currentColor. Desactiva currentColor para conservarlos.",
     "errors": {

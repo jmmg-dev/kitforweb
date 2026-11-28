@@ -2,7 +2,14 @@ import { expect, test } from "@playwright/test";
 
 /** The SEO content lives in a dialog, so on desktop the tool takes all the height left under its header. */
 test("on desktop the tool fills the content panel without scrolling it", async ({ page }) => {
-  for (const path of ["/en/json-formatter", "/en/url-parser", "/es/generador-gradientes-css"]) {
+  const paths = [
+    "/en/json-formatter",
+    "/en/url-parser",
+    // add-doc:off gradient start
+    // "/es/generador-gradientes-css",
+    // add-doc:off gradient end
+  ];
+  for (const path of paths) {
     await page.goto(path);
     const toolbar = page.getByRole("toolbar", { name: /^(Actions|Acciones)$/ });
     await expect(toolbar).toBeVisible({ timeout: 15_000 });
@@ -27,7 +34,8 @@ test("no page scrolls the document, even with its example loaded", async ({ page
   test.setTimeout(300_000);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/en(?:\/[^<]*)?)<\/loc>/g)].map(([, p]) => p);
-  expect(paths.length).toBeGreaterThan(60);
+  // Home, about and at least one tool: how many tools depends on docs/tools.md.
+  expect(paths.length).toBeGreaterThan(2);
 
   // Records the tallest the document gets on every frame: some overflow is transient (e.g. while rendering).
   await page.addInitScript(() => {

@@ -17,13 +17,15 @@ test.describe("3.7 Back: SQL and APIs", () => {
     await expect(page.getByTestId("er-diagram").locator("svg")).toBeVisible({ timeout: 15_000 });
   });
 
-  test("OpenAPI viewer lists the operations", async ({ page }) => {
-    await openTool(page, "/en/openapi-viewer");
-    await loadExample(page);
-    await expect(page.getByTestId("api-title")).toContainText("Bookstore API");
-    await expect(page.getByTestId("api-operation")).toHaveCount(3);
-    await expect(page.getByTestId("api-operation").first()).toContainText("/books");
-  });
+  // add-doc:off openapi-viewer start
+  // test("OpenAPI viewer lists the operations", async ({ page }) => {
+  //   await openTool(page, "/en/openapi-viewer");
+  //   await loadExample(page);
+  //   await expect(page.getByTestId("api-title")).toContainText("Bookstore API");
+  //   await expect(page.getByTestId("api-operation")).toHaveCount(3);
+  //   await expect(page.getByTestId("api-operation").first()).toContainText("/books");
+  // });
+  // add-doc:off openapi-viewer end
 
   test("JSON Schema validator reports each failing field", async ({ page }) => {
     await openTool(page, "/en/json-schema-validator");

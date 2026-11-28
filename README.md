@@ -50,6 +50,10 @@ src/
 
 The menu, routes, sitemap, llms.txt, search, Ctrl+K and the detector pick it up automatically.
 
+## Releasing tools
+
+Tools are published in batches. [`docs/tools.md`](./docs/tools.md) lists every tool: checked ones are live, unchecked ones are commented out of the registry (`src/config/tools.ts`) together with their unit and E2E tests. Edit the checkboxes and run the `/add-doc` Claude Code skill (`.claude/skills/add-doc/`): it applies the plan, comments or restores the tests and checks that the sitemap, `llms.txt`, links and Open Graph images only point to published tools.
+
 ## Brand assets
 
 The sources live in `assets/images/` and are never served directly. `npm run generate:icons` builds everything else from them:

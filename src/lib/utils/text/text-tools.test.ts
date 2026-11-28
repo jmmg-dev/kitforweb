@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { convertCase, detectCase } from "./case";
 import { collapse, computeDiff, unifiedPatch } from "./diff";
-import { htmlToJsx, jsxAttributeName, styleToObject } from "./html-to-jsx";
-import { combo, keyLabel, locationName, shortcutCondition, shortcutSnippet, type KeyInfo } from "./keyboard";
+// add-doc:off html-to-jsx start
+// import { htmlToJsx, jsxAttributeName, styleToObject } from "./html-to-jsx";
+// add-doc:off html-to-jsx end
+// add-doc:off keyboard start
+// import { combo, keyLabel, locationName, shortcutCondition, shortcutSnippet, type KeyInfo } from "./keyboard";
+// add-doc:off keyboard end
 import { extractHeadings, htmlDocument, markdownStats, slugify, tableOfContents } from "./markdown";
 
 describe("case converter", () => {
@@ -98,113 +102,117 @@ describe("text diff", () => {
   });
 });
 
-describe("HTML → JSX", () => {
-  const jsx = (html: string, options = {}) => {
-    const r = htmlToJsx(html, options);
-    if (!r.ok) throw new Error(r.error);
-    return r;
-  };
+// add-doc:off html-to-jsx start
+// describe("HTML → JSX", () => {
+//   const jsx = (html: string, options = {}) => {
+//     const r = htmlToJsx(html, options);
+//     if (!r.ok) throw new Error(r.error);
+//     return r;
+//   };
+//
+//   it("renames attributes and self-closes void elements", () => {
+//     expect(jsx('<label for="email" class="label">Email</label>').output).toBe(
+//       '<label htmlFor="email" className="label">Email</label>\n',
+//     );
+//     expect(jsx('<img src="a.png" alt="">').output).toBe('<img src="a.png" alt="" />\n');
+//     expect(jsx("<input type=checkbox checked disabled>").output).toBe('<input type="checkbox" checked disabled />\n');
+//   });
+//
+//   it("converts inline styles to objects", () => {
+//     expect(styleToObject("color: red; margin-top: 4px; -webkit-transition: none; opacity: .5; z-index: 2")).toBe(
+//       '{ color: "red", marginTop: "4px", WebkitTransition: "none", opacity: ".5", zIndex: 2 }',
+//     );
+//     expect(styleToObject("background: url(data:image/png;base64,AAA=); --brand: #f00")).toBe(
+//       '{ background: "url(data:image/png;base64,AAA=)", "--brand": "#f00" }',
+//     );
+//     expect(styleToObject("")).toBe("{}");
+//   });
+//
+//   it("maps SVG, aria, data and event attributes", () => {
+//     expect(jsxAttributeName("stroke-width")).toBe("strokeWidth");
+//     expect(jsxAttributeName("xlink:href")).toBe("xlinkHref");
+//     expect(jsxAttributeName("viewBox")).toBe("viewBox");
+//     expect(jsxAttributeName("aria-label")).toBe("aria-label");
+//     expect(jsxAttributeName("data-id")).toBe("data-id");
+//     expect(jsxAttributeName("onclick")).toBe("onClick");
+//     const r = jsx('<button onclick="save();">Save</button>');
+//     expect(r.output).toBe("<button onClick={() => { save() }}>Save</button>\n");
+//     expect(r.warnings).toEqual(["event-handlers"]);
+//   });
+//
+//   it("escapes braces, keeps comments and wraps several roots in a fragment", () => {
+//     const out = jsx("<!-- header --><h1>Price {x}</h1><p>a &amp; b</p>").output;
+//     expect(out).toBe(
+//       ["<>", "  {/* header */}", '  <h1>Price {"{"}x{"}"}</h1>', "  <p>a &amp; b</p>", "</>", ""].join("\n"),
+//     );
+//   });
+//
+//   it("keeps pre content and nests children with indentation", () => {
+//     expect(jsx("<ul><li>One</li><li>Two</li></ul>").output).toBe("<ul>\n  <li>One</li>\n  <li>Two</li>\n</ul>\n");
+//     expect(jsx("<pre>a\n  b</pre>").output).toBe('<pre>{"a\\n  b"}</pre>\n');
+//   });
+//
+//   it("wraps in a component and uses uncontrolled props on demand", () => {
+//     const out = jsx('<input value="x"><textarea>hi</textarea>', { component: "Form", uncontrolled: true }).output;
+//     expect(out).toContain("export default function Form() {\n  return (\n    <>\n");
+//     expect(out).toContain('      <input defaultValue="x" />');
+//     expect(out).toContain('      <textarea defaultValue={"hi"} />');
+//   });
+//
+//   it("drops the doctype, flags scripts and rejects empty input", () => {
+//     const r = jsx("<!DOCTYPE html><script>if (a < b) { go(`x`) }</script>");
+//     expect(r.output).toBe("<script>{`if (a < b) { go(\\`x\\`) }`}</script>\n");
+//     expect(r.warnings).toEqual(["script"]);
+//     expect(htmlToJsx("   ")).toEqual({ ok: false, error: "empty" });
+//   });
+// });
+// add-doc:off html-to-jsx end
 
-  it("renames attributes and self-closes void elements", () => {
-    expect(jsx('<label for="email" class="label">Email</label>').output).toBe(
-      '<label htmlFor="email" className="label">Email</label>\n',
-    );
-    expect(jsx('<img src="a.png" alt="">').output).toBe('<img src="a.png" alt="" />\n');
-    expect(jsx("<input type=checkbox checked disabled>").output).toBe('<input type="checkbox" checked disabled />\n');
-  });
-
-  it("converts inline styles to objects", () => {
-    expect(styleToObject("color: red; margin-top: 4px; -webkit-transition: none; opacity: .5; z-index: 2")).toBe(
-      '{ color: "red", marginTop: "4px", WebkitTransition: "none", opacity: ".5", zIndex: 2 }',
-    );
-    expect(styleToObject("background: url(data:image/png;base64,AAA=); --brand: #f00")).toBe(
-      '{ background: "url(data:image/png;base64,AAA=)", "--brand": "#f00" }',
-    );
-    expect(styleToObject("")).toBe("{}");
-  });
-
-  it("maps SVG, aria, data and event attributes", () => {
-    expect(jsxAttributeName("stroke-width")).toBe("strokeWidth");
-    expect(jsxAttributeName("xlink:href")).toBe("xlinkHref");
-    expect(jsxAttributeName("viewBox")).toBe("viewBox");
-    expect(jsxAttributeName("aria-label")).toBe("aria-label");
-    expect(jsxAttributeName("data-id")).toBe("data-id");
-    expect(jsxAttributeName("onclick")).toBe("onClick");
-    const r = jsx('<button onclick="save();">Save</button>');
-    expect(r.output).toBe("<button onClick={() => { save() }}>Save</button>\n");
-    expect(r.warnings).toEqual(["event-handlers"]);
-  });
-
-  it("escapes braces, keeps comments and wraps several roots in a fragment", () => {
-    const out = jsx("<!-- header --><h1>Price {x}</h1><p>a &amp; b</p>").output;
-    expect(out).toBe(
-      ["<>", "  {/* header */}", '  <h1>Price {"{"}x{"}"}</h1>', "  <p>a &amp; b</p>", "</>", ""].join("\n"),
-    );
-  });
-
-  it("keeps pre content and nests children with indentation", () => {
-    expect(jsx("<ul><li>One</li><li>Two</li></ul>").output).toBe("<ul>\n  <li>One</li>\n  <li>Two</li>\n</ul>\n");
-    expect(jsx("<pre>a\n  b</pre>").output).toBe('<pre>{"a\\n  b"}</pre>\n');
-  });
-
-  it("wraps in a component and uses uncontrolled props on demand", () => {
-    const out = jsx('<input value="x"><textarea>hi</textarea>', { component: "Form", uncontrolled: true }).output;
-    expect(out).toContain("export default function Form() {\n  return (\n    <>\n");
-    expect(out).toContain('      <input defaultValue="x" />');
-    expect(out).toContain('      <textarea defaultValue={"hi"} />');
-  });
-
-  it("drops the doctype, flags scripts and rejects empty input", () => {
-    const r = jsx("<!DOCTYPE html><script>if (a < b) { go(`x`) }</script>");
-    expect(r.output).toBe("<script>{`if (a < b) { go(\\`x\\`) }`}</script>\n");
-    expect(r.warnings).toEqual(["script"]);
-    expect(htmlToJsx("   ")).toEqual({ ok: false, error: "empty" });
-  });
-});
-
-describe("keyboard", () => {
-  const key = (over: Partial<KeyInfo>): KeyInfo => ({
-    key: "a",
-    code: "KeyA",
-    keyCode: 65,
-    location: 0,
-    ctrlKey: false,
-    shiftKey: false,
-    altKey: false,
-    metaKey: false,
-    repeat: false,
-    ...over,
-  });
-
-  it("builds the shortcut name", () => {
-    expect(combo(key({ key: "K", code: "KeyK", ctrlKey: true, shiftKey: true }))).toBe("Ctrl+Shift+K");
-    expect(combo(key({ key: "k", metaKey: true, altKey: true }), true)).toBe("Option+Cmd+K");
-    expect(combo(key({ key: "Shift", shiftKey: true }))).toBe("Shift");
-    expect(combo(key({ key: " ", code: "Space" }))).toBe("Space");
-  });
-
-  it("writes a layout-aware condition and snippet", () => {
-    expect(shortcutCondition(key({ key: "S", ctrlKey: true, shiftKey: true }))).toBe(
-      'event.key.toLowerCase() === "s" && event.ctrlKey && event.shiftKey',
-    );
-    expect(shortcutCondition(key({ key: "Escape", code: "Escape" }))).toBe('event.key === "Escape"');
-    expect(shortcutCondition(key({ key: "1", code: "Digit1", altKey: true }))).toBe(
-      'event.code === "Digit1" && event.altKey',
-    );
-    expect(shortcutCondition(key({ key: "Control", ctrlKey: true }))).toBe('event.key === "Control"');
-    expect(shortcutSnippet(key({ key: "Enter", ctrlKey: true }))).toContain(
-      'if (event.key === "Enter" && event.ctrlKey) {',
-    );
-  });
-
-  it("names locations and labels", () => {
-    expect(locationName(1)).toBe("left");
-    expect(locationName(3)).toBe("numpad");
-    expect(locationName(9)).toBe("standard");
-    expect(keyLabel("a")).toBe("A");
-    expect(keyLabel("ArrowUp")).toBe("ArrowUp");
-  });
-});
+// add-doc:off keyboard start
+// describe("keyboard", () => {
+//   const key = (over: Partial<KeyInfo>): KeyInfo => ({
+//     key: "a",
+//     code: "KeyA",
+//     keyCode: 65,
+//     location: 0,
+//     ctrlKey: false,
+//     shiftKey: false,
+//     altKey: false,
+//     metaKey: false,
+//     repeat: false,
+//     ...over,
+//   });
+//
+//   it("builds the shortcut name", () => {
+//     expect(combo(key({ key: "K", code: "KeyK", ctrlKey: true, shiftKey: true }))).toBe("Ctrl+Shift+K");
+//     expect(combo(key({ key: "k", metaKey: true, altKey: true }), true)).toBe("Option+Cmd+K");
+//     expect(combo(key({ key: "Shift", shiftKey: true }))).toBe("Shift");
+//     expect(combo(key({ key: " ", code: "Space" }))).toBe("Space");
+//   });
+//
+//   it("writes a layout-aware condition and snippet", () => {
+//     expect(shortcutCondition(key({ key: "S", ctrlKey: true, shiftKey: true }))).toBe(
+//       'event.key.toLowerCase() === "s" && event.ctrlKey && event.shiftKey',
+//     );
+//     expect(shortcutCondition(key({ key: "Escape", code: "Escape" }))).toBe('event.key === "Escape"');
+//     expect(shortcutCondition(key({ key: "1", code: "Digit1", altKey: true }))).toBe(
+//       'event.code === "Digit1" && event.altKey',
+//     );
+//     expect(shortcutCondition(key({ key: "Control", ctrlKey: true }))).toBe('event.key === "Control"');
+//     expect(shortcutSnippet(key({ key: "Enter", ctrlKey: true }))).toContain(
+//       'if (event.key === "Enter" && event.ctrlKey) {',
+//     );
+//   });
+//
+//   it("names locations and labels", () => {
+//     expect(locationName(1)).toBe("left");
+//     expect(locationName(3)).toBe("numpad");
+//     expect(locationName(9)).toBe("standard");
+//     expect(keyLabel("a")).toBe("A");
+//     expect(keyLabel("ArrowUp")).toBe("ArrowUp");
+//   });
+// });
+// add-doc:off keyboard end
 
 describe("markdown helpers", () => {
   const md =

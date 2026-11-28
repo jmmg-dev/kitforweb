@@ -67,7 +67,7 @@ export default function ColorConverter() {
                 </div>
               ))}
               <div className="flex items-center gap-3 px-3 py-2">
-                <dt className="w-14 shrink-0 text-xs text-muted-foreground">{t("name")}</dt>
+                <dt className="w-14 shrink-0 text-xs text-muted-foreground">{t("colorName")}</dt>
                 <dd className="flex-1 font-mono text-sm" data-testid="color-name">
                   {f.name ?? <span className="text-muted-foreground">{t("nearest", { name: f.nearestName })}</span>}
                 </dd>

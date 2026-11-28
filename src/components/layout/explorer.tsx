@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { PanelLeftClose, PanelLeftOpen, Search, Settings, Star, UserRound, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/shared/logo";
@@ -241,17 +241,26 @@ export function Explorer() {
                 <p className="px-2 py-3 text-xs text-muted-foreground">{t("explorer.noResults")}</p>
               )}
               {groupedTools()
-                .map((group) => group.filter((tool) => visible.has(tool.id)))
-                .filter((items) => items.length > 0)
-                .map((items, i) => (
-                  <Fragment key={items[0].id}>
-                    {i > 0 && <hr className="my-2 border-border/70" />}
+                .map(({ group, tools: list }) => ({ group, items: list.filter((tool) => visible.has(tool.id)) }))
+                .filter(({ items }) => items.length > 0)
+                .map(({ group, items }, i) => (
+                  <section
+                    key={group}
+                    aria-labelledby={`explorer-${group}`}
+                    className={cn(i > 0 && "mt-2 border-t border-border/70 pt-1")}
+                  >
+                    <h2
+                      id={`explorer-${group}`}
+                      className="px-2 pt-3 pb-1 font-mono text-[10px] font-semibold tracking-wider text-muted-foreground/80 uppercase"
+                    >
+                      {t(`groups.${group}`)}
+                    </h2>
                     <ul>
                       {items.map((tool) => (
                         <ToolRow key={tool.id} tool={tool} favorite={favorites.includes(tool.id)} />
                       ))}
                     </ul>
-                  </Fragment>
+                  </section>
                 ))}
               {!searching && (
                 <>

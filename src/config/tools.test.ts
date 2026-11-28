@@ -2,11 +2,14 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { dataKinds } from "@/lib/utils/detect/detectors";
-import { locales, toolIds, tools } from "./tools";
+import { locales, toolGroups, toolIds, tools } from "./tools";
 
 describe("tool registry", () => {
-  it("lists every id once, in menu order", () => {
-    expect(tools.map((t) => t.id)).toEqual([...toolIds]);
+  // Tools not released yet are commented out of the registry (docs/tools.md, add-doc skill).
+  it("lists released ids once, in menu order", () => {
+    const ids = tools.map((t) => t.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(ids).toEqual(toolIds.filter((id) => ids.includes(id)));
   });
 
   it("has unique, URL-safe slugs per locale", () => {
@@ -21,7 +24,8 @@ describe("tool registry", () => {
   });
 
   it("keeps blocks contiguous and in order", () => {
-    const groups = tools.map((t) => t.group);
+    const groups = tools.map((t) => toolGroups.indexOf(t.group));
+    expect(groups).not.toContain(-1);
     expect([...groups].sort((a, b) => a - b)).toEqual(groups);
   });
 

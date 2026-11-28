@@ -3,11 +3,21 @@ import { verifyJwt } from "../jwt/verify";
 import { decodeJwt } from "../jwt/decode";
 import { generateDemoKeys, signJwt } from "../jwt/sign";
 import { bytesToBase64, cleanBase64, decodeBase64, encodeBase64, sniffMime } from "./base64";
-import { decodeEntities, encodeEntities } from "./entities";
-import { compressText, decompressBase64, detectFormat } from "./gzip";
-import { convertDomain, convertLines } from "./punycode";
-import { bytesToText, formatInteger, parseInteger, textToBytes } from "./radix";
-import { analyzeText, describeChar, escapeForJs, stripInvisible, unescapeJs } from "./unicode";
+// add-doc:off html-entities start
+// import { decodeEntities, encodeEntities } from "./entities";
+// add-doc:off html-entities end
+// add-doc:off gzip start
+// import { compressText, decompressBase64, detectFormat } from "./gzip";
+// add-doc:off gzip end
+// add-doc:off punycode start
+// import { convertDomain, convertLines } from "./punycode";
+// add-doc:off punycode end
+// add-doc:off number-base start
+// import { bytesToText, formatInteger, parseInteger, textToBytes } from "./radix";
+// add-doc:off number-base end
+// add-doc:off unicode start
+// import { analyzeText, describeChar, escapeForJs, stripInvisible, unescapeJs } from "./unicode";
+// add-doc:off unicode end
 import { urlDecode, urlEncodeAll } from "./url-encode";
 import { buildUrl, classifyValue, parseUrl } from "./url-params";
 
@@ -164,152 +174,162 @@ describe("URL encode", () => {
   });
 });
 
-describe("HTML entities", () => {
-  it("encodes only the special characters by default", () => {
-    expect(encodeEntities(`<a href="x">Tom & Jerry's café</a>`, { style: "named", nonAscii: false })).toBe(
-      "&lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#39;s café&lt;/a&gt;",
-    );
-    expect(encodeEntities("<&", { style: "decimal", nonAscii: false })).toBe("&#60;&#38;");
-    expect(encodeEntities("<&", { style: "hex", nonAscii: false })).toBe("&#x3C;&#x26;");
-  });
+// add-doc:off html-entities start
+// describe("HTML entities", () => {
+//   it("encodes only the special characters by default", () => {
+//     expect(encodeEntities(`<a href="x">Tom & Jerry's café</a>`, { style: "named", nonAscii: false })).toBe(
+//       "&lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#39;s café&lt;/a&gt;",
+//     );
+//     expect(encodeEntities("<&", { style: "decimal", nonAscii: false })).toBe("&#60;&#38;");
+//     expect(encodeEntities("<&", { style: "hex", nonAscii: false })).toBe("&#x3C;&#x26;");
+//   });
+//
+//   it("can encode every non-ASCII character", () => {
+//     expect(encodeEntities("é😀", { style: "named", nonAscii: true })).toBe("&eacute;&#x1F600;");
+//     expect(encodeEntities("é", { style: "decimal", nonAscii: true })).toBe("&#233;");
+//   });
+//
+//   it("decodes named, decimal and hex entities", () => {
+//     expect(decodeEntities("&lt;p&gt;caf&eacute; &#233; &#xE9; &nbsp;&amp;amp;")).toBe("<p>café é é \u00A0&amp;");
+//     expect(decodeEntities("no entities")).toBe("no entities");
+//   });
+// });
+// add-doc:off html-entities end
 
-  it("can encode every non-ASCII character", () => {
-    expect(encodeEntities("é😀", { style: "named", nonAscii: true })).toBe("&eacute;&#x1F600;");
-    expect(encodeEntities("é", { style: "decimal", nonAscii: true })).toBe("&#233;");
-  });
+// add-doc:off unicode start
+// describe("Unicode inspector", () => {
+//   it("describes code points with every escape", () => {
+//     expect(describeChar("é")).toMatchObject({
+//       label: "U+00E9",
+//       utf8: "C3 A9",
+//       js: "\\u00E9",
+//       html: "&#xE9;",
+//       css: "\\E9",
+//       category: "letter",
+//     });
+//     expect(describeChar("😀")).toMatchObject({
+//       label: "U+1F600",
+//       utf8: "F0 9F 98 80",
+//       utf16: "D83D DE00",
+//       js: "\\u{1F600}",
+//     });
+//   });
+//
+//   it("flags invisible characters", () => {
+//     const chars = analyzeText("a\u200Bb\uFEFF c");
+//     expect(chars.filter((c) => c.invisible).map((c) => c.name)).toEqual([
+//       "ZERO WIDTH SPACE",
+//       "ZERO WIDTH NO-BREAK SPACE (BOM)",
+//     ]);
+//     expect(describeChar(" ").invisible).toBe(false);
+//     expect(describeChar("\u00A0").invisible).toBe(true);
+//   });
+//
+//   it("counts code points, not UTF-16 units", () => {
+//     expect(analyzeText("👍🏽")).toHaveLength(2);
+//   });
+//
+//   it("strips invisible characters and escapes for JS", () => {
+//     expect(stripInvisible("pass\u200Bword\u202E")).toBe("password");
+//     expect(escapeForJs("café 😀")).toBe("caf\\u00E9 \\u{1F600}");
+//     expect(unescapeJs("caf\\u00e9 \\u{1F600} \\x41")).toBe("café 😀 A");
+//   });
+// });
+// add-doc:off unicode end
 
-  it("decodes named, decimal and hex entities", () => {
-    expect(decodeEntities("&lt;p&gt;caf&eacute; &#233; &#xE9; &nbsp;&amp;amp;")).toBe("<p>café é é \u00A0&amp;");
-    expect(decodeEntities("no entities")).toBe("no entities");
-  });
-});
+// add-doc:off number-base start
+// describe("Hex ↔ binary", () => {
+//   it("parses numbers in any base, with prefixes", () => {
+//     expect(parseInteger("0xFF")).toEqual({ ok: true, value: BigInt(255), radix: 16 });
+//     expect(parseInteger("0b1010")).toEqual({ ok: true, value: BigInt(10), radix: 2 });
+//     expect(parseInteger("ff", 16)).toEqual({ ok: true, value: BigInt(255), radix: 16 });
+//     expect(parseInteger("-1_000")).toEqual({ ok: true, value: BigInt(-1000), radix: 10 });
+//   });
+//
+//   it("handles numbers beyond Number.MAX_SAFE_INTEGER", () => {
+//     const r = parseInteger("18446744073709551615");
+//     expect(r.ok && formatInteger(r.value, 16)).toBe("FFFFFFFFFFFFFFFF");
+//   });
+//
+//   it("formats and groups digits", () => {
+//     expect(formatInteger(BigInt(10), 2, true)).toBe("1010");
+//     expect(formatInteger(BigInt(300), 2, true)).toBe("0001 0010 1100");
+//     expect(formatInteger(BigInt(-255), 16)).toBe("-FF");
+//     expect(formatInteger(BigInt(8), 8)).toBe("10");
+//   });
+//
+//   it("rejects invalid digits", () => {
+//     expect(parseInteger("12a")).toEqual({ ok: false, error: "digits" });
+//     expect(parseInteger("102", 2)).toEqual({ ok: false, error: "digits" });
+//     expect(parseInteger("0x")).toEqual({ ok: false, error: "digits" });
+//     expect(parseInteger("")).toEqual({ ok: false, error: "empty" });
+//   });
+//
+//   it("converts text to bytes and back", () => {
+//     expect(textToBytes("Hé", "hex")).toBe("48 c3 a9");
+//     expect(textToBytes("Hi", "binary")).toBe("01001000 01101001");
+//     expect(textToBytes("Hi", "decimal")).toBe("72 105");
+//     expect(bytesToText("48 c3 a9", "hex")).toEqual({ ok: true, text: "Hé" });
+//     expect(bytesToText("0x48656c6c6f", "hex")).toEqual({ ok: true, text: "Hello" });
+//     expect(bytesToText("01001000 01101001", "binary")).toEqual({ ok: true, text: "Hi" });
+//   });
+//
+//   it("rejects invalid bytes and UTF-8", () => {
+//     expect(bytesToText("zz", "hex")).toEqual({ ok: false, error: "digits" });
+//     expect(bytesToText("256", "decimal")).toEqual({ ok: false, error: "digits" });
+//     expect(bytesToText("c3", "hex")).toEqual({ ok: false, error: "utf8" });
+//   });
+// });
+// add-doc:off number-base end
 
-describe("Unicode inspector", () => {
-  it("describes code points with every escape", () => {
-    expect(describeChar("é")).toMatchObject({
-      label: "U+00E9",
-      utf8: "C3 A9",
-      js: "\\u00E9",
-      html: "&#xE9;",
-      css: "\\E9",
-      category: "letter",
-    });
-    expect(describeChar("😀")).toMatchObject({
-      label: "U+1F600",
-      utf8: "F0 9F 98 80",
-      utf16: "D83D DE00",
-      js: "\\u{1F600}",
-    });
-  });
+// add-doc:off punycode start
+// describe("Punycode", () => {
+//   it("converts domains both ways", () => {
+//     expect(convertDomain("españa.com", true)).toEqual({ ok: true, output: "xn--espaa-rta.com" });
+//     expect(convertDomain("xn--mnchen-3ya.de", false)).toEqual({ ok: true, output: "münchen.de" });
+//     expect(convertDomain("例え.テスト", true)).toEqual({ ok: true, output: "xn--r8jz45g.xn--zckzah" });
+//   });
+//
+//   it("only touches the host of URLs and emails", () => {
+//     expect(convertDomain("https://bücher.de/straße?q=ä", true)).toEqual({
+//       ok: true,
+//       output: "https://xn--bcher-kva.de/straße?q=ä",
+//     });
+//     expect(convertDomain("josé@correo.es", true)).toEqual({ ok: true, output: "josé@correo.es" });
+//     expect(convertDomain("info@niño.com", true)).toEqual({ ok: true, output: "info@xn--nio-8ma.com" });
+//   });
+//
+//   it("leaves ASCII domains alone and reports errors per line", () => {
+//     expect(convertDomain("example.com", true)).toEqual({ ok: true, output: "example.com" });
+//     expect(convertDomain("two words", true)).toEqual({ ok: false, error: "spaces" });
+//     expect(convertLines("ñ.com\n\nbad domain", true)).toEqual({ output: "xn--ida.com\n\nbad domain", errors: [3] });
+//   });
+// });
+// add-doc:off punycode end
 
-  it("flags invisible characters", () => {
-    const chars = analyzeText("a\u200Bb\uFEFF c");
-    expect(chars.filter((c) => c.invisible).map((c) => c.name)).toEqual([
-      "ZERO WIDTH SPACE",
-      "ZERO WIDTH NO-BREAK SPACE (BOM)",
-    ]);
-    expect(describeChar(" ").invisible).toBe(false);
-    expect(describeChar("\u00A0").invisible).toBe(true);
-  });
-
-  it("counts code points, not UTF-16 units", () => {
-    expect(analyzeText("👍🏽")).toHaveLength(2);
-  });
-
-  it("strips invisible characters and escapes for JS", () => {
-    expect(stripInvisible("pass\u200Bword\u202E")).toBe("password");
-    expect(escapeForJs("café 😀")).toBe("caf\\u00E9 \\u{1F600}");
-    expect(unescapeJs("caf\\u00e9 \\u{1F600} \\x41")).toBe("café 😀 A");
-  });
-});
-
-describe("Hex ↔ binary", () => {
-  it("parses numbers in any base, with prefixes", () => {
-    expect(parseInteger("0xFF")).toEqual({ ok: true, value: BigInt(255), radix: 16 });
-    expect(parseInteger("0b1010")).toEqual({ ok: true, value: BigInt(10), radix: 2 });
-    expect(parseInteger("ff", 16)).toEqual({ ok: true, value: BigInt(255), radix: 16 });
-    expect(parseInteger("-1_000")).toEqual({ ok: true, value: BigInt(-1000), radix: 10 });
-  });
-
-  it("handles numbers beyond Number.MAX_SAFE_INTEGER", () => {
-    const r = parseInteger("18446744073709551615");
-    expect(r.ok && formatInteger(r.value, 16)).toBe("FFFFFFFFFFFFFFFF");
-  });
-
-  it("formats and groups digits", () => {
-    expect(formatInteger(BigInt(10), 2, true)).toBe("1010");
-    expect(formatInteger(BigInt(300), 2, true)).toBe("0001 0010 1100");
-    expect(formatInteger(BigInt(-255), 16)).toBe("-FF");
-    expect(formatInteger(BigInt(8), 8)).toBe("10");
-  });
-
-  it("rejects invalid digits", () => {
-    expect(parseInteger("12a")).toEqual({ ok: false, error: "digits" });
-    expect(parseInteger("102", 2)).toEqual({ ok: false, error: "digits" });
-    expect(parseInteger("0x")).toEqual({ ok: false, error: "digits" });
-    expect(parseInteger("")).toEqual({ ok: false, error: "empty" });
-  });
-
-  it("converts text to bytes and back", () => {
-    expect(textToBytes("Hé", "hex")).toBe("48 c3 a9");
-    expect(textToBytes("Hi", "binary")).toBe("01001000 01101001");
-    expect(textToBytes("Hi", "decimal")).toBe("72 105");
-    expect(bytesToText("48 c3 a9", "hex")).toEqual({ ok: true, text: "Hé" });
-    expect(bytesToText("0x48656c6c6f", "hex")).toEqual({ ok: true, text: "Hello" });
-    expect(bytesToText("01001000 01101001", "binary")).toEqual({ ok: true, text: "Hi" });
-  });
-
-  it("rejects invalid bytes and UTF-8", () => {
-    expect(bytesToText("zz", "hex")).toEqual({ ok: false, error: "digits" });
-    expect(bytesToText("256", "decimal")).toEqual({ ok: false, error: "digits" });
-    expect(bytesToText("c3", "hex")).toEqual({ ok: false, error: "utf8" });
-  });
-});
-
-describe("Punycode", () => {
-  it("converts domains both ways", () => {
-    expect(convertDomain("españa.com", true)).toEqual({ ok: true, output: "xn--espaa-rta.com" });
-    expect(convertDomain("xn--mnchen-3ya.de", false)).toEqual({ ok: true, output: "münchen.de" });
-    expect(convertDomain("例え.テスト", true)).toEqual({ ok: true, output: "xn--r8jz45g.xn--zckzah" });
-  });
-
-  it("only touches the host of URLs and emails", () => {
-    expect(convertDomain("https://bücher.de/straße?q=ä", true)).toEqual({
-      ok: true,
-      output: "https://xn--bcher-kva.de/straße?q=ä",
-    });
-    expect(convertDomain("josé@correo.es", true)).toEqual({ ok: true, output: "josé@correo.es" });
-    expect(convertDomain("info@niño.com", true)).toEqual({ ok: true, output: "info@xn--nio-8ma.com" });
-  });
-
-  it("leaves ASCII domains alone and reports errors per line", () => {
-    expect(convertDomain("example.com", true)).toEqual({ ok: true, output: "example.com" });
-    expect(convertDomain("two words", true)).toEqual({ ok: false, error: "spaces" });
-    expect(convertLines("ñ.com\n\nbad domain", true)).toEqual({ output: "xn--ida.com\n\nbad domain", errors: [3] });
-  });
-});
-
-describe("Gzip", () => {
-  const text = "kitforweb ".repeat(50);
-
-  it.each(["gzip", "deflate", "deflate-raw"] as const)("round-trips with %s", async (format) => {
-    const c = await compressText(text, format);
-    expect(c.outputBytes).toBeLessThan(c.inputBytes);
-    const d = await decompressBase64(c.base64, format);
-    expect(d).toMatchObject({ ok: true, text, format });
-  });
-
-  it("auto-detects the format from the magic bytes", async () => {
-    const gz = await compressText("hola", "gzip");
-    expect(gz.base64.startsWith("H4sI")).toBe(true);
-    expect(await decompressBase64(gz.base64)).toMatchObject({ ok: true, text: "hola", format: "gzip" });
-    const z = await compressText("hola", "deflate");
-    expect(await decompressBase64(z.base64)).toMatchObject({ ok: true, format: "deflate" });
-    expect(detectFormat(new Uint8Array([1, 2]))).toBe("deflate-raw");
-  });
-
-  it("reports invalid Base64 and corrupt data", async () => {
-    expect(await decompressBase64("abcde")).toEqual({ ok: false, error: "base64" });
-    expect(await decompressBase64("H4sIAAAAAAAAA8vIzMlXAAAA")).toMatchObject({ ok: false });
-  });
-});
+// add-doc:off gzip start
+// describe("Gzip", () => {
+//   const text = "kitforweb ".repeat(50);
+//
+//   it.each(["gzip", "deflate", "deflate-raw"] as const)("round-trips with %s", async (format) => {
+//     const c = await compressText(text, format);
+//     expect(c.outputBytes).toBeLessThan(c.inputBytes);
+//     const d = await decompressBase64(c.base64, format);
+//     expect(d).toMatchObject({ ok: true, text, format });
+//   });
+//
+//   it("auto-detects the format from the magic bytes", async () => {
+//     const gz = await compressText("hola", "gzip");
+//     expect(gz.base64.startsWith("H4sI")).toBe(true);
+//     expect(await decompressBase64(gz.base64)).toMatchObject({ ok: true, text: "hola", format: "gzip" });
+//     const z = await compressText("hola", "deflate");
+//     expect(await decompressBase64(z.base64)).toMatchObject({ ok: true, format: "deflate" });
+//     expect(detectFormat(new Uint8Array([1, 2]))).toBe("deflate-raw");
+//   });
+//
+//   it("reports invalid Base64 and corrupt data", async () => {
+//     expect(await decompressBase64("abcde")).toEqual({ ok: false, error: "base64" });
+//     expect(await decompressBase64("H4sIAAAAAAAAA8vIzMlXAAAA")).toMatchObject({ ok: false });
+//   });
+// });
+// add-doc:off gzip end

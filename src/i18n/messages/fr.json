@@ -2,7 +2,7 @@
   "meta": {
     "title": "kitforweb · Outils pour développeurs qui tournent dans votre navigateur",
     "homeTitle": "kitforweb · Outils gratuits pour développeurs web, 100 % dans votre navigateur",
-    "description": "Outils en ligne gratuits pour développeurs web : formateur et validateur JSON, décodeur JWT, générateur de clamp() CSS, éditeur Mermaid et plus. Tout s'exécute en local : vos données ne quittent jamais votre navigateur."
+    "description": "Outils en ligne gratuits pour développeurs web : formateur et validateur JSON, décodeur JWT, testeur de regex, éditeur Mermaid et plus. Tout s'exécute en local : vos données ne quittent jamais votre navigateur."
   },
   "nav": {
     "activity": "Navigation principale",
@@ -25,6 +25,21 @@
     "collapse": "Réduire le menu",
     "expand": "Agrandir le menu",
     "favoritesOnly": "Afficher uniquement les favoris"
+  },
+  "groups": {
+    "json": "JSON",
+    "data": "Formats de données",
+    "encoding": "Encodage",
+    "security": "Sécurité et jetons",
+    "regex": "Regex",
+    "time": "Date et heure",
+    "web": "Web et HTTP",
+    "backend": "Back-end et DevOps",
+    "text": "Texte et documents",
+    "frontend": "Front-end",
+    "css": "CSS",
+    "colors": "Couleurs",
+    "images": "Images"
   },
   "common": {
     "copy": "Copier",
@@ -138,7 +153,7 @@
   },
   "home": {
     "title": "Un kit. Tous les outils. Zéro envoi.",
-    "lead": "Formatez du JSON, décodez des JWT, créez du CSS fluide ou dessinez des diagrammes. Tout est traité dans votre navigateur : ce que vous collez n'est jamais envoyé à un serveur et reste sur votre appareil.",
+    "lead": "Formatez du JSON, décodez des JWT, testez des expressions régulières ou dessinez des diagrammes. Tout est traité dans votre navigateur : ce que vous collez n'est jamais envoyé à un serveur et reste sur votre appareil.",
     "point1Title": "Privé par conception",
     "point1Text": "Aucun serveur ne traite votre saisie. 0 octet de ce que vous collez n'est envoyé.",
     "point2Title": "Fonctionne hors ligne",
@@ -151,7 +166,7 @@
     "aboutText": "kitforweb est un projet personnel gratuit et open source, sans publicité ni traceurs. S'il vous fait gagner du temps, vous pouvez m'offrir un café.",
     "aboutLink": "Qui est derrière ?",
     "source": "Voir le code source",
-    "ogSubtitle": "JSON, JWT, CSS, Mermaid et plus · 100 % dans votre navigateur"
+    "ogSubtitle": "JSON, JWT, Regex, Mermaid et plus · 100 % dans votre navigateur"
   },
   "about": {
     "title": "À propos",

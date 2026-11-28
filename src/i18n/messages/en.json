@@ -2,7 +2,7 @@
   "meta": {
     "title": "kitforweb · Developer tools that run in your browser",
     "homeTitle": "kitforweb · Free web developer tools, 100% in your browser",
-    "description": "Free online tools for web developers: JSON formatter and validator, JWT decoder, CSS clamp() generator, Mermaid live editor and more. Everything runs locally: your data never leaves your browser."
+    "description": "Free online tools for web developers: JSON formatter and validator, JWT decoder, regex tester, Mermaid live editor and more. Everything runs locally: your data never leaves your browser."
   },
   "nav": {
     "activity": "Main navigation",
@@ -25,6 +25,21 @@
     "collapse": "Collapse sidebar",
     "expand": "Expand sidebar",
     "favoritesOnly": "Show only favorites"
+  },
+  "groups": {
+    "json": "JSON",
+    "data": "Data formats",
+    "encoding": "Encoding",
+    "security": "Security and tokens",
+    "regex": "Regex",
+    "time": "Date and time",
+    "web": "Web and HTTP",
+    "backend": "Back-end and DevOps",
+    "text": "Text and docs",
+    "frontend": "Front-end",
+    "css": "CSS",
+    "colors": "Colors",
+    "images": "Images"
   },
   "common": {
     "copy": "Copy",
@@ -138,7 +153,7 @@
   },
   "home": {
     "title": "One kit. Every tool. Zero uploads.",
-    "lead": "Format JSON, decode JWTs, build fluid CSS or draw diagrams. Everything is processed in your browser: what you paste is never sent to a server and stays on your device.",
+    "lead": "Format JSON, decode JWTs, test regular expressions or draw diagrams. Everything is processed in your browser: what you paste is never sent to a server and stays on your device.",
     "point1Title": "Private by design",
     "point1Text": "No backend processes your input. 0 bytes of what you paste are sent anywhere.",
     "point2Title": "Works offline",
@@ -151,7 +166,7 @@
     "aboutText": "kitforweb is a free, open-source side project with no ads and no trackers. If it saves you time, you can buy me a coffee to keep it going.",
     "aboutLink": "Who's behind this?",
     "source": "View the source code",
-    "ogSubtitle": "JSON, JWT, CSS, Mermaid and more · 100% in your browser"
+    "ogSubtitle": "JSON, JWT, Regex, Mermaid and more · 100% in your browser"
   },
   "about": {
     "title": "About",

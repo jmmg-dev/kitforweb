@@ -16,40 +16,44 @@ async function drag(page: Page, from: string, to: string) {
 }
 
 test.describe("3.4 Regex", () => {
-  test("Builder: tap and drag blocks, edit, undo and test", async ({ page }) => {
-    await openTool(page, "/en/regex-builder");
-    const output = page.getByTestId("regex-output");
-    await page.getByRole("button", { name: "Clear" }).click();
-    await expect(output).toHaveText("//");
+  // add-doc:off regex-builder start
+  // test("Builder: tap and drag blocks, edit, undo and test", async ({ page }) => {
+  //   await openTool(page, "/en/regex-builder");
+  //   const output = page.getByTestId("regex-output");
+  //   await page.getByRole("button", { name: "Clear" }).click();
+  //   await expect(output).toHaveText("//");
+  //
+  //   // Tap appends at the end.
+  //   await page.getByRole("button", { name: "Add block: Digit" }).click();
+  //   await expect(output).toHaveText("/\\d/");
+  //
+  //   // Change how many times it repeats.
+  //   await page.getByRole("radio", { name: "1+" }).click();
+  //   await expect(output).toHaveText("/\\d+/");
+  //
+  //   // Drag "Starts with" from the palette onto the canvas.
+  //   await drag(page, 'button[aria-label="Add block: Ends here"]', '[data-testid="regex-canvas"]');
+  //   await expect(output).toHaveText("/\\d+$/");
+  //
+  //   // dnd-kit swallows the click that follows a drop for a moment: undo with the shortcut.
+  //   await page.keyboard.press("ControlOrMeta+z");
+  //   await expect(output).toHaveText("/\\d+/");
+  //   await page.getByRole("button", { name: "Redo" }).click();
+  //   await expect(output).toHaveText("/\\d+$/");
+  // });
+  // add-doc:off regex-builder end
 
-    // Tap appends at the end.
-    await page.getByRole("button", { name: "Add block: Digit" }).click();
-    await expect(output).toHaveText("/\\d/");
-
-    // Change how many times it repeats.
-    await page.getByRole("radio", { name: "1+" }).click();
-    await expect(output).toHaveText("/\\d+/");
-
-    // Drag "Starts with" from the palette onto the canvas.
-    await drag(page, 'button[aria-label="Add block: Ends here"]', '[data-testid="regex-canvas"]');
-    await expect(output).toHaveText("/\\d+$/");
-
-    // dnd-kit swallows the click that follows a drop for a moment: undo with the shortcut.
-    await page.keyboard.press("ControlOrMeta+z");
-    await expect(output).toHaveText("/\\d+/");
-    await page.getByRole("button", { name: "Redo" }).click();
-    await expect(output).toHaveText("/\\d+$/");
-  });
-
-  test("Builder: example converts a regex to blocks and exports it", async ({ page }) => {
-    await openTool(page, "/es/constructor-regex");
-    await loadExample(page);
-    await expect(page.getByTestId("regex-output")).toHaveText("/^[\\w.+-]+@[\\w-]+\\.(?:com|es|org)$/");
-    await expect(page.getByTestId("regex-canvas")).toContainText("O bien");
-    await expect(page.locator('[data-testid="regex-matches"] li[data-matched="true"]')).toHaveCount(2);
-    await page.getByRole("radio", { name: "Zod" }).click();
-    await expect(page.getByTestId("regex-export")).toContainText("z.string().regex(");
-  });
+  // add-doc:off regex-builder start
+  // test("Builder: example converts a regex to blocks and exports it", async ({ page }) => {
+  //   await openTool(page, "/es/constructor-regex");
+  //   await loadExample(page);
+  //   await expect(page.getByTestId("regex-output")).toHaveText("/^[\\w.+-]+@[\\w-]+\\.(?:com|es|org)$/");
+  //   await expect(page.getByTestId("regex-canvas")).toContainText("O bien");
+  //   await expect(page.locator('[data-testid="regex-matches"] li[data-matched="true"]')).toHaveCount(2);
+  //   await page.getByRole("radio", { name: "Zod" }).click();
+  //   await expect(page.getByTestId("regex-export")).toContainText("z.string().regex(");
+  // });
+  // add-doc:off regex-builder end
 
   test("Tester: highlights matches, groups and stops catastrophic patterns", async ({ page }) => {
     await openTool(page, "/en/regex-tester");
@@ -65,13 +69,15 @@ test.describe("3.4 Regex", () => {
     await expect(page.getByText(/took too long and was stopped/)).toBeVisible({ timeout: 15_000 });
   });
 
-  test("Library: browse patterns and open one in the Tester", async ({ page }) => {
-    await openTool(page, "/es/regex-comunes");
-    await page.getByRole("button", { name: /^DNI/ }).click();
-    await expect(page.getByTestId("library-pattern")).toHaveText("/^\\d{8}[A-HJ-NP-TV-Z]$/i");
-    await expect(page.locator('[data-testid="regex-matches"] li[data-matched="true"]')).toHaveCount(2);
-    await page.getByRole("link", { name: "Abrir en el Tester" }).click();
-    await expect(page).toHaveURL(/\/es\/probar-regex#/);
-    await expect(page.locator("#regex-pattern")).toHaveValue("^\\d{8}[A-HJ-NP-TV-Z]$");
-  });
+  // add-doc:off regex-library start
+  // test("Library: browse patterns and open one in the Tester", async ({ page }) => {
+  //   await openTool(page, "/es/regex-comunes");
+  //   await page.getByRole("button", { name: /^DNI/ }).click();
+  //   await expect(page.getByTestId("library-pattern")).toHaveText("/^\\d{8}[A-HJ-NP-TV-Z]$/i");
+  //   await expect(page.locator('[data-testid="regex-matches"] li[data-matched="true"]')).toHaveCount(2);
+  //   await page.getByRole("link", { name: "Abrir en el Tester" }).click();
+  //   await expect(page).toHaveURL(/\/es\/probar-regex#/);
+  //   await expect(page.locator("#regex-pattern")).toHaveValue("^\\d{8}[A-HJ-NP-TV-Z]$");
+  // });
+  // add-doc:off regex-library end
 });

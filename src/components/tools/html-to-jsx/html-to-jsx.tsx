@@ -56,7 +56,7 @@ export default function HtmlToJsx() {
       toolbar={
         <>
           <ToolbarSwitch label={t("wrap")} checked={wrap} onChange={setWrap} />
-          {wrap && <ToolbarField label={t("name")} value={name} onChange={setName} width="w-32" />}
+          {wrap && <ToolbarField label={t("componentName")} value={name} onChange={setName} width="w-32" />}
           <ToolbarSwitch label={t("uncontrolled")} checked={uncontrolled} onChange={setUncontrolled} />
         </>
       }
