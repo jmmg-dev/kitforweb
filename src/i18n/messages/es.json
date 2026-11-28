@@ -27,19 +27,18 @@
     "favoritesOnly": "Mostrar solo favoritos"
   },
   "groups": {
-    "json": "JSON",
-    "data": "Formatos de datos",
+    "json": "JSON, XML y YAML",
+    "sql": "SQL",
     "encoding": "Codificación",
     "security": "Seguridad y tokens",
-    "regex": "Regex",
     "time": "Fecha y hora",
-    "web": "Web y HTTP",
-    "backend": "Back-end y DevOps",
-    "text": "Texto y documentos",
+    "http": "HTTP",
+    "devops": "DevOps",
+    "text": "Texto",
     "frontend": "Front-end",
-    "css": "CSS",
-    "colors": "Colores",
-    "images": "Imágenes"
+    "css": "CSS y color",
+    "images": "Imágenes",
+    "other": "Otros"
   },
   "common": {
     "copy": "Copiar",

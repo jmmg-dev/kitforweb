@@ -75,28 +75,18 @@ import type { DataKind } from "@/lib/utils/detect/detectors";
 export { locales, type Locale };
 
 export const toolIds = [
-  // JSON
+  // JSON, XML and YAML
   "json-format",
-  "json-diff",
+  "xml-format",
   "json-schema",
-  "json-to-ts",
-  "json-to-zod",
-  "json-mock",
-  // Data formats
+  "json-diff",
   "json-yaml",
   "json-csv",
   "xml-json",
-  "xml-format",
   "env-json",
-  // Encoding
-  "base64",
-  "url-encode",
-  "url-params",
-  "html-entities",
-  "unicode",
-  "punycode",
-  "number-base",
-  "gzip",
+  "json-to-ts",
+  "json-to-zod",
+  "json-mock",
   // Security and tokens
   "jwt-decoder",
   "jwt-generator",
@@ -107,30 +97,36 @@ export const toolIds = [
   "uuid",
   "keypair",
   "x509",
-  // Regex
-  "regex-tester",
-  "regex-builder",
-  "regex-library",
+  // SQL
+  "sql-formatter",
+  "sql-er",
+  // Encoding
+  "base64",
+  "url-encode",
+  "url-params",
+  "html-entities",
+  "unicode",
+  "punycode",
+  "number-base",
+  "gzip",
   // Date and time
   "timestamp",
   "timezones",
   "date-diff",
   "cron",
-  // Web and HTTP
+  // HTTP
   "curl-to-fetch",
   "http-status",
   "http-headers",
   "user-agent",
   "meta-tags",
   "openapi-viewer",
-  // Back-end and DevOps
-  "sql-formatter",
-  "sql-er",
+  // DevOps
   "docker-compose",
   "cidr",
   "chmod",
   "semver",
-  // Text and docs
+  // Text
   "text-diff",
   "case-converter",
   "markdown",
@@ -140,13 +136,12 @@ export const toolIds = [
   "svg-to-react",
   "playground",
   "keyboard",
-  // CSS
+  // CSS and color
   "css-clamp",
   "type-scale",
   "px-rem",
   "box-shadow",
   "cubic-bezier",
-  // Colors
   "color-converter",
   "color-scale",
   "contrast",
@@ -156,24 +151,32 @@ export const toolIds = [
   "favicon",
   "webp",
   "qr",
+  // Other
+  "regex-tester",
+  "regex-builder",
+  "regex-library",
 ] as const;
 export type ToolId = (typeof toolIds)[number];
 
-/** Menu sections, in order. Titles are in the messages: `groups.<key>`. */
+/**
+ * Menu sections, in order. Titles are in the messages: `groups.<key>`.
+ * One rule: a tool goes to the technology it works with (anything that touches
+ * JSON, XML or YAML is in "json"); "other" holds what fits no technology.
+ * Inside a section: format/validate, compare, convert, generate.
+ */
 export const toolGroups = [
   "json",
-  "data",
-  "encoding",
   "security",
-  "regex",
+  "sql",
+  "encoding",
   "time",
-  "web",
-  "backend",
+  "http",
+  "devops",
   "text",
   "frontend",
   "css",
-  "colors",
   "images",
+  "other",
 ] as const;
 export type ToolGroup = (typeof toolGroups)[number];
 
@@ -208,15 +211,15 @@ export const tools: readonly ToolDefinition[] = [
     load: () => import("@/components/tools/json-format/json-format"),
   },
   {
-    id: "json-diff",
+    id: "xml-format",
     group: "json",
-    icon: GitCompareArrows,
-    slugs: { en: "json-diff", es: "comparar-json", fr: "comparer-json", pt: "comparar-json" },
-    keywords: ["json", "diff", "compare", "difference", "changes", "path", "delta"],
+    icon: ListTree,
+    slugs: { en: "xml-formatter", es: "formatear-xml", fr: "formater-xml", pt: "formatar-xml" },
+    keywords: ["xml", "format", "beautify", "minify", "validate", "pretty print", "soap", "wsdl"],
     sensitive: false,
     shareable: false,
-    detects: [],
-    load: () => import("@/components/tools/json-diff/json-diff"),
+    detects: ["xml"],
+    load: () => import("@/components/tools/xml-format/xml-format"),
   },
   {
     id: "json-schema",
@@ -234,6 +237,63 @@ export const tools: readonly ToolDefinition[] = [
     detects: ["json-schema"],
     load: () => import("@/components/tools/json-schema/json-schema"),
   },
+  {
+    id: "json-diff",
+    group: "json",
+    icon: GitCompareArrows,
+    slugs: { en: "json-diff", es: "comparar-json", fr: "comparer-json", pt: "comparar-json" },
+    keywords: ["json", "diff", "compare", "difference", "changes", "path", "delta"],
+    sensitive: false,
+    shareable: false,
+    detects: [],
+    load: () => import("@/components/tools/json-diff/json-diff"),
+  },
+  {
+    id: "json-yaml",
+    group: "json",
+    icon: ArrowRightLeft,
+    slugs: { en: "json-to-yaml", es: "json-a-yaml", fr: "json-vers-yaml", pt: "json-para-yaml" },
+    keywords: ["json", "yaml", "yml", "convert", "docker-compose", "github actions", "openapi", "kubernetes"],
+    sensitive: false,
+    shareable: false,
+    detects: ["yaml"],
+    load: () => import("@/components/tools/json-yaml/json-yaml"),
+  },
+  {
+    id: "json-csv",
+    group: "json",
+    icon: Sheet,
+    slugs: { en: "json-to-csv", es: "json-a-csv", fr: "json-vers-csv", pt: "json-para-csv" },
+    keywords: ["json", "csv", "excel", "spreadsheet", "convert", "table", "flatten", "tsv"],
+    sensitive: false,
+    shareable: false,
+    detects: ["csv"],
+    load: () => import("@/components/tools/json-csv/json-csv"),
+  },
+  {
+    id: "xml-json",
+    group: "json",
+    icon: CodeXml,
+    slugs: { en: "xml-to-json", es: "xml-a-json", fr: "xml-vers-json", pt: "xml-para-json" },
+    keywords: ["xml", "json", "convert", "soap", "attributes", "b2b", "parser"],
+    sensitive: false,
+    shareable: false,
+    detects: [],
+    load: () => import("@/components/tools/xml-json/xml-json"),
+  },
+  // add-doc:off env-json start
+  // {
+  //   id: "env-json",
+  //   group: "json",
+  //   icon: Variable,
+  //   slugs: { en: "env-to-json", es: "env-a-json", fr: "env-vers-json", pt: "env-para-json" },
+  //   keywords: [".env", "dotenv", "env", "environment variables", "json", "convert", "duplicate keys"],
+  //   sensitive: true,
+  //   shareable: false,
+  //   detects: ["env"],
+  //   load: () => import("@/components/tools/env-json/env-json"),
+  // },
+  // add-doc:off env-json end
   {
     id: "json-to-ts",
     group: "json",
@@ -279,181 +339,6 @@ export const tools: readonly ToolDefinition[] = [
     detects: [],
     load: () => import("@/components/tools/json-mock/json-mock"),
   },
-  {
-    id: "json-yaml",
-    group: "data",
-    icon: ArrowRightLeft,
-    slugs: { en: "json-to-yaml", es: "json-a-yaml", fr: "json-vers-yaml", pt: "json-para-yaml" },
-    keywords: ["json", "yaml", "yml", "convert", "docker-compose", "github actions", "openapi", "kubernetes"],
-    sensitive: false,
-    shareable: false,
-    detects: ["yaml"],
-    load: () => import("@/components/tools/json-yaml/json-yaml"),
-  },
-  {
-    id: "json-csv",
-    group: "data",
-    icon: Sheet,
-    slugs: { en: "json-to-csv", es: "json-a-csv", fr: "json-vers-csv", pt: "json-para-csv" },
-    keywords: ["json", "csv", "excel", "spreadsheet", "convert", "table", "flatten", "tsv"],
-    sensitive: false,
-    shareable: false,
-    detects: ["csv"],
-    load: () => import("@/components/tools/json-csv/json-csv"),
-  },
-  {
-    id: "xml-json",
-    group: "data",
-    icon: CodeXml,
-    slugs: { en: "xml-to-json", es: "xml-a-json", fr: "xml-vers-json", pt: "xml-para-json" },
-    keywords: ["xml", "json", "convert", "soap", "attributes", "b2b", "parser"],
-    sensitive: false,
-    shareable: false,
-    detects: [],
-    load: () => import("@/components/tools/xml-json/xml-json"),
-  },
-  {
-    id: "xml-format",
-    group: "data",
-    icon: ListTree,
-    slugs: { en: "xml-formatter", es: "formatear-xml", fr: "formater-xml", pt: "formatar-xml" },
-    keywords: ["xml", "format", "beautify", "minify", "validate", "pretty print", "soap", "wsdl"],
-    sensitive: false,
-    shareable: false,
-    detects: ["xml"],
-    load: () => import("@/components/tools/xml-format/xml-format"),
-  },
-  // add-doc:off env-json start
-  // {
-  //   id: "env-json",
-  //   group: "data",
-  //   icon: Variable,
-  //   slugs: { en: "env-to-json", es: "env-a-json", fr: "env-vers-json", pt: "env-para-json" },
-  //   keywords: [".env", "dotenv", "env", "environment variables", "json", "convert", "duplicate keys"],
-  //   sensitive: true,
-  //   shareable: false,
-  //   detects: ["env"],
-  //   load: () => import("@/components/tools/env-json/env-json"),
-  // },
-  // add-doc:off env-json end
-  {
-    id: "base64",
-    group: "encoding",
-    icon: Code,
-    slugs: {
-      en: "base64-encode-decode",
-      es: "codificar-decodificar-base64",
-      fr: "encoder-decoder-base64",
-      pt: "codificar-decodificar-base64",
-    },
-    keywords: ["base64", "base64url", "encode", "decode", "data url", "image", "file", "atob", "btoa"],
-    sensitive: false,
-    shareable: false,
-    detects: ["base64"],
-    load: () => import("@/components/tools/base64/base64"),
-  },
-  {
-    id: "url-encode",
-    group: "encoding",
-    icon: Percent,
-    slugs: { en: "url-encode-decode", es: "codificar-url", fr: "encoder-url", pt: "codificar-url" },
-    keywords: ["url", "encode", "decode", "percent", "encodeURIComponent", "encodeURI", "escape", "uri"],
-    sensitive: false,
-    shareable: false,
-    detects: ["url-encoded"],
-    load: () => import("@/components/tools/url-encode/url-encode"),
-  },
-  {
-    id: "url-params",
-    group: "encoding",
-    icon: Link,
-    slugs: { en: "url-parser", es: "parametros-url", fr: "parametres-url", pt: "parametros-url" },
-    keywords: ["url", "query", "parameters", "query string", "parse", "decode", "redirect_uri", "utm", "fragment"],
-    sensitive: false,
-    shareable: false,
-    detects: ["url"],
-    load: () => import("@/components/tools/url-params/url-params"),
-  },
-  // add-doc:off html-entities start
-  // {
-  //   id: "html-entities",
-  //   group: "encoding",
-  //   icon: Ampersand,
-  //   slugs: { en: "html-entities", es: "entidades-html", fr: "entites-html", pt: "entidades-html" },
-  //   keywords: ["html", "entities", "escape", "unescape", "encode", "decode", "&amp;", "special characters"],
-  //   sensitive: false,
-  //   shareable: false,
-  //   detects: ["html-entities"],
-  //   load: () => import("@/components/tools/html-entities/html-entities"),
-  // },
-  // add-doc:off html-entities end
-  // add-doc:off unicode start
-  // {
-  //   id: "unicode",
-  //   group: "encoding",
-  //   icon: ScanText,
-  //   slugs: { en: "unicode-inspector", es: "inspector-unicode", fr: "inspecteur-unicode", pt: "inspetor-unicode" },
-  //   keywords: ["unicode", "utf-8", "code point", "escape", "invisible", "zero width", "emoji", "bom", "characters"],
-  //   sensitive: false,
-  //   shareable: false,
-  //   detects: ["invisible-chars"],
-  //   load: () => import("@/components/tools/unicode/unicode"),
-  // },
-  // add-doc:off unicode end
-  // add-doc:off punycode start
-  // {
-  //   id: "punycode",
-  //   group: "encoding",
-  //   icon: Globe,
-  //   slugs: {
-  //     en: "punycode-converter",
-  //     es: "convertir-punycode",
-  //     fr: "convertisseur-punycode",
-  //     pt: "conversor-punycode",
-  //   },
-  //   keywords: ["punycode", "idn", "domain", "xn--", "international", "unicode domain", "ascii"],
-  //   sensitive: false,
-  //   shareable: false,
-  //   detects: ["idn"],
-  //   load: () => import("@/components/tools/punycode/punycode"),
-  // },
-  // add-doc:off punycode end
-  // add-doc:off number-base start
-  // {
-  //   id: "number-base",
-  //   group: "encoding",
-  //   icon: Binary,
-  //   slugs: {
-  //     en: "hex-binary-converter",
-  //     es: "conversor-hex-binario",
-  //     fr: "convertisseur-hex-binaire",
-  //     pt: "conversor-hex-binario",
-  //   },
-  //   keywords: ["hex", "binary", "octal", "decimal", "base", "radix", "convert", "bytes", "text to binary"],
-  //   sensitive: false,
-  //   shareable: false,
-  //   detects: ["radix"],
-  //   load: () => import("@/components/tools/number-base/number-base"),
-  // },
-  // add-doc:off number-base end
-  // add-doc:off gzip start
-  // {
-  //   id: "gzip",
-  //   group: "encoding",
-  //   icon: FileArchive,
-  //   slugs: {
-  //     en: "gzip-compress-decompress",
-  //     es: "comprimir-descomprimir-gzip",
-  //     fr: "compresser-decompresser-gzip",
-  //     pt: "comprimir-descomprimir-gzip",
-  //   },
-  //   keywords: ["gzip", "deflate", "zlib", "compress", "decompress", "base64", "inflate", "payload"],
-  //   sensitive: false,
-  //   shareable: false,
-  //   detects: ["gzip"],
-  //   load: () => import("@/components/tools/gzip/gzip"),
-  // },
-  // add-doc:off gzip end
   {
     id: "jwt-decoder",
     group: "security",
@@ -575,56 +460,150 @@ export const tools: readonly ToolDefinition[] = [
   // },
   // add-doc:off x509 end
   {
-    id: "regex-tester",
-    group: "regex",
-    icon: Regex,
-    slugs: { en: "regex-tester", es: "probar-regex", fr: "tester-regex", pt: "testar-regex" },
-    keywords: ["regex", "regular expression", "test", "tester", "match", "groups", "explain", "debug"],
+    id: "sql-formatter",
+    group: "sql",
+    icon: Database,
+    slugs: { en: "sql-formatter", es: "formatear-sql", fr: "formater-sql", pt: "formatar-sql" },
+    keywords: ["sql", "format", "beautify", "minify", "postgresql", "mysql", "sql server", "sqlite", "query"],
     sensitive: false,
-    shareable: true,
-    detects: ["regex"],
-    messages: ["regex"],
-    load: () => import("@/components/tools/regex-tester/regex-tester"),
+    shareable: false,
+    detects: ["sql"],
+    load: () => import("@/components/tools/sql-formatter/sql-formatter"),
   },
-  // add-doc:off regex-builder start
+  {
+    id: "sql-er",
+    group: "sql",
+    icon: Network,
+    slugs: {
+      en: "sql-to-er-diagram",
+      es: "sql-a-diagrama-er",
+      fr: "sql-vers-diagramme-er",
+      pt: "sql-para-diagrama-er",
+    },
+    keywords: ["sql", "er diagram", "entity relationship", "create table", "schema", "database", "mermaid", "erd"],
+    sensitive: false,
+    shareable: false,
+    detects: ["sql-ddl"],
+    load: () => import("@/components/tools/sql-er/sql-er"),
+  },
+  {
+    id: "base64",
+    group: "encoding",
+    icon: Code,
+    slugs: {
+      en: "base64-encode-decode",
+      es: "codificar-decodificar-base64",
+      fr: "encoder-decoder-base64",
+      pt: "codificar-decodificar-base64",
+    },
+    keywords: ["base64", "base64url", "encode", "decode", "data url", "image", "file", "atob", "btoa"],
+    sensitive: false,
+    shareable: false,
+    detects: ["base64"],
+    load: () => import("@/components/tools/base64/base64"),
+  },
+  {
+    id: "url-encode",
+    group: "encoding",
+    icon: Percent,
+    slugs: { en: "url-encode-decode", es: "codificar-url", fr: "encoder-url", pt: "codificar-url" },
+    keywords: ["url", "encode", "decode", "percent", "encodeURIComponent", "encodeURI", "escape", "uri"],
+    sensitive: false,
+    shareable: false,
+    detects: ["url-encoded"],
+    load: () => import("@/components/tools/url-encode/url-encode"),
+  },
+  {
+    id: "url-params",
+    group: "encoding",
+    icon: Link,
+    slugs: { en: "url-parser", es: "parametros-url", fr: "parametres-url", pt: "parametros-url" },
+    keywords: ["url", "query", "parameters", "query string", "parse", "decode", "redirect_uri", "utm", "fragment"],
+    sensitive: false,
+    shareable: false,
+    detects: ["url"],
+    load: () => import("@/components/tools/url-params/url-params"),
+  },
+  // add-doc:off html-entities start
   // {
-  //   id: "regex-builder",
-  //   group: "regex",
-  //   icon: Blocks,
-  //   slugs: { en: "regex-builder", es: "constructor-regex", fr: "constructeur-regex", pt: "construtor-regex" },
-  //   keywords: ["regex", "regular expression", "builder", "visual", "drag and drop", "blocks", "generator", "pattern"],
-  //   sensitive: false,
-  //   shareable: true,
-  //   detects: [],
-  //   messages: ["regex"],
-  //   load: () => import("@/components/tools/regex-builder/regex-builder"),
-  // },
-  // add-doc:off regex-builder end
-  // add-doc:off regex-library start
-  // {
-  //   id: "regex-library",
-  //   group: "regex",
-  //   icon: Library,
-  //   slugs: { en: "common-regex-patterns", es: "regex-comunes", fr: "regex-courantes", pt: "regex-comuns" },
-  //   keywords: [
-  //     "regex",
-  //     "email regex",
-  //     "url regex",
-  //     "dni",
-  //     "nie",
-  //     "iban",
-  //     "phone",
-  //     "postal code",
-  //     "password",
-  //     "patterns",
-  //   ],
+  //   id: "html-entities",
+  //   group: "encoding",
+  //   icon: Ampersand,
+  //   slugs: { en: "html-entities", es: "entidades-html", fr: "entites-html", pt: "entidades-html" },
+  //   keywords: ["html", "entities", "escape", "unescape", "encode", "decode", "&amp;", "special characters"],
   //   sensitive: false,
   //   shareable: false,
-  //   detects: [],
-  //   messages: ["regex"],
-  //   load: () => import("@/components/tools/regex-library/regex-library"),
+  //   detects: ["html-entities"],
+  //   load: () => import("@/components/tools/html-entities/html-entities"),
   // },
-  // add-doc:off regex-library end
+  // add-doc:off html-entities end
+  // add-doc:off unicode start
+  // {
+  //   id: "unicode",
+  //   group: "encoding",
+  //   icon: ScanText,
+  //   slugs: { en: "unicode-inspector", es: "inspector-unicode", fr: "inspecteur-unicode", pt: "inspetor-unicode" },
+  //   keywords: ["unicode", "utf-8", "code point", "escape", "invisible", "zero width", "emoji", "bom", "characters"],
+  //   sensitive: false,
+  //   shareable: false,
+  //   detects: ["invisible-chars"],
+  //   load: () => import("@/components/tools/unicode/unicode"),
+  // },
+  // add-doc:off unicode end
+  // add-doc:off punycode start
+  // {
+  //   id: "punycode",
+  //   group: "encoding",
+  //   icon: Globe,
+  //   slugs: {
+  //     en: "punycode-converter",
+  //     es: "convertir-punycode",
+  //     fr: "convertisseur-punycode",
+  //     pt: "conversor-punycode",
+  //   },
+  //   keywords: ["punycode", "idn", "domain", "xn--", "international", "unicode domain", "ascii"],
+  //   sensitive: false,
+  //   shareable: false,
+  //   detects: ["idn"],
+  //   load: () => import("@/components/tools/punycode/punycode"),
+  // },
+  // add-doc:off punycode end
+  // add-doc:off number-base start
+  // {
+  //   id: "number-base",
+  //   group: "encoding",
+  //   icon: Binary,
+  //   slugs: {
+  //     en: "hex-binary-converter",
+  //     es: "conversor-hex-binario",
+  //     fr: "convertisseur-hex-binaire",
+  //     pt: "conversor-hex-binario",
+  //   },
+  //   keywords: ["hex", "binary", "octal", "decimal", "base", "radix", "convert", "bytes", "text to binary"],
+  //   sensitive: false,
+  //   shareable: false,
+  //   detects: ["radix"],
+  //   load: () => import("@/components/tools/number-base/number-base"),
+  // },
+  // add-doc:off number-base end
+  // add-doc:off gzip start
+  // {
+  //   id: "gzip",
+  //   group: "encoding",
+  //   icon: FileArchive,
+  //   slugs: {
+  //     en: "gzip-compress-decompress",
+  //     es: "comprimir-descomprimir-gzip",
+  //     fr: "compresser-decompresser-gzip",
+  //     pt: "comprimir-descomprimir-gzip",
+  //   },
+  //   keywords: ["gzip", "deflate", "zlib", "compress", "decompress", "base64", "inflate", "payload"],
+  //   sensitive: false,
+  //   shareable: false,
+  //   detects: ["gzip"],
+  //   load: () => import("@/components/tools/gzip/gzip"),
+  // },
+  // add-doc:off gzip end
   // add-doc:off timestamp start
   // {
   //   id: "timestamp",
@@ -689,7 +668,7 @@ export const tools: readonly ToolDefinition[] = [
   // add-doc:off cron end
   {
     id: "curl-to-fetch",
-    group: "web",
+    group: "http",
     icon: Terminal,
     slugs: { en: "curl-to-fetch", es: "curl-a-fetch", fr: "curl-vers-fetch", pt: "curl-para-fetch" },
     keywords: ["curl", "fetch", "axios", "angular", "httpclient", "convert", "devtools", "copy as curl", "request"],
@@ -700,7 +679,7 @@ export const tools: readonly ToolDefinition[] = [
   },
   {
     id: "http-status",
-    group: "web",
+    group: "http",
     icon: ListOrdered,
     slugs: { en: "http-status-codes", es: "codigos-http", fr: "codes-http", pt: "codigos-http" },
     keywords: ["http", "status", "code", "404", "500", "401", "403", "301", "cheat sheet", "response"],
@@ -711,7 +690,7 @@ export const tools: readonly ToolDefinition[] = [
   },
   {
     id: "http-headers",
-    group: "web",
+    group: "http",
     icon: ShieldHalf,
     slugs: {
       en: "http-headers-analyzer",
@@ -727,7 +706,7 @@ export const tools: readonly ToolDefinition[] = [
   },
   {
     id: "user-agent",
-    group: "web",
+    group: "http",
     icon: Monitor,
     slugs: { en: "user-agent-parser", es: "analizar-user-agent", fr: "analyser-user-agent", pt: "analisar-user-agent" },
     keywords: ["user agent", "ua", "browser", "os", "device", "bot", "parser", "detect"],
@@ -738,7 +717,7 @@ export const tools: readonly ToolDefinition[] = [
   },
   {
     id: "meta-tags",
-    group: "web",
+    group: "http",
     icon: Tags,
     slugs: {
       en: "meta-tags-generator",
@@ -755,7 +734,7 @@ export const tools: readonly ToolDefinition[] = [
   // add-doc:off openapi-viewer start
   // {
   //   id: "openapi-viewer",
-  //   group: "web",
+  //   group: "http",
   //   icon: BookOpen,
   //   slugs: { en: "openapi-viewer", es: "visor-openapi", fr: "visualiseur-openapi", pt: "visualizador-openapi" },
   //   keywords: ["openapi", "swagger", "api", "documentation", "yaml", "rest", "endpoints", "validate", "spec"],
@@ -766,35 +745,8 @@ export const tools: readonly ToolDefinition[] = [
   // },
   // add-doc:off openapi-viewer end
   {
-    id: "sql-formatter",
-    group: "backend",
-    icon: Database,
-    slugs: { en: "sql-formatter", es: "formatear-sql", fr: "formater-sql", pt: "formatar-sql" },
-    keywords: ["sql", "format", "beautify", "minify", "postgresql", "mysql", "sql server", "sqlite", "query"],
-    sensitive: false,
-    shareable: false,
-    detects: ["sql"],
-    load: () => import("@/components/tools/sql-formatter/sql-formatter"),
-  },
-  {
-    id: "sql-er",
-    group: "backend",
-    icon: Network,
-    slugs: {
-      en: "sql-to-er-diagram",
-      es: "sql-a-diagrama-er",
-      fr: "sql-vers-diagramme-er",
-      pt: "sql-para-diagrama-er",
-    },
-    keywords: ["sql", "er diagram", "entity relationship", "create table", "schema", "database", "mermaid", "erd"],
-    sensitive: false,
-    shareable: false,
-    detects: ["sql-ddl"],
-    load: () => import("@/components/tools/sql-er/sql-er"),
-  },
-  {
     id: "docker-compose",
-    group: "backend",
+    group: "devops",
     icon: Container,
     slugs: {
       en: "docker-run-to-compose",
@@ -811,7 +763,7 @@ export const tools: readonly ToolDefinition[] = [
   // add-doc:off cidr start
   // {
   //   id: "cidr",
-  //   group: "backend",
+  //   group: "devops",
   //   icon: Router,
   //   slugs: { en: "cidr-calculator", es: "calculadora-cidr", fr: "calculateur-cidr", pt: "calculadora-cidr" },
   //   keywords: ["cidr", "subnet", "ip", "ipv4", "ipv6", "netmask", "mask", "network", "subred", "vpc"],
@@ -824,7 +776,7 @@ export const tools: readonly ToolDefinition[] = [
   // add-doc:off chmod start
   // {
   //   id: "chmod",
-  //   group: "backend",
+  //   group: "devops",
   //   icon: FileCog,
   //   slugs: {
   //     en: "chmod-calculator",
@@ -842,7 +794,7 @@ export const tools: readonly ToolDefinition[] = [
   // add-doc:off semver start
   // {
   //   id: "semver",
-  //   group: "backend",
+  //   group: "devops",
   //   icon: GitBranch,
   //   slugs: { en: "semver-checker", es: "comprobar-semver", fr: "verifier-semver", pt: "verificar-semver" },
   //   keywords: ["semver", "version", "range", "npm", "caret", "tilde", "satisfies", "sort versions"],
@@ -1046,7 +998,7 @@ export const tools: readonly ToolDefinition[] = [
   // add-doc:off color-converter start
   // {
   //   id: "color-converter",
-  //   group: "colors",
+  //   group: "css",
   //   icon: Pipette,
   //   slugs: { en: "color-converter", es: "conversor-colores", fr: "convertisseur-couleurs", pt: "conversor-de-cores" },
   //   keywords: ["color", "hex", "rgb", "hsl", "oklch", "convert", "picker", "css", "colour"],
@@ -1059,7 +1011,7 @@ export const tools: readonly ToolDefinition[] = [
   // add-doc:off color-scale start
   // {
   //   id: "color-scale",
-  //   group: "colors",
+  //   group: "css",
   //   icon: Palette,
   //   slugs: {
   //     en: "color-scale-generator",
@@ -1077,7 +1029,7 @@ export const tools: readonly ToolDefinition[] = [
   // add-doc:off contrast start
   // {
   //   id: "contrast",
-  //   group: "colors",
+  //   group: "css",
   //   icon: Contrast,
   //   slugs: { en: "contrast-checker", es: "comprobar-contraste", fr: "verifier-contraste", pt: "verificar-contraste" },
   //   keywords: ["contrast", "wcag", "accessibility", "a11y", "aa", "aaa", "color", "text"],
@@ -1090,7 +1042,7 @@ export const tools: readonly ToolDefinition[] = [
   // add-doc:off gradient start
   // {
   //   id: "gradient",
-  //   group: "colors",
+  //   group: "css",
   //   icon: Blend,
   //   slugs: {
   //     en: "css-gradient-generator",
@@ -1149,6 +1101,57 @@ export const tools: readonly ToolDefinition[] = [
     detects: ["qr-payload"],
     load: () => import("@/components/tools/qr/qr"),
   },
+  {
+    id: "regex-tester",
+    group: "other",
+    icon: Regex,
+    slugs: { en: "regex-tester", es: "probar-regex", fr: "tester-regex", pt: "testar-regex" },
+    keywords: ["regex", "regular expression", "test", "tester", "match", "groups", "explain", "debug"],
+    sensitive: false,
+    shareable: true,
+    detects: ["regex"],
+    messages: ["regex"],
+    load: () => import("@/components/tools/regex-tester/regex-tester"),
+  },
+  // add-doc:off regex-builder start
+  // {
+  //   id: "regex-builder",
+  //   group: "other",
+  //   icon: Blocks,
+  //   slugs: { en: "regex-builder", es: "constructor-regex", fr: "constructeur-regex", pt: "construtor-regex" },
+  //   keywords: ["regex", "regular expression", "builder", "visual", "drag and drop", "blocks", "generator", "pattern"],
+  //   sensitive: false,
+  //   shareable: true,
+  //   detects: [],
+  //   messages: ["regex"],
+  //   load: () => import("@/components/tools/regex-builder/regex-builder"),
+  // },
+  // add-doc:off regex-builder end
+  // add-doc:off regex-library start
+  // {
+  //   id: "regex-library",
+  //   group: "other",
+  //   icon: Library,
+  //   slugs: { en: "common-regex-patterns", es: "regex-comunes", fr: "regex-courantes", pt: "regex-comuns" },
+  //   keywords: [
+  //     "regex",
+  //     "email regex",
+  //     "url regex",
+  //     "dni",
+  //     "nie",
+  //     "iban",
+  //     "phone",
+  //     "postal code",
+  //     "password",
+  //     "patterns",
+  //   ],
+  //   sensitive: false,
+  //   shareable: false,
+  //   detects: [],
+  //   messages: ["regex"],
+  //   load: () => import("@/components/tools/regex-library/regex-library"),
+  // },
+  // add-doc:off regex-library end
 ];
 
 const byId = new Map(tools.map((t) => [t.id, t]));
