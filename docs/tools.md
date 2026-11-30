@@ -13,16 +13,16 @@ rename the ids in backticks: they are the registry ids.
 ## JSON, XML and YAML
 
 - [x] `json-format` JSON Formatter (/en/json-formatter)
-- [x] `xml-format` XML Formatter (/en/xml-formatter)
 - [x] `json-schema` JSON Schema Validator (/en/json-schema-validator)
 - [x] `json-diff` JSON Diff (/en/json-diff)
-- [x] `json-yaml` JSON ↔ YAML (/en/json-to-yaml)
 - [x] `json-csv` JSON ↔ CSV (/en/json-to-csv)
-- [x] `xml-json` XML ↔ JSON (/en/xml-to-json)
 - [ ] `env-json` .env ↔ JSON (/en/env-to-json)
 - [x] `json-to-ts` JSON to TypeScript (/en/json-to-typescript)
 - [ ] `json-to-zod` JSON to Zod (/en/json-to-zod)
 - [x] `json-mock` JSON Mock Generator (/en/json-mock-data-generator)
+- [x] `json-yaml` JSON ↔ YAML (/en/json-to-yaml)
+- [x] `xml-format` XML Formatter (/en/xml-formatter)
+- [x] `xml-json` XML ↔ JSON (/en/xml-to-json)
 
 ## Security and tokens
 

@@ -11,6 +11,10 @@ export const faq = [
     q: "¿Interface o type? ¿Cuál uso?",
     a: "Los dos describen la forma de un objeto. Las interfaces se pueden extender y fusionar, lo que encaja con APIs públicas; los type alias también expresan uniones y tipos mapeados. Usa el que ya utilice tu proyecto.",
   },
+  {
+    q: "¿Puede generar un JSON a partir de tipos de TypeScript?",
+    a: "Sí. Pulsa Intercambiar y pega tus interfaces, types o enums: crea un JSON de ejemplo con valores realistas según el nombre de cada campo (un email, una fecha, un id…). Entiende uniones, arrays, genéricos, Record, Partial, Pick y Omit, y los mismos tipos dan siempre el mismo JSON.",
+  },
 ];
 
 ## ¿Qué hace?
@@ -40,6 +44,26 @@ export interface User {
   email?: string;
 }
 ```
+
+## De TypeScript a JSON
+
+Pulsa **Intercambiar** para ir en el otro sentido: pega tus **interfaces, type alias o enums** y obtén un **JSON de ejemplo** que los cumple, listo para un fixture de tests, la respuesta simulada de una API o el cuerpo de una petición.
+
+```ts
+interface User {
+  id: number;
+  email: string;
+  roles: ("admin" | "editor")[];
+}
+```
+
+se convierte en
+
+```json
+{ "id": 1, "email": "ada@example.com", "roles": ["admin"] }
+```
+
+El campo **Tipo raíz** elige desde qué tipo empezar; si está vacío o no existe, la herramienta usa el tipo del que no depende ningún otro. Desactiva **Campos opcionales** para dejar fuera las propiedades `campo?:`.
 
 ## Consejos
 

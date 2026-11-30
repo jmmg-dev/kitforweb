@@ -52,7 +52,8 @@ function Row({ entry }: { entry: DiffEntry }) {
         <div className="mt-0.5 break-all text-muted-foreground">
           {entry.kind === "changed" ? (
             <>
-              <span className="text-destructive line-through">{show(entry.before)}</span> →{" "}
+              {/* Orange like the "changed" marker: red strikethrough is reserved for removed values. */}
+              <span className="text-warning line-through">{show(entry.before)}</span> →{" "}
               <span className="text-success">{show(entry.after)}</span>
             </>
           ) : entry.kind === "added" ? (

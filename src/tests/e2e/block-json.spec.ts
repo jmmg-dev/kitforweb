@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { converterOutput, loadExample, openTool } from "./helpers";
+import { converterOutput, loadExample, openTool, typeInEditor } from "./helpers";
 
 test.describe("3.1 JSON", () => {
   test("JSON → TypeScript generates interfaces in a worker", async ({ page }) => {
@@ -7,6 +7,23 @@ test.describe("3.1 JSON", () => {
     await loadExample(page);
     await expect(converterOutput(page)).toContainText("export interface User {", { timeout: 20_000 });
     await expect(converterOutput(page)).toContainText("email?:");
+  });
+
+  test("TypeScript → JSON generates a sample from interfaces, and the JSON side points there", async ({ page }) => {
+    await openTool(page, "/es/json-a-typescript");
+    // TypeScript pasted on the JSON side: a hint instead of a parse error.
+    await typeInEditor(page, page.getByRole("textbox", { name: "input.json" }), "export interface User { id: number }");
+    await expect(page.getByText("Esto parece TypeScript, no JSON.")).toBeVisible();
+
+    await page.getByRole("button", { name: "Intercambiar" }).click();
+    await loadExample(page);
+    const out = converterOutput(page);
+    await expect(out).toContainText('"email": "ada@example.com"');
+    await expect(out).toContainText('"roles": [');
+    await expect(out).toContainText('"city": "London"');
+    // Optional fields can be left out.
+    await page.getByRole("switch", { name: "Campos opcionales" }).click();
+    await expect(out).not.toContainText('"email"');
   });
 
   // add-doc:off json-to-zod start

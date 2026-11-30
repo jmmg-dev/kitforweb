@@ -32,7 +32,7 @@ export interface ConverterToolProps {
   /** A string, or a function that may load it (e.g. a file from public/examples/). */
   example: string | ((direction: number) => string | Promise<string>);
   toolbar?: ReactNode | ((direction: number) => ReactNode);
-  placeholder?: string;
+  placeholder?: string | ((direction: number) => string);
   fileAccept?: string;
   wrapOutput?: boolean;
   /** Replaces the default read-only editor in the output panel. */
@@ -116,7 +116,7 @@ export function ConverterTool({
               onChange={setInput}
               language={side.input.language}
               ariaLabel={side.input.label}
-              placeholder={placeholder}
+              placeholder={typeof placeholder === "function" ? placeholder(direction) : placeholder}
             />
           </FileDrop>
           {inputFooter}

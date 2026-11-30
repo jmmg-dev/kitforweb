@@ -18,7 +18,7 @@ import { useIde } from "./ide-context";
 
 const rowClass = (active: boolean) =>
   cn(
-    "group flex h-8 items-center gap-2 rounded-md px-2 text-[13px] text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground",
+    "group flex h-8 items-center gap-2 rounded-e-md px-2 text-[13px] text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground",
     active && "bg-accent text-foreground shadow-[inset_2px_0_0_var(--primary)]",
   );
 
