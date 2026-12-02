@@ -30,7 +30,6 @@ import jsonFormat from "./json-format.json";
 import jsonMock from "./json-mock.json";
 import jsonSchema from "./json-schema.json";
 import jsonToTs from "./json-to-ts.json";
-import jsonToZod from "./json-to-zod.json";
 import jsonYaml from "./json-yaml.json";
 import jwtDecoder from "./jwt-decoder.json";
 import jwtGenerator from "./jwt-generator.json";
@@ -78,7 +77,6 @@ import xmlJson from "./xml-json.json";
 export const toolMessageFiles: Record<ToolId, object> = {
   "json-format": jsonFormat,
   "json-to-ts": jsonToTs,
-  "json-to-zod": jsonToZod,
   "json-mock": jsonMock,
   "json-diff": jsonDiff,
   "json-yaml": jsonYaml,

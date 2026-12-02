@@ -22,7 +22,11 @@ export interface ToolShellProps {
   onExample?: () => void;
   onClear?: () => void;
   onSwap?: () => void;
-  /** Text copied by the main "Copy" action (usually the result). */
+  /**
+   * Text copied by the main "Copy" action (usually the result). The button is
+   * hidden while it is empty; a function is read on click, so pass it only
+   * when there is something to copy.
+   */
   copyText?: string | (() => string);
   /** Builds the share link (only for shareable, non-sensitive tools). */
   onShare?: () => string;

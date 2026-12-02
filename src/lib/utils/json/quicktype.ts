@@ -5,7 +5,7 @@ import { toTypeName } from "./type-name";
 
 export { toTypeName };
 
-export type QuicktypeTarget = "typescript" | "typescript-zod";
+export type QuicktypeTarget = "typescript";
 
 export interface QuicktypeRequest {
   json: string;
@@ -32,22 +32,15 @@ export async function jsonToTypes(req: QuicktypeRequest): Promise<ConvertResult>
     await input.addSource({ name, samples: [req.json] });
     const inputData = new InputData();
     inputData.addInput(input);
-    const rendererOptions: Record<string, string> =
-      req.target === "typescript"
-        ? {
-            "just-types": "true",
-            "prefer-types": String(Boolean(req.preferTypes)),
-            readonly: String(Boolean(req.readonly)),
-            "prefer-unions": "true",
-            "acronym-style": "original",
-          }
-        : {};
+    const rendererOptions: Record<string, string> = {
+      "just-types": "true",
+      "prefer-types": String(Boolean(req.preferTypes)),
+      readonly: String(Boolean(req.readonly)),
+      "prefer-unions": "true",
+      "acronym-style": "original",
+    };
     const { lines } = await quicktype({ inputData, lang: req.target, rendererOptions, inferDateTimes: false });
-    let output = lines.join("\n").trim();
-    if (req.target === "typescript-zod" && Array.isArray(parsed.value)) {
-      output += `\n\nexport const ${name}Schema = z.array(${name}ElementSchema);\nexport type ${name} = z.infer<typeof ${name}Schema>;`;
-    }
-    return ok(output + "\n");
+    return ok(lines.join("\n").trim() + "\n");
   } catch (e) {
     return fail(errorMessage(e));
   }

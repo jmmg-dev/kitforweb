@@ -169,7 +169,9 @@ export default function Playground() {
         setSrc(EMPTY);
         setManual((m) => ({ src: EMPTY, n: m.n + 1 }));
       }}
-      copyText={() => buildDocument(src, "export", "*")}
+      copyText={
+        src.html.trim() || src.css.trim() || src.js.trim() ? () => buildDocument(src, "export", "*") : undefined
+      }
       onShare={() => share.createLink(src)}
       toolbar={
         <>

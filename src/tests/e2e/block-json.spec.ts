@@ -45,14 +45,6 @@ test.describe("3.1 JSON", () => {
     await expect(out).not.toContainText('"email"');
   });
 
-  // add-doc:off json-to-zod start
-  // test("JSON → Zod generates a schema", async ({ page }) => {
-  //   await openTool(page, "/es/json-a-zod");
-  //   await loadExample(page);
-  //   await expect(converterOutput(page)).toContainText("export const TaskSchema = z.object({", { timeout: 20_000 });
-  // });
-  // add-doc:off json-to-zod end
-
   test("JSON → Mock generates the requested number of records", async ({ page }) => {
     await openTool(page, "/en/json-mock-data-generator");
     await loadExample(page);

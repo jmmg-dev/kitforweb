@@ -1,15 +1,19 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { CircleAlert, CircleCheck, Wand2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor, type EditorDiagnostic } from "@/components/shared/code-editor";
 import { ToolShell } from "@/components/shared/tool-shell";
+import { Segmented } from "@/components/shared/toolbar-controls";
 import { Button } from "@/components/ui/button";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { generateSchema, validateJsonSchema, type SchemaError } from "@/lib/utils/api/json-schema";
+import { schemaToOpenApi, schemaToZod, type OpenApiVersion } from "@/lib/utils/api/schema-export";
 import { analyzeJson, type JsonIssue } from "@/lib/utils/json/analyze";
+
+type View = "validation" | "zod" | "openapi";
 
 const syntaxIssues = (text: string): JsonIssue[] => {
   if (!text.trim()) return [];
@@ -47,6 +51,13 @@ export default function JsonSchemaTool() {
   const s = useDebounced(schema, 250);
   const d = useDebounced(data, 250);
   const result = useMemo(() => (s.trim() && d.trim() ? validateJsonSchema(s, d) : null), [s, d]);
+  const [view, setView] = useState<View>("validation");
+  const [openapiVersion, setOpenapiVersion] = useState<OpenApiVersion>("3.1");
+  // The schema exported to Zod or OpenAPI: it only needs the schema, not the data.
+  const exported = useMemo(() => {
+    if (view === "validation" || !s.trim()) return null;
+    return view === "zod" ? schemaToZod(s) : schemaToOpenApi(s, openapiVersion);
+  }, [view, s, openapiVersion]);
 
   // Ajv only speaks English: rebuild each message from its keyword and params.
   const errorMessage = useCallback(
@@ -108,7 +119,7 @@ export default function JsonSchemaTool() {
     <ToolShell
       toolId="json-schema"
       inputLabel={`${t("schema")} · ${t("data")}`}
-      outputLabel={t("result")}
+      outputLabel={view === "zod" ? "schema.ts" : view === "openapi" ? "openapi.yaml" : t("result")}
       onExample={() => {
         setSchema(SCHEMA);
         setData(DATA);
@@ -117,12 +128,34 @@ export default function JsonSchemaTool() {
         setSchema("");
         setData("");
       }}
-      copyText={result?.ok && !result.valid ? result.errors.map((e) => `${e.path}: ${errorMessage(e)}`).join("\n") : ""}
+      // Validation copies the schema; Zod and OpenAPI copy the generated code.
+      copyText={view === "validation" ? schema : exported?.ok ? exported.code : ""}
       toolbar={
-        <Button type="button" variant="ghost" size="sm" onClick={generate} disabled={!data.trim()}>
-          <Wand2 />
-          {t("generate")}
-        </Button>
+        <>
+          <Button type="button" variant="ghost" size="sm" onClick={generate} disabled={!data.trim()}>
+            <Wand2 />
+            {t("generate")}
+          </Button>
+          <Segmented
+            label={t("view")}
+            value={view}
+            options={(["validation", "zod", "openapi"] as const).map((v) => ({ value: v, label: t(`views.${v}`) }))}
+            onChange={setView}
+          />
+        </>
+      }
+      outputActions={
+        view === "openapi" && (
+          <Segmented
+            label={t("openapiVersion")}
+            value={openapiVersion}
+            options={[
+              { value: "3.1", label: "3.1" },
+              { value: "3.0", label: "3.0" },
+            ]}
+            onChange={setOpenapiVersion}
+          />
+        )
       }
       input={
         <div className="grid h-full min-h-0 grid-rows-2">
@@ -157,7 +190,23 @@ export default function JsonSchemaTool() {
         </div>
       }
       output={
-        !result ? (
+        view !== "validation" ? (
+          !exported ? (
+            <p className="p-4 text-sm text-muted-foreground">{t("exportHint")}</p>
+          ) : !exported.ok ? (
+            <p role="alert" className="flex items-start gap-2 p-4 text-sm text-destructive">
+              <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+              {t(`exportErrors.${exported.error}`)}
+            </p>
+          ) : (
+            <CodeEditor
+              value={exported.code}
+              readOnly
+              language={view === "zod" ? "typescript" : "yaml"}
+              ariaLabel={view === "zod" ? "schema.ts" : "openapi.yaml"}
+            />
+          )
+        ) : !result ? (
           <p className="p-4 text-sm text-muted-foreground">{t("hint")}</p>
         ) : !result.ok ? (
           <p role="alert" className="flex items-start gap-2 p-4 text-sm text-destructive">

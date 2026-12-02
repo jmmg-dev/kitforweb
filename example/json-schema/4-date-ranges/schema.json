@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Booking (formatMinimum / formatMaximum from ajv-formats)",
+  "type": "object",
+  "properties": {
+    "checkIn": { "type": "string", "format": "date", "formatMinimum": "2026-01-01" },
+    "checkOut": { "type": "string", "format": "date", "formatMaximum": "2026-12-31" },
+    "openingTime": { "type": "string", "format": "time", "formatExclusiveMinimum": "08:00:00Z" },
+    "closingTime": { "type": "string", "format": "time", "formatExclusiveMaximum": "22:00:00Z" }
+  }
+}

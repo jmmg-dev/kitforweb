@@ -1,0 +1,11 @@
+{
+  "id": "A-1001",
+  "payment": { "card": "4111 1111 1111 1111" },
+  "contact": "ada@example.com",
+  "status": "paid",
+  "shipping": { "method": "delivery", "address": "12 St James's Square, London" },
+  "items": [{ "sku": "KB-01", "qty": 1 }],
+  "gifts": ["card", "ribbon"],
+  "point": [51.5, -0.12],
+  "pair": ["qty", 2]
+}

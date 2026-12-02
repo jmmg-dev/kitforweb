@@ -58,6 +58,29 @@ test.describe("3.7 Back: SQL and APIs", () => {
     await expect(page.locator(".cm-lintRange-error").first()).toBeVisible();
   });
 
+  test("JSON Schema validator exports the schema to Zod and OpenAPI", async ({ page }) => {
+    await openTool(page, "/es/validar-json-schema");
+    // Nothing to copy yet: no copy button.
+    await expect(page.getByRole("button", { name: "Copiar" })).toHaveCount(0);
+    await loadExample(page);
+    await expect(page.getByRole("button", { name: "Copiar" })).toBeVisible();
+    await page.getByRole("radio", { name: "Zod" }).click();
+    const zod = page.getByRole("region", { name: "schema.ts" });
+    await expect(zod).toContainText("export const RootSchema = z.strictObject({");
+    await expect(zod).toContainText("email: z.email(),");
+    await expect(zod).toContainText('plan: z.enum(["free", "pro", "team"]),');
+
+    await page.getByRole("radio", { name: "OpenAPI" }).click();
+    const openapi = page.getByRole("region", { name: "openapi.yaml" });
+    await expect(openapi).toContainText("openapi: 3.1.0");
+    await page.getByRole("radio", { name: "3.0" }).click();
+    await expect(openapi).toContainText("openapi: 3.0.3");
+
+    // Back to the validation of the data.
+    await page.getByRole("radio", { name: "Validación" }).click();
+    await expect(page.getByTestId("schema-errors")).toContainText("debe ser un email válido");
+  });
+
   test("XML → JSON keeps attributes", async ({ page }) => {
     await openTool(page, "/en/xml-to-json");
     await loadExample(page);

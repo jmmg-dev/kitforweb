@@ -8,7 +8,7 @@ registry together with its tests, and the skill makes sure nothing in the SEO
 Edit the checkboxes, then run `/add-doc`. Keep one line per tool and do not
 rename the ids in backticks: they are the registry ids.
 
-**Released: 35 of 68.**
+**Released: 35 of 67.**
 
 ## JSON, XML and YAML
 
@@ -18,7 +18,6 @@ rename the ids in backticks: they are the registry ids.
 - [x] `json-csv` JSON ↔ CSV (/en/json-to-csv)
 - [ ] `env-json` .env ↔ JSON (/en/env-to-json)
 - [x] `json-to-ts` JSON to TypeScript (/en/json-to-typescript)
-- [ ] `json-to-zod` JSON to Zod (/en/json-to-zod)
 - [x] `json-mock` JSON Mock Generator (/en/json-mock-data-generator)
 - [x] `json-yaml` JSON ↔ YAML (/en/json-to-yaml)
 - [x] `xml-format` XML Formatter (/en/xml-formatter)

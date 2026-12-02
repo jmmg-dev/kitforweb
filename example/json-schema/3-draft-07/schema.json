@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Event (draft-07)",
+  "type": "object",
+  "required": ["name", "location"],
+  "properties": {
+    "name": { "type": "string" },
+    "creditCard": { "type": "string" },
+    "billingAddress": { "type": "string" },
+    "location": {
+      "type": "array",
+      "items": [{ "type": "number" }, { "type": "number" }],
+      "additionalItems": false
+    },
+    "seats": { "type": "integer", "minimum": 1 }
+  },
+  "dependencies": { "creditCard": ["billingAddress"] }
+}

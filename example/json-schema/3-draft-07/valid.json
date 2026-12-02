@@ -1,0 +1,7 @@
+{
+  "name": "JSON Conf",
+  "creditCard": "4111 1111 1111 1111",
+  "billingAddress": "1 Infinite Loop",
+  "location": [40.4168, -3.7038],
+  "seats": 120
+}

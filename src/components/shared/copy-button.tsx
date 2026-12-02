@@ -32,6 +32,10 @@ export function CopyButton({ text, label, variant = "ghost", size = "sm", disabl
     }
   };
 
+  // Nothing to copy, no button: a click that copies an empty string looks broken.
+  // A function is read on click, so callers pass one only when there is something to copy.
+  if (typeof text === "string" && !text.trim()) return null;
+
   const content = label ?? t("copy");
   return (
     <Button

@@ -52,3 +52,42 @@ Estos errores van en ficheros aparte, porque se comen todo lo que viene detrás:
 
 Sus traducciones existen igualmente por si una versión futura de jsonc-parser
 los emite.
+
+## json-schema/
+
+Para **Validador de JSON Schema** (`/es/validar-json-schema`): pega
+`schema.json` en el editor de arriba y el fichero de datos en el de abajo.
+Cada carpeta trae un `valid.json` (debe salir «válido») y uno o más
+`invalid*.json`. Entre todas se ven los 37 mensajes de validación traducidos.
+
+### 1-basic (draft 2020-12)
+
+| Fichero             | Errores que debe mostrar                                                                                                                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| invalid.json        | maxProperties, propertyNames + pattern (`Nickname`, `Title`), additionalProperties, minimum, minLength, format (email y uri), enum, const, exclusiveMaximum, maximum, multipleOf, pattern, maxItems, uniqueItems, type (`string` o `null`), dependentRequired (`phone` sin `countryCode`) |
+| invalid-limits.json | minProperties, required (×3), maxLength, exclusiveMinimum, minItems                                                                                                                                                       |
+
+### 2-combinators (draft 2020-12)
+
+| Fichero               | Errores que debe mostrar                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| invalid.json          | oneOf (cumple las dos opciones), anyOf (+ format y pattern), not, if/then (+ required), contains, contains con rango (más de 2), unevaluatedItems, items (`items: false`), esquema `false`, unevaluatedProperties |
+| invalid-contains.json | contains con rango (ningún texto) + type en cada elemento                                                                                                                |
+
+### 3-draft-07
+
+`invalid.json`: dependencies (`creditCard` sin `billingAddress`), additionalItems
+y type. Sirve también para comprobar que se elige draft-07 por el `$schema`.
+
+### 4-date-ranges (draft 2020-12, palabras clave de ajv-formats)
+
+`invalid.json`: formatMinimum, formatMaximum, formatExclusiveMinimum y
+formatExclusiveMaximum con fechas y horas.
+
+### 5-schema-errors
+
+| Esquema                 | Datos            | Qué debe pasar                                                                  |
+| ----------------------- | ---------------- | ------------------------------------------------------------------------------- |
+| schema-syntax.json      | data.json        | Error de sintaxis marcado en el esquema, línea 6 (coma final)                   |
+| cualquier `schema.json` | data-syntax.json | Error de sintaxis marcado en los datos, línea 4 (coma final)                    |
+| schema-bad-keyword.json | data.json        | Esquema no válido (`"type": "strng"`, `minLength: -1`); el detalle de Ajv sale en inglés |

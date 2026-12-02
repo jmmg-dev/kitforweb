@@ -187,7 +187,7 @@ export default function TextDiff() {
         setLeft(right);
         setRight(left);
       }}
-      copyText={() => unifiedPatch(left, right)}
+      copyText={left !== right ? () => unifiedPatch(left, right) : undefined}
       toolbar={
         <>
           <Segmented

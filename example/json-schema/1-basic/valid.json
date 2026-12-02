@@ -1,0 +1,15 @@
+{
+  "id": 42,
+  "name": "Ada Lovelace",
+  "email": "ada@example.com",
+  "role": "admin",
+  "version": 2,
+  "age": 36,
+  "score": 97.5,
+  "username": "ada_l",
+  "tags": ["math", "poetry"],
+  "phone": "+44 20 7946 0000",
+  "countryCode": "GB",
+  "website": "https://example.com/ada"
+}
+

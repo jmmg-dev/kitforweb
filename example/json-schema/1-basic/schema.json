@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "User",
+  "type": "object",
+  "required": ["id", "name", "email", "role"],
+  "additionalProperties": false,
+  "minProperties": 4,
+  "maxProperties": 12,
+  "propertyNames": { "pattern": "^[a-z][a-zA-Z]*$" },
+  "dependentRequired": { "phone": ["countryCode"] },
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "minLength": 2, "maxLength": 20 },
+    "email": { "type": "string", "format": "email" },
+    "role": { "enum": ["admin", "editor", "viewer"] },
+    "version": { "const": 2 },
+    "age": { "type": "integer", "exclusiveMinimum": 0, "exclusiveMaximum": 130 },
+    "score": { "type": "number", "maximum": 100, "multipleOf": 0.5 },
+    "username": { "type": "string", "pattern": "^[a-z0-9_]{3,16}$" },
+    "tags": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 3, "uniqueItems": true },
+    "phone": { "type": ["string", "null"] },
+    "countryCode": { "type": "string" },
+    "website": { "type": "string", "format": "uri" }
+  }
+}

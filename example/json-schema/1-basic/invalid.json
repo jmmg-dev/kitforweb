@@ -1,0 +1,15 @@
+{
+  "id": 0,
+  "name": "A",
+  "email": "not-an-email",
+  "role": "owner",
+  "version": 3,
+  "age": 130,
+  "score": 100.3,
+  "username": "Ada Lovelace",
+  "tags": ["math", "math", "poetry", "chess"],
+  "phone": 600123123,
+  "website": "example dot com",
+  "Nickname": "Countess",
+  "Title": "Lady"
+}

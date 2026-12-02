@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "payment": {
+      "oneOf": [
+        { "type": "object", "required": ["card"], "properties": { "card": { "type": "string" } } },
+        { "type": "object", "required": ["iban"], "properties": { "iban": { "type": "string" } } }
+      ]
+    },
+    "contact": {
+      "anyOf": [
+        { "type": "string", "format": "email" },
+        { "type": "string", "pattern": "^[+]?[0-9 ]{9,15}$" }
+      ]
+    },
+    "status": { "not": { "const": "deleted" } },
+    "shipping": {
+      "type": "object",
+      "properties": { "method": { "enum": ["pickup", "delivery"] }, "address": { "type": "string" } },
+      "if": { "properties": { "method": { "const": "delivery" } } },
+      "then": { "required": ["address"] }
+    },
+    "items": {
+      "type": "array",
+      "contains": { "type": "object", "required": ["sku"] },
+      "minContains": 1
+    },
+    "gifts": {
+      "type": "array",
+      "contains": { "type": "string" },
+      "minContains": 1,
+      "maxContains": 2
+    },
+    "point": {
+      "type": "array",
+      "prefixItems": [{ "type": "number" }, { "type": "number" }],
+      "unevaluatedItems": false
+    },
+    "pair": {
+      "type": "array",
+      "prefixItems": [{ "type": "string" }, { "type": "integer" }],
+      "items": false
+    },
+    "legacy": false
+  },
+  "unevaluatedProperties": false
+}

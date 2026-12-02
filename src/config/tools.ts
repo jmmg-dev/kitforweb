@@ -57,7 +57,6 @@ import {
   // add-doc:icon Scaling,
   // add-doc:icon ScanText,
   Sheet,
-  // add-doc:icon ShieldCheck,
   ShieldHalf,
   Shrink,
   Signature,
@@ -82,7 +81,6 @@ export const toolIds = [
   "json-csv",
   "env-json",
   "json-to-ts",
-  "json-to-zod",
   "json-mock",
   "json-yaml",
   "xml-format",
@@ -277,19 +275,6 @@ export const tools: readonly ToolDefinition[] = [
     detects: [],
     load: () => import("@/components/tools/json-to-ts/json-to-ts"),
   },
-  // add-doc:off json-to-zod start
-  // {
-  //   id: "json-to-zod",
-  //   group: "json",
-  //   icon: ShieldCheck,
-  //   slugs: { en: "json-to-zod", es: "json-a-zod", fr: "json-vers-zod", pt: "json-para-zod" },
-  //   keywords: ["json", "zod", "schema", "validation", "typescript", "infer", "generate"],
-  //   sensitive: false,
-  //   shareable: false,
-  //   detects: [],
-  //   load: () => import("@/components/tools/json-to-zod/json-to-zod"),
-  // },
-  // add-doc:off json-to-zod end
   {
     id: "json-mock",
     group: "json",

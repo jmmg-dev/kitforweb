@@ -43,7 +43,7 @@ export default function UnicodeInspector() {
       defaultInputSize={35}
       onExample={() => setInput(EXAMPLE)}
       onClear={() => setInput("")}
-      copyText={() => stripInvisible(text)}
+      copyText={text ? () => stripInvisible(text) : undefined}
       input={
         <CodeEditor
           value={input}

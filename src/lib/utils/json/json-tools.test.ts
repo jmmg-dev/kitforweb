@@ -40,14 +40,6 @@ describe("JSON → TypeScript / Zod (quicktype)", () => {
     expect(out(r)).toMatch(/export type Cfg = \{\s+readonly a: number;/);
   });
 
-  it("generates a Zod schema, wrapping array roots", async () => {
-    const obj = await jsonToTypes({ json: '{"name":"x","age":3}', target: "typescript-zod", rootName: "Person" });
-    expect(out(obj)).toContain('import * as z from "zod"');
-    expect(out(obj)).toContain("export const PersonSchema = z.object({");
-    const arr = await jsonToTypes({ json: '[{"n":1}]', target: "typescript-zod", rootName: "Item" });
-    expect(out(arr)).toContain("export const ItemSchema = z.array(ItemElementSchema);");
-  });
-
   it("rejects invalid JSON with its position, and primitives", async () => {
     const bad = await jsonToTypes({ json: '{"a": }', target: "typescript", rootName: "X" });
     expect(bad).toMatchObject({ ok: false, line: 1 });

@@ -1,0 +1,13 @@
+{
+  "id": "A-1002",
+  "payment": { "card": "4111 1111 1111 1111", "iban": "GB33BUKB20201555555555" },
+  "contact": "call me maybe",
+  "status": "deleted",
+  "shipping": { "method": "delivery" },
+  "items": [{ "qty": 1 }],
+  "gifts": ["card", "ribbon", "bow"],
+  "point": [51.5, -0.12, 30],
+  "pair": ["qty", 2, "extra"],
+  "legacy": true,
+  "notes": "leave at the door"
+}
