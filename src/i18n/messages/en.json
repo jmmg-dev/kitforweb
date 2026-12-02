@@ -40,6 +40,24 @@
     "images": "Images",
     "other": "Other"
   },
+  "jsonErrors": {
+    "InvalidSymbol": "Unexpected symbol. Strings need double quotes and keys must be quoted.",
+    "InvalidNumberFormat": "Invalid number format (no leading zeros, hex, NaN or Infinity in JSON).",
+    "PropertyNameExpected": "A property name in double quotes was expected (maybe a trailing comma?).",
+    "ValueExpected": "A value was expected here (maybe a trailing comma or a missing value?).",
+    "ColonExpected": "A colon (:) was expected after the property name.",
+    "CommaExpected": "A comma is missing between these elements.",
+    "CloseBraceExpected": "An object is not closed: a closing brace } is missing.",
+    "CloseBracketExpected": "An array is not closed: a closing bracket ] is missing.",
+    "EndOfFileExpected": "Extra content after the end of the JSON value.",
+    "InvalidCommentToken": "Comments are not allowed in JSON.",
+    "UnexpectedEndOfComment": "A comment is not closed.",
+    "UnexpectedEndOfString": "A string is not closed: a closing double quote is missing.",
+    "UnexpectedEndOfNumber": "A number ends unexpectedly.",
+    "InvalidUnicode": "Invalid unicode escape (use \\uXXXX with 4 hex digits).",
+    "InvalidEscapeCharacter": "Invalid escape sequence inside a string.",
+    "InvalidCharacter": "Invalid character (control characters must be escaped inside strings)."
+  },
   "common": {
     "copy": "Copy",
     "copied": "Copied",

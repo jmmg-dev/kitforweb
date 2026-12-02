@@ -5,6 +5,8 @@
  * silently accept or drop: duplicate keys, broken quotes, invalid names.
  */
 
+import { parseJsonStrict } from "../json/parse";
+
 export type EnvIssueCode =
   | "duplicate"
   | "unterminated-quote"
@@ -169,16 +171,37 @@ export function envValue(value: string): string {
 
 export type JsonToEnvResult =
   | { ok: true; output: string; flattened: number }
-  | { ok: false; error: "invalid-json" | "not-object"; message?: string; line?: number; column?: number };
+  | {
+      ok: false;
+      error: "invalid-json" | "not-object";
+      message?: string;
+      line?: number;
+      column?: number;
+      /** JSON syntax error code and range, for a translated message marked in the editor. */
+      code?: string;
+      offset?: number;
+      length?: number;
+    };
 
 /** A flat (or nested, joined with __) JSON object as KEY=value lines. */
 export function jsonToEnv(json: string, options: { uppercase?: boolean } = {}): JsonToEnvResult {
-  let data: unknown;
-  try {
-    data = JSON.parse(json);
-  } catch (e) {
-    return { ok: false, error: "invalid-json", message: e instanceof Error ? e.message : String(e) };
+  const parsed = parseJsonStrict(json);
+  if (!parsed.ok) {
+    const r = parsed.result;
+    return r.ok
+      ? { ok: false, error: "invalid-json" }
+      : {
+          ok: false,
+          error: "invalid-json",
+          message: r.error,
+          line: r.line,
+          column: r.column,
+          code: r.code,
+          offset: r.offset,
+          length: r.length,
+        };
   }
+  const data = parsed.value;
   if (typeof data !== "object" || data === null || Array.isArray(data)) return { ok: false, error: "not-object" };
   const lines: string[] = [];
   let flattened = 0;

@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { CircleAlert, CircleCheck, Minus, Pencil, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { CodeEditor } from "@/components/shared/code-editor";
+import { CodeEditor, type EditorDiagnostic } from "@/components/shared/code-editor";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
@@ -34,7 +34,9 @@ const style: Record<DiffKind, { icon: typeof Plus; className: string }> = {
   changed: { icon: Pencil, className: "text-warning" },
 };
 
-const position = (r: ConvertResult) => (r.ok ? {} : { line: r.line, column: r.column });
+/** Where a side failed to parse: position, translatable code and range to mark. */
+const failure = (side: "left" | "right", r: ConvertResult) =>
+  r.ok ? { side } : { side, line: r.line, column: r.column, code: r.code, offset: r.offset, length: r.length };
 
 const show = (v: unknown) => {
   const s = JSON.stringify(v);
@@ -70,6 +72,7 @@ function Row({ entry }: { entry: DiffEntry }) {
 export default function JsonDiff() {
   const t = useTranslations("tools.json-diff");
   const tc = useTranslations("common");
+  const tj = useTranslations("jsonErrors");
   const [left, setLeft] = useToolInput("json-diff", "", { field: "left" });
   const [right, setRight] = useToolInput("json-diff", "", { field: "right" });
   const a = useDebounced(left, 250);
@@ -78,11 +81,18 @@ export default function JsonDiff() {
   const result = useMemo(() => {
     if (!a.trim() || !b.trim()) return null;
     const pa = parseJsonStrict(a);
-    if (!pa.ok) return { error: t("errorIn", { side: t("original") }), ...position(pa.result) };
+    if (!pa.ok) return { error: t("errorIn", { side: t("original") }), ...failure("left", pa.result) };
     const pb = parseJsonStrict(b);
-    if (!pb.ok) return { error: t("errorIn", { side: t("modified") }), ...position(pb.result) };
+    if (!pb.ok) return { error: t("errorIn", { side: t("modified") }), ...failure("right", pb.result) };
     return { entries: diffJson(pa.value, pb.value) };
   }, [a, b, t]);
+
+  // The JSON syntax error, translated and marked in the editor that has it.
+  const syntax = result && "error" in result ? result : null;
+  const diagnosticsFor = (side: "left" | "right"): EditorDiagnostic[] =>
+    syntax?.side === side && syntax.offset !== undefined && syntax.code
+      ? [{ from: syntax.offset, to: syntax.offset + (syntax.length ?? 1), message: tj(syntax.code) }]
+      : [];
 
   const entries = result && "entries" in result ? result.entries : null;
   const counts = entries ? summarize(entries) : null;
@@ -109,10 +119,10 @@ export default function JsonDiff() {
         <div className="grid h-full min-h-0 grid-rows-2">
           {(
             [
-              ["original.json", left, setLeft, t("original")],
-              ["modified.json", right, setRight, t("modified")],
+              ["original.json", left, setLeft, t("original"), "left"],
+              ["modified.json", right, setRight, t("modified"), "right"],
             ] as const
-          ).map(([file, value, set, label]) => (
+          ).map(([file, value, set, label, side]) => (
             <div key={file} className="flex min-h-0 flex-col border-b last:border-b-0">
               <div className="shrink-0 bg-surface-1 px-3 py-1 font-mono text-[11px] text-muted-foreground">{file}</div>
               <div className="min-h-0 flex-1">
@@ -120,6 +130,7 @@ export default function JsonDiff() {
                   value={value}
                   onChange={set}
                   language="json"
+                  diagnostics={diagnosticsFor(side)}
                   ariaLabel={label}
                   placeholder={t("placeholder")}
                 />
@@ -141,6 +152,7 @@ export default function JsonDiff() {
                   {tc("position", { line: result.line, column: result.column ?? 1 })}
                 </span>
               )}
+              {result.code && <span className="mt-1 block text-xs">{tj(result.code)}</span>}
             </span>
           </p>
         ) : entries && entries.length === 0 ? (

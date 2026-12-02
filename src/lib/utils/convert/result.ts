@@ -1,7 +1,17 @@
 /** Result of a text conversion: what every converter tool returns. */
 export type ConvertResult =
   | { ok: true; output: string; warnings?: string[]; notes?: string[] }
-  | { ok: false; error: string; line?: number; column?: number };
+  | {
+      ok: false;
+      error: string;
+      line?: number;
+      column?: number;
+      /** JSON syntax error code (a key of the "jsonErrors" messages), so the UI can translate it. */
+      code?: string;
+      /** Where the problem is in the input, to mark it in the editor. */
+      offset?: number;
+      length?: number;
+    };
 
 export const ok = (output: string, warnings?: string[]): ConvertResult =>
   warnings && warnings.length > 0 ? { ok: true, output, warnings } : { ok: true, output };

@@ -40,6 +40,7 @@ const SHELL_NAMESPACES = [
   "nav",
   "explorer",
   "groups",
+  "jsonErrors",
   "common",
   "status",
   "palette",

@@ -1,0 +1,17 @@
+{
+  "name": "kitforweb",
+  'version': "1.0.0",
+  "author": Ada,
+  "port" 8080,
+  "debug": true
+  "ratio": 1.,
+  "exponent": 1e+,
+  "empty": ,
+  "list": [1, , 3],
+  "unicode": "\u12G4",
+  "escape": "C:\path",
+  "tab": "a	b",
+  // a comment
+  "last": 1,
+}
+{ "extra": true }

@@ -43,8 +43,12 @@ export default function EnvJson() {
         return ok(JSON.stringify(envToObject(parse, { typed, nest }), null, 2), warnings);
       }
       const r = jsonToEnv(input, { uppercase });
-      if (!r.ok)
-        return fail(r.error === "not-object" ? t("errors.not-object") : (r.message ?? t("errors.invalid-json")));
+      if (!r.ok) {
+        if (r.error === "not-object") return fail(t("errors.not-object"));
+        // The converter shows the translated JSON error (r.code) and marks it in the input.
+        const { line, column, code, offset, length } = r;
+        return { ok: false as const, error: t("errors.invalid-json"), line, column, code, offset, length };
+      }
       return ok(r.output);
     },
     [t, typed, nest, uppercase],

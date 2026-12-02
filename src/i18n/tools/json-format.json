@@ -22,25 +22,7 @@
     "valid": "Valid JSON",
     "invalid": "{count, plural, one {# error} other {# errors}} found",
     "errorList": "Errors",
-    "position": "Ln {line}, Col {column}",
-    "errors": {
-      "InvalidSymbol": "Unexpected symbol. Strings need double quotes and keys must be quoted.",
-      "InvalidNumberFormat": "Invalid number format (no leading zeros, hex, NaN or Infinity in JSON).",
-      "PropertyNameExpected": "A property name in double quotes was expected (maybe a trailing comma?).",
-      "ValueExpected": "A value was expected here (maybe a trailing comma or a missing value?).",
-      "ColonExpected": "A colon (:) was expected after the property name.",
-      "CommaExpected": "A comma is missing between these elements.",
-      "CloseBraceExpected": "An object is not closed: a closing brace } is missing.",
-      "CloseBracketExpected": "An array is not closed: a closing bracket ] is missing.",
-      "EndOfFileExpected": "Extra content after the end of the JSON value.",
-      "InvalidCommentToken": "Comments are not allowed in JSON.",
-      "UnexpectedEndOfComment": "A comment is not closed.",
-      "UnexpectedEndOfString": "A string is not closed: a closing double quote is missing.",
-      "UnexpectedEndOfNumber": "A number ends unexpectedly.",
-      "InvalidUnicode": "Invalid unicode escape (use \\uXXXX with 4 hex digits).",
-      "InvalidEscapeCharacter": "Invalid escape sequence inside a string.",
-      "InvalidCharacter": "Invalid character (control characters must be escaped inside strings)."
-    }
+    "position": "Ln {line}, Col {column}"
   },
   "es": {
     "name": "Formatear JSON",
@@ -65,25 +47,7 @@
     "valid": "JSON válido",
     "invalid": "{count, plural, one {# error encontrado} other {# errores encontrados}}",
     "errorList": "Errores",
-    "position": "Lín {line}, Col {column}",
-    "errors": {
-      "InvalidSymbol": "Símbolo inesperado. Los textos van entre comillas dobles y las claves también.",
-      "InvalidNumberFormat": "Formato de número no válido (en JSON no hay ceros a la izquierda, hexadecimales, NaN ni Infinity).",
-      "PropertyNameExpected": "Se esperaba un nombre de propiedad entre comillas dobles (¿sobra una coma al final?).",
-      "ValueExpected": "Se esperaba un valor aquí (¿sobra una coma o falta un valor?).",
-      "ColonExpected": "Faltan los dos puntos (:) después del nombre de la propiedad.",
-      "CommaExpected": "Falta una coma entre estos elementos.",
-      "CloseBraceExpected": "Un objeto no está cerrado: falta una llave de cierre }.",
-      "CloseBracketExpected": "Un array no está cerrado: falta un corchete de cierre ].",
-      "EndOfFileExpected": "Hay contenido de más después del final del JSON.",
-      "InvalidCommentToken": "En JSON no se permiten comentarios.",
-      "UnexpectedEndOfComment": "Un comentario no está cerrado.",
-      "UnexpectedEndOfString": "Un texto no está cerrado: faltan las comillas dobles de cierre.",
-      "UnexpectedEndOfNumber": "Un número termina de forma inesperada.",
-      "InvalidUnicode": "Escape unicode no válido (usa \\uXXXX con 4 dígitos hexadecimales).",
-      "InvalidEscapeCharacter": "Secuencia de escape no válida dentro de un texto.",
-      "InvalidCharacter": "Carácter no válido (los caracteres de control deben escaparse dentro de los textos)."
-    }
+    "position": "Lín {line}, Col {column}"
   },
   "fr": {
     "name": "Formater JSON",
@@ -108,25 +72,7 @@
     "valid": "JSON valide",
     "invalid": "{count, plural, one {# erreur trouvée} other {# erreurs trouvées}}",
     "errorList": "Erreurs",
-    "position": "Ligne {line}, Col {column}",
-    "errors": {
-      "InvalidSymbol": "Symbole inattendu. Les chaînes et les clés doivent être entre guillemets doubles.",
-      "InvalidNumberFormat": "Format de nombre invalide (pas de zéros initiaux, d'hexadécimal, de NaN ni d'Infinity en JSON).",
-      "PropertyNameExpected": "Un nom de propriété entre guillemets doubles était attendu (virgule en trop ?).",
-      "ValueExpected": "Une valeur était attendue ici (virgule en trop ou valeur manquante ?).",
-      "ColonExpected": "Il manque les deux-points (:) après le nom de la propriété.",
-      "CommaExpected": "Il manque une virgule entre ces éléments.",
-      "CloseBraceExpected": "Un objet n'est pas fermé : il manque une accolade fermante }.",
-      "CloseBracketExpected": "Un tableau n'est pas fermé : il manque un crochet fermant ].",
-      "EndOfFileExpected": "Contenu en trop après la fin du JSON.",
-      "InvalidCommentToken": "Les commentaires ne sont pas autorisés en JSON.",
-      "UnexpectedEndOfComment": "Un commentaire n'est pas fermé.",
-      "UnexpectedEndOfString": "Une chaîne n'est pas fermée : il manque le guillemet double fermant.",
-      "UnexpectedEndOfNumber": "Un nombre se termine de façon inattendue.",
-      "InvalidUnicode": "Échappement unicode invalide (utilisez \\uXXXX avec 4 chiffres hexadécimaux).",
-      "InvalidEscapeCharacter": "Séquence d'échappement invalide dans une chaîne.",
-      "InvalidCharacter": "Caractère invalide (les caractères de contrôle doivent être échappés dans les chaînes)."
-    }
+    "position": "Ligne {line}, Col {column}"
   },
   "pt": {
     "name": "Formatar JSON",
@@ -151,24 +97,6 @@
     "valid": "JSON válido",
     "invalid": "{count, plural, one {# erro encontrado} other {# erros encontrados}}",
     "errorList": "Erros",
-    "position": "Lin {line}, Col {column}",
-    "errors": {
-      "InvalidSymbol": "Símbolo inesperado. Textos e chaves devem estar entre aspas duplas.",
-      "InvalidNumberFormat": "Formato de número inválido (JSON não aceita zeros à esquerda, hexadecimal, NaN nem Infinity).",
-      "PropertyNameExpected": "Era esperado um nome de propriedade entre aspas duplas (vírgula sobrando?).",
-      "ValueExpected": "Era esperado um valor aqui (vírgula sobrando ou valor faltando?).",
-      "ColonExpected": "Faltam os dois-pontos (:) depois do nome da propriedade.",
-      "CommaExpected": "Falta uma vírgula entre estes elementos.",
-      "CloseBraceExpected": "Um objeto não foi fechado: falta uma chave de fechamento }.",
-      "CloseBracketExpected": "Um array não foi fechado: falta um colchete de fechamento ].",
-      "EndOfFileExpected": "Há conteúdo sobrando depois do fim do JSON.",
-      "InvalidCommentToken": "Comentários não são permitidos em JSON.",
-      "UnexpectedEndOfComment": "Um comentário não foi fechado.",
-      "UnexpectedEndOfString": "Um texto não foi fechado: faltam as aspas duplas de fechamento.",
-      "UnexpectedEndOfNumber": "Um número termina de forma inesperada.",
-      "InvalidUnicode": "Escape unicode inválido (use \\uXXXX com 4 dígitos hexadecimais).",
-      "InvalidEscapeCharacter": "Sequência de escape inválida dentro de um texto.",
-      "InvalidCharacter": "Caractere inválido (caracteres de controle devem ser escapados dentro dos textos)."
-    }
+    "position": "Lin {line}, Col {column}"
   }
 }

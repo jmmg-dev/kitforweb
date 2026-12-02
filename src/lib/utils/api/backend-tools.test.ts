@@ -202,6 +202,45 @@ describe("JSON Schema", () => {
     expect(r.ok && !r.valid && r.errors[0].message).toBe("missing required property “id”");
   });
 
+  it("gives each error the params a translated message needs", () => {
+    const schema = JSON.stringify({
+      type: "object",
+      required: ["id"],
+      properties: {
+        name: { type: "string", minLength: 3 },
+        seats: { type: ["integer", "null"], maximum: 10 },
+        plan: { enum: ["free", "pro"] },
+      },
+    });
+    const r = validateJsonSchema(schema, '{"name":"Al","seats":"x","plan":"team"}');
+    if (!r.ok || r.valid) throw new Error("expected errors");
+    const params = Object.fromEntries(r.errors.map((e) => [e.keyword, e.params]));
+    expect(params.required).toEqual({ missingProperty: "id" });
+    expect(params.minLength).toEqual({ limit: 3 });
+    expect(params.type).toEqual({ type: "integer,null" });
+    expect(params.enum).toEqual({ values: '"free", "pro"' });
+  });
+
+  it("gives params for tuples, false schemas, format limits and contains ranges", () => {
+    const schema = JSON.stringify({
+      $schema: "https://json-schema.org/draft/2020-12/schema",
+      type: "object",
+      properties: {
+        point: { prefixItems: [{ type: "number" }, { type: "number" }], items: false },
+        legacy: false,
+        since: { type: "string", format: "date", formatMinimum: "2024-01-01" },
+        tags: { contains: { const: "x" }, minContains: 2, maxContains: 3 },
+      },
+    });
+    const r = validateJsonSchema(schema, '{"point":[1,2,3],"legacy":1,"since":"2023-05-01","tags":["x"]}');
+    if (!r.ok || r.valid) throw new Error("expected errors");
+    const params = Object.fromEntries(r.errors.map((e) => [e.keyword, e.params]));
+    expect(params.items).toEqual({ limit: 2 });
+    expect(params["false schema"]).toEqual({});
+    expect(params.formatMinimum).toEqual({ limit: "2024-01-01" });
+    expect(params.contains).toEqual({ min: 2, max: 3 });
+  });
+
   it("reports invalid schema or data", () => {
     expect(validateJsonSchema("{oops", "{}")).toMatchObject({ ok: false, error: "schema", line: 1 });
     expect(validateJsonSchema("{}", "[1,")).toMatchObject({ ok: false, error: "data" });

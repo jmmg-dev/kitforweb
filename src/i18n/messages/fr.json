@@ -40,6 +40,24 @@
     "images": "Images",
     "other": "Autres"
   },
+  "jsonErrors": {
+    "InvalidSymbol": "Symbole inattendu. Les chaînes et les clés doivent être entre guillemets doubles.",
+    "InvalidNumberFormat": "Format de nombre invalide (pas de zéros initiaux, d'hexadécimal, de NaN ni d'Infinity en JSON).",
+    "PropertyNameExpected": "Un nom de propriété entre guillemets doubles était attendu (virgule en trop ?).",
+    "ValueExpected": "Une valeur était attendue ici (virgule en trop ou valeur manquante ?).",
+    "ColonExpected": "Il manque les deux-points (:) après le nom de la propriété.",
+    "CommaExpected": "Il manque une virgule entre ces éléments.",
+    "CloseBraceExpected": "Un objet n'est pas fermé : il manque une accolade fermante }.",
+    "CloseBracketExpected": "Un tableau n'est pas fermé : il manque un crochet fermant ].",
+    "EndOfFileExpected": "Contenu en trop après la fin du JSON.",
+    "InvalidCommentToken": "Les commentaires ne sont pas autorisés en JSON.",
+    "UnexpectedEndOfComment": "Un commentaire n'est pas fermé.",
+    "UnexpectedEndOfString": "Une chaîne n'est pas fermée : il manque le guillemet double fermant.",
+    "UnexpectedEndOfNumber": "Un nombre se termine de façon inattendue.",
+    "InvalidUnicode": "Échappement unicode invalide (utilisez \\uXXXX avec 4 chiffres hexadécimaux).",
+    "InvalidEscapeCharacter": "Séquence d'échappement invalide dans une chaîne.",
+    "InvalidCharacter": "Caractère invalide (les caractères de contrôle doivent être échappés dans les chaînes)."
+  },
   "common": {
     "copy": "Copier",
     "copied": "Copié",

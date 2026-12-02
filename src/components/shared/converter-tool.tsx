@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { CircleAlert, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ToolId } from "@/config/tools";
@@ -9,7 +9,7 @@ import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { errorMessage, fail, type ConvertResult } from "@/lib/utils/convert/result";
 import { cn } from "cn";
-import { CodeEditor, type EditorLanguage } from "./code-editor";
+import { CodeEditor, type EditorDiagnostic, type EditorLanguage } from "./code-editor";
 import { FileDrop, FileOpenButton } from "./file-drop";
 import { ToolShell } from "./tool-shell";
 
@@ -74,6 +74,7 @@ export function ConverterTool({
   debounce = 200,
 }: ConverterToolProps) {
   const tc = useTranslations("common");
+  const tj = useTranslations("jsonErrors");
   const [input, setInput] = useToolInput(toolId, "");
   const [direction, setDirection] = useState(0);
   const debounced = useDebounced(input, debounce);
@@ -85,6 +86,19 @@ export function ConverterTool({
   const side = directions[direction] ?? directions[0];
   const output = result?.ok ? result.output : "";
   const exampleFor = (d: number) => (typeof example === "function" ? example(d) : example);
+
+  // A JSON syntax error is translated and marked in the input, like in the JSON Formatter.
+  const errorText = useCallback(
+    (r: Extract<ConvertResult, { ok: false }>) => (r.code && tj.has(r.code) ? tj(r.code) : r.error),
+    [tj],
+  );
+  const inputDiagnostics = useMemo<EditorDiagnostic[]>(
+    () =>
+      result && !result.ok && result.offset !== undefined && debounced === input
+        ? [{ from: result.offset, to: result.offset + (result.length ?? 1), message: errorText(result) }]
+        : [],
+    [result, debounced, input, errorText],
+  );
 
   return (
     <ToolShell
@@ -116,6 +130,7 @@ export function ConverterTool({
               onChange={setInput}
               language={side.input.language}
               ariaLabel={side.input.label}
+              diagnostics={inputDiagnostics}
               placeholder={typeof placeholder === "function" ? placeholder(direction) : placeholder}
             />
           </FileDrop>
@@ -140,7 +155,7 @@ export function ConverterTool({
                     {tc("position", { line: result.line, column: result.column ?? 1 })}
                   </span>
                 )}
-                {result.error}
+                {errorText(result)}
               </p>
             </div>
           ) : (

@@ -2,6 +2,25 @@ import { expect, test } from "@playwright/test";
 import { converterOutput, loadExample, openTool, typeInEditor } from "./helpers";
 
 test.describe("3.1 JSON", () => {
+  test("JSON syntax errors are translated and marked in converter tools", async ({ page }) => {
+    await openTool(page, "/es/json-a-csv");
+    await typeInEditor(page, page.getByRole("textbox", { name: "input.json" }), '[{"id": 1,}]');
+    const output = page.getByRole("region", { name: "output.csv" });
+    await expect(output.getByRole("alert")).toContainText("Se esperaba un nombre de propiedad entre comillas dobles");
+    await expect(output.getByRole("alert")).not.toContainText("Invalid JSON");
+    await expect(page.locator(".cm-lintRange-error").first()).toBeVisible();
+  });
+
+  test("JSON Diff marks the side that does not parse", async ({ page }) => {
+    await openTool(page, "/es/comparar-json");
+    await loadExample(page);
+    await typeInEditor(page, page.getByRole("textbox", { name: "Modificado" }), '{"a": 1,}');
+    const alert = page.getByRole("region", { name: "Diferencias" }).getByRole("alert");
+    await expect(alert).toContainText("El JSON Modificado no es válido.");
+    await expect(alert).toContainText("Se esperaba un nombre de propiedad entre comillas dobles");
+    await expect(page.locator(".cm-lintRange-error").first()).toBeVisible();
+  });
+
   test("JSON → TypeScript generates interfaces in a worker", async ({ page }) => {
     await openTool(page, "/en/json-to-typescript");
     await loadExample(page);

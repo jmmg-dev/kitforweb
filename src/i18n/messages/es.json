@@ -40,6 +40,24 @@
     "images": "Imágenes",
     "other": "Otros"
   },
+  "jsonErrors": {
+    "InvalidSymbol": "Símbolo inesperado. Los textos van entre comillas dobles y las claves también.",
+    "InvalidNumberFormat": "Formato de número no válido (en JSON no hay ceros a la izquierda, hexadecimales, NaN ni Infinity).",
+    "PropertyNameExpected": "Se esperaba un nombre de propiedad entre comillas dobles (¿sobra una coma al final?).",
+    "ValueExpected": "Se esperaba un valor aquí (¿sobra una coma o falta un valor?).",
+    "ColonExpected": "Faltan los dos puntos (:) después del nombre de la propiedad.",
+    "CommaExpected": "Falta una coma entre estos elementos.",
+    "CloseBraceExpected": "Un objeto no está cerrado: falta una llave de cierre }.",
+    "CloseBracketExpected": "Un array no está cerrado: falta un corchete de cierre ].",
+    "EndOfFileExpected": "Hay contenido de más después del final del JSON.",
+    "InvalidCommentToken": "En JSON no se permiten comentarios.",
+    "UnexpectedEndOfComment": "Un comentario no está cerrado.",
+    "UnexpectedEndOfString": "Un texto no está cerrado: faltan las comillas dobles de cierre.",
+    "UnexpectedEndOfNumber": "Un número termina de forma inesperada.",
+    "InvalidUnicode": "Escape unicode no válido (usa \\uXXXX con 4 dígitos hexadecimales).",
+    "InvalidEscapeCharacter": "Secuencia de escape no válida dentro de un texto.",
+    "InvalidCharacter": "Carácter no válido (los caracteres de control deben escaparse dentro de los textos)."
+  },
   "common": {
     "copy": "Copiar",
     "copied": "Copiado",

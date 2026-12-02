@@ -32,6 +32,7 @@ type View = "code" | "tree";
 export default function JsonFormat() {
   const t = useTranslations("tools.json-format");
   const tc = useTranslations("common");
+  const tj = useTranslations("jsonErrors");
   const [input, setInput] = useToolInput("json-format", "");
   const [mode, setMode] = useState<Mode>("format");
   const [indent, setIndent] = useState<IndentOption>(2);
@@ -53,9 +54,9 @@ export default function JsonFormat() {
       issues.map((i) => ({
         from: i.offset,
         to: i.offset + i.length,
-        message: t(`errors.${i.code}`),
+        message: tj(i.code),
       })),
-    [issues, t],
+    [issues, tj],
   );
 
   const empty = debounced.trim() === "";
@@ -165,7 +166,7 @@ export default function JsonFormat() {
                   <span className="shrink-0 text-muted-foreground tabular-nums">
                     {t("position", { line: i.line, column: i.column })}
                   </span>
-                  <span className="text-foreground">{t(`errors.${i.code}`)}</span>
+                  <span className="text-foreground">{tj(i.code)}</span>
                 </li>
               ))}
             </ol>

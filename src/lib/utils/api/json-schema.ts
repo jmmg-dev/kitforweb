@@ -12,7 +12,10 @@ export interface SchemaError {
   /** Readable path ("user.email", "items[2]"). */
   path: string;
   keyword: string;
+  /** English message, used when the UI has no translation for the keyword. */
   message: string;
+  /** Values for a translated message (`limit`, `values`, `missingProperty`…). */
+  params: Record<string, string | number>;
   /** Position of the failing value in the data, for highlighting. */
   offset?: number;
   length?: number;
@@ -31,6 +34,51 @@ function pointerToPath(pointer: string): string {
     .slice(1)
     .map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"))
     .reduce((acc, seg) => (/^\d+$/.test(seg) ? `${acc}[${seg}]` : acc ? `${acc}.${seg}` : seg), "");
+}
+
+/** Ajv's parameters, flattened to strings and numbers a message can interpolate. */
+export function errorParams(e: ErrorObject): Record<string, string | number> {
+  const p = e.params as Record<string, unknown>;
+  const list = (v: unknown) => (Array.isArray(v) ? v : [v]).map((x) => JSON.stringify(x)).join(", ");
+  switch (e.keyword) {
+    case "required":
+      return { missingProperty: String(p.missingProperty) };
+    case "additionalProperties":
+      return { property: String(p.additionalProperty) };
+    case "unevaluatedProperties":
+      return { property: String(p.unevaluatedProperty) };
+    case "type":
+      return { type: Array.isArray(p.type) ? p.type.join(",") : String(p.type) };
+    case "enum":
+      return { values: list(p.allowedValues) };
+    case "const":
+      return { value: JSON.stringify(p.allowedValue) };
+    case "format":
+      return { format: String(p.format) };
+    case "multipleOf":
+      return { limit: Number(p.multipleOf) };
+    case "pattern":
+      return { pattern: String(p.pattern) };
+    case "uniqueItems":
+      return { i: Number(p.i), j: Number(p.j) };
+    case "dependentRequired":
+    case "dependencies":
+      return { property: String(p.property), missingProperty: String(p.missingProperty) };
+    case "if":
+      return { failingKeyword: String(p.failingKeyword) };
+    case "contains":
+      return p.maxContains === undefined
+        ? { min: Number(p.minContains) }
+        : { min: Number(p.minContains), max: Number(p.maxContains) };
+    case "formatMinimum":
+    case "formatMaximum":
+    case "formatExclusiveMinimum":
+    case "formatExclusiveMaximum":
+      // The limit is a date or a time, not a number.
+      return { limit: String(p.limit) };
+    default:
+      return typeof p.limit === "number" ? { limit: p.limit } : {};
+  }
 }
 
 function describe(e: ErrorObject): string {
@@ -90,6 +138,7 @@ export function validateJsonSchema(schemaText: string, dataText: string): Valida
       path: pointerToPath(pointer) || "(root)",
       keyword: e.keyword,
       message: describe(e),
+      params: errorParams(e),
       ...(target && pos ? { offset: target.offset, length: target.length, ...pos } : {}),
     };
   });

@@ -40,6 +40,24 @@
     "images": "Imagens",
     "other": "Outros"
   },
+  "jsonErrors": {
+    "InvalidSymbol": "Símbolo inesperado. Textos e chaves devem estar entre aspas duplas.",
+    "InvalidNumberFormat": "Formato de número inválido (JSON não aceita zeros à esquerda, hexadecimal, NaN nem Infinity).",
+    "PropertyNameExpected": "Era esperado um nome de propriedade entre aspas duplas (vírgula sobrando?).",
+    "ValueExpected": "Era esperado um valor aqui (vírgula sobrando ou valor faltando?).",
+    "ColonExpected": "Faltam os dois-pontos (:) depois do nome da propriedade.",
+    "CommaExpected": "Falta uma vírgula entre estes elementos.",
+    "CloseBraceExpected": "Um objeto não foi fechado: falta uma chave de fechamento }.",
+    "CloseBracketExpected": "Um array não foi fechado: falta um colchete de fechamento ].",
+    "EndOfFileExpected": "Há conteúdo sobrando depois do fim do JSON.",
+    "InvalidCommentToken": "Comentários não são permitidos em JSON.",
+    "UnexpectedEndOfComment": "Um comentário não foi fechado.",
+    "UnexpectedEndOfString": "Um texto não foi fechado: faltam as aspas duplas de fechamento.",
+    "UnexpectedEndOfNumber": "Um número termina de forma inesperada.",
+    "InvalidUnicode": "Escape unicode inválido (use \\uXXXX com 4 dígitos hexadecimais).",
+    "InvalidEscapeCharacter": "Sequência de escape inválida dentro de um texto.",
+    "InvalidCharacter": "Caractere inválido (caracteres de controle devem ser escapados dentro dos textos)."
+  },
   "common": {
     "copy": "Copiar",
     "copied": "Copiado",

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { converterOutput, loadExample, openTool } from "./helpers";
+import { converterOutput, loadExample, openTool, typeInEditor } from "./helpers";
 
 test.describe("3.7 Back: SQL and APIs", () => {
   test("SQL formatter puts each clause on its own line", async ({ page }) => {
@@ -35,6 +35,27 @@ test.describe("3.7 Back: SQL and APIs", () => {
     await expect(errors).toContainText("must be a valid email");
     await expect(errors).toContainText("must be one of");
     await expect(errors).toContainText("unexpected property “trial”");
+  });
+
+  test("JSON Schema validator marks a JSON syntax error in the data editor, in the user's language", async ({
+    page,
+  }) => {
+    await openTool(page, "/es/validar-json-schema");
+    await loadExample(page);
+    // Schema errors come from Ajv in English: they are shown in the user's language.
+    const errors = page.getByTestId("schema-errors");
+    await expect(errors).toContainText("debe ser un email válido");
+    await expect(errors).toContainText('debe ser uno de: "free", "pro", "team"');
+    await expect(errors).toContainText("debe ser mayor o igual que 1");
+    await expect(errors).toContainText("propiedad no permitida «trial»");
+    await expect(errors).not.toContainText("must be");
+    // A trailing comma in the data: the editor marks it and the message is translated.
+    const data = page.getByRole("textbox", { name: "Datos" });
+    await typeInEditor(page, data, '{\n  "id": 42,\n  "seats": 0,\n}');
+    const result = page.getByRole("region", { name: "Validación" }).getByRole("alert");
+    await expect(result).toContainText("Se esperaba un nombre de propiedad entre comillas dobles");
+    await expect(result).not.toContainText("PropertyNameExpected");
+    await expect(page.locator(".cm-lintRange-error").first()).toBeVisible();
   });
 
   test("XML → JSON keeps attributes", async ({ page }) => {

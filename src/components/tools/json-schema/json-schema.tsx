@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { CircleAlert, CircleCheck, Wand2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor, type EditorDiagnostic } from "@/components/shared/code-editor";
@@ -8,7 +8,14 @@ import { ToolShell } from "@/components/shared/tool-shell";
 import { Button } from "@/components/ui/button";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
-import { generateSchema, validateJsonSchema } from "@/lib/utils/api/json-schema";
+import { generateSchema, validateJsonSchema, type SchemaError } from "@/lib/utils/api/json-schema";
+import { analyzeJson, type JsonIssue } from "@/lib/utils/json/analyze";
+
+const syntaxIssues = (text: string): JsonIssue[] => {
+  if (!text.trim()) return [];
+  const analysis = analyzeJson(text);
+  return analysis.ok ? [] : analysis.issues;
+};
 
 const SCHEMA = `{
   "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -34,21 +41,63 @@ const DATA = `{
 export default function JsonSchemaTool() {
   const t = useTranslations("tools.json-schema");
   const tc = useTranslations("common");
+  const tj = useTranslations("jsonErrors");
   const [schema, setSchema] = useToolInput("json-schema", "");
   const [data, setData] = useToolInput("json-schema", "", { field: "data" });
   const s = useDebounced(schema, 250);
   const d = useDebounced(data, 250);
   const result = useMemo(() => (s.trim() && d.trim() ? validateJsonSchema(s, d) : null), [s, d]);
 
+  // Ajv only speaks English: rebuild each message from its keyword and params.
+  const errorMessage = useCallback(
+    (e: SchemaError): string => {
+      const name =
+        e.keyword === "false schema"
+          ? "falseSchema"
+          : e.keyword === "contains" && e.params.max !== undefined
+            ? "containsRange"
+            : e.keyword;
+      const key = `validation.${name}`;
+      if (!t.has(key)) return e.message;
+      const params = { ...e.params };
+      if (e.keyword === "type") {
+        params.type = String(e.params.type)
+          .split(",")
+          .map((type) => (t.has(`types.${type}`) ? t(`types.${type}`) : type))
+          .join(t("types.or"));
+      }
+      return t(key, params);
+    },
+    [t],
+  );
+
+  // Syntax errors are marked in the editor that has them, even while the other one is empty.
+  const schemaIssues = useMemo(() => syntaxIssues(s), [s]);
+  const dataIssues = useMemo(() => syntaxIssues(d), [d]);
+  const toDiagnostics = useCallback(
+    (issues: JsonIssue[]): EditorDiagnostic[] =>
+      issues.map((i) => ({ from: i.offset, to: i.offset + i.length, message: tj(i.code) })),
+    [tj],
+  );
+  const schemaDiagnostics = useMemo(() => toDiagnostics(schemaIssues), [schemaIssues, toDiagnostics]);
+
   const diagnostics = useMemo<EditorDiagnostic[]>(
     () =>
-      result?.ok && !result.valid
-        ? result.errors
-            .filter((e) => e.offset !== undefined)
-            .map((e) => ({ from: e.offset!, to: e.offset! + (e.length ?? 1), message: `${e.path}: ${e.message}` }))
-        : [],
-    [result],
+      dataIssues.length > 0
+        ? toDiagnostics(dataIssues)
+        : result?.ok && !result.valid
+          ? result.errors
+              .filter((e) => e.offset !== undefined)
+              .map((e) => ({
+                from: e.offset!,
+                to: e.offset! + (e.length ?? 1),
+                message: `${e.path}: ${errorMessage(e)}`,
+              }))
+          : [],
+    [dataIssues, result, toDiagnostics, errorMessage],
   );
+  // The first syntax error of the editor that failed to parse, in the user's language.
+  const syntaxError = result && !result.ok ? (result.error === "data" ? dataIssues : schemaIssues)[0] : undefined;
 
   const generate = () => {
     const g = generateSchema(data);
@@ -68,7 +117,7 @@ export default function JsonSchemaTool() {
         setSchema("");
         setData("");
       }}
-      copyText={result?.ok && !result.valid ? result.errors.map((e) => `${e.path}: ${e.message}`).join("\n") : ""}
+      copyText={result?.ok && !result.valid ? result.errors.map((e) => `${e.path}: ${errorMessage(e)}`).join("\n") : ""}
       toolbar={
         <Button type="button" variant="ghost" size="sm" onClick={generate} disabled={!data.trim()}>
           <Wand2 />
@@ -86,6 +135,7 @@ export default function JsonSchemaTool() {
                 value={schema}
                 onChange={setSchema}
                 language="json"
+                diagnostics={schemaDiagnostics}
                 ariaLabel={t("schema")}
                 placeholder={t("schemaPlaceholder")}
               />
@@ -119,7 +169,7 @@ export default function JsonSchemaTool() {
                   {tc("position", { line: result.line, column: result.column ?? 1 })}
                 </span>
               )}
-              <span className="mt-1 block font-mono text-xs">{result.message}</span>
+              <span className="mt-1 block text-xs">{syntaxError ? tj(syntaxError.code) : result.message}</span>
             </span>
           </p>
         ) : result.valid ? (
@@ -144,7 +194,7 @@ export default function JsonSchemaTool() {
                       </span>
                     )}
                   </p>
-                  <p className="text-sm">{e.message}</p>
+                  <p className="text-sm">{errorMessage(e)}</p>
                   <p className="font-mono text-[11px] text-muted-foreground">{e.keyword}</p>
                 </li>
               ))}
