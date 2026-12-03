@@ -47,7 +47,6 @@ export default function TimestampTool() {
       defaultInputSize={40}
       onExample={() => setInput("1700000000")}
       onClear={() => setInput("")}
-      copyText={formats?.iso ?? ""}
       toolbar={
         <ToolbarSelect
           label={t("unit")}

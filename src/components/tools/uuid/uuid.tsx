@@ -42,7 +42,7 @@ export default function UuidTool() {
         setVersion(7);
       }}
       onClear={() => setCheck("")}
-      copyText={ids.join("\n")}
+      outputCopy={ids.join("\n")}
       toolbar={
         <>
           <Segmented

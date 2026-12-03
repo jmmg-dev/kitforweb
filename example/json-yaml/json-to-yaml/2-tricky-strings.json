@@ -1,0 +1,26 @@
+{
+  "looksLikeBool": ["yes", "no", "on", "off", "true", "false", "True"],
+  "looksLikeNull": ["null", "~", "Null", ""],
+  "looksLikeNumber": ["123", "007", "1e3", "0x1F", "0o14", ".inf", "-.5", "1_000"],
+  "looksLikeDate": ["2026-12-03", "2026-12-03T10:00:00Z", "12:30"],
+  "special": {
+    "colon": "key: value",
+    "hash": "not # a comment",
+    "leadingSpace": "  indented",
+    "trailingSpace": "text  ",
+    "quotes": "she said \"hi\" and 'bye'",
+    "dash": "- not a list",
+    "star": "*not an alias",
+    "ampersand": "&not an anchor",
+    "braces": "{not: a map}",
+    "pipe": "| not a block",
+    "percent": "%not a directive",
+    "at": "@reserved",
+    "backtick": "`reserved`"
+  },
+  "multiline": "first line\nsecond line\n  indented third\n",
+  "noTrailingNewline": "line one\nline two",
+  "unicode": "café ñandú 日本語 🚀",
+  "escapes": "tab\there, bell\u0007, nul-free",
+  "longLine": "This is a very long line of text that keeps going and going so you can check that the converter does not fold it into several lines when the output is written."
+}

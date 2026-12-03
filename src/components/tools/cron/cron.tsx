@@ -42,7 +42,7 @@ export default function CronTool() {
       outputLabel={t("schedule")}
       onExample={() => setExpr("*/15 9-17 * * 1-5")}
       onClear={() => setExpr("")}
-      copyText={expr.trim()}
+      outputCopy={expr.trim()}
       toolbar={
         <>
           <ToolbarSelect

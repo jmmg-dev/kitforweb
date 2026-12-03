@@ -67,7 +67,6 @@ export default function CubicBezier() {
       defaultInputSize={50}
       onExample={() => setB([...PRESETS.easeOutBack])}
       onClear={() => setB([...PRESETS.ease])}
-      copyText={css}
       onShare={() => share.createLink({ css })}
       toolbar={
         <ToolbarSelect

@@ -46,7 +46,7 @@ export default function UserAgent() {
       outputLabel={t("result")}
       onExample={() => setUa(EXAMPLE)}
       onClear={() => setUa("")}
-      copyText={rows.map(([k, v]) => `${k}: ${v ?? "—"}`).join("\n")}
+      outputCopy={rows.map(([k, v]) => `${k}: ${v ?? "—"}`).join("\n")}
       toolbar={
         <Button type="button" variant="ghost" size="sm" onClick={() => setUa(navigator.userAgent)}>
           <Globe />

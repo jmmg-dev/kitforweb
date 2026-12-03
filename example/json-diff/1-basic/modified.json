@@ -1,0 +1,10 @@
+{
+  "version": "1.1.0",
+  "name": "kitforweb",
+  "author": { "email": "ada@example.org", "name": "Ada" },
+  "config": {
+    "port": 3000,
+    "database": { "host": "db.internal", "port": 5432, "ssl": true, "pool": 10 }
+  },
+  "license": "MIT"
+}

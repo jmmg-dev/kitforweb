@@ -111,7 +111,6 @@ export default function Chmod() {
         setText("");
         setExpr("");
       }}
-      copyText={octal}
       input={
         <div className="space-y-5 p-4">
           <div className="space-y-1">

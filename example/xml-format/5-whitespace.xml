@@ -1,0 +1,9 @@
+<doc>
+  <code xml:space="preserve">if (a) {
+    return    b;
+}</code>
+  <name>   espacios alrededor   </name>
+  <empty></empty>
+  <blank>     </blank>
+  <selfClosing />
+</doc>

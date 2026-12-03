@@ -50,7 +50,7 @@ export default function UrlEncode() {
         if (main) setInput(main);
         setMode((m) => (m === "encode" ? "decode" : "encode"));
       }}
-      copyText={main}
+      inputCopy={input}
       toolbar={
         <>
           <Segmented

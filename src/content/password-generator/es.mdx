@@ -20,14 +20,25 @@ Genera **contraseñas aleatorias seguras** y **secretos** directamente en tu nav
 - Elige la **longitud** (de 4 a 128) y los tipos de carácter: minúsculas, mayúsculas, dígitos y símbolos.
 - **Excluye los caracteres ambiguos** como `0`, `O`, `1`, `l` e `I` para contraseñas que alguien tenga que leer o teclear.
 - Mira la **entropía** en bits y una valoración de su fortaleza.
-- Obtén una línea de `.env` lista para pegar con un secreto aleatorio en hex, Base64 o Base64URL.
+- Cambia a **Secreto para .env** para obtener una línea de `.env` lista para pegar con un secreto aleatorio en hex, Base64 o Base64URL.
 
 ## Entropía
 
-La entropía mide cuántos intentos necesita un atacante: `longitud × log2(tamaño del conjunto)`.
+La entropía mide cuántos intentos necesita un atacante para adivinar una contraseña. Se cuenta en bits, y cada bit **duplica** las posibilidades:
+
+| Bits | Posibilidades | Equivale a acertar… |
+| --- | --- | --- |
+| 1 | 2 | Cara o cruz |
+| 10 | 1.024 | Un número del 1 al 1.000, más o menos |
+| 20 | ~1 millón | Un PIN de 6 dígitos |
+| 40 | ~1 billón | |
+| 80 | ~10²⁴ | Más que estrellas en el universo observable |
+| 128 | ~3 × 10³⁸ | Imposible con toda la potencia de cálculo del planeta |
+
+En una contraseña aleatoria se calcula como `longitud × log2(tamaño del conjunto)`, donde el conjunto es el número de caracteres distintos que pueden salir en cada posición: 26 con solo minúsculas, 89 con minúsculas, mayúsculas, números y símbolos.
 
 | Contraseña | Conjunto | Entropía |
 | --- | --- | --- |
 | 8 minúsculas | 26 | 38 bits — débil |
-| 12 caracteres variados | 88 | 77 bits — aceptable |
-| 20 caracteres variados | 88 | 129 bits — muy fuerte |
+| 12 caracteres variados | 89 | 77 bits — aceptable |
+| 20 caracteres variados | 89 | 129 bits — muy fuerte |

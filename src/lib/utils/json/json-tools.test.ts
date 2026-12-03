@@ -120,6 +120,11 @@ describe("JSON Diff", () => {
     expect(diffJson({ a: 1 }, { a: "1" })).toEqual([{ path: "a", kind: "changed", before: 1, after: "1" }]);
     expect(diffJson(1, 2)).toEqual([{ path: "(root)", kind: "changed", before: 1, after: 2 }]);
   });
+
+  it("treats 0 and -0 as the same JSON number", () => {
+    // Shown as "0 → 0" otherwise: both serialize to 0.
+    expect(diffJson(JSON.parse('{"n": 0}'), JSON.parse('{"n": -0}'))).toEqual([]);
+  });
 });
 
 describe("JSON ↔ YAML", () => {

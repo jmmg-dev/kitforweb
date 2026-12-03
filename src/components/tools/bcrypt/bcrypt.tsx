@@ -85,7 +85,7 @@ export default function BcryptTool() {
         setCheckPassword("");
         setCheckHash("");
       }}
-      copyText={hashed?.ok ? hashed.hash : ""}
+      // No copy in the headers: the generated hash has its own copy button, and verifying produces nothing to copy.
       input={
         <div className="space-y-5 p-4">
           <Field label={t("password")} value={password} onChange={setPassword} />

@@ -21,6 +21,7 @@
     },
     "decodeError": {
       "parts": "A JWT has 3 parts separated by dots (header.payload.signature).",
+      "jwe": "This is a JWE, an encrypted token (5 parts): its content can’t be read without the private key. This decoder reads signed tokens (JWS, 3 parts).",
       "header": "The header is not valid Base64URL-encoded JSON.",
       "payload": "The payload is not valid Base64URL."
     },
@@ -38,7 +39,8 @@
       "iat": "issued at",
       "nbf": "not before",
       "exp": "expires"
-    }
+    },
+    "milliseconds": "“{claim}” seems to be in milliseconds. JWTs use seconds, so servers read it as a date thousands of years away. It was probably meant to be {date}."
   },
   "es": {
     "name": "Decodificador JWT",
@@ -62,6 +64,7 @@
     },
     "decodeError": {
       "parts": "Un JWT tiene 3 partes separadas por puntos (cabecera.payload.firma).",
+      "jwe": "Es un JWE, un token cifrado (5 partes): su contenido no se puede leer sin la clave privada. Este decodificador lee tokens firmados (JWS, 3 partes).",
       "header": "La cabecera no es un JSON válido codificado en Base64URL.",
       "payload": "El payload no es Base64URL válido."
     },
@@ -79,7 +82,8 @@
       "iat": "emitido",
       "nbf": "válido desde",
       "exp": "caduca"
-    }
+    },
+    "milliseconds": "«{claim}» parece estar en milisegundos. Los JWT usan segundos, así que los servidores lo leen como una fecha dentro de miles de años. Seguramente debía ser {date}."
   },
   "fr": {
     "name": "Décodeur JWT",
@@ -103,6 +107,7 @@
     },
     "decodeError": {
       "parts": "Un JWT comporte 3 parties séparées par des points (en-tête.payload.signature).",
+      "jwe": "C’est un JWE, un jeton chiffré (5 parties) : son contenu ne peut pas être lu sans la clé privée. Ce décodeur lit les jetons signés (JWS, 3 parties).",
       "header": "L'en-tête n'est pas un JSON valide encodé en Base64URL.",
       "payload": "Le payload n'est pas du Base64URL valide."
     },
@@ -120,7 +125,8 @@
       "iat": "émis",
       "nbf": "valide à partir de",
       "exp": "expire"
-    }
+    },
+    "milliseconds": "« {claim} » semble être en millisecondes. Les JWT utilisent des secondes, donc les serveurs y lisent une date dans des milliers d’années. Il devait sans doute valoir {date}."
   },
   "pt": {
     "name": "Decodificador JWT",
@@ -144,6 +150,7 @@
     },
     "decodeError": {
       "parts": "Um JWT tem 3 partes separadas por pontos (cabeçalho.payload.assinatura).",
+      "jwe": "É um JWE, um token cifrado (5 partes): o seu conteúdo não pode ser lido sem a chave privada. Este decodificador lê tokens assinados (JWS, 3 partes).",
       "header": "O cabeçalho não é um JSON válido codificado em Base64URL.",
       "payload": "O payload não é Base64URL válido."
     },
@@ -161,6 +168,7 @@
       "iat": "emitido",
       "nbf": "válido a partir de",
       "exp": "expira"
-    }
+    },
+    "milliseconds": "«{claim}» parece estar em milissegundos. Os JWT usam segundos, então os servidores o leem como uma data daqui a milhares de anos. Provavelmente devia ser {date}."
   }
 }

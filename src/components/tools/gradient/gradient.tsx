@@ -52,7 +52,6 @@ export default function GradientTool() {
       defaultInputSize={45}
       onExample={() => setG(parseGradient(EXAMPLE)!)}
       onClear={() => setG(DEFAULT_GRADIENT)}
-      copyText={declaration}
       onShare={() => share.createLink({ css })}
       toolbar={
         <>

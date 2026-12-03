@@ -1,0 +1,14 @@
+# YAML 1.2 core schema: only true/false are booleans.
+booleans: [true, false, True, FALSE]
+yes_no_on_off: [yes, no, on, off]   # strings in YAML 1.2 (booleans in 1.1)
+nulls: [null, ~, Null, ]
+empty_value:
+integers: [42, -7, +3, 0o14, 0x1F, 1_000]
+floats: [3.14, -0.5, 1e3, 6.02e+23, .5]
+infinity: .inf
+not_a_number: .nan
+dates_stay_strings: [2026-12-03, 2026-12-03T10:00:00Z]
+quoted_number: "42"
+version: 1.10          # becomes the number 1.1
+version_quoted: "1.10"
+leading_zero: 007

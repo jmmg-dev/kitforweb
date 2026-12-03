@@ -1,0 +1,17 @@
+# A typical docker-compose file: comments are dropped in JSON.
+services:
+  web:
+    image: nginx:1.27
+    ports:
+      - "8080:80"
+      - 443:443 # unquoted: still a string, it has a colon
+    environment:
+      NODE_ENV: production
+      DEBUG: "false"
+    depends_on: [db, cache]
+  db:
+    image: postgres:16
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata: {}

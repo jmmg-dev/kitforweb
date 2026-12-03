@@ -65,7 +65,6 @@ export default function RegexLibrary() {
       defaultInputSize={35}
       onExample={() => setSelectedId("email")}
       onClear={() => setQuery("")}
-      copyText={toLiteral(selected.source, selected.flags)}
       input={
         <div className="flex h-full min-h-0 flex-col">
           <div className="relative shrink-0 border-b p-2">

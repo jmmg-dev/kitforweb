@@ -65,7 +65,6 @@ export default function Semver() {
         setVersion("");
         setList("");
       }}
-      copyText={sorted?.sorted.join("\n") ?? ""}
       toolbar={<ToolbarSwitch label={t("prerelease")} checked={pre} onChange={setPre} />}
       input={
         <div className="space-y-5 p-4">

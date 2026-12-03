@@ -68,7 +68,7 @@ export default function TimeZones() {
         setZones(["Europe/Madrid", "Europe/London", "America/New_York", "America/Los_Angeles", "Asia/Tokyo"]);
       }}
       onClear={() => setLocal(toZonedLocalInput(new Date(), reference))}
-      copyText={rows.map((r) => `${r.city}: ${r.time} (${r.date}, ${r.offset})`).join("\n")}
+      outputCopy={rows.map((r) => `${r.city}: ${r.time} (${r.date}, ${r.offset})`).join("\n")}
       input={
         <div className="space-y-5 p-4">
           <div className="space-y-1.5">

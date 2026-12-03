@@ -1,0 +1,15 @@
+{
+  "numberToString": "42",
+  "stringToNumber": 7,
+  "boolToString": "true",
+  "nullToValue": 0,
+  "valueToNull": null,
+  "objectToArray": [1],
+  "arrayToObject": { "0": 1 },
+  "objectToPrimitive": true,
+  "sameNumberWritten": 1,
+  "exponent": 1000,
+  "zero": -0,
+  "unicode": "café",
+  "emptyString": null
+}

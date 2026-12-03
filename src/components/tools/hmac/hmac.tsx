@@ -46,7 +46,7 @@ export default function HmacTool() {
         setKey("");
         setExpected("");
       }}
-      copyText={result?.ok ? result.hex : ""}
+      inputCopy={message}
       toolbar={
         <>
           <ToolbarSelect

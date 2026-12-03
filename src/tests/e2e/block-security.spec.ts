@@ -9,10 +9,16 @@ test.describe("3.3 Security", () => {
     await expect(page.getByTestId("digest-SHA-256")).toHaveText(
       "d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592",
     );
+    // Hex and Base64 side by side, so a checksum in either format can be compared by eye.
+    await expect(page.getByTestId("digest-SHA-256-base64")).toHaveText("16j7swfXgJRpypq8sAguT41WUeRtPNt2LQLQvzfJ5ZI=");
+    await expect(page.getByTestId("digest-SHA-384-sri")).toHaveText(/^sha384-/);
     await page
       .getByLabel("Expected hash (optional)")
       .fill("D7A8FBB307D7809469CA9ABCB0082E4F8D5651E46D3CDB762D02D0BF37C9E592");
     await expect(page.getByText("Matches the SHA-256 hash")).toBeVisible();
+    // The matching hash is highlighted.
+    await expect(page.locator('li[aria-current="true"]')).toContainText("SHA-256");
+    await page.getByRole("button", { name: "Copy SHA-256 Base64" }).click();
   });
 
   // add-doc:off hmac start
@@ -25,6 +31,13 @@ test.describe("3.3 Security", () => {
   //   await expect(page.getByText("Signature matches")).toBeVisible();
   // });
   // add-doc:off hmac end
+
+  test("sensitive tools explain that nothing is saved", async ({ page }) => {
+    await openTool(page, "/es/generador-hash");
+    const badge = page.getByText("Sensible: no se guarda en el navegador");
+    await badge.focus();
+    await expect(page.getByRole("tooltip")).toContainText("Lo que escribes solo está en esta pestaña");
+  });
 
   test("UUID generates in bulk and inspects a v7", async ({ page }) => {
     await openTool(page, "/es/generador-uuid");
@@ -49,7 +62,15 @@ test.describe("3.3 Security", () => {
     await expect(page.getByTestId("pw-length")).toHaveText("24");
     const first = page.getByTestId("password-list").locator("li span").first();
     await expect(first).toHaveText(/^.{24}$/);
+    await expect(page.getByTestId("env-line")).toHaveCount(0);
+
+    // The .env secret is its own mode, with its options on the left and the result on the right.
+    await page.getByRole("radio", { name: "Secret for .env" }).click();
+    await expect(page.getByTestId("password-list")).toHaveCount(0);
     await expect(page.getByTestId("env-line")).toHaveText(/^SECRET_KEY=[0-9a-f]{64}$/);
+    await expect(page.getByText("256 bits of entropy")).toBeVisible();
+    await page.getByLabel("Variable name").fill("JWT_SECRET");
+    await expect(page.getByTestId("env-line")).toHaveText(/^JWT_SECRET=[0-9a-f]{64}$/);
   });
 
   // add-doc:off keypair start

@@ -1,0 +1,11 @@
+{
+  "name": "kitforweb",
+  "version": "1.0.0",
+  "private": true,
+  "author": { "name": "Ada", "email": "ada@example.com" },
+  "config": {
+    "port": 3000,
+    "database": { "host": "localhost", "port": 5432, "ssl": false },
+    "cache": { "ttl": 60 }
+  }
+}

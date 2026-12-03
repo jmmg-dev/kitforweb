@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CircleAlert, CircleCheck, Clock, ShieldCheck, ShieldX } from "lucide-react";
+import { CircleAlert, CircleCheck, Clock, ShieldCheck, ShieldX, TriangleAlert } from "lucide-react";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
 import { CopyButton } from "@/components/shared/copy-button";
@@ -94,7 +94,7 @@ export default function JwtDecoder() {
         setToken("");
         setKey("");
       }}
-      copyText={jwt ? () => JSON.stringify(jwt.payload, null, 2) : undefined}
+      inputCopy={token}
       input={
         <div className="flex h-full min-h-0 flex-col">
           <div className="min-h-0 flex-1">
@@ -189,6 +189,18 @@ export default function JwtDecoder() {
                     </div>
                   ))}
                 </dl>
+              )}
+              {claims.map(
+                (c) =>
+                  c.millisecondsDate && (
+                    <p key={c.claim} role="note" className="mt-3 flex gap-2 text-sm text-warning">
+                      <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+                      {t("milliseconds", {
+                        claim: c.claim,
+                        date: c.millisecondsDate.toLocaleString(locale, { dateStyle: "medium", timeStyle: "medium" }),
+                      })}
+                    </p>
+                  ),
               )}
             </Section>
             <Section title={t("signature")} copy={jwt!.signature}>

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Ban, Library as LibraryIcon, Play, Plus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
+import { CodeCopyButton } from "@/components/shared/copy-button";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { ToolbarSwitch } from "@/components/shared/toolbar-controls";
 import { Button } from "@/components/ui/button";
@@ -111,6 +112,7 @@ export default function Playground() {
   const [autoRun, setAutoRun] = useState(true);
   const [manual, setManual] = useState<{ src: PlaygroundSource; n: number }>(() => ({ src, n: 0 }));
   const [logs, setLogs] = useState<LogEntry[]>([]);
+  const [tab, setTab] = useState<"html" | "css" | "js">("html");
   const [libUrl, setLibUrl] = useState("");
   const [importText, setImportText] = useState("");
   const frame = useRef<HTMLIFrameElement>(null);
@@ -169,7 +171,7 @@ export default function Playground() {
         setSrc(EMPTY);
         setManual((m) => ({ src: EMPTY, n: m.n + 1 }));
       }}
-      copyText={
+      outputCopy={
         src.html.trim() || src.css.trim() || src.js.trim() ? () => buildDocument(src, "export", "*") : undefined
       }
       onShare={() => share.createLink(src)}
@@ -321,12 +323,16 @@ export default function Playground() {
         </>
       }
       input={
-        <Tabs defaultValue="html" className="flex h-full min-h-0 flex-col gap-0">
-          <TabsList className="m-1 shrink-0">
-            <TabsTrigger value="html">HTML</TabsTrigger>
-            <TabsTrigger value="css">CSS</TabsTrigger>
-            <TabsTrigger value="js">JS</TabsTrigger>
-          </TabsList>
+        <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)} className="flex h-full min-h-0 flex-col gap-0">
+          <div className="flex shrink-0 items-center justify-between pe-2">
+            <TabsList className="m-1">
+              <TabsTrigger value="html">HTML</TabsTrigger>
+              <TabsTrigger value="css">CSS</TabsTrigger>
+              <TabsTrigger value="js">JS</TabsTrigger>
+            </TabsList>
+            {/* Copies the code of the open tab. */}
+            <CodeCopyButton text={src[tab]} name={tab.toUpperCase()} />
+          </div>
           {editor("html", "html")}
           {editor("css", "css")}
           {editor("js", "javascript")}

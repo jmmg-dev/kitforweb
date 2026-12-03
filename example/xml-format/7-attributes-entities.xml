@@ -1,0 +1,11 @@
+<catalog xmlns:xlink="http://www.w3.org/1999/xlink">
+  <book id="b1"
+        title="Uno &gt; dos"
+        note='comillas "dobles" dentro de simples'
+        xlink:href="https://example.com/?a=1&amp;b=2">
+    <text>Ampersand &amp; menor &lt; mayor &gt; comilla &quot; apóstrofo &apos;</text>
+    <emoji>Cohete &#x1F680; y copyright &#169;</emoji>
+    <unicode>café ñandú 日本語</unicode>
+  </book>
+  <book id="b2" condition="a > b"/>
+</catalog>

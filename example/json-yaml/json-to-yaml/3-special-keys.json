@@ -1,0 +1,11 @@
+{
+  "on": "GitHub Actions trigger (YAML 1.1 reads it as true)",
+  "yes": 1,
+  "null": "a key called null",
+  "123": "numeric key",
+  "with space": true,
+  "with:colon": true,
+  "with-dash": true,
+  "ñandú": "unicode key",
+  "": "empty key"
+}

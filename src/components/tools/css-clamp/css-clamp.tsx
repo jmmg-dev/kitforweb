@@ -95,7 +95,6 @@ export default function CssClamp() {
       defaultInputSize={38}
       onExample={() => setState(EXAMPLE)}
       onClear={() => setState(DEFAULTS)}
-      copyText={declaration}
       onShare={() => share.createLink(state)}
       input={
         <form className="grid gap-4 p-4 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>

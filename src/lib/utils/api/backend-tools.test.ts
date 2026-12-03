@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
+import { IntlMessageFormat } from "intl-messageformat";
 import { formatSql, minifySql } from "../sql/format";
 import { parseSchema, toMermaidEr, unquote } from "../sql/er";
 import { formatXml, jsonToXml, minifyXml, validateXml, xmlToJson } from "../xml/xml";
 import { generateSchema, inferSchema, validateJsonSchema } from "./json-schema";
+import en from "@/i18n/messages/en.json";
+import es from "@/i18n/messages/es.json";
+import fr from "@/i18n/messages/fr.json";
+import pt from "@/i18n/messages/pt.json";
 // add-doc:off openapi-viewer start
 // import { deref, parseOpenApi, resolveRef } from "./openapi";
 // add-doc:off openapi-viewer end
@@ -153,14 +158,68 @@ describe("XML", () => {
     expect(out(formatXml(xml))).toBe(
       '<?xml version="1.0"?>\n<order id="7">\n  <item sku="A1">Pen</item>\n  <item sku="B2">Ink</item>\n  <!-- note -->\n  <qty>3</qty>\n</order>\n',
     );
-    expect(out(formatXml("<a><b/><c></c><![CDATA[x < y]]></a>", 4))).toBe(
-      "<a>\n    <b/>\n    <c></c>\n    <![CDATA[x < y]]>\n</a>\n",
+    expect(out(formatXml("<a><b/><c></c><d>\n  <e/>\n</d></a>", 4))).toBe(
+      "<a>\n    <b/>\n    <c></c>\n    <d>\n        <e/>\n    </d>\n</a>\n",
     );
+  });
+
+  it("keeps text mixed with tags as written, on one line", () => {
+    const p = "<p>Hello <b>big</b> <i>world</i>!</p>";
+    expect(out(formatXml(`<doc>\n${p}\n</doc>`))).toBe(`<doc>\n  ${p}\n</doc>\n`);
+    expect(out(minifyXml(`<doc>\n  ${p}\n</doc>`))).toBe(`<doc>${p}</doc>`);
+    // A comment inside mixed content is dropped by minify, the text around it is not.
+    expect(out(minifyXml("<p>a <!-- c --> b</p>"))).toBe("<p>a  b</p>");
+  });
+
+  it("keeps CDATA next to its tag, without adding spaces to its value", () => {
+    expect(out(formatXml("<a><s>\n  <![CDATA[x < y]]>\n</s><t>1</t></a>"))).toBe(
+      "<a>\n  <s><![CDATA[x < y]]></s>\n  <t>1</t>\n</a>\n",
+    );
+    expect(out(formatXml("<a>Note: <![CDATA[<b>]]></a>"))).toBe("<a>Note: <![CDATA[<b>]]></a>\n");
   });
 
   it("minifies", () => {
     expect(out(minifyXml("<a>\n  <b attr = 'x'>1</b>\n  <!-- c -->\n</a>"))).toBe("<a><b attr = 'x'>1</b></a>");
+    expect(out(minifyXml("<a><!-- c --></a>", true))).toBe("<a><!-- c --></a>");
     expect(minifyXml("<a>").ok).toBe(false);
+  });
+
+  // Every English message of fast-xml-parser becomes a code of the "xmlErrors" messages, with its values.
+  it.each([
+    ["< a/>", "spaceAfterOpen", {}],
+    ["<root>\n  <1item/>\n</root>", "invalidTagName", { name: "1item" }],
+    ['<a b="1></a>', "attributeOpenQuote", { name: "a" }],
+    ["<a></a x></a>", "closingTagAttributes", { name: "a" }],
+    ["</a>", "closingTagNotOpened", { name: "a" }],
+    ["<a>\n  <b></B>\n</a>", "closingTagMismatch", { expected: "b", found: "B", line: 2, column: 3, caseOnly: "yes" }],
+    ["<a><b></a>", "closingTagMismatch", { expected: "b", found: "a", caseOnly: "no" }],
+    ["<a>1</a>\n<b>2</b>", "multipleRoots", {}],
+    ["<a>Smith & Sons</a>", "bareAmpersand", {}],
+    ['{ "json": 1 }', "unexpectedChar", { char: "{" }],
+    ["just text", "unexpectedChar", { char: "j" }],
+    ["<a></a>text", "textAfterRoot", {}],
+    ["", "noRootElement", {}],
+    ["<root>\n  <!-- not closed\n</root>", "unclosedTag", { name: "root" }],
+    ['\n<?xml version="1.0"?><a/>', "declarationNotFirst", {}],
+    ['<a b="1"c="2"/>', "attributeNoSpace", { name: "c" }],
+    ["<a id=7/>", "attributeWithoutValue", { name: "id" }],
+    ['<a 1b="x"/>', "invalidAttributeName", { name: "1b" }],
+    ['<a id="1" id="2"/>', "attributeRepeated", { name: "id" }],
+  ])("translates %j as %s", (xml, code, params) => {
+    const r = formatXml(xml);
+    expect(r).toMatchObject({ ok: false, code, params: expect.objectContaining(params) });
+    // The code exists in every language, and the message renders with its values.
+    for (const messages of [en, es, fr, pt]) {
+      const message = (messages.xmlErrors as Record<string, string>)[code];
+      expect(message, code).toBeTypeOf("string");
+      expect(String(new IntlMessageFormat(message, "en").format(r.ok ? {} : r.params))).not.toMatch(/\{\w+\}/);
+    }
+  });
+
+  it("marks the XML error at its line and column", () => {
+    const xml = "<root>\n  <name>Ada</Name>\n</root>";
+    expect(formatXml(xml)).toMatchObject({ line: 2, column: 12, offset: xml.indexOf("</Name>") });
+    expect(xmlToJson(xml, { attributePrefix: "@_", parseValues: false })).toMatchObject({ code: "closingTagMismatch" });
   });
 });
 

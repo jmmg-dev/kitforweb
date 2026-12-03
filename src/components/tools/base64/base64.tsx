@@ -92,7 +92,8 @@ export default function Base64Tool() {
         setFile(null);
         setMode((m) => (m === "encode" ? "decode" : "encode"));
       }}
-      copyText={output}
+      inputCopy={input}
+      outputCopy={output}
       toolbar={
         <>
           <Segmented

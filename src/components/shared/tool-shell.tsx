@@ -4,8 +4,9 @@ import { useState, type ReactNode } from "react";
 import { ArrowLeftRight, Check, Eraser, FlaskConical, Link2, ShieldAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { getTool, type ToolId } from "@/config/tools";
-import { CopyButton } from "./copy-button";
+import { CodeCopyButton } from "./copy-button";
 import { SplitPane } from "./split-pane";
 
 export interface ToolShellProps {
@@ -23,28 +24,39 @@ export interface ToolShellProps {
   onClear?: () => void;
   onSwap?: () => void;
   /**
-   * Text copied by the main "Copy" action (usually the result). The button is
-   * hidden while it is empty; a function is read on click, so pass it only
-   * when there is something to copy.
+   * What the copy button in each panel header copies: the input as typed and
+   * the result. A button is hidden while its text is empty, so a result that
+   * is only a status ("valid", "identical") passes nothing. A function is read
+   * on click: pass one only when there is something to copy. Panels holding
+   * several editors give each one its own EditorHeader instead.
+   *
+   * Only for a panel that shows one result. When it shows several (formats,
+   * items, blocks) each one gets its own CopyButton and the header has none:
+   * a header button would copy just one of them, or repeat a button already there.
    */
-  copyText?: string | (() => string);
+  inputCopy?: string | (() => string);
+  outputCopy?: string | (() => string);
   /** Builds the share link (only for shareable, non-sensitive tools). */
   onShare?: () => string;
   defaultInputSize?: number;
 }
 
-function PanelHeader({ label, actions }: { label: string; actions?: ReactNode }) {
+function PanelHeader({ label, actions, copy }: { label: string; actions?: ReactNode; copy?: string | (() => string) }) {
   return (
-    <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b bg-surface-1 px-3">
+    <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b bg-surface-1 ps-3 pe-2">
       <span className="truncate font-mono text-xs text-muted-foreground">{label}</span>
-      <div className="flex items-center gap-1">{actions}</div>
+      <div className="flex items-center gap-1">
+        {copy !== undefined && <CodeCopyButton text={copy} name={label} />}
+        {actions}
+      </div>
     </div>
   );
 }
 
 /**
- * The skeleton every tool shares: input on the left, result on the right and a
- * fixed action bar (example, clear, swap, copy, share). Learn one, know them all.
+ * The skeleton every tool shares: input on the left, result on the right, a
+ * fixed action bar (example, clear, swap, share) and a copy button in the
+ * header of each panel. Learn one, know them all.
  */
 export function ToolShell({
   toolId,
@@ -58,7 +70,8 @@ export function ToolShell({
   onExample,
   onClear,
   onSwap,
-  copyText,
+  inputCopy,
+  outputCopy,
   onShare,
   defaultInputSize,
 }: ToolShellProps) {
@@ -79,7 +92,9 @@ export function ToolShell({
   };
 
   return (
-    <div className="flex min-h-0 flex-col overflow-hidden rounded-lg border bg-background md:h-full">
+    // `relative` everywhere something clips: an absolute descendant (an `sr-only` label) is otherwise placed
+    // against <main>, outside the panel that scrolls it, and makes the whole page scroll.
+    <div className="relative flex min-h-0 flex-col overflow-hidden rounded-lg border bg-background md:h-full">
       <div
         role="toolbar"
         aria-label={t("actions")}
@@ -106,10 +121,21 @@ export function ToolShell({
         {toolbar && <div className="flex flex-wrap items-center gap-1 border-l ps-2">{toolbar}</div>}
         <div className="ms-auto flex items-center gap-1">
           {tool.sensitive && (
-            <span className="hidden items-center gap-1 text-xs text-muted-foreground sm:inline-flex">
-              <ShieldAlert className="size-3.5 text-warning" aria-hidden />
-              {t("sensitive")}
-            </span>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                {/* Focusable so keyboard users can read the explanation too. */}
+                <span
+                  tabIndex={0}
+                  className="hidden cursor-help items-center gap-1 rounded-sm text-xs text-muted-foreground sm:inline-flex"
+                >
+                  <ShieldAlert className="size-3.5 text-warning" aria-hidden />
+                  {t("sensitive")}
+                </span>
+              </TooltipTrigger>
+              <TooltipContent side="bottom" className="max-w-72">
+                {t("sensitiveHint")}
+              </TooltipContent>
+            </Tooltip>
           )}
           {onShare && tool.shareable && !tool.sensitive && (
             <Button type="button" variant="ghost" size="sm" onClick={share}>
@@ -117,7 +143,6 @@ export function ToolShell({
               {shared ? t("linkCopied") : t("share")}
             </Button>
           )}
-          {copyText !== undefined && <CopyButton text={copyText} variant="default" />}
         </div>
       </div>
       <div className="min-h-0 flex-1">
@@ -125,14 +150,14 @@ export function ToolShell({
           defaultStart={defaultInputSize}
           start={
             <section className="flex h-full min-h-0 flex-col" aria-label={inputLabel}>
-              <PanelHeader label={inputLabel} actions={inputActions} />
-              <div className="min-h-0 flex-1 overflow-auto">{input}</div>
+              <PanelHeader label={inputLabel} actions={inputActions} copy={inputCopy} />
+              <div className="relative min-h-0 flex-1 overflow-auto">{input}</div>
             </section>
           }
           end={
             <section className="flex h-full min-h-0 flex-col" aria-label={outputLabel}>
-              <PanelHeader label={outputLabel} actions={outputActions} />
-              <div className="min-h-0 flex-1 overflow-auto">{output}</div>
+              <PanelHeader label={outputLabel} actions={outputActions} copy={outputCopy} />
+              <div className="relative min-h-0 flex-1 overflow-auto">{output}</div>
             </section>
           }
         />

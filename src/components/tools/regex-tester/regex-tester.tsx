@@ -75,7 +75,9 @@ export default function RegexTester() {
         setPattern("");
         setText("");
       }}
-      copyText={toLiteral(source, effectiveFlags)}
+      inputCopy={source ? toLiteral(source, effectiveFlags) : ""}
+      // The matches found, one per line; nothing when no line matches.
+      outputCopy={result?.ok ? result.lines.flatMap((l) => l.matches.map((m) => m.text)).join("\n") : ""}
       onShare={() => share.createLink({ source, flags: effectiveFlags, text })}
       toolbar={
         <Segmented

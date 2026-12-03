@@ -6,8 +6,12 @@ export type ConvertResult =
       error: string;
       line?: number;
       column?: number;
-      /** JSON syntax error code (a key of the "jsonErrors" messages), so the UI can translate it. */
+      /**
+       * Syntax error code, so the UI can translate it: a key of the "jsonErrors" messages (JSON),
+       * or of the "xmlErrors" messages (XML), whose values are in `params`.
+       */
       code?: string;
+      params?: Record<string, string | number>;
       /** Where the problem is in the input, to mark it in the editor. */
       offset?: number;
       length?: number;

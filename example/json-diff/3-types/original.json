@@ -1,0 +1,15 @@
+{
+  "numberToString": 42,
+  "stringToNumber": "7",
+  "boolToString": true,
+  "nullToValue": null,
+  "valueToNull": "set",
+  "objectToArray": { "a": 1 },
+  "arrayToObject": [1],
+  "objectToPrimitive": { "enabled": true },
+  "sameNumberWritten": 1.0,
+  "exponent": 1e3,
+  "zero": 0,
+  "unicode": "caf\u00e9",
+  "emptyString": ""
+}

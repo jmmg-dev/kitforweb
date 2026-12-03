@@ -21,6 +21,24 @@ function LazySettings() {
   return loaded ? <SettingsDialog /> : null;
 }
 
+/**
+ * Page content. `data-explorer` lets pages use the width the collapsed explorer frees
+ * (`group-data-[explorer=collapsed]/main:…`).
+ */
+function Main({ children }: { children: ReactNode }) {
+  const { explorerOpen } = useIde();
+  return (
+    <main
+      id="main"
+      tabIndex={-1}
+      data-explorer={explorerOpen ? "open" : "collapsed"}
+      className="group/main relative min-h-0 flex-1 overflow-y-auto outline-none"
+    >
+      {children}
+    </main>
+  );
+}
+
 /** VS Code-like frame: explorer, tabs, content and status bar (bottom navigation on small screens). */
 export function IdeShell({ children }: { children: ReactNode }) {
   const t = useTranslations("nav");
@@ -43,9 +61,7 @@ export function IdeShell({ children }: { children: ReactNode }) {
             <Explorer />
             <div className="flex min-w-0 flex-1 flex-col">
               <TabBar />
-              <main id="main" tabIndex={-1} className="relative min-h-0 flex-1 overflow-y-auto outline-none">
-                {children}
-              </main>
+              <Main>{children}</Main>
             </div>
           </div>
           <StatusBar />

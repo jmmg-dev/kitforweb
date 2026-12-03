@@ -62,7 +62,7 @@ export default function Contrast() {
         setFg(bgText);
         setBg(fgText);
       }}
-      copyText={report ? `${report.ratio}:1` : ""}
+      outputCopy={report ? `${report.ratio}:1` : ""}
       input={
         <div className="space-y-4 p-4">
           <ColorField label={t("foreground")} value={fgText} onChange={setFg} />

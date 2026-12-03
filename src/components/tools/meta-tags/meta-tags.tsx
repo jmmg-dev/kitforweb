@@ -123,7 +123,7 @@ export default function MetaTags() {
       defaultInputSize={38}
       onExample={() => setJson(JSON.stringify(EXAMPLE))}
       onClear={() => setJson(JSON.stringify(EMPTY))}
-      copyText={html}
+      outputCopy={html}
       input={
         <div className="space-y-3 p-4">
           <Field

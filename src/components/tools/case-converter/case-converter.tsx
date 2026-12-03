@@ -36,7 +36,7 @@ export default function CaseConverter() {
       outputLabel={t("output")}
       onExample={() => setText(EXAMPLE)}
       onClear={() => setText("")}
-      copyText={results.find((r) => r.style === "camel")?.value ?? ""}
+      inputCopy={text}
       input={<CodeEditor value={text} onChange={setText} ariaLabel={t("input")} placeholder={t("placeholder")} />}
       output={
         results.length === 0 ? (

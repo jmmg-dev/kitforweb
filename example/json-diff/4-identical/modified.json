@@ -1,0 +1,10 @@
+{
+  "active": true,
+  "address": {
+    "zip": "W1",
+    "city": "London"
+  },
+  "tags": ["math", "poetry"],
+  "name": "Ada",
+  "id": 42
+}

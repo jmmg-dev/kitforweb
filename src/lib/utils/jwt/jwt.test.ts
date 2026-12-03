@@ -28,9 +28,20 @@ describe("decodeJwt", () => {
     expect(r.ok && r.jwt.payload).toEqual({ name: "José Ñúñez" });
   });
 
+  it("ignores line breaks and spaces inside the token, as when copied from a log", () => {
+    const [h, p, s] = HS_TOKEN.split(".");
+    const split = `${h}.${p.slice(0, 20)}\n  ${p.slice(20)}.\r\n${s}`;
+    expect(decodeJwt(split)).toMatchObject({ ok: true, jwt: { signature: s, signingInput: `${h}.${p}` } });
+  });
+
   it("reports which part is broken", () => {
     expect(decodeJwt("abc")).toEqual({ ok: false, error: "parts" });
+    expect(decodeJwt("a.b.c.d")).toEqual({ ok: false, error: "parts" });
     expect(decodeJwt("bm9wZQ.e30.x")).toEqual({ ok: false, error: "header" });
+  });
+
+  it("recognises an encrypted token (JWE, 5 parts)", () => {
+    expect(decodeJwt("eyJhbGciOiJSU0EtT0FFUCJ9.a.b.c.d")).toEqual({ ok: false, error: "jwe" });
   });
 });
 
@@ -42,6 +53,14 @@ describe("time claims", () => {
     const claims = timeClaims({ iat: 1516239022, exp: 1516242622 });
     expect(claims.map((c) => c.claim)).toEqual(["iat", "exp"]);
     expect(claims[0].date.toISOString()).toBe("2018-01-18T01:30:22.000Z");
+    expect(claims[0].millisecondsDate).toBeUndefined();
+  });
+
+  it("flags a date written in milliseconds, with the date it was meant to be", () => {
+    const [iat, exp] = timeClaims({ iat: 1767225600, exp: 4102444800000 });
+    expect(iat.millisecondsDate).toBeUndefined();
+    expect(exp.date.getUTCFullYear()).toBe(131971);
+    expect(exp.millisecondsDate?.toISOString()).toBe("2100-01-01T00:00:00.000Z");
   });
 
   it("computes the status", () => {
@@ -57,6 +76,8 @@ describe("verifyJwt", () => {
   it("verifies an HMAC signature with the right secret", async () => {
     expect(await verifyJwt(HS_TOKEN, "HS256", "your-256-bit-secret")).toEqual({ ok: true });
     expect(await verifyJwt(HS_TOKEN, "HS256", "wrong")).toEqual({ ok: false, reason: "signature" });
+    // A token split across lines verifies too: the decoder and the verifier read the same token.
+    expect(await verifyJwt(HS_TOKEN.replace(".", ".\n  "), "HS256", "your-256-bit-secret")).toEqual({ ok: true });
   });
 
   it("verifies RS256 with a PEM public key and with a JWK", async () => {

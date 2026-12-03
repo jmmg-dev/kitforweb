@@ -61,6 +61,18 @@ export default function JsonFormat() {
 
   const empty = debounced.trim() === "";
 
+  // Invalid JSON copies the error report as shown, ready to paste into a ticket or a chat.
+  const report = useMemo(
+    () =>
+      issues.length === 0
+        ? ""
+        : [
+            t("invalid", { count: issues.length }),
+            ...issues.map((i) => `${t("position", { line: i.line, column: i.column })}  ${tj(i.code)}`),
+          ].join("\n"),
+    [issues, t, tj],
+  );
+
   return (
     <ToolShell
       toolId="json-format"
@@ -69,7 +81,8 @@ export default function JsonFormat() {
       onExample={() => setInput(EXAMPLE)}
       onClear={() => setInput("")}
       onSwap={output ? () => setInput(output) : undefined}
-      copyText={output}
+      inputCopy={input}
+      outputCopy={output || report}
       inputActions={<FileOpenButton accept=".json,application/json" onText={setInput} />}
       toolbar={
         <>

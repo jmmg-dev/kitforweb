@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import { CircleAlert, CircleCheck, Wand2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor, type EditorDiagnostic } from "@/components/shared/code-editor";
+import { EditorHeader } from "@/components/shared/copy-button";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { Segmented } from "@/components/shared/toolbar-controls";
 import { Button } from "@/components/ui/button";
@@ -128,8 +129,16 @@ export default function JsonSchemaTool() {
         setSchema("");
         setData("");
       }}
-      // Validation copies the schema; Zod and OpenAPI copy the generated code.
-      copyText={view === "validation" ? schema : exported?.ok ? exported.code : ""}
+      // The errors when the data fails (nothing when it is valid), or the generated Zod / OpenAPI code.
+      outputCopy={
+        view !== "validation"
+          ? exported?.ok
+            ? exported.code
+            : ""
+          : result?.ok && !result.valid
+            ? result.errors.map((e) => `${e.path}: ${errorMessage(e)}`).join("\n")
+            : ""
+      }
       toolbar={
         <>
           <Button type="button" variant="ghost" size="sm" onClick={generate} disabled={!data.trim()}>
@@ -158,11 +167,9 @@ export default function JsonSchemaTool() {
         )
       }
       input={
-        <div className="grid h-full min-h-0 grid-rows-2">
+        <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-2">
           <div className="flex min-h-0 flex-col border-b">
-            <div className="shrink-0 bg-surface-1 px-3 py-1 font-mono text-[11px] text-muted-foreground">
-              schema.json
-            </div>
+            <EditorHeader label="schema.json" copy={schema} />
             <div className="min-h-0 flex-1">
               <CodeEditor
                 value={schema}
@@ -175,7 +182,7 @@ export default function JsonSchemaTool() {
             </div>
           </div>
           <div className="flex min-h-0 flex-col">
-            <div className="shrink-0 bg-surface-1 px-3 py-1 font-mono text-[11px] text-muted-foreground">data.json</div>
+            <EditorHeader label="data.json" copy={data} />
             <div className="min-h-0 flex-1">
               <CodeEditor
                 value={data}

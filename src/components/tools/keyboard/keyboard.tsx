@@ -80,7 +80,6 @@ export default function KeyboardTool() {
         setLast(null);
         setHistory([]);
       }}
-      copyText={last ? shortcutSnippet(last) : ""}
       toolbar={
         <>
           <ToolbarSwitch label={t("prevent")} checked={prevent} onChange={setPrevent} />
@@ -156,7 +155,10 @@ export default function KeyboardTool() {
             </div>
             {isModifier(last.key) && <p className="text-sm text-muted-foreground">{t("modifierOnly")}</p>}
             <section className="space-y-1">
-              <h3 className="text-xs font-semibold text-muted-foreground">{t("snippet")}</h3>
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-semibold text-muted-foreground">{t("snippet")}</h3>
+                <CopyButton text={shortcutSnippet(last)} size="icon-sm" />
+              </div>
               <pre
                 className="overflow-auto rounded-md bg-editor p-3 font-mono text-xs leading-5"
                 data-testid="key-snippet"

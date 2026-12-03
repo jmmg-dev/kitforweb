@@ -43,7 +43,10 @@ export default function HttpHeaders() {
       outputLabel={t("analysis")}
       onExample={() => setInput(EXAMPLE)}
       onClear={() => setInput("")}
-      copyText={analysis ? analysis.issues.map((i) => t(`issues.${i.id}`, { detail: i.detail ?? "" })).join("\n") : ""}
+      inputCopy={input}
+      outputCopy={
+        analysis ? analysis.issues.map((i) => t(`issues.${i.id}`, { detail: i.detail ?? "" })).join("\n") : ""
+      }
       input={<CodeEditor value={input} onChange={setInput} ariaLabel={t("raw")} placeholder={t("placeholder")} />}
       output={
         !analysis ? (

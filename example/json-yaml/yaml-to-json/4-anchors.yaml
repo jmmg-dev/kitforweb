@@ -1,0 +1,15 @@
+defaults: &defaults
+  adapter: postgres
+  host: localhost
+  pool: 5
+
+development:
+  database: dev_db
+  settings: *defaults
+
+test:
+  <<: *defaults           # merge key: YAML 1.1 feature
+  database: test_db
+
+shared_list: &langs [json, yaml]
+copy_of_list: *langs

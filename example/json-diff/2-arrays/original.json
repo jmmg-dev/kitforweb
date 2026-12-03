@@ -1,0 +1,11 @@
+{
+  "appended": ["json", "jwt"],
+  "removedAtEnd": ["red", "green", "blue"],
+  "insertedAtStart": ["b", "c", "d"],
+  "objects": [
+    { "id": 1, "qty": 2 },
+    { "id": 2, "qty": 1 }
+  ],
+  "nested": [[1, 2], [3, 4]],
+  "emptied": [1, 2]
+}

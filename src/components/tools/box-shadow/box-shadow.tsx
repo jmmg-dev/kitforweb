@@ -51,7 +51,6 @@ export default function BoxShadow() {
       defaultInputSize={45}
       onExample={() => setLayers(parseBoxShadow(EXAMPLE)!)}
       onClear={() => setLayers([DEFAULT_LAYER])}
-      copyText={declaration}
       onShare={() => share.createLink({ css: value })}
       input={
         <div className="space-y-4 p-4">

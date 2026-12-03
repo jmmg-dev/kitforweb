@@ -110,7 +110,8 @@ export default function MarkdownTool() {
       outputLabel={t("preview")}
       onExample={() => setText(EXAMPLE)}
       onClear={() => setText("")}
-      copyText={debounced.trim() ? html : undefined}
+      inputCopy={text}
+      outputCopy={debounced.trim() ? html : undefined}
       inputActions={
         <>
           <CopyButton

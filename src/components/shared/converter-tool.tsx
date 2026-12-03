@@ -75,6 +75,7 @@ export function ConverterTool({
 }: ConverterToolProps) {
   const tc = useTranslations("common");
   const tj = useTranslations("jsonErrors");
+  const tx = useTranslations("xmlErrors");
   const [input, setInput] = useToolInput(toolId, "");
   const [direction, setDirection] = useState(0);
   const debounced = useDebounced(input, debounce);
@@ -87,10 +88,12 @@ export function ConverterTool({
   const output = result?.ok ? result.output : "";
   const exampleFor = (d: number) => (typeof example === "function" ? example(d) : example);
 
-  // A JSON syntax error is translated and marked in the input, like in the JSON Formatter.
+  // A JSON or XML syntax error is translated and marked in the input, like in the JSON Formatter.
+  // "xmlErrors" is only loaded by the XML tools (`messages` in the registry), the only ones that return its codes.
   const errorText = useCallback(
-    (r: Extract<ConvertResult, { ok: false }>) => (r.code && tj.has(r.code) ? tj(r.code) : r.error),
-    [tj],
+    (r: Extract<ConvertResult, { ok: false }>) =>
+      !r.code ? r.error : tj.has(r.code) ? tj(r.code) : tx.has(r.code) ? tx(r.code, r.params) : r.error,
+    [tj, tx],
   );
   const inputDiagnostics = useMemo<EditorDiagnostic[]>(
     () =>
@@ -118,7 +121,8 @@ export function ConverterTool({
             ? () => setInput(output)
             : undefined
       }
-      copyText={output}
+      inputCopy={input}
+      outputCopy={output}
       toolbar={typeof toolbar === "function" ? toolbar(direction) : toolbar}
       inputActions={<FileOpenButton accept={fileAccept} onText={setInput} />}
       outputActions={outputActions}

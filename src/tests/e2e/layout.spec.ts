@@ -25,6 +25,20 @@ test("on desktop the tool fills the content panel without scrolling it", async (
   }
 });
 
+/** On a wide screen, collapsing the sidebar gives its width to the tool instead of leaving it as margins. */
+test("collapsing the sidebar widens the tool on large screens", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/en/json-formatter");
+  const workspace = page.getByTestId("tool-workspace");
+  await expect(workspace).toBeVisible({ timeout: 15_000 });
+  const width = async () => (await workspace.boundingBox())!.width;
+  const open = await width();
+  await page.getByRole("button", { name: "Collapse sidebar" }).click();
+  await expect.poll(width).toBeGreaterThan(open + 200);
+  await page.getByRole("button", { name: "Expand sidebar" }).click();
+  await expect.poll(width).toBe(open);
+});
+
 /**
  * The IDE frame is one viewport tall and only its panels scroll. Nothing may
  * stretch the document (e.g. an absolute `sr-only` label placed against the
@@ -66,6 +80,11 @@ test("no page scrolls the document, even with its example loaded", async ({ page
       innerHeight: window.innerHeight,
     }));
     if (maxScrollHeight > innerHeight) overflowing.push(`${path} (${maxScrollHeight}px > ${innerHeight}px)`);
+    // On desktop only the tool's panels scroll, not the content panel around them (no double scrollbar).
+    if (isTool) {
+      const main = await page.locator("main").evaluate((m) => ({ scroll: m.scrollHeight, client: m.clientHeight }));
+      if (main.scroll > main.client) overflowing.push(`${path} <main> (${main.scroll}px > ${main.client}px)`);
+    }
   }
   expect(overflowing).toEqual([]);
 });

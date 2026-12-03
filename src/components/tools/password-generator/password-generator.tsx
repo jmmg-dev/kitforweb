@@ -30,6 +30,9 @@ export default function PasswordGenerator() {
   const [format, setFormat] = useState<SecretFormat>("hex");
   const [envName, setEnvName] = useState("SECRET_KEY");
   const [seed, setSeed] = useState(0);
+  // Two generators with nothing in common but the random source: each mode has its options on the left
+  // and its result on the right.
+  const [mode, setMode] = useState<"password" | "secret">("password");
 
   // `seed` only forces a new batch when "Regenerate" is pressed.
   const passwords = useMemo(
@@ -42,6 +45,7 @@ export default function PasswordGenerator() {
   );
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const secret = useMemo(() => generateSecret(Number(bytes) || 32, format), [bytes, format, seed]);
+  const secretBytes = Math.max(1, Math.min(1024, Math.floor(Number(bytes) || 32))); // as generateSecret clamps it
   const first = passwords[0];
   const envLine = `${envName.trim() || "SECRET_KEY"}=${secret}`;
 
@@ -51,7 +55,7 @@ export default function PasswordGenerator() {
     <ToolShell
       toolId="password-generator"
       inputLabel={t("options")}
-      outputLabel={t("passwords")}
+      outputLabel={mode === "password" ? t("passwords") : t("secretTitle")}
       defaultInputSize={40}
       onExample={() => {
         setLength(24);
@@ -59,51 +63,26 @@ export default function PasswordGenerator() {
         setExcludeAmbiguous(true);
       }}
       onClear={() => setSeed((s) => s + 1)}
-      copyText={first?.ok ? first.password : ""}
       toolbar={
-        <Button type="button" variant="ghost" size="sm" onClick={() => setSeed((s) => s + 1)}>
-          <RefreshCw />
-          {t("regenerate")}
-        </Button>
+        <>
+          <Segmented
+            label={t("mode")}
+            value={mode}
+            onChange={setMode}
+            options={[
+              { value: "password", label: t("passwords") },
+              { value: "secret", label: t("secretTitle") },
+            ]}
+          />
+          <Button type="button" variant="ghost" size="sm" onClick={() => setSeed((s) => s + 1)}>
+            <RefreshCw />
+            {t("regenerate")}
+          </Button>
+        </>
       }
       input={
-        <div className="space-y-5 p-4">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <Label htmlFor="pw-length">{t("length")}</Label>
-              <output className="font-mono" data-testid="pw-length">
-                {length}
-              </output>
-            </div>
-            <Slider
-              id="pw-length"
-              min={4}
-              max={128}
-              step={1}
-              value={[length]}
-              onValueChange={([v]) => setLength(v)}
-              aria-label={t("length")}
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <ToolbarSwitch label="a–z" checked={sets.lower} onChange={toggle("lower")} />
-            <ToolbarSwitch label="A–Z" checked={sets.upper} onChange={toggle("upper")} />
-            <ToolbarSwitch label="0–9" checked={sets.digits} onChange={toggle("digits")} />
-            <ToolbarSwitch label="!@#$" checked={sets.symbols} onChange={toggle("symbols")} />
-          </div>
-          <ToolbarSwitch label={t("excludeAmbiguous")} checked={excludeAmbiguous} onChange={setExcludeAmbiguous} />
-          <ToolbarField
-            label={t("count")}
-            type="number"
-            min={1}
-            max={50}
-            width="w-20"
-            value={count}
-            onChange={setCount}
-          />
-
-          <section className="space-y-3 border-t pt-4">
-            <h3 className="text-sm font-medium">{t("secretTitle")}</h3>
+        mode === "secret" ? (
+          <div className="space-y-5 p-4">
             <p className="text-xs text-muted-foreground">{t("secretHint")}</p>
             <div className="flex flex-wrap items-center gap-2">
               <ToolbarField
@@ -137,17 +116,69 @@ export default function PasswordGenerator() {
                 className="h-8 font-mono text-xs"
               />
             </div>
-            <div className="flex items-start gap-2">
-              <code data-testid="env-line" className="flex-1 rounded-md bg-editor p-2 font-mono text-xs break-all">
-                {envLine}
-              </code>
-              <CopyButton text={envLine} size="icon-sm" />
+          </div>
+        ) : (
+          <div className="space-y-5 p-4">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <Label htmlFor="pw-length">{t("length")}</Label>
+                <output className="font-mono" data-testid="pw-length">
+                  {length}
+                </output>
+              </div>
+              <Slider
+                id="pw-length"
+                min={4}
+                max={128}
+                step={1}
+                value={[length]}
+                onValueChange={([v]) => setLength(v)}
+                aria-label={t("length")}
+              />
             </div>
-          </section>
-        </div>
+            <div className="grid grid-cols-2 gap-2">
+              <ToolbarSwitch label="a–z" checked={sets.lower} onChange={toggle("lower")} />
+              <ToolbarSwitch label="A–Z" checked={sets.upper} onChange={toggle("upper")} />
+              <ToolbarSwitch label="0–9" checked={sets.digits} onChange={toggle("digits")} />
+              <ToolbarSwitch label="!@#$" checked={sets.symbols} onChange={toggle("symbols")} />
+            </div>
+            <ToolbarSwitch label={t("excludeAmbiguous")} checked={excludeAmbiguous} onChange={setExcludeAmbiguous} />
+            <ToolbarField
+              label={t("count")}
+              type="number"
+              min={1}
+              max={50}
+              width="w-20"
+              value={count}
+              onChange={setCount}
+            />
+          </div>
+        )
       }
       output={
-        !first?.ok ? (
+        mode === "secret" ? (
+          <div>
+            <div className="border-b px-3 py-3 text-xs" role="status">
+              <span className="font-mono text-muted-foreground">{t("entropy", { bits: secretBytes * 8 })}</span>
+            </div>
+            <dl>
+              {[
+                [".env", envLine, "env-line"],
+                [t("value"), secret, "secret-value"],
+              ].map(([label, value, testId]) => (
+                <div key={testId} className="space-y-1 border-b px-3 py-2.5">
+                  <dt className="text-xs text-muted-foreground">{label}</dt>
+                  <dd className="flex items-start gap-2">
+                    <code data-testid={testId} className="flex-1 font-mono text-[13px] break-all">
+                      {value}
+                    </code>
+                    <CopyButton text={value} size="icon-sm" />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ) : !first?.ok ? (
           <p role="alert" className="p-4 text-sm text-destructive">
             {t(`errors.${first?.ok === false ? first.error : "sets"}`)}
           </p>

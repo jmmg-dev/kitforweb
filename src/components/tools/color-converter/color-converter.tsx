@@ -30,7 +30,6 @@ export default function ColorConverter() {
       defaultInputSize={40}
       onExample={() => setText("#3b82f6")}
       onClear={() => setText("")}
-      copyText={f?.hex ?? ""}
       input={
         <div className="space-y-4 p-4">
           <ColorField label={t("color")} value={text} onChange={setText} />

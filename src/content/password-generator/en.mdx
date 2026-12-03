@@ -20,14 +20,25 @@ It generates **secure random passwords** and **secrets** directly in your browse
 - Choose the **length** (4 to 128) and the character sets: lower case, upper case, digits and symbols.
 - **Exclude ambiguous characters** such as `0`, `O`, `1`, `l` and `I` for passwords someone has to read or type.
 - See the **entropy** in bits and a strength rating.
-- Get a ready-to-paste `.env` line with a random secret in hex, Base64 or Base64URL.
+- Switch to **Secret for .env** to get a ready-to-paste `.env` line with a random secret in hex, Base64 or Base64URL.
 
 ## Entropy
 
-Entropy measures how many guesses an attacker needs: `length × log2(pool size)`.
+Entropy measures how many guesses an attacker needs to find a password. It is counted in bits, and every bit **doubles** the possibilities:
+
+| Bits | Possibilities | Like guessing… |
+| --- | --- | --- |
+| 1 | 2 | Heads or tails |
+| 10 | 1,024 | A number from 1 to about 1,000 |
+| 20 | ~1 million | A 6-digit PIN |
+| 40 | ~1 trillion | |
+| 80 | ~10²⁴ | More than the stars in the observable universe |
+| 128 | ~3 × 10³⁸ | Out of reach for all the computing power on Earth |
+
+For a random password it is `length × log2(pool size)`, where the pool is how many different characters can appear in each position: 26 with lower-case letters only, 89 with lower and upper case, digits and symbols.
 
 | Password | Pool | Entropy |
 | --- | --- | --- |
 | 8 lower-case letters | 26 | 38 bits — weak |
-| 12 mixed characters | 88 | 77 bits — fair |
-| 20 mixed characters | 88 | 129 bits — very strong |
+| 12 mixed characters | 89 | 77 bits — fair |
+| 20 mixed characters | 89 | 129 bits — very strong |

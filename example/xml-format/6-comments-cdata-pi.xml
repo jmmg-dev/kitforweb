@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="style.xsl"?>
+<!-- Comentario antes de la raíz -->
+<!DOCTYPE config SYSTEM "config.dtd">
+<config>
+  <!-- Comentario con <etiquetas> y & sin escapar dentro -->
+  <script><![CDATA[
+    if (a < b && c > d) { alert("<hola>"); }
+  ]]></script>
+  <query><![CDATA[SELECT * FROM users WHERE age > 18]]></query>
+  <!--
+    Comentario
+    de varias líneas
+  -->
+  <setting name="debug">false</setting>
+</config>

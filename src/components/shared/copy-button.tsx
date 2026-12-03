@@ -9,11 +9,22 @@ interface CopyButtonProps {
   text: string | (() => string);
   label?: string;
   variant?: "default" | "ghost" | "outline" | "secondary";
-  size?: "sm" | "default" | "icon-sm";
+  size?: "xs" | "sm" | "default" | "icon-sm" | "icon-xs";
   disabled?: boolean;
+  className?: string;
+  /** Accessible name when it says more than the visible label ("Copy input.json"). */
+  ariaLabel?: string;
 }
 
-export function CopyButton({ text, label, variant = "ghost", size = "sm", disabled }: CopyButtonProps) {
+export function CopyButton({
+  text,
+  label,
+  variant = "ghost",
+  size = "sm",
+  disabled,
+  className,
+  ariaLabel,
+}: CopyButtonProps) {
   const t = useTranslations("common");
   const [copied, setCopied] = useState(false);
 
@@ -22,6 +33,10 @@ export function CopyButton({ text, label, variant = "ghost", size = "sm", disabl
     const id = window.setTimeout(() => setCopied(false), 1500);
     return () => window.clearTimeout(id);
   }, [copied]);
+
+  // Nothing to copy, no button: a click that copies an empty string looks broken.
+  // A function is read on click, so callers pass one only when there is something to copy.
+  if (typeof text === "string" && !text.trim()) return null;
 
   const copy = async () => {
     try {
@@ -32,11 +47,8 @@ export function CopyButton({ text, label, variant = "ghost", size = "sm", disabl
     }
   };
 
-  // Nothing to copy, no button: a click that copies an empty string looks broken.
-  // A function is read on click, so callers pass one only when there is something to copy.
-  if (typeof text === "string" && !text.trim()) return null;
-
   const content = label ?? t("copy");
+  const iconOnly = size === "icon-sm" || size === "icon-xs";
   return (
     <Button
       type="button"
@@ -44,13 +56,45 @@ export function CopyButton({ text, label, variant = "ghost", size = "sm", disabl
       size={size}
       onClick={copy}
       disabled={disabled}
-      aria-label={size === "icon-sm" ? content : undefined}
+      aria-label={ariaLabel ?? (iconOnly ? content : undefined)}
+      title={ariaLabel ?? (iconOnly ? (copied ? t("copied") : content) : undefined)}
+      className={className}
     >
       {copied ? <Check className="text-success" /> : <Copy />}
-      {size !== "icon-sm" && <span>{copied ? t("copied") : content}</span>}
+      {!iconOnly && <span>{copied ? t("copied") : content}</span>}
       <span className="sr-only" aria-live="polite">
         {copied ? t("copied") : ""}
       </span>
     </Button>
+  );
+}
+
+/**
+ * The copy button of a code block: a quiet "Copy" in the block's header bar.
+ * Its accessible name says which block ("Copy input.json"), so several on a
+ * page stay apart.
+ */
+export function CodeCopyButton({ text, name }: { text: string | (() => string); name: string }) {
+  const t = useTranslations("common");
+  return (
+    <CopyButton
+      text={text}
+      size="xs"
+      ariaLabel={t("copyNamed", { name })}
+      className="text-muted-foreground hover:text-foreground"
+    />
+  );
+}
+
+/**
+ * The header bar of one editor inside a panel that holds several (original and
+ * modified, schema and data…): its file name and its copy button.
+ */
+export function EditorHeader({ label, copy }: { label: string; copy?: string | (() => string) }) {
+  return (
+    <div className="flex h-7 shrink-0 items-center justify-between gap-2 bg-surface-1 ps-3 pe-1.5">
+      <span className="truncate font-mono text-[11px] text-muted-foreground">{label}</span>
+      {copy !== undefined && <CodeCopyButton text={copy} name={label} />}
+    </div>
   );
 }

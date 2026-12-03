@@ -118,7 +118,9 @@ export default function NumberBase() {
             }
           : undefined
       }
-      copyText={mode === "number" ? display(16) : bytes?.ok ? bytes.text : ""}
+      inputCopy={mode === "number" ? undefined : text}
+      // In number mode every base has its own copy button; text mode shows the bytes in one editor.
+      outputCopy={mode === "text" && bytes?.ok ? bytes.text : ""}
       toolbar={
         <>
           <Segmented

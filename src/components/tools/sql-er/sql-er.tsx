@@ -68,7 +68,8 @@ export default function SqlEr() {
       defaultInputSize={38}
       onExample={() => setSql(EXAMPLE)}
       onClear={() => setSql("")}
-      copyText={mermaidCode}
+      inputCopy={sql}
+      outputCopy={mermaidCode}
       toolbar={
         <Segmented
           label={t("view")}

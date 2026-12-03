@@ -61,10 +61,14 @@ test.describe("3.7 Back: SQL and APIs", () => {
   test("JSON Schema validator exports the schema to Zod and OpenAPI", async ({ page }) => {
     await openTool(page, "/es/validar-json-schema");
     // Nothing to copy yet: no copy button.
-    await expect(page.getByRole("button", { name: "Copiar" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Copiar/ })).toHaveCount(0);
     await loadExample(page);
-    await expect(page.getByRole("button", { name: "Copiar" })).toBeVisible();
+    // One copy button per code block, plus the result (the errors of the example data).
+    await expect(page.getByRole("button", { name: "Copiar schema.json" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Copiar data.json" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Copiar Validación" })).toBeVisible();
     await page.getByRole("radio", { name: "Zod" }).click();
+    await expect(page.getByRole("button", { name: "Copiar schema.ts" })).toBeVisible();
     const zod = page.getByRole("region", { name: "schema.ts" });
     await expect(zod).toContainText("export const RootSchema = z.strictObject({");
     await expect(zod).toContainText("email: z.email(),");
@@ -94,5 +98,15 @@ test.describe("3.7 Back: SQL and APIs", () => {
     await expect(converterOutput(page)).toContainText("<soap:Envelope");
     await expect(converterOutput(page)).toContainText("<OrderId>1042</OrderId>");
     await expect(converterOutput(page)).toContainText("<![CDATA[Ship <fast> & safe]]>");
+  });
+
+  test("XML syntax errors are translated and marked in the input", async ({ page }) => {
+    await openTool(page, "/es/formatear-xml");
+    await typeInEditor(page, page.getByRole("textbox", { name: "input.xml" }), "<root>\n<name>Ada</Name>\n</root>");
+    const alert = page.getByRole("region", { name: "output.xml" }).getByRole("alert");
+    await expect(alert).toContainText("Se esperaba el cierre de «name»");
+    await expect(alert).toContainText("Las etiquetas distinguen mayúsculas y minúsculas.");
+    await expect(alert).not.toContainText("Expected closing tag");
+    await expect(page.locator(".cm-lintRange-error").first()).toBeVisible();
   });
 });

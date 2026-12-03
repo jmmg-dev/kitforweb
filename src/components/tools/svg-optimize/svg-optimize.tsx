@@ -49,7 +49,8 @@ export default function SvgOptimize() {
       outputLabel={t("optimized")}
       onExample={async () => setSvg(await exampleText(brandExamples.wordmark))}
       onClear={() => setSvg("")}
-      copyText={result?.ok ? result.output : ""}
+      inputCopy={svg}
+      outputCopy={result?.ok ? result.output : ""}
       inputActions={<FileOpenButton accept=".svg,image/svg+xml" onText={setSvg} />}
       outputActions={
         result?.ok && (

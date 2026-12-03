@@ -117,7 +117,6 @@ export default function RegexBuilder() {
         set([]);
         setSelected(null);
       }}
-      copyText={toLiteral(regex, flags)}
       onShare={() => share.createLink({ source: regex, flags })}
       toolbar={
         <>

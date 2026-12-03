@@ -119,7 +119,7 @@ export default function Qr() {
         setContact(EMPTY_CONTACT);
         setLogo(null);
       }}
-      copyText={payload}
+      outputCopy={payload}
       toolbar={
         <>
           <Segmented

@@ -1,0 +1,12 @@
+flow_map: { name: Ada, langs: [en, fr], active: true }
+flow_list: [1, "two", { three: 3 }]
+"quoted key": 1
+'single quoted': 2
+key with spaces: 3
+123: numeric key
+true: boolean key
+null: null key
+? complex key
+: value of complex key
+unicode: café ñandú 日本語 🚀
+emoji_key_🚀: rocket

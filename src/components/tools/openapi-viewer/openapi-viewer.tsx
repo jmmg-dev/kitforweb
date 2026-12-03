@@ -214,7 +214,8 @@ export default function OpenApiViewer() {
       defaultInputSize={38}
       onExample={() => setText(EXAMPLE)}
       onClear={() => setText("")}
-      copyText={doc ? doc.operations.map((o) => `${o.method.toUpperCase()} ${o.path}`).join("\n") : ""}
+      inputCopy={text}
+      outputCopy={doc ? doc.operations.map((o) => `${o.method.toUpperCase()} ${o.path}`).join("\n") : ""}
       inputActions={<FileOpenButton accept=".yaml,.yml,.json" onText={setText} />}
       input={
         <FileDrop onText={setText}>

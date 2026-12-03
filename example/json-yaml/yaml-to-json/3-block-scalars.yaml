@@ -1,0 +1,18 @@
+literal_keeps_newlines: |
+  line one
+  line two
+    indented line three
+folded_joins_lines: >
+  this long sentence
+  is folded into
+  a single line.
+
+  A blank line starts a new paragraph.
+literal_strip: |-
+  no trailing newline
+literal_keep: |+
+  keeps trailing newlines
+
+
+plain_multiline: this plain scalar
+  continues on the next line

@@ -122,7 +122,7 @@ export default function UrlParams() {
       defaultInputSize={35}
       onExample={() => setInput(EXAMPLE)}
       onClear={() => setInput("")}
-      copyText={rebuilt || url?.href || ""}
+      inputCopy={input}
       input={
         <CodeEditor value={input} onChange={setInput} lineWrapping ariaLabel="URL" placeholder={t("placeholder")} />
       }

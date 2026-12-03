@@ -83,7 +83,7 @@ export default function KeyPairTool() {
         setPair(null);
         setInput("");
       }}
-      copyText={mode === "generate" ? (pair?.publicPem ?? "") : converted?.ok ? converted.output : ""}
+      inputCopy={mode === "convert" ? input : undefined}
       toolbar={
         <Segmented
           label={t("mode")}

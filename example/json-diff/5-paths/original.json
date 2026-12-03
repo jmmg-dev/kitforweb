@@ -1,0 +1,7 @@
+{
+  "headers": { "content-type": "application/json", "x-request-id": "abc" },
+  "with space": 1,
+  "123": "numeric key",
+  "ñandú": "unicode key",
+  "deep": { "a": { "b": { "c": { "d": [{ "e": 1 }] } } } }
+}

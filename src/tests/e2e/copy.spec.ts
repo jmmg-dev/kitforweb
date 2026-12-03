@@ -28,6 +28,38 @@ async function expectCopyButtonsWork(page: Page, when: string) {
   }
 }
 
+test("JSON Diff copies each side and the differences, but not an 'identical' status", async ({ page }) => {
+  await openTool(page, "/en/json-diff");
+  await page.getByRole("button", { name: "Example", exact: true }).click();
+  await page.getByRole("button", { name: "Copy original.json" }).click();
+  expect(await clipboard(page)).toContain('"zip": "W1"');
+  await page.getByRole("button", { name: "Copy modified.json" }).click();
+  expect(await clipboard(page)).toContain('"license": "MIT"');
+  await page.getByRole("button", { name: "Copy Differences" }).click();
+  expect(await clipboard(page)).toContain('"path": "user.address.city"');
+
+  // Same document on both sides: the result is only a status, so no copy button.
+  await page.getByRole("button", { name: "Copy original.json" }).click();
+  const modified = page.getByRole("textbox", { name: "Modified" });
+  await modified.click();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.insertText(await clipboard(page));
+  await expect(page.getByText("Both documents are identical.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Copy Differences" })).toHaveCount(0);
+});
+
+test("JSON Formatter copies the error report of invalid JSON", async ({ page }) => {
+  await openTool(page, "/es/formatear-json");
+  const input = page.getByRole("textbox", { name: "JSON de entrada" });
+  await input.click();
+  await page.keyboard.insertText('{\n  "a": 1,\n}');
+  await page.getByRole("button", { name: "Copiar output.json" }).click();
+  const report = await clipboard(page);
+  expect(report).toContain("1 error encontrado");
+  expect(report).toContain("Lín 3, Col 1");
+  expect(report).toContain("Se esperaba un nombre de propiedad entre comillas dobles");
+});
+
 test.describe("Copy buttons copy something, and are hidden when there is nothing to copy", () => {
   test("the release plan lists the published tools", () => {
     expect(published.length).toBeGreaterThan(30);

@@ -110,7 +110,6 @@ export default function Favicon() {
         setTheme("#0b1120");
       }}
       onClear={() => setFile(null)}
-      copyText={tags}
       outputActions={
         result && (
           <Button type="button" variant="ghost" size="xs" onClick={zip}>

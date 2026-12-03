@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { CircleAlert, CircleCheck, Minus, Pencil, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor, type EditorDiagnostic } from "@/components/shared/code-editor";
+import { EditorHeader } from "@/components/shared/copy-button";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
@@ -114,9 +115,10 @@ export default function JsonDiff() {
         setLeft(right);
         setRight(left);
       }}
-      copyText={entries ? JSON.stringify(entries, null, 2) : ""}
+      // Identical documents have nothing to copy: the result is only a status.
+      outputCopy={entries?.length ? JSON.stringify(entries, null, 2) : ""}
       input={
-        <div className="grid h-full min-h-0 grid-rows-2">
+        <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-2">
           {(
             [
               ["original.json", left, setLeft, t("original"), "left"],
@@ -124,7 +126,7 @@ export default function JsonDiff() {
             ] as const
           ).map(([file, value, set, label, side]) => (
             <div key={file} className="flex min-h-0 flex-col border-b last:border-b-0">
-              <div className="shrink-0 bg-surface-1 px-3 py-1 font-mono text-[11px] text-muted-foreground">{file}</div>
+              <EditorHeader label={file} copy={value} />
               <div className="min-h-0 flex-1">
                 <CodeEditor
                   value={value}

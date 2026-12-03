@@ -13,12 +13,12 @@ rename the ids in backticks: they are the registry ids.
 ## JSON, XML and YAML
 
 - [x] `json-format` JSON Formatter (/en/json-formatter)
-- [x] `json-schema` JSON Schema Validator (/en/json-schema-validator)
 - [x] `json-diff` JSON Diff (/en/json-diff)
+- [x] `json-schema` JSON Schema Validator (/en/json-schema-validator)
+- [x] `json-mock` JSON Mock Generator (/en/json-mock-data-generator)
+- [x] `json-to-ts` JSON to TypeScript (/en/json-to-typescript)
 - [x] `json-csv` JSON ↔ CSV (/en/json-to-csv)
 - [ ] `env-json` .env ↔ JSON (/en/env-to-json)
-- [x] `json-to-ts` JSON to TypeScript (/en/json-to-typescript)
-- [x] `json-mock` JSON Mock Generator (/en/json-mock-data-generator)
 - [x] `json-yaml` JSON ↔ YAML (/en/json-to-yaml)
 - [x] `xml-format` XML Formatter (/en/xml-formatter)
 - [x] `xml-json` XML ↔ JSON (/en/xml-to-json)
@@ -27,6 +27,7 @@ rename the ids in backticks: they are the registry ids.
 
 - [x] `jwt-decoder` JWT Decoder (/en/jwt-decoder)
 - [x] `jwt-generator` JWT Generator (/en/jwt-generator)
+- [x] `base64` Base64 (/en/base64-encode-decode)
 - [x] `hash` Hash (/en/hash-generator)
 - [ ] `hmac` HMAC (/en/hmac-generator)
 - [x] `bcrypt` Bcrypt (/en/bcrypt-generator)
@@ -42,9 +43,6 @@ rename the ids in backticks: they are the registry ids.
 
 ## Encoding
 
-- [x] `base64` Base64 (/en/base64-encode-decode)
-- [x] `url-encode` URL Encode (/en/url-encode-decode)
-- [x] `url-params` URL Parameters (/en/url-parser)
 - [ ] `html-entities` HTML Entities (/en/html-entities)
 - [ ] `unicode` Unicode (/en/unicode-inspector)
 - [ ] `punycode` Punycode (/en/punycode-converter)
@@ -58,8 +56,10 @@ rename the ids in backticks: they are the registry ids.
 - [ ] `date-diff` Date difference (/en/date-difference-calculator)
 - [ ] `cron` Cron (/en/cron-expression)
 
-## HTTP
+## HTTP and Web
 
+- [x] `url-encode` URL Encode (/en/url-encode-decode)
+- [x] `url-params` URL Parameters (/en/url-parser)
 - [x] `curl-to-fetch` cURL → fetch (/en/curl-to-fetch)
 - [x] `http-status` HTTP status codes (/en/http-status-codes)
 - [x] `http-headers` HTTP headers (/en/http-headers-analyzer)

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { converterOutput, loadExample, openTool } from "./helpers";
+import { converterOutput, loadExample, openTool, typeInEditor } from "./helpers";
 
 test.describe("3.2 Encoding and tokens", () => {
   test("JWT Generator signs a token and hands it to the decoder in memory", async ({ page }) => {
@@ -10,6 +10,23 @@ test.describe("3.2 Encoding and tokens", () => {
     await page.getByRole("button", { name: "Open in JWT Decoder" }).click();
     await expect(page).toHaveURL(/\/en\/jwt-decoder$/);
     await expect(page.getByText('"name": "Ada Lovelace"')).toBeVisible();
+  });
+
+  test("JWT Decoder reads split tokens, flags exp in milliseconds and explains JWE", async ({ page }) => {
+    await openTool(page, "/es/decodificador-jwt");
+    const input = page.getByRole("textbox", { name: "Token codificado" });
+    const b64 = (v: unknown) => Buffer.from(JSON.stringify(v)).toString("base64url");
+    const header = b64({ alg: "HS256", typ: "JWT" });
+
+    // Split across lines, as copied from a log, and with exp in milliseconds (2100-01-01).
+    const payload = b64({ name: "Ada", exp: 4102444800000 });
+    await typeInEditor(page, input, `${header}.${payload.slice(0, 12)}\n${payload.slice(12)}.sig`);
+    await expect(page.getByText('"name": "Ada"')).toBeVisible();
+    await expect(page.getByRole("note")).toContainText("«exp» parece estar en milisegundos");
+    await expect(page.getByRole("note")).toContainText("2100");
+
+    await typeInEditor(page, input, `${b64({ alg: "RSA-OAEP", enc: "A256GCM" })}.a.b.c.d`);
+    await expect(page.getByRole("alert").filter({ hasText: "JWE" })).toContainText("Es un JWE, un token cifrado");
   });
 
   test("URL parameters are decoded, including the fragment and nested URLs", async ({ page }) => {

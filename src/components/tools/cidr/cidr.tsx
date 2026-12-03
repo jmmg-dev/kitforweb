@@ -82,7 +82,6 @@ export default function Cidr() {
         setProbe("");
         setSplit("none");
       }}
-      copyText={info ? `${info.network}/${info.prefix}` : ""}
       input={
         <div className="space-y-5 p-4">
           <div className="space-y-1">

@@ -52,7 +52,8 @@ export default function PxRem() {
         setFrom(to);
         setTo(from);
       }}
-      copyText={batch?.output ?? ""}
+      inputCopy={text}
+      outputCopy={batch?.output ?? ""}
       toolbar={
         <>
           <Segmented

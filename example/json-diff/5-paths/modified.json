@@ -1,0 +1,7 @@
+{
+  "headers": { "content-type": "text/html", "cache-control": "no-store" },
+  "with space": 2,
+  "123": "numeric key",
+  "ñandú": "clave unicode",
+  "deep": { "a": { "b": { "c": { "d": [{ "e": 2 }] } } } }
+}

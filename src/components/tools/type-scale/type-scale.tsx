@@ -60,7 +60,7 @@ export default function TypeScale() {
       defaultInputSize={36}
       onExample={() => setInput(EXAMPLE)}
       onClear={() => setInput(DEFAULTS)}
-      copyText={code}
+      outputCopy={code}
       onShare={() => share.createLink(input)}
       toolbar={
         <Segmented

@@ -72,7 +72,7 @@ export default function DateDiff() {
         setEnd("");
         setAmounts({ years: "", months: "", weeks: "", days: "", hours: "", minutes: "" });
       }}
-      copyText={diff ? t("summaryDays", { days: diff.totalDays }) : ""}
+      outputCopy={diff ? t("summaryDays", { days: diff.totalDays }) : ""}
       input={
         <div className="space-y-6 p-4">
           <section className="space-y-3">

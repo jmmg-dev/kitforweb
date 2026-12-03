@@ -118,7 +118,8 @@ export default function X509Tool() {
       defaultInputSize={40}
       onExample={() => setInput(EXAMPLE)}
       onClear={() => setInput("")}
-      copyText={result?.ok ? JSON.stringify(result.certs, null, 2) : ""}
+      inputCopy={input}
+      outputCopy={result?.ok ? JSON.stringify(result.certs, null, 2) : ""}
       inputActions={<FileOpenButton accept=".pem,.crt,.cer" onText={setInput} />}
       input={
         <FileDrop onText={setInput}>

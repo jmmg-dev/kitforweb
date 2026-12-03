@@ -54,7 +54,9 @@ export default function MermaidEditor() {
       defaultInputSize={40}
       onExample={() => setCode(mermaidTemplates.flowchart)}
       onClear={() => setCode("")}
-      copyText={code}
+      inputCopy={code}
+      // The preview copies the rendered SVG; the code is copied from the editor.
+      outputCopy={svg ?? ""}
       onShare={() => share.createLink({ code })}
       toolbar={
         <Select onValueChange={(v) => setCode(mermaidTemplates[v as MermaidTemplate])}>

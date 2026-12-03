@@ -15,12 +15,12 @@ export const faq = [
 
 ## What does it do?
 
-It calculates the **MD5, SHA-1, SHA-256, SHA-384 and SHA-512** hashes of a text or a file at the same time, in hexadecimal or Base64. SHA hashes use the browser's Web Crypto API; MD5, which Web Crypto does not include, uses spark-md5. Files are read locally, so you can hash gigabyte ISO images without uploading anything.
+It calculates the **MD5, SHA-1, SHA-256, SHA-384 and SHA-512** hashes of a text or a file at the same time, each in hexadecimal and Base64. SHA hashes use the browser's Web Crypto API; MD5, which Web Crypto does not include, uses spark-md5. Files are read locally, so you can hash gigabyte ISO images without uploading anything.
 
 ## How to use it
 
 1. Type or paste text, or press **Hash a file**.
-2. Switch the output between **Hex** and **Base64**. In Base64 mode you also get the **SRI** value for `integrity` attributes.
+2. Each hash is shown in **Hex** and **Base64** at once, so you can compare a published checksum in either format by eye. SHA-256, SHA-384 and SHA-512 also show the **SRI** value for `integrity` attributes.
 3. Paste a published checksum in **Expected hash** to verify it.
 
 ## Test vectors

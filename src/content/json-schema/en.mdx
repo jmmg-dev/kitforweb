@@ -11,6 +11,18 @@ export const faq = [
     q: "Why are all the errors shown and not only the first?",
     a: "Validation runs with allErrors enabled, so you can fix everything in one pass instead of going error by error.",
   },
+  {
+    q: "What does the Zod export generate?",
+    a: "Zod 4 code: one exported schema for each $defs entry plus the root one, named after the schema's title, each with its TypeScript type from z.infer. Formats become z.email(), z.url(), z.uuid() or z.iso.datetime(), and rules with no direct method, such as uniqueItems, minProperties or dependentRequired, become .refine() checks.",
+  },
+  {
+    q: "Is anything lost when converting to Zod or OpenAPI?",
+    a: "Keywords with no equivalent are never dropped silently: they are listed in a comment at the top of the output. In Zod that is mostly if/then/else; in OpenAPI 3.0 it also includes prefixItems, contains, propertyNames and dependentRequired, which that version does not support.",
+  },
+  {
+    q: "Should I pick OpenAPI 3.1 or 3.0?",
+    a: "3.1 if your tools support it: its schemas are JSON Schema 2020-12, so yours goes in almost unchanged. 3.0 uses its own dialect, so the export rewrites what differs: type arrays with null become nullable: true, const becomes a one-value enum, a numeric exclusiveMinimum becomes minimum plus exclusiveMinimum: true, and true/false schemas become {} and { not: {} }.",
+  },
 ];
 
 ## What does it do?
@@ -19,12 +31,23 @@ It **validates a JSON document against a JSON Schema** and tells you exactly **w
 
 It also works the other way: **generate a schema from an example JSON**, a fast way to start documenting an API payload or a config file.
 
+And it **exports the schema to Zod or OpenAPI**: the same rules as TypeScript code to validate at runtime in your app, or as an OpenAPI document ready for `components/schemas`.
+
 ## How to use it
 
 1. Paste the schema on top and the data below.
-2. The result updates as you type.
-3. Click an error to see it in the data.
+2. The result updates as you type; hover an underlined value to read its error.
+3. To start from data, paste an example JSON below and press **Generate schema from data**.
+4. Switch the view to **Zod** or **OpenAPI** to convert the schema (no data needed), choose OpenAPI **3.1** or **3.0**, and press **Copy**.
+
+## Zod and OpenAPI
+
+- **Zod**: Zod 4 code with `import { z } from "zod"`, one `…Schema` per definition and its `z.infer` type. Required properties stay required, the rest get `.optional()`, and `additionalProperties: false` becomes `z.strictObject`.
+- **OpenAPI 3.1**: the schema goes in as it is, since 3.1 speaks JSON Schema 2020-12; `$defs` move to `components/schemas` and every `$ref` is rewritten to point there.
+- **OpenAPI 3.0**: the same document, translated to the 3.0 dialect (`nullable`, `enum` instead of `const`, boolean `exclusiveMinimum`).
+
+Anything that cannot be converted is listed in a comment at the top of the result, so you know what to check by hand.
 
 ## Example
 
-With a schema that requires `email` with `format: email` and a `plan` that is one of `free` or `pro`, the data `{"email": "ana@", "plan": "gold"}` gives two errors: the email does not match the format and the plan is not one of the allowed values.
+With a schema that requires `email` with `format: email` and a `plan` that is one of `free` or `pro`, the data `{"email": "ana@", "plan": "gold"}` gives two errors: the email does not match the format and the plan is not one of the allowed values. In the Zod view, the same schema becomes `email: z.email()` and `plan: z.enum(["free", "pro"])`.

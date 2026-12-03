@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE note [
+  <!ENTITY company "kitforweb">
+  <!ELEMENT note (to, body)>
+]>
+<note>
+  <to>Ada</to>
+  <body>Saludos de &company;</body>
+</note>

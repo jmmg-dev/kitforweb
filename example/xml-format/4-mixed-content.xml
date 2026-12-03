@@ -1,0 +1,4 @@
+<article>
+  <p>Hola <b>mundo</b>, esto es <i>texto mezclado</i> con etiquetas dentro.</p>
+  <p>Precio: <price currency="EUR">10</price>€ (IVA incluido)</p>
+</article>

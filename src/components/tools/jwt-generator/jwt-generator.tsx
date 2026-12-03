@@ -82,7 +82,7 @@ export default function JwtGenerator() {
         setKey("");
         setPublicKey("");
       }}
-      copyText={token}
+      inputCopy={payload}
       toolbar={
         <>
           <ToolbarSelect

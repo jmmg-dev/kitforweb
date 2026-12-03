@@ -41,7 +41,8 @@ function walk(a: unknown, b: unknown, path: string, out: DiffEntry[]): void {
     for (const k of Object.keys(b)) if (!(k in a)) out.push({ path: joinPath(path, k), kind: "added", after: b[k] });
     return;
   }
-  if (!Object.is(a, b)) out.push({ path: path || "(root)", kind: "changed", before: a, after: b });
+  // === rather than Object.is: 0 and -0 are the same JSON number, and JSON has no NaN.
+  if (a !== b) out.push({ path: path || "(root)", kind: "changed", before: a, after: b });
 }
 
 /** Differences between two JSON values, by path. Arrays are compared by index. */

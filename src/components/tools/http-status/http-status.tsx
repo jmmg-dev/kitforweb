@@ -55,7 +55,7 @@ export default function HttpStatus() {
         setQuery("");
         setFilter("all");
       }}
-      copyText={`${current.code} ${current.name}`}
+      outputCopy={`${current.code} ${current.name}`}
       toolbar={
         <Segmented
           label={t("class")}
