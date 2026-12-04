@@ -55,12 +55,14 @@ test.describe("3.6 Web and HTTP", () => {
     await expect(converterOutput(page)).toContainText("<!-- Open Graph -->");
   });
 
-  test("User-Agent parses an iPhone", async ({ page }) => {
-    await openTool(page, "/en/user-agent-parser");
-    await loadExample(page);
-    await expect(page.getByTestId("ua-summary")).toContainText("Mobile Safari 17 · iOS");
-    await expect(page.getByTestId("ua-details")).toContainText("Mobile · Apple · iPhone");
-  });
+  // add-doc:off user-agent start
+  // test("User-Agent parses an iPhone", async ({ page }) => {
+  //   await openTool(page, "/en/user-agent-parser");
+  //   await loadExample(page);
+  //   await expect(page.getByTestId("ua-summary")).toContainText("Mobile Safari 17 · iOS");
+  //   await expect(page.getByTestId("ua-details")).toContainText("Mobile · Apple · iPhone");
+  // });
+  // add-doc:off user-agent end
 
   // add-doc:off semver start
   // test("Semver checks a range and sorts versions", async ({ page }) => {

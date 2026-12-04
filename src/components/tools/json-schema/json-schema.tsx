@@ -5,6 +5,7 @@ import { CircleAlert, CircleCheck, Wand2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor, type EditorDiagnostic } from "@/components/shared/code-editor";
 import { EditorHeader } from "@/components/shared/copy-button";
+import { FileDrop, FileOpenButton } from "@/components/shared/file-drop";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { Segmented } from "@/components/shared/toolbar-controls";
 import { Button } from "@/components/ui/button";
@@ -169,8 +170,12 @@ export default function JsonSchemaTool() {
       input={
         <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-2">
           <div className="flex min-h-0 flex-col border-b">
-            <EditorHeader label="schema.json" copy={schema} />
-            <div className="min-h-0 flex-1">
+            <EditorHeader
+              label="schema.json"
+              copy={schema}
+              actions={<FileOpenButton accept=".json,application/json" onText={setSchema} />}
+            />
+            <FileDrop onText={setSchema} className="min-h-0 flex-1">
               <CodeEditor
                 value={schema}
                 onChange={setSchema}
@@ -179,11 +184,15 @@ export default function JsonSchemaTool() {
                 ariaLabel={t("schema")}
                 placeholder={t("schemaPlaceholder")}
               />
-            </div>
+            </FileDrop>
           </div>
           <div className="flex min-h-0 flex-col">
-            <EditorHeader label="data.json" copy={data} />
-            <div className="min-h-0 flex-1">
+            <EditorHeader
+              label="data.json"
+              copy={data}
+              actions={<FileOpenButton accept=".json,application/json" onText={setData} />}
+            />
+            <FileDrop onText={setData} className="min-h-0 flex-1">
               <CodeEditor
                 value={data}
                 onChange={setData}
@@ -192,7 +201,7 @@ export default function JsonSchemaTool() {
                 ariaLabel={t("data")}
                 placeholder={t("dataPlaceholder")}
               />
-            </div>
+            </FileDrop>
           </div>
         </div>
       }

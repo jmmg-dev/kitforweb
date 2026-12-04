@@ -6,7 +6,7 @@
     "description": "Generate N realistic fake records from a JSON sample: names, emails, dates, IDs, prices and addresses, keeping the same structure. Reproducible with a seed. 100% in your browser.",
     "h1": "JSON Mock Data Generator",
     "lead": "Paste one example record and get as many realistic fake records as you need for tests and prototypes.",
-    "placeholder": "Paste an example record (object or array of objects)…",
+    "placeholder": "Paste or drop an example record (object or array of objects)…",
     "count": "Records",
     "seed": "Seed",
     "regenerate": "Regenerate"
@@ -18,7 +18,7 @@
     "description": "Genera N registros falsos pero realistas a partir de un JSON de ejemplo: nombres, emails, fechas, IDs, precios y direcciones, respetando la estructura. Reproducible con una semilla. 100% en tu navegador.",
     "h1": "Generador de datos falsos JSON",
     "lead": "Pega un registro de ejemplo y obtén tantos registros falsos y realistas como necesites para tests y prototipos.",
-    "placeholder": "Pega un registro de ejemplo (objeto o array de objetos)…",
+    "placeholder": "Pega o arrastra un registro de ejemplo (objeto o array de objetos)…",
     "count": "Registros",
     "seed": "Semilla",
     "regenerate": "Regenerar"

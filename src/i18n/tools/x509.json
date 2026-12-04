@@ -7,7 +7,7 @@
     "h1": "X.509 certificate decoder",
     "lead": "Paste a certificate or a chain to see who issued it, which domains it covers and when it expires.",
     "details": "Certificate details",
-    "placeholder": "-----BEGIN CERTIFICATE-----\n…\n-----END CERTIFICATE-----",
+    "placeholder": "Paste or drop a PEM certificate…\n-----BEGIN CERTIFICATE-----\n…\n-----END CERTIFICATE-----",
     "status": {
       "valid": "Valid · {days} days left",
       "expired": "Expired {days} days ago",
@@ -36,7 +36,7 @@
     "h1": "Decodificador de certificados X.509",
     "lead": "Pega un certificado o una cadena para ver quién lo emitió, qué dominios cubre y cuándo caduca.",
     "details": "Detalles del certificado",
-    "placeholder": "-----BEGIN CERTIFICATE-----\n…\n-----END CERTIFICATE-----",
+    "placeholder": "Pega o arrastra un certificado PEM…\n-----BEGIN CERTIFICATE-----\n…\n-----END CERTIFICATE-----",
     "status": {
       "valid": "Válido · quedan {days} días",
       "expired": "Caducado hace {days} días",

@@ -5,6 +5,7 @@ import { CircleAlert, CircleCheck, Minus, Pencil, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor, type EditorDiagnostic } from "@/components/shared/code-editor";
 import { EditorHeader } from "@/components/shared/copy-button";
+import { FileDrop, FileOpenButton } from "@/components/shared/file-drop";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
@@ -126,8 +127,12 @@ export default function JsonDiff() {
             ] as const
           ).map(([file, value, set, label, side]) => (
             <div key={file} className="flex min-h-0 flex-col border-b last:border-b-0">
-              <EditorHeader label={file} copy={value} />
-              <div className="min-h-0 flex-1">
+              <EditorHeader
+                label={file}
+                copy={value}
+                actions={<FileOpenButton accept=".json,application/json" onText={set} />}
+              />
+              <FileDrop onText={set} className="min-h-0 flex-1">
                 <CodeEditor
                   value={value}
                   onChange={set}
@@ -136,7 +141,7 @@ export default function JsonDiff() {
                   ariaLabel={label}
                   placeholder={t("placeholder")}
                 />
-              </div>
+              </FileDrop>
             </div>
           ))}
         </div>

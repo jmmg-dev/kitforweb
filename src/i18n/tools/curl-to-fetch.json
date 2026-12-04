@@ -6,7 +6,7 @@
     "description": "Paste the cURL command you copied from DevTools (“Copy as cURL”, bash or cmd) and get the equivalent JavaScript fetch, axios or Angular HttpClient code, with headers, JSON body, forms and basic auth. 100% in your browser.",
     "h1": "cURL to fetch converter",
     "lead": "Right-click a request in DevTools → Copy → Copy as cURL, paste it here and get the code.",
-    "placeholder": "curl 'https://api.example.com/…' -H '…' --data-raw '…'",
+    "placeholder": "Paste or drop a cURL command…\ncurl 'https://api.example.com/…' -H '…' --data-raw '…'",
     "target": "Generate",
     "errors": {
       "not-curl": "The command must start with curl.",
@@ -18,7 +18,7 @@
       "insecure": "The command uses -k/--insecure: the browser always verifies TLS certificates, so this option has no equivalent.",
       "dynamic": "Some values are only known when the code runs ({values}): they are left as $'{…}' in the command. Replace them before running it."
     },
-    "placeholderJs": "fetch(\"https://api.example.com/…\", …), axios.post(…) or http.get(…)"
+    "placeholderJs": "Paste or drop code with fetch(\"https://api.example.com/…\", …), axios.post(…) or http.get(…)"
   },
   "es": {
     "name": "cURL → fetch",
@@ -27,7 +27,7 @@
     "description": "Pega el comando cURL que copiaste de las DevTools («Copiar como cURL», bash o cmd) y obtén el código equivalente con fetch, axios o HttpClient de Angular, con cabeceras, cuerpo JSON, formularios y autenticación básica. 100% en tu navegador.",
     "h1": "Conversor de cURL a fetch",
     "lead": "Clic derecho en una petición de las DevTools → Copiar → Copiar como cURL, pégala aquí y obtén el código.",
-    "placeholder": "curl 'https://api.example.com/…' -H '…' --data-raw '…'",
+    "placeholder": "Pega o arrastra un comando cURL…\ncurl 'https://api.example.com/…' -H '…' --data-raw '…'",
     "target": "Generar",
     "errors": {
       "not-curl": "El comando debe empezar por curl.",
@@ -39,7 +39,7 @@
       "insecure": "El comando usa -k/--insecure: el navegador siempre verifica los certificados TLS, así que esta opción no tiene equivalente.",
       "dynamic": "Algunos valores solo se conocen al ejecutar el código ({values}): quedan como $'{…}' en el comando. Cámbialos antes de ejecutarlo."
     },
-    "placeholderJs": "fetch(\"https://api.example.com/…\", …), axios.post(…) o http.get(…)"
+    "placeholderJs": "Pega o arrastra código con fetch(\"https://api.example.com/…\", …), axios.post(…) o http.get(…)"
   },
   "fr": {
     "name": "cURL → fetch",

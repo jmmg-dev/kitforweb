@@ -6,7 +6,7 @@
     "description": "Convert JSON to YAML and YAML to JSON online, for GitHub Actions, docker-compose, Kubernetes or OpenAPI. YAML indentation errors are shown with their line. 100% in your browser.",
     "h1": "JSON ↔ YAML converter",
     "lead": "Convert in both directions: use Swap to go from YAML back to JSON.",
-    "placeholder": "Paste JSON (or YAML after pressing Swap)…",
+    "placeholder": "Paste or drop JSON (or YAML after pressing Swap)…",
     "indent": "Indentation",
     "spaces": "{n} spaces"
   },
@@ -17,7 +17,7 @@
     "description": "Convierte JSON a YAML y YAML a JSON online, para GitHub Actions, docker-compose, Kubernetes u OpenAPI. Los errores de indentación del YAML se muestran con su línea. 100% en tu navegador.",
     "h1": "Conversor JSON ↔ YAML",
     "lead": "Convierte en los dos sentidos: pulsa Intercambiar para pasar de YAML a JSON.",
-    "placeholder": "Pega JSON (o YAML después de pulsar Intercambiar)…",
+    "placeholder": "Pega o arrastra un JSON (o YAML después de pulsar Intercambiar)…",
     "indent": "Sangría",
     "spaces": "{n} espacios"
   },

@@ -5,6 +5,7 @@ import { CircleAlert, CircleCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
 import { EditorHeader } from "@/components/shared/copy-button";
+import { FileDrop, FileOpenButton } from "@/components/shared/file-drop";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { Segmented, ToolbarSwitch } from "@/components/shared/toolbar-controls";
 import { useDebounced } from "@/hooks/use-debounced";
@@ -208,16 +209,16 @@ export default function TextDiff() {
       input={
         <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-2">
           <div className="flex min-h-0 flex-col border-b">
-            <EditorHeader label={t("original")} copy={left} />
-            <div className="min-h-0 flex-1">
+            <EditorHeader label={t("original")} copy={left} actions={<FileOpenButton onText={setLeft} />} />
+            <FileDrop onText={setLeft} className="min-h-0 flex-1">
               <CodeEditor value={left} onChange={setLeft} ariaLabel={t("original")} placeholder={t("placeholder")} />
-            </div>
+            </FileDrop>
           </div>
           <div className="flex min-h-0 flex-col">
-            <EditorHeader label={t("modified")} copy={right} />
-            <div className="min-h-0 flex-1">
+            <EditorHeader label={t("modified")} copy={right} actions={<FileOpenButton onText={setRight} />} />
+            <FileDrop onText={setRight} className="min-h-0 flex-1">
               <CodeEditor value={right} onChange={setRight} ariaLabel={t("modified")} placeholder={t("placeholder")} />
-            </div>
+            </FileDrop>
           </div>
         </div>
       }

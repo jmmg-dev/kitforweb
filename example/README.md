@@ -393,3 +393,31 @@ a `té`. La URL reconstruida debe ser
 | ------------------ | ------------------------------- |
 | not-a-url.txt      | No parece una URL válida.       |
 | space-in-host.txt  | No parece una URL válida.       |
+
+## meta-tags/
+
+Para **Meta Tags** (`/es/generador-meta-tags`). Datos reales de tres webs, en inglés y en español,
+copiados de su `<head>` el 4 de diciembre de 2026. Cada carpeta `<web>/<idioma>/` tiene:
+
+- `fields.json`: el valor de cada campo de la herramienta (Título, Descripción, URL, Imagen,
+  Nombre del sitio, Tipo, Twitter y Locale). Cópialos uno a uno en el formulario.
+- `head.html`: las etiquetas tal como las publica la web, para compararlas con las que genera
+  la herramienta.
+
+| Web                | Idioma | Título | Descripción | Qué debe mostrar la herramienta                               |
+| ------------------ | ------ | -----: | ----------: | ------------------------------------------------------------- |
+| jmmg.dev           | en     |     48 |         149 | Todo correcto; imagen OG generada (`/opengraph-image/card`)   |
+| jmmg.dev           | es     |     49 |         143 | Todo correcto                                                 |
+| playrxjs.com       | en     |     61 |         141 | **Título largo** (61 de 60): Google lo corta con «…»          |
+| playrxjs.com       | es     |     54 |         160 | Descripción justo en el límite (160 de 160), aún correcta     |
+| css-layout-lab.com | en     |     51 |         143 | Todo correcto                                                 |
+| css-layout-lab.com | es     |     54 |         145 | Todo correcto                                                 |
+
+Ninguna de las tres tiene `twitter:site`, así que el campo Twitter queda vacío.
+
+Diferencias entre `head.html` y lo que genera la herramienta:
+
+- Las webs publican `og:image:alt`, `og:locale:alternate`, `hreflang` y `theme-color`, que la
+  herramienta no genera.
+- La herramienta siempre escribe `og:image:width` 1200 y `og:image:height` 630; las tres webs
+  usan ese tamaño, así que coincide.

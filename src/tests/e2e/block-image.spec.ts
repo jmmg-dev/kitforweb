@@ -9,6 +9,15 @@ test.describe("3.11 Images", () => {
     const out = converterOutput(page);
     await expect(out).toContainText("<title>kitforweb</title>");
     await expect(out).not.toContainText("<!--");
+    // The result opens in a new tab as an image, so scripts in the SVG cannot run there.
+    const [tab] = await Promise.all([
+      page.context().waitForEvent("page"),
+      page.getByRole("button", { name: "Open “After” in a new tab" }).click(),
+    ]);
+    await tab.waitForLoadState();
+    await expect(tab).toHaveTitle("After · SVG Optimizer");
+    await expect(tab.locator("img")).toHaveJSProperty("complete", true);
+    expect(await tab.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   });
 
   // add-doc:off svg-to-react start

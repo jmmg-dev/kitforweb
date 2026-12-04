@@ -21,6 +21,26 @@ const ICON = `<?xml version="1.0" encoding="UTF-8"?>
 </svg>`;
 
 describe("SVG optimizer", () => {
+  it("accepts any number of character references, as Inkscape writes them", () => {
+    // sax stops at 512 entities; Inkscape files easily have more &#10; than that.
+    const lines = Array.from({ length: 600 }, (_, i) => `l&#237;nea ${i}&#10;`).join("");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><text x="1" y="5" aria-label="${lines}">Caf&#xE9; &amp; t&#233; &#60;b&#62; &#x1F600;</text></svg>`;
+    const r = optimizeSvg({ svg, options: DEFAULT_SVG_OPTIONS });
+    if (!r.ok) throw new Error(r.error);
+    // Decoded where it is safe; &, < and > stay escaped.
+    expect(r.output).toContain(">Café &amp; té &lt;b&gt; 😀</text>");
+    expect(r.output).toContain("línea 599");
+  });
+
+  it("still rejects entity bombs declared in a DOCTYPE", () => {
+    const lol = `<!DOCTYPE svg [<!ENTITY a "lol"><!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;"><!ENTITY c "&b;&b;&b;&b;&b;&b;&b;&b;&b;&b;"><!ENTITY d "&c;&c;&c;&c;&c;&c;&c;&c;&c;&c;"><!ENTITY e "&d;&d;&d;&d;&d;&d;&d;&d;&d;&d;"><!ENTITY f "&e;&e;&e;&e;&e;&e;&e;&e;&e;&e;">]>`;
+    const r = optimizeSvg({
+      svg: `${lol}<svg xmlns="http://www.w3.org/2000/svg"><text>&f;</text></svg>`,
+      options: DEFAULT_SVG_OPTIONS,
+    });
+    expect(r.ok).toBe(false);
+  });
+
   it("removes metadata, comments and extra groups, and rounds numbers", () => {
     const r = optimizeSvg({ svg: ICON, options: DEFAULT_SVG_OPTIONS });
     if (!r.ok) throw new Error(r.error);

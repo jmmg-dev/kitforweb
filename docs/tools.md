@@ -8,7 +8,7 @@ registry together with its tests, and the skill makes sure nothing in the SEO
 Edit the checkboxes, then run `/add-doc`. Keep one line per tool and do not
 rename the ids in backticks: they are the registry ids.
 
-**Released: 35 of 67.**
+**Released: 34 of 67.**
 
 ## JSON, XML and YAML
 
@@ -43,9 +43,16 @@ rename the ids in backticks: they are the registry ids.
 - [x] `curl-to-fetch` cURL → fetch (/en/curl-to-fetch)
 - [x] `http-status` HTTP status codes (/en/http-status-codes)
 - [x] `http-headers` HTTP headers (/en/http-headers-analyzer)
-- [x] `user-agent` User-Agent (/en/user-agent-parser)
+- [ ] `user-agent` User-Agent (/en/user-agent-parser)
 - [x] `meta-tags` Meta tags (/en/meta-tags-generator)
 - [ ] `openapi-viewer` OpenAPI Viewer (/en/openapi-viewer)
+
+## Images
+
+- [x] `svg-optimize` SVG Optimizer (/en/svg-optimizer)
+- [x] `favicon` Favicon Generator (/en/favicon-generator)
+- [x] `webp` WebP Converter (/en/webp-converter)
+- [x] `qr` QR Code Generator (/en/qr-code-generator)
 
 ## SQL
 
@@ -74,13 +81,6 @@ rename the ids in backticks: they are the registry ids.
 - [ ] `chmod` chmod Calculator (/en/chmod-calculator)
 - [ ] `semver` Semver (/en/semver-checker)
 
-## Text
-
-- [x] `text-diff` Text Diff (/en/text-diff)
-- [x] `case-converter` Case Converter (/en/case-converter)
-- [x] `markdown` Markdown Editor (/en/markdown-editor)
-- [x] `mermaid` Mermaid Editor (/en/mermaid-editor)
-
 ## Front-end
 
 - [ ] `html-to-jsx` HTML → JSX (/en/html-to-jsx)
@@ -100,15 +100,12 @@ rename the ids in backticks: they are the registry ids.
 - [ ] `contrast` Contrast Checker (/en/contrast-checker)
 - [ ] `gradient` CSS Gradient Generator (/en/css-gradient-generator)
 
-## Images
-
-- [x] `svg-optimize` SVG Optimizer (/en/svg-optimizer)
-- [x] `favicon` Favicon Generator (/en/favicon-generator)
-- [x] `webp` WebP Converter (/en/webp-converter)
-- [x] `qr` QR Code Generator (/en/qr-code-generator)
-
 ## Other
 
+- [x] `text-diff` Text Diff (/en/text-diff)
+- [x] `case-converter` Case Converter (/en/case-converter)
+- [x] `markdown` Markdown Editor (/en/markdown-editor)
+- [x] `mermaid` Mermaid Editor (/en/mermaid-editor)
 - [x] `regex-tester` Regex Tester (/en/regex-tester)
 - [ ] `regex-builder` Regex Builder (/en/regex-builder)
 - [ ] `regex-library` Common Regex (/en/common-regex-patterns)

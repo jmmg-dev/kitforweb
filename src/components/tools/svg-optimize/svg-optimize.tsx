@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CircleAlert, Download } from "lucide-react";
+import { CircleAlert, Download, ExternalLink } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
 import { FileDrop, FileOpenButton } from "@/components/shared/file-drop";
@@ -15,6 +15,7 @@ import { downloadBlob } from "@/lib/download";
 import { brandExamples, exampleText } from "@/lib/examples";
 import { formatBytes } from "@/lib/utils/format/bytes";
 import { DEFAULT_SVG_OPTIONS, type SvgOptimizeOptions, type SvgOptimizeResult } from "@/lib/utils/image/svg-optimize";
+import { openSvgInTab } from "@/lib/preview-tab";
 import { runSvgo } from "@/lib/workers";
 
 const dataUrl = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -106,7 +107,18 @@ export default function SvgOptimize() {
                 { label: t("after"), src: result.output },
               ].map(({ label, src }) => (
                 <figure key={label} className="space-y-1">
-                  <figcaption className="text-xs text-muted-foreground">{label}</figcaption>
+                  <figcaption className="flex items-center justify-between text-xs text-muted-foreground">
+                    {label}
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
+                      onClick={() => openSvgInTab(src, `${label} · ${t("name")}`)}
+                      aria-label={t("openInTab", { label })}
+                      title={t("openInTab", { label })}
+                    >
+                      <ExternalLink />
+                    </Button>
+                  </figcaption>
                   {/* An <img> never runs scripts embedded in the SVG. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

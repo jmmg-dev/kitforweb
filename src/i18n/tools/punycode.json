@@ -7,7 +7,7 @@
     "h1": "Punycode converter",
     "lead": "One domain, email or URL per line. Only the host is converted.",
     "unicode": "Unicode",
-    "placeholder": "españa.com\nmünchen.de",
+    "placeholder": "Paste or drop domains, one per line…\nespaña.com\nmünchen.de",
     "lineErrors": "Could not convert line(s): {lines}"
   },
   "es": {
@@ -18,7 +18,7 @@
     "h1": "Conversor Punycode",
     "lead": "Un dominio, email o URL por línea. Solo se convierte el host.",
     "unicode": "Unicode",
-    "placeholder": "españa.com\nmünchen.de",
+    "placeholder": "Pega o arrastra dominios, uno por línea…\nespaña.com\nmünchen.de",
     "lineErrors": "No se han podido convertir las líneas: {lines}"
   },
   "fr": {

@@ -6,7 +6,7 @@
     "description": "Convert HTML to valid JSX: class to className, for to htmlFor, inline styles to objects, self-closing void tags, SVG attributes in camelCase, comments and escaped braces. Optionally wrapped in a React component. 100% in your browser.",
     "h1": "HTML to JSX converter",
     "lead": "Paste a template, a snippet from a UI kit or an SVG and get JSX you can drop into a component.",
-    "placeholder": "Paste HTML or SVG…",
+    "placeholder": "Paste or drop HTML or SVG…",
     "wrap": "Component",
     "componentName": "Name",
     "uncontrolled": "defaultValue",
@@ -21,7 +21,7 @@
       "components": "Other React components are left as tags: replace them with their HTML.",
       "spread": "Spread attributes ('{...props}') were left out."
     },
-    "placeholderJsx": "Paste JSX or a React component…"
+    "placeholderJsx": "Paste or drop JSX or a React component…"
   },
   "es": {
     "name": "HTML → JSX",
@@ -30,7 +30,7 @@
     "description": "Convierte HTML a JSX válido: class a className, for a htmlFor, estilos en línea a objetos, etiquetas vacías autocerradas, atributos SVG en camelCase, comentarios y llaves escapadas. Opcionalmente envuelto en un componente de React. 100% en tu navegador.",
     "h1": "Conversor de HTML a JSX",
     "lead": "Pega una plantilla, un fragmento de un kit de UI o un SVG y obtén JSX listo para meter en un componente.",
-    "placeholder": "Pega HTML o SVG…",
+    "placeholder": "Pega o arrastra HTML o SVG…",
     "wrap": "Componente",
     "componentName": "Nombre",
     "uncontrolled": "defaultValue",
@@ -45,7 +45,7 @@
       "components": "Los otros componentes de React se dejan como etiquetas: cámbialos por su HTML.",
       "spread": "Se han omitido los atributos con spread ('{...props}')."
     },
-    "placeholderJsx": "Pega JSX o un componente de React…"
+    "placeholderJsx": "Pega o arrastra JSX o un componente de React…"
   },
   "fr": {
     "name": "HTML → JSX",

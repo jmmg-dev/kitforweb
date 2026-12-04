@@ -8,7 +8,9 @@ import { breadcrumbUrl, generateMetaTags, lengthStatus, truncate, type MetaInput
 // import { bump, checkRange, sortVersions, versionDiff } from "./semver";
 // add-doc:off semver end
 import { findStatus, statusClass, statusCodes } from "./status";
-import { parseUserAgent } from "./user-agent";
+// add-doc:off user-agent start
+// import { parseUserAgent } from "./user-agent";
+// add-doc:off user-agent end
 
 describe("cURL tokenizer", () => {
   it("handles quotes, escapes and line continuations", () => {
@@ -309,38 +311,40 @@ describe("Meta tags", () => {
   });
 });
 
-describe("User-Agent", () => {
-  it("parses a desktop Chrome on Windows", () => {
-    const r = parseUserAgent(
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    );
-    expect(r).toMatchObject({
-      browser: { name: "Chrome", major: "124" },
-      engine: { name: "Blink" },
-      os: { name: "Windows" },
-      device: { type: "desktop" },
-    });
-    expect(r.bot).toBeUndefined();
-  });
-
-  it("parses an iPhone and recognises bots", () => {
-    const iphone = parseUserAgent(
-      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1",
-    );
-    expect(iphone).toMatchObject({
-      browser: { name: "Mobile Safari" },
-      os: { name: "iOS", version: "17.4" },
-      device: { type: "mobile", model: "iPhone" },
-    });
-    expect(parseUserAgent("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)").bot).toBe(
-      "Googlebot",
-    );
-    expect(parseUserAgent("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0)").bot).toBe(
-      "ClaudeBot (Anthropic)",
-    );
-    expect(parseUserAgent("curl/8.4.0").bot).toBe("curl");
-  });
-});
+// add-doc:off user-agent start
+// describe("User-Agent", () => {
+//   it("parses a desktop Chrome on Windows", () => {
+//     const r = parseUserAgent(
+//       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+//     );
+//     expect(r).toMatchObject({
+//       browser: { name: "Chrome", major: "124" },
+//       engine: { name: "Blink" },
+//       os: { name: "Windows" },
+//       device: { type: "desktop" },
+//     });
+//     expect(r.bot).toBeUndefined();
+//   });
+//
+//   it("parses an iPhone and recognises bots", () => {
+//     const iphone = parseUserAgent(
+//       "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1",
+//     );
+//     expect(iphone).toMatchObject({
+//       browser: { name: "Mobile Safari" },
+//       os: { name: "iOS", version: "17.4" },
+//       device: { type: "mobile", model: "iPhone" },
+//     });
+//     expect(parseUserAgent("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)").bot).toBe(
+//       "Googlebot",
+//     );
+//     expect(parseUserAgent("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0)").bot).toBe(
+//       "ClaudeBot (Anthropic)",
+//     );
+//     expect(parseUserAgent("curl/8.4.0").bot).toBe("curl");
+//   });
+// });
+// add-doc:off user-agent end
 
 // add-doc:off semver start
 // describe("Semver", () => {

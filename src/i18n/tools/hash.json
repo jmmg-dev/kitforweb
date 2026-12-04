@@ -9,7 +9,7 @@
     "input": "Text",
     "hashes": "Hashes",
     "hashFile": "Hash a file",
-    "placeholder": "Type or paste text, or drop a file with the button above…",
+    "placeholder": "Type or paste text, or choose a file with the button above…",
     "expected": "Expected hash (optional)",
     "matches": "Matches the {algorithm} hash",
     "noMatch": "Does not match any of the hashes",

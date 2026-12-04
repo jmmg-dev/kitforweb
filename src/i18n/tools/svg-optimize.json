@@ -10,11 +10,12 @@
     "precision": "Precision",
     "decimals": "{n, plural, one {# decimal} other {# decimals}}",
     "pretty": "Indent",
-    "placeholder": "Paste SVG code or drop a .svg file…",
+    "placeholder": "Paste or drop SVG code…",
     "notSvg": "This is not an SVG: it has no svg element.",
     "saved": "saved {percent}%",
     "before": "Before",
-    "after": "After"
+    "after": "After",
+    "openInTab": "Open “{label}” in a new tab"
   },
   "es": {
     "name": "Optimizar SVG",
@@ -27,11 +28,12 @@
     "precision": "Precisión",
     "decimals": "{n, plural, one {# decimal} other {# decimales}}",
     "pretty": "Indentar",
-    "placeholder": "Pega código SVG o suelta un fichero .svg…",
+    "placeholder": "Pega o arrastra código SVG…",
     "notSvg": "No es un SVG: no tiene elemento svg.",
     "saved": "ahorro {percent}%",
     "before": "Antes",
-    "after": "Después"
+    "after": "Después",
+    "openInTab": "Ver «{label}» en una pestaña nueva"
   },
   "fr": {
     "name": "Optimiser SVG",

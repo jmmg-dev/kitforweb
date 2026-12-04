@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -90,11 +90,23 @@ export function CodeCopyButton({ text, name }: { text: string | (() => string); 
  * The header bar of one editor inside a panel that holds several (original and
  * modified, schema and data…): its file name and its copy button.
  */
-export function EditorHeader({ label, copy }: { label: string; copy?: string | (() => string) }) {
+export function EditorHeader({
+  label,
+  copy,
+  actions,
+}: {
+  label: string;
+  copy?: string | (() => string);
+  /** Extra buttons before the copy one, e.g. open file. */
+  actions?: ReactNode;
+}) {
   return (
     <div className="flex h-7 shrink-0 items-center justify-between gap-2 bg-surface-1 ps-3 pe-1.5">
       <span className="truncate font-mono text-[11px] text-muted-foreground">{label}</span>
-      {copy !== undefined && <CodeCopyButton text={copy} name={label} />}
+      <div className="flex items-center gap-1">
+        {actions}
+        {copy !== undefined && <CodeCopyButton text={copy} name={label} />}
+      </div>
     </div>
   );
 }

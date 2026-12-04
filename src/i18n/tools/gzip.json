@@ -11,7 +11,7 @@
     "decompress": "Decompress",
     "format": "Format",
     "auto": "Auto-detect",
-    "placeholder": "Paste text (or Base64 after pressing Swap)…",
+    "placeholder": "Paste or drop text (or Base64 after pressing Swap)…",
     "saved": "{percent}% smaller",
     "errors": {
       "base64": "The input is not valid Base64.",
@@ -31,7 +31,7 @@
     "decompress": "Descomprimir",
     "format": "Formato",
     "auto": "Detectar",
-    "placeholder": "Pega texto (o Base64 después de pulsar Intercambiar)…",
+    "placeholder": "Pega o arrastra un texto (o Base64 después de pulsar Intercambiar)…",
     "saved": "{percent}% más pequeño",
     "errors": {
       "base64": "La entrada no es Base64 válido.",

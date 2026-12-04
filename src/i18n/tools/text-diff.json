@@ -15,7 +15,7 @@
     "ignoreWhitespace": "Ignore whitespace",
     "ignoreCase": "Ignore case",
     "onlyChanges": "Only changes",
-    "placeholder": "Paste text…",
+    "placeholder": "Paste or drop text…",
     "hidden": "{count, plural, one {# unchanged line} other {# unchanged lines}}",
     "identical": "Both texts are identical.",
     "summary": "{added, plural, one {# line added} other {# lines added}}, {removed, plural, one {# removed} other {# removed}}"
@@ -36,7 +36,7 @@
     "ignoreWhitespace": "Ignorar espacios",
     "ignoreCase": "Ignorar mayúsculas",
     "onlyChanges": "Solo cambios",
-    "placeholder": "Pega texto…",
+    "placeholder": "Pega o arrastra un texto…",
     "hidden": "{count, plural, one {# línea sin cambios} other {# líneas sin cambios}}",
     "identical": "Los dos textos son idénticos.",
     "summary": "{added, plural, one {# línea añadida} other {# líneas añadidas}}, {removed, plural, one {# eliminada} other {# eliminadas}}"

@@ -6,7 +6,7 @@
     "description": "Convert an SVG into a React component in TSX or JSX: attributes in camelCase, a size prop, colors replaced by currentColor so the icon follows the text color, and the rest of the props passed to the svg element. Like SVGR, but in your browser.",
     "h1": "SVG to React component",
     "lead": "Paste an icon and get a component you can style with className and color.",
-    "placeholder": "Paste SVG code…",
+    "placeholder": "Paste or drop SVG code…",
     "componentName": "Component",
     "size": "size prop",
     "multicolor": "The icon had several colors ({colors}) and all became currentColor. Turn off currentColor to keep them.",
@@ -15,7 +15,7 @@
       "name": "The component name must start with a capital letter and use only letters and numbers.",
       "no-svg-jsx": "There is no svg element in the code."
     },
-    "placeholderReact": "Paste a React icon component…",
+    "placeholderReact": "Paste or drop a React icon component…",
     "warnings": {
       "expressions": "Some values are only known when the component runs: they are left as written, between braces.",
       "components": "Other React components are left as tags."
@@ -28,7 +28,7 @@
     "description": "Convierte un SVG en un componente de React en TSX o JSX: atributos en camelCase, una prop size, colores sustituidos por currentColor para que el icono siga el color del texto, y el resto de props pasadas al elemento svg. Como SVGR, pero en tu navegador.",
     "h1": "SVG a componente React",
     "lead": "Pega un icono y obtén un componente que puedes estilar con className y color.",
-    "placeholder": "Pega código SVG…",
+    "placeholder": "Pega o arrastra código SVG…",
     "componentName": "Componente",
     "size": "prop size",
     "multicolor": "El icono tenía varios colores ({colors}) y todos han pasado a currentColor. Desactiva currentColor para conservarlos.",
@@ -37,7 +37,7 @@
       "name": "El nombre del componente debe empezar por mayúscula y usar solo letras y números.",
       "no-svg-jsx": "No hay ningún elemento svg en el código."
     },
-    "placeholderReact": "Pega un componente de icono de React…",
+    "placeholderReact": "Pega o arrastra un componente de icono de React…",
     "warnings": {
       "expressions": "Algunos valores solo se conocen al ejecutar el componente: se dejan como están escritos, entre llaves.",
       "components": "Los otros componentes de React se dejan como etiquetas."

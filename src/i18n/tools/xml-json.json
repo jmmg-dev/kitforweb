@@ -6,7 +6,7 @@
     "description": "Convert XML to JSON and JSON to XML online, keeping attributes, text nodes, CDATA and comments. Numbers and booleans can be typed automatically. Ideal for SOAP, B2B integrations and legacy APIs. 100% in your browser.",
     "h1": "XML ↔ JSON converter",
     "lead": "Attributes become keys with a prefix (@_id) so nothing is lost on the way back.",
-    "placeholder": "Paste XML (or JSON after pressing Swap)…",
+    "placeholder": "Paste or drop XML (or JSON after pressing Swap)…",
     "prefix": "Attribute prefix",
     "parseValues": "Type numbers and booleans"
   },
@@ -17,7 +17,7 @@
     "description": "Convierte XML a JSON y JSON a XML online, conservando atributos, nodos de texto, CDATA y comentarios. Los números y booleanos se pueden tipar automáticamente. Ideal para SOAP, integraciones B2B y APIs antiguas. 100% en tu navegador.",
     "h1": "Conversor XML ↔ JSON",
     "lead": "Los atributos pasan a ser claves con un prefijo (@_id) para no perder nada al volver.",
-    "placeholder": "Pega XML (o JSON después de pulsar Intercambiar)…",
+    "placeholder": "Pega o arrastra un XML (o JSON después de pulsar Intercambiar)…",
     "prefix": "Prefijo de atributos",
     "parseValues": "Tipar números y booleanos"
   },

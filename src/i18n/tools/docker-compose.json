@@ -6,7 +6,7 @@
     "description": "Paste one or more docker run commands and get the equivalent docker-compose.yml: ports, environment, volumes, networks, restart policy, healthcheck, logging, limits and GPUs. Flags without a Compose equivalent are listed. 100% in your browser.",
     "h1": "docker run to Docker Compose",
     "lead": "Paste the command from a README and get the service ready for your compose file.",
-    "placeholder": "docker run -d -p 80:80 --name web nginx",
+    "placeholder": "Paste or drop docker run commands…\ndocker run -d -p 80:80 --name web nginx",
     "ignored": "Flags without a Compose equivalent were skipped: {flags}",
     "errors": {
       "not-docker-run": "This is not a docker run command.",
@@ -15,7 +15,7 @@
       "yaml": "The YAML is not valid.",
       "no-services": "There is no services section with at least one service."
     },
-    "placeholderCompose": "services:\n  web:\n    image: nginx\n    ports: [\"80:80\"]",
+    "placeholderCompose": "Paste or drop a docker-compose.yml…\nservices:\n  web:\n    image: nginx\n    ports: [\"80:80\"]",
     "ignoredKeys": "Keys with no docker run equivalent were left out: {keys}"
   },
   "es": {
@@ -25,7 +25,7 @@
     "description": "Pega uno o varios comandos docker run y obtén el docker-compose.yml equivalente: puertos, variables de entorno, volúmenes, redes, política de reinicio, healthcheck, logging, límites y GPUs. Los flags sin equivalente en Compose se indican. 100% en tu navegador.",
     "h1": "docker run a Docker Compose",
     "lead": "Pega el comando de un README y obtén el servicio listo para tu fichero compose.",
-    "placeholder": "docker run -d -p 80:80 --name web nginx",
+    "placeholder": "Pega o arrastra comandos docker run…\ndocker run -d -p 80:80 --name web nginx",
     "ignored": "Se han omitido flags sin equivalente en Compose: {flags}",
     "errors": {
       "not-docker-run": "No es un comando docker run.",
@@ -34,7 +34,7 @@
       "yaml": "El YAML no es válido.",
       "no-services": "No hay una sección services con al menos un servicio."
     },
-    "placeholderCompose": "services:\n  web:\n    image: nginx\n    ports: [\"80:80\"]",
+    "placeholderCompose": "Pega o arrastra un docker-compose.yml…\nservices:\n  web:\n    image: nginx\n    ports: [\"80:80\"]",
     "ignoredKeys": "Se han omitido claves sin equivalente en docker run: {keys}"
   },
   "fr": {
