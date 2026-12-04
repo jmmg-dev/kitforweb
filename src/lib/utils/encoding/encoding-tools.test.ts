@@ -19,7 +19,7 @@ import { bytesToBase64, cleanBase64, decodeBase64, encodeBase64, sniffMime } fro
 // import { analyzeText, describeChar, escapeForJs, stripInvisible, unescapeJs } from "./unicode";
 // add-doc:off unicode end
 import { urlDecode, urlEncodeAll } from "./url-encode";
-import { buildUrl, classifyValue, parseUrl } from "./url-params";
+import { buildUrl, classifySegment, classifyValue, parseUrl } from "./url-params";
 
 describe("JWT generator", () => {
   const now = 1_700_000_000;
@@ -111,6 +111,53 @@ describe("URL parameters", () => {
         { key: "q", value: "2" },
       ]),
     ).toBe("https://a.com/p?q=a+b%26c&q=2");
+  });
+
+  it("splits the path into decoded segments", () => {
+    const r = parseUrl("https://api.example.com/users/%40ana%20p%C3%A9rez/orders/42/");
+    if (!("url" in r)) throw new Error();
+    expect(r.url.segments.map((s) => s.value)).toEqual(["users", "@ana pérez", "orders", "42"]);
+    expect(r.url.segments.map((s) => s.kind)).toEqual([null, null, null, "number"]);
+    // A stray "%" is kept as it is instead of failing.
+    const bad = parseUrl("https://a.com/100%/x");
+    expect("url" in bad && bad.url.segments.map((s) => s.value)).toEqual(["100%", "x"]);
+  });
+
+  it.each([
+    ["12323232", { kind: "number" }],
+    ["2026-12-04", { kind: "date" }],
+    ["550e8400-e29b-41d4-a716-446655440000", { kind: "uuid", detail: "v4" }],
+    ["018f3a2b-7c4d-7e8f-9a0b-1c2d3e4f5a6b", { kind: "uuid", detail: "v7" }],
+    ["507f1f77bcf86cd799439011", { kind: "objectid" }],
+    ["01ARZ3NDEKTSV4RRFFQ69G5FAV", { kind: "ulid" }],
+    ["d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592", { kind: "hex", detail: "256 bits" }],
+    ["eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiJ9.c2lnbmF0dXJl", { kind: "jwt" }],
+    [
+      "eyJyZXR1cm5UbyI6Ii9jaGVja291dCIsImNhcnQiOjQyfQ",
+      { kind: "base64", preview: '{"returnTo":"/checkout","cart":42}' },
+    ],
+  ])("marks the segment %s as data", (segment, expected) => {
+    expect(classifySegment(segment)).toEqual(expected);
+  });
+
+  it.each([
+    "search",
+    "api",
+    "v1",
+    "index.html",
+    "mi-articulo-sobre-react-2024",
+    "UserProfileSettings",
+    "deadbeef",
+    "@juan",
+  ])("leaves the route word %s unmarked", (segment) => {
+    expect(classifySegment(segment)).toEqual({ kind: null });
+  });
+
+  it("rebuilds edited path segments, keeping the trailing slash and the characters a path allows", () => {
+    expect(buildUrl("https://a.com/users/1/?x=1", [{ key: "x", value: "1" }], [], ["users", "@ana pérez"])).toBe(
+      "https://a.com/users/@ana%20p%C3%A9rez/?x=1",
+    );
+    expect(buildUrl("https://a.com/a/b", [], [], ["a", "c/d"])).toBe("https://a.com/a/c%2Fd");
   });
 
   it("rejects empty and invalid input", () => {

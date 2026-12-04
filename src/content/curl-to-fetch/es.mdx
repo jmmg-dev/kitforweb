@@ -11,6 +11,10 @@ export const faq = [
     q: "¿Por qué no hay Content-Type con los formularios -F?",
     a: "Porque FormData pone por sí mismo el Content-Type multipart, con el boundary incluido. Ponerlo a mano rompería la petición.",
   },
+  {
+    q: "¿Puedo convertir código fetch o axios a cURL?",
+    a: "Sí. Con Intercambiar, la herramienta lee la llamada (con sus variables, cabeceras, FormData y JSON.stringify) y escribe el comando cURL. Los valores que solo se conocen al ejecutar, como un token guardado en una variable, se dejan como ${token} y se avisa de ellos.",
+  },
 ];
 
 ## ¿Qué hace?
@@ -18,6 +22,8 @@ export const faq = [
 Convierte un **comando cURL** en código listo para usar con **fetch**, **axios** o **HttpClient de Angular**: método, URL, cabeceras, cuerpos JSON o de formulario, subida de archivos y autenticación básica.
 
 Es la forma más rápida de reproducir en tu frontend una petición que viste en las DevTools, en Postman o en la documentación de una API.
+
+También funciona al revés: pulsa **Intercambiar** y pega una llamada a `fetch`, `axios` o `HttpClient` para obtener el comando cURL con el que probarla en la terminal.
 
 ## Opciones admitidas
 

@@ -1,0 +1,1 @@
+https://app.example.com/callback?code=4%2F0AfJohXn&state=eyJyZXR1cm5UbyI6Ii9jaGVja291dCIsImNhcnQiOjQyfQ

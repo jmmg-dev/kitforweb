@@ -1,0 +1,1 @@
+https://api.example.com/search?filter=%7B%22sort%22%3A%22price%22%2C%22tags%22%3A%5B%22rojo%22%2C%22xl%22%5D%7D&page=2

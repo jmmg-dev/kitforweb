@@ -27,7 +27,11 @@ It **generates UUIDs** (universally unique identifiers) in version 4 (random) or
 
 ```
 0190a5b8-6e1f-7c3a-9b2d-4e5f6a7b8c9d
-└──────┬─────┘ │ └┬┘ │
- Unix ms (48 bits) │  │  └ variant (10xx)
-             version 7  random
+\___________/ |\_/ |\______________/
+      |       | |  |       |
+      |       | |  |       +--- random (62 bits)
+      |       | |  +----------- variant (10xx)
+      |       | +-------------- random (12 bits)
+      |       +---------------- version (7)
+      +------------------------ Unix ms (48 bits)
 ```

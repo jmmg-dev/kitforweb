@@ -27,7 +27,11 @@ export const faq = [
 
 ```
 0190a5b8-6e1f-7c3a-9b2d-4e5f6a7b8c9d
-└──────┬─────┘ │ └┬┘ │
- ms Unix (48 bits) │  │  └ variante (10xx)
-             versión 7  aleatorio
+\___________/ |\_/ |\______________/
+      |       | |  |       |
+      |       | |  |       +--- aleatorio (62 bits)
+      |       | |  +----------- variante (10xx)
+      |       | +-------------- aleatorio (12 bits)
+      |       +---------------- versión (7)
+      +------------------------ ms Unix (48 bits)
 ```

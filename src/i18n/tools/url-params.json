@@ -14,6 +14,12 @@
     "path": "Path",
     "search": "Search parameters…",
     "query": "Query string",
+    "segments": "Path segments",
+    "segmentOf": "Segment {n}",
+    "kinds": {
+      "number": "Number",
+      "date": "Date"
+    },
     "fragment": "Fragment (#)",
     "none": "No parameters.",
     "key": "Key",
@@ -36,6 +42,12 @@
     "path": "Ruta",
     "search": "Buscar parámetros…",
     "query": "Query string",
+    "segments": "Segmentos de la ruta",
+    "segmentOf": "Segmento {n}",
+    "kinds": {
+      "number": "Número",
+      "date": "Fecha"
+    },
     "fragment": "Fragmento (#)",
     "none": "Sin parámetros.",
     "key": "Clave",

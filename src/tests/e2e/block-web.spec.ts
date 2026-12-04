@@ -9,6 +9,10 @@ test.describe("3.6 Web and HTTP", () => {
     await expect(converterOutput(page)).toContainText('method: "POST",');
     await page.getByRole("radio", { name: "axios" }).click();
     await expect(converterOutput(page)).toContainText('import axios from "axios";');
+    // Swap reads the axios code back into the same cURL command.
+    await page.getByRole("button", { name: "Swap" }).click();
+    await expect(converterOutput(page)).toContainText("curl 'https://api.example.com/v1/orders?status=paid'");
+    await expect(converterOutput(page)).toContainText(`--data-raw '{"productId":42,"quantity":2,"coupon":null}'`);
   });
 
   test("HTTP status codes: search and explanation", async ({ page }) => {
@@ -20,6 +24,17 @@ test.describe("3.6 Web and HTTP", () => {
     await expect(detail).toContainText("Retry-After");
     await page.getByRole("searchbox", { name: /404/ }).fill("teapot");
     await expect(page.getByTestId("status-list").locator("li")).toHaveCount(1);
+    // The keyboard moves through the list and the details follow the focused code.
+    await page.getByRole("searchbox", { name: /404/ }).press("ArrowDown");
+    await expect(detail).toContainText("I'm a teapot");
+    await page.getByRole("searchbox", { name: /404/ }).fill("");
+    await page.getByTestId("status-list").getByRole("button").nth(3).focus();
+    await page.keyboard.press("Home");
+    await expect(detail).toContainText("Continue");
+    await page.keyboard.press("ArrowDown");
+    await expect(detail).toContainText("Switching Protocols");
+    await page.keyboard.press("End");
+    await expect(detail).toContainText("511");
   });
 
   test("HTTP headers flags missing security headers and risky cookies", async ({ page }) => {

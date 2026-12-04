@@ -6,6 +6,7 @@ import { ConverterTool } from "@/components/shared/converter-tool";
 import { ToolbarField, ToolbarSwitch } from "@/components/shared/toolbar-controls";
 import { fail, ok } from "@/lib/utils/convert/result";
 import { htmlToJsx } from "@/lib/utils/text/html-to-jsx";
+import { jsxToHtml } from "@/lib/utils/text/jsx-to-html";
 
 const EXAMPLE = `<!-- Signup card -->
 <div class="card" style="max-width: 420px; margin-top: 2rem; z-index: 2">
@@ -20,6 +21,12 @@ const EXAMPLE = `<!-- Signup card -->
   <p>Already have one? <a href="/login" tabindex="0">Log in</a> &rarr;</p>
 </div>`;
 
+/** The example of the reverse direction: the example HTML as a component. */
+function exampleJsx(): string {
+  const r = htmlToJsx(EXAMPLE, { component: "SignupCard", uncontrolled: true });
+  return r.ok ? r.output : "";
+}
+
 const isIdentifier = (name: string) => /^[A-Z][A-Za-z0-9]*$/.test(name);
 
 export default function HtmlToJsx() {
@@ -29,7 +36,15 @@ export default function HtmlToJsx() {
   const [uncontrolled, setUncontrolled] = useState(true);
 
   const convert = useCallback(
-    (input: string) => {
+    (input: string, direction: number) => {
+      if (direction === 1) {
+        const back = jsxToHtml(input);
+        if (!back.ok) return fail(t(`errors.${back.error === "empty" ? "no-jsx" : back.error}`));
+        return ok(
+          back.output,
+          back.warnings.map((w) => t(`warnings.${w}`)),
+        );
+      }
       const r = htmlToJsx(input, { component: wrap && isIdentifier(name) ? name : undefined, uncontrolled });
       if (!r.ok) return fail(t(`errors.${r.error}`));
       return ok(
@@ -48,17 +63,24 @@ export default function HtmlToJsx() {
           input: { label: "index.html", language: "html" },
           output: { label: `${name || "Component"}.jsx`, language: "jsx" },
         },
+        {
+          input: { label: `${name || "Component"}.jsx`, language: "jsx" },
+          output: { label: "index.html", language: "html" },
+        },
       ]}
       convert={convert}
-      example={EXAMPLE}
-      placeholder={t("placeholder")}
-      fileAccept=".html,.htm,.svg,text/html"
-      toolbar={
-        <>
-          <ToolbarSwitch label={t("wrap")} checked={wrap} onChange={setWrap} />
-          {wrap && <ToolbarField label={t("componentName")} value={name} onChange={setName} width="w-32" />}
-          <ToolbarSwitch label={t("uncontrolled")} checked={uncontrolled} onChange={setUncontrolled} />
-        </>
+      example={(direction) => (direction === 1 ? exampleJsx() : EXAMPLE)}
+      placeholder={(direction) => (direction === 1 ? t("placeholderJsx") : t("placeholder"))}
+      fileAccept=".html,.htm,.svg,.jsx,.tsx,text/html"
+      toolbar={(direction) =>
+        // The options only shape the JSX that is written; reading JSX back needs none.
+        direction === 1 ? null : (
+          <>
+            <ToolbarSwitch label={t("wrap")} checked={wrap} onChange={setWrap} />
+            {wrap && <ToolbarField label={t("componentName")} value={name} onChange={setName} width="w-32" />}
+            <ToolbarSwitch label={t("uncontrolled")} checked={uncontrolled} onChange={setUncontrolled} />
+          </>
+        )
       }
     />
   );

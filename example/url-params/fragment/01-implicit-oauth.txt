@@ -1,0 +1,1 @@
+https://app.example.com/callback#access_token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiJ9.c2lnbmF0dXJl&token_type=Bearer&expires_in=3599&scope=email%20profile

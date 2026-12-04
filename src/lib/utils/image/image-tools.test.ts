@@ -5,6 +5,7 @@ import { qrMatrix, qrSvg, vcardPayload, wifiPayload } from "./qr";
 import { DEFAULT_SVG_OPTIONS, optimizeSvg } from "./svg-optimize";
 // add-doc:off svg-to-react start
 // import { DEFAULT_REACT_OPTIONS, svgToReact } from "./svg-to-react";
+// import { jsxToHtml } from "../text/jsx-to-html";
 // add-doc:off svg-to-react end
 
 const ICON = `<?xml version="1.0" encoding="UTF-8"?>
@@ -89,9 +90,44 @@ describe("SVG optimizer", () => {
 //     expect(r.ok && r.output).toContain('style={{ fill: "currentColor", stroke: "none" }}');
 //   });
 //
+//   it("keeps the line breaks of multi-line attributes, which JSX strings cannot escape", () => {
+//     const r = svgToReact(`<svg viewBox="0 0 24 24"><path d="M5 12\n  h14"/></svg>`);
+//     expect(r.ok && r.output).toContain('<path d={"M5 12\\n  h14"} />');
+//   });
+//
 //   it("rejects non-SVG input and bad names", () => {
 //     expect(svgToReact("<div/>")).toEqual({ ok: false, error: "not-svg" });
 //     expect(svgToReact(ICON, { ...DEFAULT_REACT_OPTIONS, name: "check-icon" })).toEqual({ ok: false, error: "name" });
+//   });
+// });
+//
+// describe("React → SVG", () => {
+//   it("rebuilds the SVG from a component, using the prop defaults", () => {
+//     const r = jsxToHtml(
+//       `const Icon = ({ size = 24, ...props }) => <svg viewBox="0 0 24 24" width={size} height={size} strokeWidth={2} fill="currentColor" {...props}><path d="M5 12h14" /></svg>;`,
+//       { mode: "svg" },
+//     );
+//     expect(r).toEqual({
+//       ok: true,
+//       output:
+//         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" stroke-width="2" fill="currentColor">\n  <path d="M5 12h14" />\n</svg>\n',
+//       warnings: [],
+//     });
+//   });
+//
+//   const SIMPLE_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#000" stroke-width="2" d="M5 12h14"/></svg>`;
+//
+//   it("goes back to the same component it came from", () => {
+//     const component = svgToReact(SIMPLE_ICON, { ...DEFAULT_REACT_OPTIONS, name: "CheckIcon" });
+//     if (!component.ok) throw new Error(component.error);
+//     const back = jsxToHtml(component.output, { mode: "svg" });
+//     if (!back.ok) throw new Error(back.error);
+//     const again = svgToReact(back.output, { ...DEFAULT_REACT_OPTIONS, name: "CheckIcon" });
+//     expect(again.ok && again.output).toBe(component.output);
+//   });
+//
+//   it("rejects JSX without an svg", () => {
+//     expect(jsxToHtml("<div/>", { mode: "svg" })).toEqual({ ok: false, error: "not-svg" });
 //   });
 // });
 // add-doc:off svg-to-react end

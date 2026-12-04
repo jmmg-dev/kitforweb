@@ -1,0 +1,1 @@
+https://example.com/productos?color=rojo&color=azul&color=verde&talla[]=M&talla[]=L&orden=precio

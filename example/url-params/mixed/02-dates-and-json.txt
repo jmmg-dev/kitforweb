@@ -1,0 +1,1 @@
+https://api.example.com/reports/2026-01-01/to/2026-12-31?filter=%7B%22status%22%3A%5B%22paid%22%2C%22sent%22%5D%7D&format=csv

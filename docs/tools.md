@@ -36,6 +36,17 @@ rename the ids in backticks: they are the registry ids.
 - [ ] `keypair` RSA/EC keys (/en/rsa-ec-key-generator)
 - [ ] `x509` X.509 certificates (/en/x509-certificate-decoder)
 
+## HTTP and Web
+
+- [x] `url-encode` URL Encode (/en/url-encode-decode)
+- [x] `url-params` URL Parameters (/en/url-parser)
+- [x] `curl-to-fetch` cURL → fetch (/en/curl-to-fetch)
+- [x] `http-status` HTTP status codes (/en/http-status-codes)
+- [x] `http-headers` HTTP headers (/en/http-headers-analyzer)
+- [x] `user-agent` User-Agent (/en/user-agent-parser)
+- [x] `meta-tags` Meta tags (/en/meta-tags-generator)
+- [ ] `openapi-viewer` OpenAPI Viewer (/en/openapi-viewer)
+
 ## SQL
 
 - [x] `sql-formatter` SQL Formatter (/en/sql-formatter)
@@ -55,17 +66,6 @@ rename the ids in backticks: they are the registry ids.
 - [ ] `timezones` Time zones (/en/time-zone-converter)
 - [ ] `date-diff` Date difference (/en/date-difference-calculator)
 - [ ] `cron` Cron (/en/cron-expression)
-
-## HTTP and Web
-
-- [x] `url-encode` URL Encode (/en/url-encode-decode)
-- [x] `url-params` URL Parameters (/en/url-parser)
-- [x] `curl-to-fetch` cURL → fetch (/en/curl-to-fetch)
-- [x] `http-status` HTTP status codes (/en/http-status-codes)
-- [x] `http-headers` HTTP headers (/en/http-headers-analyzer)
-- [x] `user-agent` User-Agent (/en/user-agent-parser)
-- [x] `meta-tags` Meta tags (/en/meta-tags-generator)
-- [ ] `openapi-viewer` OpenAPI Viewer (/en/openapi-viewer)
 
 ## DevOps
 

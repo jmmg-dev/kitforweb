@@ -288,3 +288,108 @@ sale abriendo `6-empty.txt`.
 lo mismo que `integrity.txt`:
 `sha384-fPVnrT2WBn76lx3d1xhCqzIF/n2s0JHmG+LAOCuSAFDhdek6TSOWwdvvJTe8j2ut`.
 Es lo que iría en `<script src="…/library.js" integrity="sha384-…" crossorigin="anonymous">`.
+
+## curl-to-fetch/
+
+Para **cURL → fetch** (`/es/curl-a-fetch`). Abre o pega cada fichero y cambia la
+salida entre **fetch**, **axios** y **Angular HttpClient**.
+
+| Fichero                       | Qué prueba                                                       | Resultado esperado                                                                                           |
+| ----------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 01-devtools-get.sh            | «Copy as cURL (bash)» de Chrome: muchas cabeceras, `-b`, `--compressed` | `GET` con todas las cabeceras; la cookie de `-b` pasa a la cabecera `Cookie`; `--compressed` no genera nada |
+| 02-post-json.sh               | `--data-raw` con JSON                                            | `POST` (sin `-X`, por llevar cuerpo); `body: JSON.stringify({...})` formateado; `response.json()`           |
+| 03-json-flag.sh               | `--json` (curl 7.82+), con la URL al final                       | `POST` con `Content-Type` y `Accept: application/json` añadidos                                              |
+| 04-form-urlencoded.sh         | Varios `-d` (token OAuth)                                        | Cuerpo `grant_type=…&client_id=…` y `Content-Type: application/x-www-form-urlencoded`                        |
+| 05-data-urlencode.sh          | `--data-urlencode` con tildes, `&` y `%`                         | `text=Caf%C3%A9%20%26%20t%C3%A9%2C%20100%25%20bueno&author=Ana%20P%C3%A9rez`                                  |
+| 06-get-with-data.sh           | `-G` con `-d`                                                    | Sigue siendo `GET`: los datos van a la query, tras el `lang=es` que ya tenía                                 |
+| 07-multipart.sh               | `-F` con un fichero (`@…`)                                       | `new FormData()`; el fichero se toma de `fileInput.files[0]`; **sin** `Content-Type` (lo pone el navegador)  |
+| 08-basic-auth.sh              | `-u` con `:` en la contraseña                                    | Usuario `admin`, contraseña `p4ss:word`. fetch: `"Basic " + btoa(…)`; axios: `auth: {…}`                      |
+| 09-put.sh                     | `-X PUT` con `-d` JSON                                           | `PUT` con cuerpo JSON                                                                                        |
+| 10-patch-equals-flags.sh      | Formas largas con `=`: `--request=`, `--url=`, `--header=`       | `PATCH` a `/v1/users/42` con `{ "active": false }`                                                           |
+| 11-delete-compact-flags.sh    | Formas pegadas: `-XDELETE`, `-H'…'`                              | `DELETE` con la cabecera `Authorization`                                                                     |
+| 12-head.sh                    | `-I`                                                             | `HEAD`                                                                                                       |
+| 13-custom-method.sh           | Método no estándar (`PURGE`)                                     | fetch con `method: "PURGE"`; Angular usa `http.request("PURGE", …)` porque no hay `http.purge`               |
+| 14-ansi-c-quoting.sh          | `$'…'`, como lo copia Chrome si el cuerpo tiene `'` o saltos     | Título `It's done` y cuerpo `line 1\nline 2` en el JSON                                                       |
+| 15-double-quotes.sh           | Comillas dobles con `\"`, `\$` y `\`                            | `"text": "Price: $20, path C:\temp"`                                                                        |
+| 16-devtools-cmd.txt           | «Copy as cURL (cmd)» de Chrome en Windows (`^"`, `^{`, `^\^"`, `^` al final) | Los `^` desaparecen: mismo resultado que con bash, cuerpo `{ "productId": 42, "quantity": 2 }` |
+| 17-ignored-flags.sh           | `-sSL -v`, `--max-time`, `--retry`, `-o`, `-w`, `--cacert`, `-k` | Se ignoran todas; solo queda el `GET`. Aviso de `-k`: el navegador siempre verifica TLS                      |
+| 18-no-scheme-ua-referer.sh    | URL sin esquema, `-A` y `-e`                                     | `http://localhost:3000/api/health` con `User-Agent` y `Referer`                                              |
+
+### errors/
+
+| Fichero            | Mensaje esperado                                                             |
+| ------------------ | ---------------------------------------------------------------------------- |
+| not-curl.sh        | El comando debe empezar por curl. (es un `wget`)                             |
+| no-url.sh          | No hay ninguna URL en el comando.                                            |
+| unclosed-quote.sh  | Hay unas comillas sin cerrar: comprueba que copiaste el comando completo.    |
+
+En fetch, `User-Agent`, `Cookie`, `Origin`, `Referer` y las `sec-fetch-*` son
+cabeceras que el navegador no deja poner (o ignora): el código se genera con ellas,
+pero solo tendrán efecto si lo ejecutas en Node.
+
+## url-params/
+
+Para **Parámetros URL** (`/es/parametros-url`). Cada fichero tiene una sola URL:
+ábrelo o pega su contenido.
+
+### query/
+
+| Fichero               | Resultado esperado                                                                                          |
+| --------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 01-utm-campaign.txt   | `utm_campaign` = `black friday 2026` (el `+` es espacio) y `utm_content` = `botón rojo` (`%20` y tilde)      |
+| 02-repeated-keys.txt  | `color` tres veces (la 2.ª y 3.ª marcadas #2 y #3) y `talla[]` dos veces                                     |
+| 03-json-value.txt     | `filter` con etiqueta **JSON** y el JSON formateado debajo                                                   |
+| 04-base64-state.txt   | `state` con etiqueta **BASE64** y `{"returnTo":"/checkout","cart":42}` debajo; `code` = `4/0AfJohXn`         |
+| 05-jwt-token.txt      | `token` con etiqueta **JWT**                                                                                |
+| 06-edge-values.txt    | `vacio` y `sinvalor` vacíos · `q` = `café & té` (el `&` codificado no corta) · `emoji` = 🚀 · `plus` = `C++` · `email` = `juan test@gmail.com`: el `+` sin codificar se lee como espacio |
+
+### nested/
+
+| Fichero                    | Resultado esperado                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------------------ |
+| 01-oauth-redirect-uri.txt  | `scope` = `openid profile email` · `redirect_uri` con etiqueta **URL**; al desplegarla, `next` = `/panel` y `lang` = `es` |
+| 02-three-levels.txt        | `continue` → dentro `redirect_uri` → dentro `step` = `2`: tres niveles desplegables                    |
+
+### fragment/
+
+| Fichero               | Resultado esperado                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| 01-implicit-oauth.txt | Sección **Fragmento (#)** con `access_token` (**JWT**), `token_type`, `expires_in` y `scope`; la query está vacía |
+| 02-anchor.txt         | `#requisitos` en la fila **#** de arriba, sin tabla (no son parámetros)                          |
+| 03-spa-route.txt      | `#/users/42/settings` en la fila **#**: es una ruta de SPA, no se desglosa                        |
+
+### path/ (segmentos de la ruta)
+
+| Fichero                    | Etiquetas esperadas                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------ |
+| 01-numeric-id.txt          | `search` · `12323232` **Número**                                                     |
+| 02-rest-uuid-and-id.txt    | `v1` · `users` · **UUID v4** · `orders` · `1042` **Número**                          |
+| 03-uuid-v7-and-ulid.txt    | **UUID v7** · **ULID**                                                               |
+| 04-objectid-vs-ulid.txt    | **ObjectId** (24 hex) · **ULID** (26 Base32)                                         |
+| 05-date-and-slug.txt       | **Fecha** · el slug sin etiqueta. Edita un segmento: la `/` final se mantiene        |
+| 06-hex-hash.txt            | **HEX 256 bits** · `app.js` sin etiqueta                                             |
+| 07-jwt.txt                 | **JWT**                                                                              |
+| 08-base64.txt              | **BASE64** con el texto decodificado debajo                                          |
+| 09-encoded-segments.txt    | `@ana pérez` y `café-con-leche` decodificados, sin etiqueta. Cambia `@ana pérez` por `@luis`: la `@` no se codifica |
+| 10-stray-percent.txt       | `100%` tal cual, sin error                                                           |
+| 11-words-not-marked.txt    | Ninguna etiqueta: `UserProfileSettings` no es Base64 y `deadbeef` es un hex demasiado corto |
+
+### mixed/
+
+| Fichero                 | Resultado esperado                                                                            |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| 01-path-and-query.txt   | `1042` **Número** en la ruta; `q` = `café con leche` y `tag` dos veces en la query             |
+| 02-dates-and-json.txt   | Dos **Fecha** en la ruta; `filter` **JSON** en la query                                       |
+| 03-everything.txt       | El ejemplo de la herramienta: ruta, query con JSON y `redirect_uri`, y fragmento con un JWT   |
+| 04-no-scheme.txt        | Sin `https://`: la herramienta lo añade (Protocolo `https`)                                   |
+
+Prueba de edición con `mixed/01-path-and-query.txt`: cambia el **Segmento 2** a `77` y `q`
+a `té`. La URL reconstruida debe ser
+`https://shop.example.com/stores/77/search?q=t%C3%A9&tag=coffee&tag=organic&page=2`.
+
+### errors/
+
+| Fichero            | Resultado esperado              |
+| ------------------ | ------------------------------- |
+| not-a-url.txt      | No parece una URL válida.       |
+| space-in-host.txt  | No parece una URL válida.       |

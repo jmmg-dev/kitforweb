@@ -1,0 +1,1 @@
+https://shop.example.com/stores/1042/search?q=caf%C3%A9+con+leche&tag=coffee&tag=organic&page=2

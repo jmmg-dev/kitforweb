@@ -23,6 +23,8 @@ It converts an **SVG into a React component**, in **TypeScript (TSX)** or **Java
 - `{...props}` on the root so you can pass `className`, `aria-label` or event handlers.
 - Comments, the XML prolog and `xmlns:xlink` removed; optionally wrapped in `memo`.
 
+It also works the other way round: press **Swap** and paste an icon component to get the `.svg` file back, with kebab-case attributes, the `xmlns` and its prop defaults (`size = 24` becomes `width="24"` again).
+
 ## Usage
 
 Render it as `BellIcon` with `size={20}` and `className="text-indigo-600"`: the icon is 20px and indigo.

@@ -4,10 +4,18 @@
  * (also Windows cmd ^ continuations from "Copy as cURL (cmd)").
  */
 export function tokenize(command: string): string[] | null {
-  const text = command
-    .replace(/\\\r?\n/g, " ")
-    .replace(/\^\r?\n/g, " ")
-    .replace(/\^(["^&|<>])/g, "$1");
+  // "Copy as cURL (cmd)" puts a caret before every character it is unsure of ({, }, \, ", %…),
+  // and writes a new line inside a value as ^ plus two line breaks. Undo it first, then
+  // what is left is a command bash would read the same way.
+  const cmd = /\^"|\^\r?\n/.test(command);
+  const text = (
+    cmd
+      ? command
+          .replace(/\^\r?\n\r?\n/g, "\n")
+          .replace(/\^\r?\n/g, " ")
+          .replace(/\^([\s\S])/g, "$1")
+      : command.replace(/\^(["^&|<>])/g, "$1")
+  ).replace(/\\\r?\n/g, " ");
   const out: string[] = [];
   let cur = "";
   let has = false;

@@ -11,8 +11,12 @@
     "errors": {
       "not-docker-run": "This is not a docker run command.",
       "no-image": "The command has no image.",
-      "quotes": "There is an unclosed quote."
-    }
+      "quotes": "There is an unclosed quote.",
+      "yaml": "The YAML is not valid.",
+      "no-services": "There is no services section with at least one service."
+    },
+    "placeholderCompose": "services:\n  web:\n    image: nginx\n    ports: [\"80:80\"]",
+    "ignoredKeys": "Keys with no docker run equivalent were left out: {keys}"
   },
   "es": {
     "name": "docker run → Compose",
@@ -26,8 +30,12 @@
     "errors": {
       "not-docker-run": "No es un comando docker run.",
       "no-image": "El comando no tiene imagen.",
-      "quotes": "Hay unas comillas sin cerrar."
-    }
+      "quotes": "Hay unas comillas sin cerrar.",
+      "yaml": "El YAML no es válido.",
+      "no-services": "No hay una sección services con al menos un servicio."
+    },
+    "placeholderCompose": "services:\n  web:\n    image: nginx\n    ports: [\"80:80\"]",
+    "ignoredKeys": "Se han omitido claves sin equivalente en docker run: {keys}"
   },
   "fr": {
     "name": "docker run → Compose",

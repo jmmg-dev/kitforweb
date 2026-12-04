@@ -23,9 +23,12 @@ bcrypt runs in your browser with bcryptjs. Passwords are not stored and never se
 
 ```
 $2b$10$WDHsS2e05u6fibtdF4fGpOLaoZCbgsENgQwk5ytDhrADLa89sOyYa
- │   │  └──────── salt (22) ───────┘└──────── hash (31) ────────┘
- │   └ cost: 2^10 = 1024 rounds
- └ version
+ \/ \/ \____________________/\_____________________________/
+ |  |            |                          |
+ |  |            |                          +--- hash (31 characters)
+ |  |            +------------------------------ salt (22 characters)
+ |  +------------------------------------------- cost: 2^10 = 1024 rounds
+ +---------------------------------------------- version
 ```
 
 ## Limits

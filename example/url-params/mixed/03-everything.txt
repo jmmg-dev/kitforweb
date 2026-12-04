@@ -1,0 +1,1 @@
+https://shop.example.com/stores/1042/search?q=caf%C3%A9+con+leche&tag=coffee&tag=organic&filter=%7B%22price%22%3A%7B%22max%22%3A20%7D%7D&utm_source=newsletter&redirect_uri=https%3A%2F%2Fapp.example.com%2Fcallback%3Fstate%3Dxyz%26lang%3Des#access_token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiJ9.c2lnbmF0dXJl&expires_in=3600

@@ -1,3 +1,4 @@
+import { shellQuote } from "../shell/quote";
 import { tokenize } from "../shell/tokenize";
 
 /** A cURL command, as copied from DevTools ("Copy as cURL"), parsed. */
@@ -109,6 +110,25 @@ function encodeDataUrl(v: string): string {
 
 function setDefault(headers: [string, string][], name: string, value: string) {
   if (!headers.some(([n]) => n.toLowerCase() === name.toLowerCase())) headers.push([name, value]);
+}
+
+/** A cURL command for a request, in the multi-line style of DevTools' "Copy as cURL". */
+export function toCurl(curl: ParsedCurl): string {
+  const parts = [`curl ${shellQuote(curl.url)}`];
+  const hasBody = curl.body !== undefined || Boolean(curl.form);
+  // curl infers GET, and POST when there is a body: -X only when it says something else.
+  if (curl.method === "HEAD") parts.push("-I");
+  else if (!(curl.method === "GET" && !hasBody) && !(curl.method === "POST" && hasBody))
+    parts.push(`-X ${shellQuote(curl.method)}`);
+  for (const [name, value] of curl.headers) {
+    // A multipart body sets its own Content-Type with the boundary.
+    if (curl.form && name.toLowerCase() === "content-type") continue;
+    parts.push(`-H ${shellQuote(`${name}: ${value}`)}`);
+  }
+  if (curl.auth) parts.push(`-u ${shellQuote(`${curl.auth.user}:${curl.auth.password}`)}`);
+  for (const [k, v] of curl.form ?? []) parts.push(`-F ${shellQuote(`${k}=${v}`)}`);
+  if (curl.body !== undefined) parts.push(`--data-raw ${shellQuote(curl.body)}`);
+  return parts.join(" \\\n  ") + "\n";
 }
 
 // ---- code generation ----

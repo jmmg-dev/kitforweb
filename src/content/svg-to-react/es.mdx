@@ -23,6 +23,8 @@ Convierte un **SVG en un componente de React**, en **TypeScript (TSX)** o **Java
 - `{...props}` en la raíz para poder pasar `className`, `aria-label` o manejadores de eventos.
 - Se quitan los comentarios, el prólogo XML y `xmlns:xlink`; opcionalmente se envuelve en `memo`.
 
+También funciona al revés: pulsa **Intercambiar** y pega un componente de icono para recuperar el archivo `.svg`, con los atributos en kebab-case, el `xmlns` y los valores por defecto de sus props (`size = 24` vuelve a ser `width="24"`).
+
 ## Uso
 
 Renderízalo como `BellIcon` con `size={20}` y `className="text-indigo-600"`: el icono mide 20px y es índigo.

@@ -11,6 +11,10 @@ export const faq = [
     q: "Is a + a space?",
     a: "In the query string, yes: the application/x-www-form-urlencoded format reads + as a space, and that is how browsers and URLSearchParams decode it.",
   },
+  {
+    q: "Why is /users/42 not shown as a parameter with a name?",
+    a: "Because the URL does not name it: that 42 is an id is only known to the server, through its route (/users/:id). The tool lists every path segment by position and marks the ones that look like data — numbers, dates, UUIDs, MongoDB ObjectIds, ULIDs, hex hashes, JWTs or Base64 — so you can still read and edit them.",
+  },
 ];
 
 ## What does it do?
@@ -19,6 +23,7 @@ It breaks a URL — no matter how long — into a **table of decoded parameters*
 
 - `%C3%A9` and `+` are decoded, so `caf%C3%A9+con+leche` reads `café con leche`.
 - Repeated keys are listed one by one.
+- The **path** is split into segments, and those that look like data (`/orders/1042`, a UUID, a date, a token) are marked.
 - Parameters in the **fragment** (`#access_token=…`) get their own section.
 - Values that are **JSON**, **JWT**, **Base64** or **nested URLs** (`redirect_uri`) are recognised and decoded below the value.
 
@@ -26,12 +31,13 @@ It breaks a URL — no matter how long — into a **table of decoded parameters*
 
 1. Paste a URL. The scheme is optional: `example.com/?a=1` works too.
 2. Use the search box to find a parameter among dozens.
-3. Edit any value: the **rebuilt URL** appears at the bottom, correctly encoded.
+3. Edit any value or path segment: the **rebuilt URL** appears at the bottom, correctly encoded.
 
 ## Anatomy of a URL
 
 ```
 https://shop.example.com/search?q=coffee&page=2#reviews
-└─┬─┘   └──────┬───────┘└──┬──┘└──────┬──────┘└──┬───┘
-scheme       host        path      query       fragment
+\___/   \______________/\_____/\______________/\______/
+  |            |           |          |           |
+scheme       host        path       query     fragment
 ```

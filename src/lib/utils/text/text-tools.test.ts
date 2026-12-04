@@ -3,6 +3,7 @@ import { convertCase, detectCase } from "./case";
 import { collapse, computeDiff, unifiedPatch } from "./diff";
 // add-doc:off html-to-jsx start
 // import { htmlToJsx, jsxAttributeName, styleToObject } from "./html-to-jsx";
+// import { jsxToHtml } from "./jsx-to-html";
 // add-doc:off html-to-jsx end
 // add-doc:off keyboard start
 // import { combo, keyLabel, locationName, shortcutCondition, shortcutSnippet, type KeyInfo } from "./keyboard";
@@ -110,6 +111,24 @@ describe("text diff", () => {
 //     return r;
 //   };
 //
+//   it("writes the spaces between text and inline elements as {\" \"}", () => {
+//     expect(jsx(`<p>Already have one? <a href="/login">Log in</a> &rarr;</p>`).output).toBe(
+//       `<p>\n  Already have one?{" "}\n  <a href="/login">Log in</a>{" "}\n  &rarr;\n</p>\n`,
+//     );
+//     expect(jsx(`<label><input type="checkbox"> Send me</label>`).output).toBe(
+//       `<label>\n  <input type="checkbox" />{" "}\n  Send me\n</label>\n`,
+//     );
+//     expect(jsx(`<p><b>a</b> <i>b</i></p>`).output).toBe(`<p>\n  <b>a</b>{" "}\n  <i>b</i>\n</p>\n`);
+//     // Between block elements whitespace does not show, so no {" "}.
+//     expect(jsx(`<ul>\n  <li>One</li>\n  <li>Two</li>\n</ul>`).output).toBe(
+//       "<ul>\n  <li>One</li>\n  <li>Two</li>\n</ul>\n",
+//     );
+//   });
+//
+//   it("writes multi-line and quoted attribute values as expressions", () => {
+//     expect(jsx(`<i title='say "hi"'>x</i>`).output).toBe(`<i title={"say \\"hi\\""}>x</i>\n`);
+//   });
+//
 //   it("renames attributes and self-closes void elements", () => {
 //     expect(jsx('<label for="email" class="label">Email</label>').output).toBe(
 //       '<label htmlFor="email" className="label">Email</label>\n',
@@ -164,6 +183,54 @@ describe("text diff", () => {
 //     expect(r.output).toBe("<script>{`if (a < b) { go(\\`x\\`) }`}</script>\n");
 //     expect(r.warnings).toEqual(["script"]);
 //     expect(htmlToJsx("   ")).toEqual({ ok: false, error: "empty" });
+//   });
+// });
+//
+// describe("JSX → HTML", () => {
+//   it("turns a component back into HTML attributes, styles and comments", () => {
+//     const r = jsxToHtml(`export default function Card() {
+//   return (
+//     <div className="card" style={{ maxWidth: 420, zIndex: 2 }}>
+//       {/* title */}
+//       <label htmlFor="email">Email</label>
+//       <input id="email" defaultValue="a" readOnly />
+//       <button onClick={() => track('signup')}>Go</button>
+//       <p>{name}</p>
+//     </div>
+//   );
+// }`);
+//     expect(r).toEqual({
+//       ok: true,
+//       output: [
+//         '<div class="card" style="max-width: 420px; z-index: 2">',
+//         "  <!-- title -->",
+//         '  <label for="email">Email</label>',
+//         '  <input id="email" value="a" readonly>',
+//         "  <button onclick=\"track('signup')\">Go</button>",
+//         "  <p>{name}</p>",
+//         "</div>",
+//         "",
+//       ].join("\n"),
+//       warnings: ["expressions"],
+//     });
+//   });
+//
+//   it("goes back to the same JSX it came from", () => {
+//     const html = `<form action="/signup" method="post" novalidate>\n  <input type="checkbox" class="input" tabindex="0" checked>\n</form>`;
+//     const jsx = htmlToJsx(html);
+//     if (!jsx.ok) throw new Error(jsx.error);
+//     const back = jsxToHtml(jsx.output);
+//     if (!back.ok) throw new Error(back.error);
+//     expect(htmlToJsx(back.output)).toEqual(jsx);
+//   });
+//
+//   it("keeps the {\" \"} spaces between inline elements", () => {
+//     expect(jsxToHtml(`<p>\n  <b>a</b>{" "}\n  <i>b</i>\n</p>`)).toMatchObject({ output: "<p><b>a</b> <i>b</i></p>\n" });
+//   });
+//
+//   it("rejects code without JSX", () => {
+//     expect(jsxToHtml("const x = 1;")).toEqual({ ok: false, error: "no-jsx" });
+//     expect(jsxToHtml("  ")).toEqual({ ok: false, error: "empty" });
 //   });
 // });
 // add-doc:off html-to-jsx end

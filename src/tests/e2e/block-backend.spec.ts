@@ -8,6 +8,9 @@ test.describe("3.7 Back: SQL and APIs", () => {
     await expect(converterOutput(page)).toContainText("SELECT");
     await expect(converterOutput(page)).toContainText("LEFT JOIN orders o ON o.user_id = u.id");
     await expect(converterOutput(page)).toContainText("HAVING");
+    // Formatted SQL is still SQL: Swap puts it back in the input.
+    await page.getByRole("button", { name: "Swap" }).click();
+    await expect(page.getByRole("textbox", { name: "query.sql" })).toContainText("LEFT JOIN orders o");
   });
 
   test("SQL → ER diagram draws tables and relations", async ({ page }) => {

@@ -24,6 +24,8 @@ It converts **HTML into valid JSX** for React, Preact or Solid, handling what us
 - **Comments** become `{/* … */}` and **braces in text** are escaped.
 - Several root elements are wrapped in a **fragment**, and optionally everything goes inside a **component**.
 
+It also works the other way round: press **Swap** and paste JSX or a whole component to get the HTML back, with `className` → `class`, `style` objects as CSS and `{/* … */}` as HTML comments. Expressions only known at render time, such as `{user.name}`, are kept as they are and flagged.
+
 ## Example
 
 `<label for="email" class="label">Email</label>` becomes `<label htmlFor="email" className="label">Email</label>`.

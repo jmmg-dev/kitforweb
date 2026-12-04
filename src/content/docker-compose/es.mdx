@@ -11,11 +11,17 @@ export const faq = [
     q: "¿Por qué las redes se marcan como external?",
     a: "Un docker run con --network usa una red que ya existe. Marcarla como external mantiene ese comportamiento; quita external: true si quieres que Compose la cree.",
   },
+  {
+    q: "¿Puedo pasar un docker-compose.yml a comandos docker run?",
+    a: "Sí, con Intercambiar. Cada servicio se convierte en un docker run, precedido de docker network create para sus redes y de docker build para los servicios que solo tienen build. Las claves sin equivalente, como depends_on, se enumeran en los avisos.",
+  },
 ];
 
 ## ¿Qué hace?
 
 Convierte comandos **docker run**, los que encuentras en READMEs y artículos, en el **docker-compose.yml** equivalente. Cada comando se convierte en un servicio, con sus puertos, variables de entorno, volúmenes, redes, política de reinicio y el resto de opciones traducidas a claves de Compose.
+
+También funciona al revés: pulsa **Intercambiar** y pega un `docker-compose.yml` para obtener los `docker run` equivalentes, en el orden de `depends_on` y en una red común para que los servicios se sigan encontrando por su nombre.
 
 ## Cómo se usa
 

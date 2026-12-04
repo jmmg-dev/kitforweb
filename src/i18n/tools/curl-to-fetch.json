@@ -11,11 +11,14 @@
     "errors": {
       "not-curl": "The command must start with curl.",
       "no-url": "No URL found in the command.",
-      "quotes": "A quote is not closed: check the command was copied completely."
+      "quotes": "A quote is not closed: check the command was copied completely.",
+      "no-request": "There is no fetch, axios or HttpClient (http.get, http.post…) call in the code."
     },
     "warnings": {
-      "insecure": "The command uses -k/--insecure: the browser always verifies TLS certificates, so this option has no equivalent."
-    }
+      "insecure": "The command uses -k/--insecure: the browser always verifies TLS certificates, so this option has no equivalent.",
+      "dynamic": "Some values are only known when the code runs ({values}): they are left as $'{…}' in the command. Replace them before running it."
+    },
+    "placeholderJs": "fetch(\"https://api.example.com/…\", …), axios.post(…) or http.get(…)"
   },
   "es": {
     "name": "cURL → fetch",
@@ -29,11 +32,14 @@
     "errors": {
       "not-curl": "El comando debe empezar por curl.",
       "no-url": "No hay ninguna URL en el comando.",
-      "quotes": "Hay unas comillas sin cerrar: comprueba que copiaste el comando completo."
+      "quotes": "Hay unas comillas sin cerrar: comprueba que copiaste el comando completo.",
+      "no-request": "No hay ninguna llamada a fetch, axios o HttpClient (http.get, http.post…) en el código."
     },
     "warnings": {
-      "insecure": "El comando usa -k/--insecure: el navegador siempre verifica los certificados TLS, así que esta opción no tiene equivalente."
-    }
+      "insecure": "El comando usa -k/--insecure: el navegador siempre verifica los certificados TLS, así que esta opción no tiene equivalente.",
+      "dynamic": "Algunos valores solo se conocen al ejecutar el código ({values}): quedan como $'{…}' en el comando. Cámbialos antes de ejecutarlo."
+    },
+    "placeholderJs": "fetch(\"https://api.example.com/…\", …), axios.post(…) o http.get(…)"
   },
   "fr": {
     "name": "cURL → fetch",

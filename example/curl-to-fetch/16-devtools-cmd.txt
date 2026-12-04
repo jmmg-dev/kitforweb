@@ -1,0 +1,5 @@
+curl ^"https://api.example.com/v1/orders?status=paid^&page=2^" ^
+  -H ^"accept: application/json^" ^
+  -H ^"content-type: application/json^" ^
+  --data-raw ^"^{^\^"productId^\^":42,^\^"quantity^\^":2^}^" ^
+  --compressed

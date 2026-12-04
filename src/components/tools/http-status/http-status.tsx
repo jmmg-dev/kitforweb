@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ToolShell } from "@/components/shared/tool-shell";
@@ -39,6 +39,34 @@ export default function HttpStatus() {
     [query, filter, t],
   );
   const current = findStatus(selected) ?? statusCodes[4];
+  const listRef = useRef<HTMLUListElement>(null);
+
+  /** Arrow keys, Home and End move through the list; focusing a code shows its details. */
+  const moveFocus = (e: KeyboardEvent, from: "list" | "search") => {
+    const buttons = [...(listRef.current?.querySelectorAll("button") ?? [])];
+    if (buttons.length === 0) return;
+    const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    const next =
+      from === "search"
+        ? e.key === "ArrowDown"
+          ? Math.max(
+              0,
+              visible.findIndex((s) => s.code === current.code),
+            )
+          : -1
+        : e.key === "ArrowDown"
+          ? Math.min(at + 1, buttons.length - 1)
+          : e.key === "ArrowUp"
+            ? Math.max(at - 1, 0)
+            : e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? buttons.length - 1
+                : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    buttons[next].focus();
+  };
   const cls = statusClass(current.code)!;
 
   return (
@@ -86,20 +114,28 @@ export default function HttpStatus() {
                 const code = Number(e.target.value.trim());
                 if (findStatus(code)) setSelected(code);
               }}
+              onKeyDown={(e) => moveFocus(e, "search")}
               placeholder={t("search")}
               aria-label={t("search")}
               className="h-8 ps-7 text-xs"
             />
           </div>
-          <ul className="min-h-0 flex-1 overflow-y-auto p-1" aria-label={t("codes_title")} data-testid="status-list">
+          <ul
+            ref={listRef}
+            className="min-h-0 flex-1 overflow-y-auto p-1"
+            aria-label={t("codes_title")}
+            data-testid="status-list"
+            onKeyDown={(e) => moveFocus(e, "list")}
+          >
             {visible.map((s) => (
               <li key={s.code}>
                 <button
                   type="button"
                   onClick={() => setSelected(s.code)}
+                  onFocus={() => setSelected(s.code)}
                   aria-current={s.code === current.code ? "true" : undefined}
                   className={cn(
-                    "flex w-full items-baseline gap-3 rounded-md px-3 py-1.5 text-start hover:bg-surface-3",
+                    "flex w-full items-baseline gap-3 rounded-e-md px-3 py-1.5 text-start hover:bg-surface-3 focus-visible:outline-none",
                     s.code === current.code && "bg-accent shadow-[inset_2px_0_0_var(--primary)]",
                   )}
                 >

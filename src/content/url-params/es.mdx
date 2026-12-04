@@ -11,6 +11,10 @@ export const faq = [
     q: "¿Un + es un espacio?",
     a: "En la query string, sí: el formato application/x-www-form-urlencoded lee el + como espacio, y así lo decodifican los navegadores y URLSearchParams.",
   },
+  {
+    q: "¿Por qué /usuarios/42 no sale como un parámetro con nombre?",
+    a: "Porque la URL no le da nombre: que ese 42 es un id solo lo sabe el servidor, por su ruta (/usuarios/:id). La herramienta lista cada segmento de la ruta por posición y marca los que parecen datos —números, fechas, UUID, ObjectId de MongoDB, ULID, hashes en hex, JWT o Base64—, así que puedes leerlos y editarlos igual.",
+  },
 ];
 
 ## ¿Qué hace?
@@ -19,6 +23,7 @@ Desglosa una URL —por larga que sea— en una **tabla de parámetros decodific
 
 - `%C3%A9` y `+` se decodifican, así que `caf%C3%A9+con+leche` se lee `café con leche`.
 - Las claves repetidas aparecen una a una.
+- La **ruta** se desglosa en segmentos, y se marcan los que parecen datos (`/pedidos/1042`, un UUID, una fecha, un token).
 - Los parámetros del **fragmento** (`#access_token=…`) tienen su propia sección.
 - Los valores que son **JSON**, **JWT**, **Base64** o **URLs anidadas** (`redirect_uri`) se reconocen y se decodifican debajo del valor.
 
@@ -26,12 +31,13 @@ Desglosa una URL —por larga que sea— en una **tabla de parámetros decodific
 
 1. Pega una URL. El esquema es opcional: `example.com/?a=1` también funciona.
 2. Usa el buscador para encontrar un parámetro entre decenas.
-3. Edita cualquier valor: la **URL reconstruida** aparece abajo, correctamente codificada.
+3. Edita cualquier valor o segmento de la ruta: la **URL reconstruida** aparece abajo, correctamente codificada.
 
 ## Anatomía de una URL
 
 ```
 https://tienda.example.com/buscar?q=cafe&page=2#opiniones
-└─┬─┘   └───────┬────────┘└──┬──┘└─────┬────┘└───┬────┘
-esquema        host         ruta     query    fragmento
+\___/   \________________/\_____/\____________/\________/
+  |             |            |         |           |
+esquema       host         ruta      query     fragmento
 ```

@@ -11,6 +11,10 @@ export const faq = [
     q: "Why is there no Content-Type with -F forms?",
     a: "Because FormData sets the multipart Content-Type itself, including the boundary. Setting it by hand would break the request.",
   },
+  {
+    q: "Can I convert fetch or axios code to cURL?",
+    a: "Yes. With Swap, the tool reads the call (with its variables, headers, FormData and JSON.stringify) and writes the cURL command. Values only known at run time, such as a token stored in a variable, are left as ${token} and listed in a warning.",
+  },
 ];
 
 ## What does it do?
@@ -18,6 +22,8 @@ export const faq = [
 It turns a **cURL command** into ready-to-use code for **fetch**, **axios** or **Angular HttpClient**: method, URL, headers, JSON or form bodies, multipart uploads and basic authentication.
 
 It is the fastest way to reproduce in your frontend a request you saw in DevTools, Postman or an API's documentation.
+
+It also works the other way round: press **Swap** and paste a `fetch`, `axios` or `HttpClient` call to get the cURL command to try it from the terminal.
 
 ## Supported options
 

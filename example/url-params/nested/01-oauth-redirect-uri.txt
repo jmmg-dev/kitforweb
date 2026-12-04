@@ -1,0 +1,1 @@
+https://accounts.example.com/authorize?response_type=code&client_id=abc123&scope=openid%20profile%20email&state=xyz789&redirect_uri=https%3A%2F%2Fapp.example.com%2Fcallback%3Fnext%3D%2Fpanel%26lang%3Des

@@ -2,7 +2,7 @@ import { parseDocument } from "htmlparser2";
 import type { ChildNode, Element } from "domhandler";
 
 /** HTML attribute names whose React name is not a simple dash → camelCase conversion. */
-const ATTRIBUTE_NAMES: Record<string, string> = {
+export const ATTRIBUTE_NAMES: Record<string, string> = {
   class: "className",
   for: "htmlFor",
   tabindex: "tabIndex",
@@ -152,7 +152,27 @@ export function styleToObject(style: string): string {
 
 const escapeText = (text: string) => text.replace(/[{}]/g, (c) => `{"${c}"}`).replace(/>/g, "&gt;");
 
-const attrString = (value: string) =>
+/** Phrasing elements: the whitespace between them is a visible space. */
+const INLINE = new Set(
+  (
+    "a abbr b bdi bdo br button cite code data dfn em i img input kbd label mark meter output picture progress " +
+    "q s samp select small span strong sub sup svg textarea time u var wbr"
+  ).split(" "),
+);
+
+/**
+ * Whether the whitespace between an element's children shows on the page: text mixed with elements, or
+ * inline elements side by side. JSX drops whitespace that has a line break, so it must be written as {" "}.
+ */
+function spacesMatter(el: Element): boolean {
+  const elements = el.children.filter((c): c is Element => c.type === "tag");
+  if (elements.length === 0) return false;
+  if (el.children.some((c) => c.type === "text" && c.data.trim())) return true;
+  return elements.length > 1 && elements.every((c) => INLINE.has(c.name.toLowerCase()));
+}
+
+/** A JSX attribute value. JSX strings have no escapes, so line breaks, quotes and backslashes need {"…"}. */
+export const attrString = (value: string) =>
   value.includes('"') || value.includes("\n") || value.includes("\\") ? `{${JSON.stringify(value)}}` : `"${value}"`;
 
 function attributes(el: Element, options: HtmlToJsxOptions, warnings: Set<string>): string[] {
@@ -222,7 +242,22 @@ function render(
         const inner = el.children.flatMap((c) => render(c, 0, options, warnings, true)).join("");
         return [`${pad}${open}>${inner}</${tag}>`];
       }
-      const children = el.children.flatMap((c) => render(c, depth + 1, options, warnings, false));
+      const children: string[] = [];
+      const keepSpaces = spacesMatter(el);
+      const space = () => {
+        if (children.length > 0 && !children[children.length - 1].endsWith(`{" "}`))
+          children[children.length - 1] += `{" "}`;
+      };
+      el.children.forEach((c, i) => {
+        const lines = render(c, depth + 1, options, warnings, false);
+        if (!keepSpaces || c.type !== "text") return void children.push(...lines);
+        const last = i === el.children.length - 1;
+        // Whitespace between two children is a space; at the start or end of the element it is not.
+        if (!c.data.trim()) return void (i > 0 && !last && space());
+        if (/^\s/.test(c.data) && i > 0) space();
+        children.push(...lines);
+        if (/\s$/.test(c.data) && !last) space();
+      });
       if (children.length === 0) return [`${pad}${open} />`];
       // Short, single-text children stay on one line: <p>Hello</p>.
       if (

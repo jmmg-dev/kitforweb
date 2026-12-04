@@ -23,9 +23,12 @@ bcrypt se ejecuta en tu navegador con bcryptjs. Las contraseñas no se guardan y
 
 ```
 $2b$10$WDHsS2e05u6fibtdF4fGpOLaoZCbgsENgQwk5ytDhrADLa89sOyYa
- │   │  └──────── sal (22) ────────┘└──────── hash (31) ────────┘
- │   └ coste: 2^10 = 1024 rondas
- └ versión
+ \/ \/ \____________________/\_____________________________/
+ |  |            |                          |
+ |  |            |                          +--- hash (31 caracteres)
+ |  |            +------------------------------ sal (22 caracteres)
+ |  +------------------------------------------- coste: 2^10 = 1024 rondas
+ +---------------------------------------------- versión
 ```
 
 ## Límites

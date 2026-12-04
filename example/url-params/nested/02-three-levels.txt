@@ -1,0 +1,1 @@
+https://sso.example.com/login?continue=https%3A%2F%2Faccounts.example.com%2Fauthorize%3Fclient_id%3Dabc%26redirect_uri%3Dhttps%253A%252F%252Fapp.example.com%252Fcb%253Fstep%253D2

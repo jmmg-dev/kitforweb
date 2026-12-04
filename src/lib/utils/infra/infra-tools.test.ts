@@ -14,6 +14,7 @@ import { describe, expect, it } from "vitest";
 // add-doc:off cidr start
 // import { addressScope, cidrContains, formatIp, netmaskToPrefix, parseCidr, parseIp, splitCidr } from "./cidr";
 // add-doc:off cidr end
+import { composeToDockerRun } from "./compose-to-run";
 import { parseDockerRun, toCompose, yamlScalar } from "./docker-compose";
 // add-doc:off env-json start
 // import { envToObject, envValue, jsonToEnv, parseEnv } from "./dotenv";
@@ -114,6 +115,80 @@ describe("docker run → compose", () => {
     expect(yamlScalar("a b")).toBe('"a b"');
     expect(yamlScalar("")).toBe('""');
     expect(yamlScalar(2)).toBe("2");
+  });
+});
+
+describe("compose → docker run", () => {
+  const run = (yaml: string) => {
+    const r = composeToDockerRun(yaml);
+    if (!r.ok) throw new Error(r.error);
+    return r;
+  };
+
+  it("writes one command per service, in dependency order, on a shared network", () => {
+    const r = run(`services:
+  web:
+    image: nginx:1.27
+    container_name: site
+    depends_on: [db]
+    ports: ["8080:80"]
+    restart: unless-stopped
+    command: ["nginx", "-g", "daemon off;"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost || exit 1"]
+      interval: 30s
+    develop: {}
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
+`);
+    expect(r.output).toBe(
+      [
+        "docker network create app-network",
+        "",
+        "docker run -d \\",
+        "  --name db \\",
+        "  --network app-network \\",
+        "  -e POSTGRES_PASSWORD=secret \\",
+        "  -v pgdata:/var/lib/postgresql/data \\",
+        "  postgres:16",
+        "",
+        "docker run -d \\",
+        "  --name site \\",
+        "  --network app-network \\",
+        "  -p 8080:80 \\",
+        "  --restart unless-stopped \\",
+        "  --health-cmd 'curl -f http://localhost || exit 1' \\",
+        "  --health-interval 30s \\",
+        "  nginx:1.27 nginx -g 'daemon off;'",
+        "",
+      ].join("\n"),
+    );
+    expect(r.ignored).toEqual(["depends_on", "develop"]);
+  });
+
+  it("goes back to the same compose file it came from", () => {
+    const cmd = `docker run -d --name web -p 8080:80 -e NODE_ENV=production -v ./site:/usr/share/nginx/html:ro --restart unless-stopped nginx:1.27`;
+    expect(compose(run(compose(cmd)).output)).toBe(compose(cmd));
+  });
+
+  it("keeps variables expandable and builds images without one", () => {
+    expect(run("services:\n  a:\n    image: redis\n    environment:\n      URL: ${HOST}/x\n").output).toContain(
+      '-e "URL=${HOST}/x"',
+    );
+    expect(run("services:\n  api:\n    build: ./api\n").output).toBe(
+      "docker build -t api ./api\n\ndocker run -d \\\n  --name api \\\n  api\n",
+    );
+  });
+
+  it("reports invalid YAML and files without services", () => {
+    expect(composeToDockerRun("a: [")).toEqual({ ok: false, error: "yaml", line: 1 });
+    expect(composeToDockerRun("version: '3'")).toEqual({ ok: false, error: "no-services" });
   });
 });
 

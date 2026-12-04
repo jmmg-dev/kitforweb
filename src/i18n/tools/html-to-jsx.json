@@ -10,11 +10,18 @@
     "wrap": "Component",
     "componentName": "Name",
     "uncontrolled": "defaultValue",
-    "errors": { "empty": "There is no HTML to convert." },
+    "errors": {
+      "empty": "There is no HTML to convert.",
+      "no-jsx": "There is no JSX in the code."
+    },
     "warnings": {
       "event-handlers": "Inline event handlers were wrapped in arrow functions: move their code into the component.",
-      "script": "The HTML has script tags: React does not run them when rendered."
-    }
+      "script": "The HTML has script tags: React does not run them when rendered.",
+      "expressions": "Some values are only known when the component runs: they are left as written, between braces.",
+      "components": "Other React components are left as tags: replace them with their HTML.",
+      "spread": "Spread attributes ('{...props}') were left out."
+    },
+    "placeholderJsx": "Paste JSX or a React component…"
   },
   "es": {
     "name": "HTML → JSX",
@@ -27,11 +34,18 @@
     "wrap": "Componente",
     "componentName": "Nombre",
     "uncontrolled": "defaultValue",
-    "errors": { "empty": "No hay HTML que convertir." },
+    "errors": {
+      "empty": "No hay HTML que convertir.",
+      "no-jsx": "No hay JSX en el código."
+    },
     "warnings": {
       "event-handlers": "Los manejadores de eventos en línea se han envuelto en funciones flecha: lleva su código al componente.",
-      "script": "El HTML tiene etiquetas script: React no las ejecuta al renderizar."
-    }
+      "script": "El HTML tiene etiquetas script: React no las ejecuta al renderizar.",
+      "expressions": "Algunos valores solo se conocen al ejecutar el componente: se dejan como están escritos, entre llaves.",
+      "components": "Los otros componentes de React se dejan como etiquetas: cámbialos por su HTML.",
+      "spread": "Se han omitido los atributos con spread ('{...props}')."
+    },
+    "placeholderJsx": "Pega JSX o un componente de React…"
   },
   "fr": {
     "name": "HTML → JSX",

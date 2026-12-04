@@ -11,6 +11,11 @@ test.describe("3.8 Back: infrastructure", () => {
     await expect(out).toContainText("- CMD-SHELL");
     await expect(out).toContainText("image: adminer");
     await expect(out).toContainText("pgdata: {}");
+    // Swap turns the compose file back into docker run commands.
+    await page.getByRole("button", { name: "Swap" }).click();
+    await expect(out).toContainText("docker network create app-network");
+    await expect(out).toContainText("--health-cmd 'pg_isready -U app'");
+    await expect(out).toContainText("--name adminer");
   });
 
   // add-doc:off cidr start

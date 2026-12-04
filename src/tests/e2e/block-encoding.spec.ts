@@ -37,6 +37,15 @@ test.describe("3.2 Encoding and tokens", () => {
     await expect(page.getByText("app.example.com/callback")).toBeVisible();
     await page.getByLabel("Valor de q").fill("té");
     await expect(page.getByTestId("rebuilt-url")).toContainText("q=t%C3%A9");
+
+    // The path is split into segments too; the one that looks like an id is marked.
+    const segments = page.getByRole("region", { name: "Segmentos de la ruta" });
+    const id = segments.getByLabel("Segmento 2");
+    await expect(id).toHaveValue("1042");
+    // `has` is matched inside each row, so its locator must not start from the region.
+    await expect(segments.getByRole("row").filter({ has: page.getByLabel("Segmento 2") })).toContainText("Número");
+    await id.fill("77");
+    await expect(page.getByTestId("rebuilt-url")).toContainText("/stores/77/search?q=t%C3%A9");
   });
 
   test("Base64 encodes UTF-8 and decodes back", async ({ page }) => {

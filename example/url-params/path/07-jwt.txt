@@ -1,0 +1,1 @@
+https://app.example.com/reset-password/eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiJ9.c2lnbmF0dXJl

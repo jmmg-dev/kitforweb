@@ -11,11 +11,17 @@ export const faq = [
     q: "Why are networks marked as external?",
     a: "A docker run with --network uses a network that already exists. Marking it external keeps that behaviour; remove external: true if you want Compose to create it.",
   },
+  {
+    q: "Can I turn a docker-compose.yml into docker run commands?",
+    a: "Yes, with Swap. Each service becomes a docker run, preceded by docker network create for its networks and docker build for services that only have build. Keys with no equivalent, such as depends_on, are listed in the warnings.",
+  },
 ];
 
 ## What does it do?
 
 It converts **docker run** commands, the ones you find in READMEs and blog posts, into the equivalent **docker-compose.yml**. Each command becomes a service, with its ports, environment variables, volumes, networks, restart policy and the rest of its options mapped to Compose keys.
+
+It also works the other way round: press **Swap** and paste a `docker-compose.yml` to get the equivalent `docker run` commands, in `depends_on` order and on a shared network so services still reach each other by name.
 
 ## How to use it
 

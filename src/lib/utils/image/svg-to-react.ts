@@ -1,6 +1,6 @@
 import { parseDocument } from "htmlparser2";
 import type { ChildNode, Element } from "domhandler";
-import { jsxAttributeName, styleToObject } from "../text/html-to-jsx";
+import { attrString, jsxAttributeName, styleToObject } from "../text/html-to-jsx";
 
 export interface SvgToReactOptions {
   /** Component name (PascalCase). */
@@ -50,7 +50,7 @@ function attributes(el: Element, options: SvgToReactOptions, colors: Set<string>
           return `${prop}: currentColor`;
         });
       out.push(`style={${styleToObject(css)}}`);
-    } else out.push(`${name}=${JSON.stringify(v)}`);
+    } else out.push(`${name}=${attrString(v)}`);
   }
   return out;
 }

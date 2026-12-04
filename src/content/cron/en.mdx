@@ -20,13 +20,13 @@ It **explains a cron expression in plain words** — for example `*/15 9-17 * * 
 ## Cron syntax
 
 ```
-┌───────── minute (0–59)
-│ ┌─────── hour (0–23)
-│ │ ┌───── day of month (1–31)
-│ │ │ ┌─── month (1–12 or JAN–DEC)
-│ │ │ │ ┌─ day of week (0–6 or SUN–SAT, 0 = Sunday)
-│ │ │ │ │
 * * * * *
+| | | | |
+| | | | +--- day of week (0–6 or SUN–SAT, 0 = Sunday)
+| | | +----- month (1–12 or JAN–DEC)
+| | +------- day of month (1–31)
+| +--------- hour (0–23)
++----------- minute (0–59)
 ```
 
 | Expression | Meaning |

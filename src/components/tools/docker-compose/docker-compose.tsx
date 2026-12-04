@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { fail, ok } from "@/lib/utils/convert/result";
+import { composeToDockerRun } from "@/lib/utils/infra/compose-to-run";
 import { parseDockerRun, toCompose } from "@/lib/utils/infra/docker-compose";
 
 const EXAMPLE = `docker run -d \\
@@ -19,11 +20,22 @@ const EXAMPLE = `docker run -d \\
 
 docker run -d --name adminer -p 8080:8080 --restart unless-stopped adminer`;
 
+/** The example of the reverse direction: the compose file the example commands give. */
+function exampleCompose(): string {
+  const r = parseDockerRun(EXAMPLE);
+  return r.ok ? toCompose(r.compose) : "";
+}
+
 export default function DockerCompose() {
   const t = useTranslations("tools.docker-compose");
 
   const convert = useCallback(
-    (input: string) => {
+    (input: string, direction: number) => {
+      if (direction === 1) {
+        const r = composeToDockerRun(input);
+        if (!r.ok) return fail(t(`errors.${r.error}`), r.line);
+        return ok(r.output, r.ignored.length > 0 ? [t("ignoredKeys", { keys: r.ignored.join(", ") })] : []);
+      }
       const r = parseDockerRun(input);
       if (!r.ok) return fail(t(`errors.${r.error}`), r.line);
       const warnings = r.compose.ignored.length > 0 ? [t("ignored", { flags: r.compose.ignored.join(" ") })] : [];
@@ -35,10 +47,13 @@ export default function DockerCompose() {
   return (
     <ConverterTool
       toolId="docker-compose"
-      directions={[{ input: { label: "docker run" }, output: { label: "docker-compose.yml", language: "yaml" } }]}
+      directions={[
+        { input: { label: "docker run" }, output: { label: "docker-compose.yml", language: "yaml" } },
+        { input: { label: "docker-compose.yml", language: "yaml" }, output: { label: "docker run" } },
+      ]}
       convert={convert}
-      example={EXAMPLE}
-      placeholder={t("placeholder")}
+      example={(direction) => (direction === 1 ? exampleCompose() : EXAMPLE)}
+      placeholder={(direction) => (direction === 1 ? t("placeholderCompose") : t("placeholder"))}
     />
   );
 }

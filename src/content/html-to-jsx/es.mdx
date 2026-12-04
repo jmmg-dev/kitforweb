@@ -24,6 +24,8 @@ Convierte **HTML en JSX válido** para React, Preact o Solid, resolviendo lo que
 - Los **comentarios** pasan a `{/* … */}` y las **llaves del texto** se escapan.
 - Varios elementos raíz se envuelven en un **fragmento** y, opcionalmente, todo va dentro de un **componente**.
 
+También funciona al revés: pulsa **Intercambiar** y pega JSX o un componente entero para recuperar el HTML, con `className` → `class`, los objetos `style` como CSS y `{/* … */}` como comentarios HTML. Las expresiones que solo se resuelven al renderizar, como `{user.name}`, se dejan tal cual y se avisa de ellas.
+
 ## Ejemplo
 
 `<label for="email" class="label">Email</label>` queda como `<label htmlFor="email" className="label">Email</label>`.

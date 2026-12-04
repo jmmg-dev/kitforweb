@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { tokenize } from "../shell/tokenize";
-import { parseCurl, toAngular, toAxios, toFetch } from "./curl";
+import { parseCurl, toAngular, toAxios, toCurl, toFetch } from "./curl";
+import { jsToCurl } from "./curl-from-js";
 import { analyzeHeaders, parseHeaders } from "./headers";
 import { breadcrumbUrl, generateMetaTags, lengthStatus, truncate, type MetaInput } from "./meta";
 // add-doc:off semver start
@@ -26,6 +27,34 @@ describe("cURL tokenizer", () => {
       "Accept: */*",
     ]);
     expect(tokenize("curl 'unterminated")).toBeNull();
+  });
+
+  it("undoes the carets of Chrome's 'Copy as cURL (cmd)' in every character", () => {
+    // Chrome escapes \ as \\, " as \" and then puts ^ before anything it is unsure of.
+    const cmd = [
+      'curl ^"https://a.com/x?status=paid^&page=2^" ^',
+      '  -H ^"content-type: application/json^" ^',
+      '  --data-raw ^"^{^\\^"name^\\^":^\\^"Ada^\\^",^\\^"path^\\^":^\\^"C:^\\^\\^\\^\\temp^\\^",^\\^"pct^\\^":^\\^"50^%^\\^"^}^" ^',
+      "  --compressed",
+    ].join("\n");
+    expect(tokenize(cmd)).toEqual([
+      "curl",
+      "https://a.com/x?status=paid&page=2",
+      "-H",
+      "content-type: application/json",
+      "--data-raw",
+      '{"name":"Ada","path":"C:\\\\temp","pct":"50%"}',
+      "--compressed",
+    ]);
+    // A line break inside a value is ^ plus two line breaks.
+    expect(tokenize('curl ^"https://a.com^" --data-raw ^"line 1^\n\nline 2^"')).toEqual([
+      "curl",
+      "https://a.com",
+      "--data-raw",
+      "line 1\nline 2",
+    ]);
+    const parsed = parseCurl(cmd);
+    expect(parsed.ok && JSON.parse(parsed.curl.body ?? "")).toEqual({ name: "Ada", path: "C:\\temp", pct: "50%" });
   });
 });
 
@@ -96,6 +125,90 @@ describe("cURL parser", () => {
     expect(toAngular(r.curl)).toContain('http.post("https://api.example.com/v1/users?page=2", {');
     const form = parseCurl("curl -F a=1 https://a.com");
     expect(form.ok && toFetch(form.curl)).toContain("body: form,");
+  });
+});
+
+describe("code → cURL", () => {
+  const curlOf = (code: string) => {
+    const r = jsToCurl(code);
+    if (!r.ok) throw new Error(r.error);
+    return r;
+  };
+
+  it("reads back the fetch, axios and Angular code this tool generates", () => {
+    const command = `curl 'https://api.example.com/v1/users?page=2' \\
+  -X PUT \\
+  -H 'authorization: Bearer abc123' \\
+  -H 'content-type: application/json' \\
+  --data-raw '{"name":"Ada","admin":true}'`;
+    const parsed = parseCurl(command);
+    if (!parsed.ok) throw new Error(parsed.error);
+    for (const generate of [toFetch, toAxios, toAngular]) {
+      const { curl } = curlOf(generate(parsed.curl));
+      expect(curl.url).toBe("https://api.example.com/v1/users?page=2");
+      expect(curl.method).toBe("PUT");
+      expect(JSON.parse(curl.body ?? "")).toEqual({ name: "Ada", admin: true });
+      expect(curl.headers).toContainEqual(["authorization", "Bearer abc123"]);
+    }
+  });
+
+  it("turns Basic auth, forms and files back into -u and -F", () => {
+    const parsed = parseCurl(`curl -u ada:s3cret -F name=Ada -F avatar=@photo.png https://api.example.com/upload`);
+    if (!parsed.ok) throw new Error(parsed.error);
+    const { curl } = curlOf(toFetch(parsed.curl));
+    expect(curl.auth).toEqual({ user: "ada", password: "s3cret" });
+    expect(curl.form).toEqual([
+      ["name", "Ada"],
+      ["avatar", "@photo.png"],
+    ]);
+    expect(curl.method).toBe("POST");
+  });
+
+  it("reads hand-written axios with baseURL, params and a JSON object", () => {
+    const { curl } = curlOf(`const api = 1;
+await axios.post("/orders", { id: 7 }, { baseURL: "https://shop.dev/api/", params: { dry: true } });`);
+    expect(curl.url).toBe("https://shop.dev/api/orders?dry=true");
+    expect(curl.body).toBe('{"id":7}');
+    expect(curl.headers).toContainEqual(["Content-Type", "application/json"]);
+  });
+
+  it("reads Angular's typed calls and HttpHeaders", () => {
+    const { curl } = curlOf(
+      `this.http.delete<void>("https://api.dev/items/3", { headers: new HttpHeaders().set("X-Key", "k1") })`,
+    );
+    expect(curl).toMatchObject({ url: "https://api.dev/items/3", method: "DELETE", headers: [["X-Key", "k1"]] });
+  });
+
+  it("resolves variables and reports the values it cannot know", () => {
+    const r = curlOf(`const base = "https://api.dev";
+const res = await fetch(\`\${base}/users/\${id}\`, { headers: { Authorization: "Bearer " + token } });`);
+    expect(r.curl.url).toBe("https://api.dev/users/${id}");
+    expect(r.curl.headers).toEqual([["Authorization", "Bearer ${token}"]]);
+    expect(r.dynamic).toEqual(["id", "token"]);
+  });
+
+  it("rejects empty input and code without a request", () => {
+    expect(jsToCurl("  ")).toEqual({ ok: false, error: "empty" });
+    expect(jsToCurl("console.log(1)")).toEqual({ ok: false, error: "no-request" });
+  });
+
+  it("writes a cURL command that parses back to the same request", () => {
+    const request = {
+      url: "https://api.dev/it's",
+      method: "PATCH",
+      headers: [["Accept", "application/json"]] as [string, string][],
+      body: `{"note":"it's"}`,
+      warnings: [],
+    };
+    const out = toCurl(request);
+    expect(out).toContain("-X PATCH \\\n  -H 'Accept: application/json'");
+    const back = parseCurl(out);
+    if (!back.ok) throw new Error(back.error);
+    expect(back.curl).toMatchObject({ url: request.url, method: "PATCH", body: request.body });
+    expect(toCurl({ url: "https://a.dev", method: "GET", headers: [], warnings: [] })).toBe("curl https://a.dev\n");
+    expect(toCurl({ url: "https://a.dev", method: "HEAD", headers: [], warnings: [] })).toBe(
+      "curl https://a.dev \\\n  -I\n",
+    );
   });
 });
 

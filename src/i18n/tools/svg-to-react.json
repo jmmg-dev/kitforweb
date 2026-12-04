@@ -12,7 +12,13 @@
     "multicolor": "The icon had several colors ({colors}) and all became currentColor. Turn off currentColor to keep them.",
     "errors": {
       "not-svg": "This is not an SVG: it has no svg element.",
-      "name": "The component name must start with a capital letter and use only letters and numbers."
+      "name": "The component name must start with a capital letter and use only letters and numbers.",
+      "no-svg-jsx": "There is no svg element in the code."
+    },
+    "placeholderReact": "Paste a React icon component…",
+    "warnings": {
+      "expressions": "Some values are only known when the component runs: they are left as written, between braces.",
+      "components": "Other React components are left as tags."
     }
   },
   "es": {
@@ -28,7 +34,13 @@
     "multicolor": "El icono tenía varios colores ({colors}) y todos han pasado a currentColor. Desactiva currentColor para conservarlos.",
     "errors": {
       "not-svg": "No es un SVG: no tiene elemento svg.",
-      "name": "El nombre del componente debe empezar por mayúscula y usar solo letras y números."
+      "name": "El nombre del componente debe empezar por mayúscula y usar solo letras y números.",
+      "no-svg-jsx": "No hay ningún elemento svg en el código."
+    },
+    "placeholderReact": "Pega un componente de icono de React…",
+    "warnings": {
+      "expressions": "Algunos valores solo se conocen al ejecutar el componente: se dejan como están escritos, entre llaves.",
+      "components": "Los otros componentes de React se dejan como etiquetas."
     }
   },
   "fr": {

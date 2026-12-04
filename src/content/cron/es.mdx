@@ -20,13 +20,13 @@ export const faq = [
 ## Sintaxis de cron
 
 ```
-┌───────── minuto (0–59)
-│ ┌─────── hora (0–23)
-│ │ ┌───── día del mes (1–31)
-│ │ │ ┌─── mes (1–12 o JAN–DEC)
-│ │ │ │ ┌─ día de la semana (0–6 o SUN–SAT, 0 = domingo)
-│ │ │ │ │
 * * * * *
+| | | | |
+| | | | +--- día de la semana (0–6 o SUN–SAT, 0 = domingo)
+| | | +----- mes (1–12 o JAN–DEC)
+| | +------- día del mes (1–31)
+| +--------- hora (0–23)
++----------- minuto (0–59)
 ```
 
 | Expresión | Significado |
