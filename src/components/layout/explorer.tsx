@@ -19,7 +19,7 @@ import { useIde } from "./ide-context";
 const rowClass = (active: boolean) =>
   cn(
     "group flex h-8 items-center gap-2 rounded-e-md px-2 text-[13px] text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:bg-surface-3 focus-visible:text-foreground focus-visible:outline-none",
-    active && "bg-accent text-foreground focus-visible:bg-accent shadow-[inset_2px_0_0_var(--primary)]",
+    active && "bg-accent text-foreground shadow-[inset_2px_0_0_var(--primary)] focus-visible:bg-accent",
   );
 
 function ToolRow({ tool, favorite }: { tool: ToolDefinition; favorite: boolean }) {
