@@ -135,7 +135,13 @@ export default function MarkdownTool() {
             onClick={() =>
               downloadBlob(
                 new Blob([htmlDocument(html(), title)], { type: "text/html" }),
-                `${title.toLowerCase().replace(/\W+/g, "-") || "document"}.html`,
+                `${
+                  title
+                    .toLowerCase()
+                    // Any letter or digit, in any alphabet (é, ñ, ü…), stays in the file name.
+                    .replace(/[^\p{L}\p{N}]+/gu, "-")
+                    .replace(/^-+|-+$/g, "") || "document"
+                }.html`,
               )
             }
           >

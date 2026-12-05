@@ -8,17 +8,15 @@ import { describe, expect, it } from "vitest";
 // add-doc:off timestamp start
 // import { dayOfYear, formatTime, guessEpochUnit, isoWeek, parseTimeInput, relativeTime } from "./timestamp";
 // add-doc:off timestamp end
-// add-doc:off timezones start
-// import {
-//   cityName,
-//   formatOffset,
-//   isTimeZone,
-//   timeInZones,
-//   toZonedLocalInput,
-//   zonedTimeToUtc,
-//   zoneOffsetMinutes,
-// } from "./zones";
-// add-doc:off timezones end
+import {
+  cityName,
+  formatOffset,
+  isTimeZone,
+  timeInZones,
+  toZonedLocalInput,
+  zonedTimeToUtc,
+  zoneOffsetMinutes,
+} from "./zones";
 
 // add-doc:off timestamp start
 // describe("Timestamp", () => {
@@ -76,42 +74,40 @@ import { describe, expect, it } from "vitest";
 // });
 // add-doc:off timestamp end
 
-// add-doc:off timezones start
-// describe("Time zones", () => {
-//   it("validates zones and extracts city names", () => {
-//     expect(isTimeZone("Europe/Madrid")).toBe(true);
-//     expect(isTimeZone("Mars/Olympus")).toBe(false);
-//     expect(cityName("America/Argentina/Buenos_Aires")).toBe("Buenos Aires");
-//   });
-//
-//   it("knows the offset, including daylight saving time", () => {
-//     expect(zoneOffsetMinutes(new Date("2024-01-15T12:00:00Z"), "Europe/Madrid")).toBe(60);
-//     expect(zoneOffsetMinutes(new Date("2024-07-15T12:00:00Z"), "Europe/Madrid")).toBe(120);
-//     expect(zoneOffsetMinutes(new Date("2024-07-15T12:00:00Z"), "Asia/Kolkata")).toBe(330);
-//     expect(formatOffset(330)).toBe("UTC+05:30");
-//     expect(formatOffset(-180)).toBe("UTC-03:00");
-//   });
-//
-//   it("converts a wall-clock time in a zone to an instant and back", () => {
-//     expect(zonedTimeToUtc("2024-07-15T09:00", "Europe/Madrid")?.toISOString()).toBe("2024-07-15T07:00:00.000Z");
-//     expect(zonedTimeToUtc("2024-01-15T09:00", "America/New_York")?.toISOString()).toBe("2024-01-15T14:00:00.000Z");
-//     expect(toZonedLocalInput(new Date("2024-07-15T07:00:00Z"), "Europe/Madrid")).toBe("2024-07-15T09:00");
-//     expect(zonedTimeToUtc("not a date", "UTC")).toBeNull();
-//   });
-//
-//   it("shows a meeting time across zones with day shifts", () => {
-//     const rows = timeInZones(
-//       new Date("2024-07-15T22:30:00Z"),
-//       ["Europe/Madrid", "Asia/Tokyo", "America/Los_Angeles"],
-//       "en-GB",
-//       "Europe/Madrid",
-//     );
-//     expect(rows.map((r) => r.time)).toEqual(["00:30", "07:30", "15:30"]);
-//     expect(rows.map((r) => r.dayShift)).toEqual([0, 0, -1]);
-//     expect(rows.map((r) => r.business)).toEqual([false, false, true]);
-//   });
-// });
-// add-doc:off timezones end
+describe("Time zones", () => {
+  it("validates zones and extracts city names", () => {
+    expect(isTimeZone("Europe/Madrid")).toBe(true);
+    expect(isTimeZone("Mars/Olympus")).toBe(false);
+    expect(cityName("America/Argentina/Buenos_Aires")).toBe("Buenos Aires");
+  });
+
+  it("knows the offset, including daylight saving time", () => {
+    expect(zoneOffsetMinutes(new Date("2024-01-15T12:00:00Z"), "Europe/Madrid")).toBe(60);
+    expect(zoneOffsetMinutes(new Date("2024-07-15T12:00:00Z"), "Europe/Madrid")).toBe(120);
+    expect(zoneOffsetMinutes(new Date("2024-07-15T12:00:00Z"), "Asia/Kolkata")).toBe(330);
+    expect(formatOffset(330)).toBe("UTC+05:30");
+    expect(formatOffset(-180)).toBe("UTC-03:00");
+  });
+
+  it("converts a wall-clock time in a zone to an instant and back", () => {
+    expect(zonedTimeToUtc("2024-07-15T09:00", "Europe/Madrid")?.toISOString()).toBe("2024-07-15T07:00:00.000Z");
+    expect(zonedTimeToUtc("2024-01-15T09:00", "America/New_York")?.toISOString()).toBe("2024-01-15T14:00:00.000Z");
+    expect(toZonedLocalInput(new Date("2024-07-15T07:00:00Z"), "Europe/Madrid")).toBe("2024-07-15T09:00");
+    expect(zonedTimeToUtc("not a date", "UTC")).toBeNull();
+  });
+
+  it("shows a meeting time across zones with day shifts", () => {
+    const rows = timeInZones(
+      new Date("2024-07-15T22:30:00Z"),
+      ["Europe/Madrid", "Asia/Tokyo", "America/Los_Angeles"],
+      "en-GB",
+      "Europe/Madrid",
+    );
+    expect(rows.map((r) => r.time)).toEqual(["00:30", "07:30", "15:30"]);
+    expect(rows.map((r) => r.dayShift)).toEqual([0, 0, -1]);
+    expect(rows.map((r) => r.business)).toEqual([false, false, true]);
+  });
+});
 
 // add-doc:off date-diff start
 // describe("Date difference", () => {

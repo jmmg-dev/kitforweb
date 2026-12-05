@@ -186,3 +186,102 @@ describe("JSON ↔ CSV", () => {
     expect(csvToJson('a,b\n"1,2\n').ok).toBe(false);
   });
 });
+
+describe("mock data: realistic values by key", () => {
+  const record = (sample: unknown, seed = 1) => {
+    const r = generateMock(JSON.stringify(sample), { count: 1, seed });
+    if (!r.ok) throw new Error(r.error);
+    return JSON.parse(r.output)[0];
+  };
+
+  it("fills strings by their key or their sample", () => {
+    const keys = [
+      "uuid",
+      "email",
+      "website",
+      "firstName",
+      "lastName",
+      "username",
+      "fullName",
+      "name",
+      "phone",
+      "city",
+      "countryCode",
+      "country",
+      "zip",
+      "street",
+      "state",
+      "company",
+      "job",
+      "color",
+      "currency",
+      "ip",
+      "title",
+      "description",
+      "product",
+      "slug",
+      "sku",
+      "word",
+      "multiWord",
+    ];
+    const sample = Object.fromEntries(keys.map((k) => [k, k === "multiWord" ? "two words" : "x"]));
+    sample.fromSample = "https://example.com";
+    sample.uuidSample = "3f2b8c1e-6a4d-4e2b-9f1a-2c7d5e8b9a01";
+    const out = record(sample);
+    expect(out.uuid).toMatch(/^[0-9a-f-]{36}$/);
+    expect(out.uuidSample).toMatch(/^[0-9a-f-]{36}$/);
+    expect(out.email).toContain("@");
+    expect(out.website).toMatch(/^https?:\/\//);
+    expect(out.fromSample).toMatch(/^https?:\/\//);
+    expect(out.ip).toMatch(/^\d+\.\d+\.\d+\.\d+$/);
+    expect(out.countryCode).toMatch(/^[A-Z]{2}$/);
+    expect(out.currency).toMatch(/^[A-Z]{3}$/);
+    expect(out.color).toMatch(/^#/);
+    expect(out.sku.length).toBeGreaterThanOrEqual(6);
+    expect(out.multiWord).toContain(" ");
+    for (const k of keys) expect(typeof out[k]).toBe("string");
+  });
+
+  it("fills numbers by their key", () => {
+    const out = record({
+      id: 1,
+      userId: 5,
+      price: 9.99,
+      total: 10,
+      age: 30,
+      lat: 1,
+      lng: 1,
+      year: 2020,
+      rating: 4.5,
+      count: 3,
+      ratio: 0.25,
+    });
+    expect(out.id).toBe(1);
+    expect(Number.isInteger(out.userId)).toBe(true);
+    expect(out.age).toBeGreaterThanOrEqual(18);
+    expect(Math.abs(out.lat)).toBeLessThanOrEqual(90);
+    expect(Math.abs(out.lng)).toBeLessThanOrEqual(180);
+    expect(out.year).toBeGreaterThanOrEqual(1990);
+    expect(out.rating).toBeLessThanOrEqual(5);
+    expect(Number.isInteger(out.count)).toBe(true);
+    expect(Number.isInteger(out.ratio)).toBe(false);
+  });
+
+  it("keeps nulls, empty arrays and nested arrays", () => {
+    const out = record({ a: null, list: [], tags: ["x", "y"], mixed: [1, { a: 1 }] });
+    expect(out.a).toBeNull();
+    expect(out.list).toEqual([]);
+    expect(out.tags.length).toBeGreaterThanOrEqual(1);
+    expect(out.mixed.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("works without a seed", () => {
+    expect(generateMock('{"a":1}', { count: 2 }).ok).toBe(true);
+  });
+
+  it("merges templates and falls back to the first value", () => {
+    expect(mergeTemplate([{ a: null }, { a: 1, b: 2 }])).toEqual({ a: 1, b: 2 });
+    expect(mergeTemplate([])).toBeNull();
+    expect(mergeTemplate([1, { a: 1 }])).toBe(1);
+  });
+});

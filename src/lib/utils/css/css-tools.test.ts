@@ -1,14 +1,8 @@
 import { describe, expect, it } from "vitest";
-// add-doc:off cubic-bezier start
-// import { bezierToCss, curvePath, evaluate, parseBezier, PRESETS } from "./bezier";
-// add-doc:off cubic-bezier end
+import { bezierToCss, curvePath, evaluate, parseBezier, PRESETS } from "./bezier";
 import { colorScale, contrastReport, convertColor, exportScale, parseColor, suggestForeground } from "./color";
-// add-doc:off gradient start
-// import { DEFAULT_GRADIENT, gradientToCss, parseGradient } from "./gradient";
-// add-doc:off gradient end
-// add-doc:off box-shadow start
-// import { layerToCss, parseBoxShadow, shadowToCss, splitTopLevel } from "./shadow";
-// add-doc:off box-shadow end
+import { DEFAULT_GRADIENT, gradientToCss, parseGradient } from "./gradient";
+import { layerToCss, parseBoxShadow, shadowToCss, splitTopLevel } from "./shadow";
 // add-doc:off type-scale start
 // import { exportTypeScale, stepName, typeScale, type TypeScaleInput } from "./type-scale";
 // add-doc:off type-scale end
@@ -154,117 +148,111 @@ describe("color scale", () => {
 // });
 // add-doc:off type-scale end
 
-// add-doc:off box-shadow start
-// describe("box-shadow", () => {
-//   it("writes layers", () => {
-//     expect(layerToCss({ x: 0, y: 4, blur: 12, spread: 0, color: "#0003", inset: false })).toBe("0 4px 12px #0003");
-//     expect(layerToCss({ x: 1, y: 1, blur: 0, spread: 2, color: "red", inset: true })).toBe("inset 1px 1px 0 2px red");
-//     expect(shadowToCss([])).toBe("none");
-//   });
-//
-//   it("parses multi-layer shadows with functional colors", () => {
-//     const layers = parseBoxShadow("box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), inset 0 0 0 1px #fff;");
-//     expect(layers).toEqual([
-//       { x: 0, y: 1, blur: 3, spread: 0, color: "rgb(0 0 0 / 0.1)", inset: false },
-//       { x: 0, y: 0, blur: 0, spread: 1, color: "#fff", inset: true },
-//     ]);
-//     expect(parseBoxShadow("none")).toEqual([]);
-//     expect(parseBoxShadow("2px 2px")).toEqual([
-//       { x: 2, y: 2, blur: 0, spread: 0, color: "currentColor", inset: false },
-//     ]);
-//   });
-//
-//   it("rejects invalid shadows", () => {
-//     for (const bad of ["", "red", "1px", "0 0 -2px red", "1 2 red", "1px 2px 3px 4px 5px red"])
-//       expect(parseBoxShadow(bad)).toBeNull();
-//     expect(splitTopLevel("a(1,2), b")).toEqual(["a(1,2)", "b"]);
-//   });
-// });
-// add-doc:off box-shadow end
+describe("box-shadow", () => {
+  it("writes layers", () => {
+    expect(layerToCss({ x: 0, y: 4, blur: 12, spread: 0, color: "#0003", inset: false })).toBe("0 4px 12px #0003");
+    expect(layerToCss({ x: 1, y: 1, blur: 0, spread: 2, color: "red", inset: true })).toBe("inset 1px 1px 0 2px red");
+    expect(shadowToCss([])).toBe("none");
+  });
 
-// add-doc:off gradient start
-// describe("gradients", () => {
-//   it("writes linear, radial and conic gradients", () => {
-//     expect(gradientToCss(DEFAULT_GRADIENT)).toBe("linear-gradient(90deg, #6366f1 0%, #ec4899 100%)");
-//     expect(gradientToCss({ ...DEFAULT_GRADIENT, type: "radial", x: 30, y: 40 })).toBe(
-//       "radial-gradient(circle at 30% 40%, #6366f1 0%, #ec4899 100%)",
-//     );
-//     expect(gradientToCss({ ...DEFAULT_GRADIENT, type: "conic", angle: 45, repeating: true })).toBe(
-//       "repeating-conic-gradient(from 45deg at 50% 50%, #6366f1 0%, #ec4899 100%)",
-//     );
-//   });
-//
-//   it("sorts stops by position", () => {
-//     const g = {
-//       ...DEFAULT_GRADIENT,
-//       stops: [
-//         { color: "b", position: 80 },
-//         { color: "a", position: 10 },
-//       ],
-//     };
-//     expect(gradientToCss(g)).toBe("linear-gradient(90deg, a 10%, b 80%)");
-//   });
-//
-//   it("parses gradients, spreading stops without position", () => {
-//     expect(parseGradient("background: linear-gradient(to right, red, rgb(0 0 255) 70%, #0f0);")).toMatchObject({
-//       type: "linear",
-//       angle: 90,
-//       stops: [
-//         { color: "red", position: 0 },
-//         { color: "rgb(0 0 255)", position: 70 },
-//         { color: "#0f0", position: 100 },
-//       ],
-//     });
-//     expect(parseGradient("linear-gradient(0.25turn, red, blue)")?.angle).toBe(90);
-//     expect(parseGradient("linear-gradient(red, blue)")?.angle).toBe(180);
-//     expect(parseGradient("radial-gradient(ellipse at top left, red, blue)")).toMatchObject({
-//       shape: "ellipse",
-//       x: 0,
-//       y: 0,
-//     });
-//     expect(parseGradient("conic-gradient(from 90deg at 25% 75%, red, blue)")).toMatchObject({
-//       angle: 90,
-//       x: 25,
-//       y: 75,
-//     });
-//   });
-//
-//   it("rejects non gradients", () => {
-//     expect(parseGradient("red")).toBeNull();
-//     expect(parseGradient("linear-gradient(red)")).toBeNull();
-//   });
-// });
-// add-doc:off gradient end
+  it("parses multi-layer shadows with functional colors", () => {
+    const layers = parseBoxShadow("box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), inset 0 0 0 1px #fff;");
+    expect(layers).toEqual([
+      { x: 0, y: 1, blur: 3, spread: 0, color: "rgb(0 0 0 / 0.1)", inset: false },
+      { x: 0, y: 0, blur: 0, spread: 1, color: "#fff", inset: true },
+    ]);
+    expect(parseBoxShadow("none")).toEqual([]);
+    expect(parseBoxShadow("2px 2px")).toEqual([
+      { x: 2, y: 2, blur: 0, spread: 0, color: "currentColor", inset: false },
+    ]);
+  });
 
-// add-doc:off cubic-bezier start
-// describe("cubic-bezier", () => {
-//   it("parses keywords, functions and plain numbers", () => {
-//     expect(parseBezier("ease-in-out")).toEqual({ ok: true, bezier: [0.42, 0, 0.58, 1] });
-//     expect(parseBezier("cubic-bezier(.17,.67,.83,.67)")).toEqual({ ok: true, bezier: [0.17, 0.67, 0.83, 0.67] });
-//     expect(parseBezier("transition-timing-function: 0.4 0 0.2 1;")).toEqual({ ok: true, bezier: [0.4, 0, 0.2, 1] });
-//     expect(parseBezier("cubic-bezier(1.2, 0, 0, 1)")).toEqual({ ok: false, error: "x-range" });
-//     expect(parseBezier("steps(4)")).toEqual({ ok: false, error: "syntax" });
-//     expect(parseBezier("1 2 3")).toEqual({ ok: false, error: "syntax" });
-//   });
-//
-//   it("writes CSS, using keywords when they match", () => {
-//     expect(bezierToCss([0.25, 0.1, 0.25, 1])).toBe("ease");
-//     expect(bezierToCss(PRESETS.easeOutBack)).toBe("cubic-bezier(0.34, 1.56, 0.64, 1)");
-//     expect(bezierToCss([0.123, 0, 1, 1])).toBe("cubic-bezier(0.12, 0, 1, 1)");
-//   });
-//
-//   it("evaluates progress over time", () => {
-//     expect(evaluate(PRESETS.linear, 0.3)).toBeCloseTo(0.3, 5);
-//     expect(evaluate(PRESETS.ease, 0.5)).toBeCloseTo(0.8024, 3);
-//     expect(evaluate(PRESETS.easeOutBack, 0.6)).toBeGreaterThan(1);
-//     expect([evaluate(PRESETS.ease, -1), evaluate(PRESETS.ease, 2)]).toEqual([0, 1]);
-//   });
-//
-//   it("draws the curve as an SVG path", () => {
-//     expect(curvePath([0.25, 0.1, 0.25, 1], 100, 10)).toBe("M 10 110 C 35 100, 35 10, 110 10");
-//   });
-// });
-// add-doc:off cubic-bezier end
+  it("rejects invalid shadows", () => {
+    for (const bad of ["", "red", "1px", "0 0 -2px red", "1 2 red", "1px 2px 3px 4px 5px red"])
+      expect(parseBoxShadow(bad)).toBeNull();
+    expect(splitTopLevel("a(1,2), b")).toEqual(["a(1,2)", "b"]);
+  });
+});
+
+describe("gradients", () => {
+  it("writes linear, radial and conic gradients", () => {
+    expect(gradientToCss(DEFAULT_GRADIENT)).toBe("linear-gradient(90deg, #6366f1 0%, #ec4899 100%)");
+    expect(gradientToCss({ ...DEFAULT_GRADIENT, type: "radial", x: 30, y: 40 })).toBe(
+      "radial-gradient(circle at 30% 40%, #6366f1 0%, #ec4899 100%)",
+    );
+    expect(gradientToCss({ ...DEFAULT_GRADIENT, type: "conic", angle: 45, repeating: true })).toBe(
+      "repeating-conic-gradient(from 45deg at 50% 50%, #6366f1 0%, #ec4899 100%)",
+    );
+  });
+
+  it("sorts stops by position", () => {
+    const g = {
+      ...DEFAULT_GRADIENT,
+      stops: [
+        { color: "b", position: 80 },
+        { color: "a", position: 10 },
+      ],
+    };
+    expect(gradientToCss(g)).toBe("linear-gradient(90deg, a 10%, b 80%)");
+  });
+
+  it("parses gradients, spreading stops without position", () => {
+    expect(parseGradient("background: linear-gradient(to right, red, rgb(0 0 255) 70%, #0f0);")).toMatchObject({
+      type: "linear",
+      angle: 90,
+      stops: [
+        { color: "red", position: 0 },
+        { color: "rgb(0 0 255)", position: 70 },
+        { color: "#0f0", position: 100 },
+      ],
+    });
+    expect(parseGradient("linear-gradient(0.25turn, red, blue)")?.angle).toBe(90);
+    expect(parseGradient("linear-gradient(red, blue)")?.angle).toBe(180);
+    expect(parseGradient("radial-gradient(ellipse at top left, red, blue)")).toMatchObject({
+      shape: "ellipse",
+      x: 0,
+      y: 0,
+    });
+    expect(parseGradient("conic-gradient(from 90deg at 25% 75%, red, blue)")).toMatchObject({
+      angle: 90,
+      x: 25,
+      y: 75,
+    });
+  });
+
+  it("rejects non gradients", () => {
+    expect(parseGradient("red")).toBeNull();
+    expect(parseGradient("linear-gradient(red)")).toBeNull();
+  });
+});
+
+describe("cubic-bezier", () => {
+  it("parses keywords, functions and plain numbers", () => {
+    expect(parseBezier("ease-in-out")).toEqual({ ok: true, bezier: [0.42, 0, 0.58, 1] });
+    expect(parseBezier("cubic-bezier(.17,.67,.83,.67)")).toEqual({ ok: true, bezier: [0.17, 0.67, 0.83, 0.67] });
+    expect(parseBezier("transition-timing-function: 0.4 0 0.2 1;")).toEqual({ ok: true, bezier: [0.4, 0, 0.2, 1] });
+    expect(parseBezier("cubic-bezier(1.2, 0, 0, 1)")).toEqual({ ok: false, error: "x-range" });
+    expect(parseBezier("steps(4)")).toEqual({ ok: false, error: "syntax" });
+    expect(parseBezier("1 2 3")).toEqual({ ok: false, error: "syntax" });
+  });
+
+  it("writes CSS, using keywords when they match", () => {
+    expect(bezierToCss([0.25, 0.1, 0.25, 1])).toBe("ease");
+    expect(bezierToCss(PRESETS.easeOutBack)).toBe("cubic-bezier(0.34, 1.56, 0.64, 1)");
+    expect(bezierToCss([0.123, 0, 1, 1])).toBe("cubic-bezier(0.12, 0, 1, 1)");
+  });
+
+  it("evaluates progress over time", () => {
+    expect(evaluate(PRESETS.linear, 0.3)).toBeCloseTo(0.3, 5);
+    expect(evaluate(PRESETS.ease, 0.5)).toBeCloseTo(0.8024, 3);
+    expect(evaluate(PRESETS.easeOutBack, 0.6)).toBeGreaterThan(1);
+    expect([evaluate(PRESETS.ease, -1), evaluate(PRESETS.ease, 2)]).toEqual([0, 1]);
+  });
+
+  it("draws the curve as an SVG path", () => {
+    expect(curvePath([0.25, 0.1, 0.25, 1], 100, 10)).toBe("M 10 110 C 35 100, 35 10, 110 10");
+  });
+});
 
 // add-doc:off px-rem start
 // describe("px ↔ rem", () => {

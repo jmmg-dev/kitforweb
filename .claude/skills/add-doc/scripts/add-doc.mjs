@@ -221,7 +221,12 @@ function scanReferences(enabled, disabled) {
   }
 
   // Unit tests of utility modules that only disabled tools use.
-  const importsOf = (file) => [...read(file).matchAll(/from "@\/lib\/utils\/([^"]+)"/g)].map((m) => m[1]);
+  // Both "@/lib/utils/x/y" and relative imports between utility modules ("../x/y").
+  const importsOf = (file) =>
+    [...read(file).matchAll(/from "((?:@\/|\.\.?\/)[^"]+)"/g)]
+      .map(([, spec]) => (spec.startsWith("@/") ? `src/${spec.slice(2)}` : rel(join(dirname(file), spec))))
+      .filter((p) => p.startsWith("src/lib/utils/"))
+      .map((p) => p.slice("src/lib/utils/".length));
   const users = new Map();
   for (const file of sourceFiles()) {
     if (/\.(test|spec)\.tsx?$/.test(file)) continue;

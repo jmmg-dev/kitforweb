@@ -462,3 +462,67 @@ describe("JSON Schema", () => {
 //   });
 // });
 // add-doc:off openapi-viewer end
+
+describe("JSON Schema: messages for every keyword", () => {
+  const params = (schema: unknown, data: unknown) => {
+    const r = validateJsonSchema(JSON.stringify(schema), JSON.stringify(data));
+    if (!r.ok || r.valid) throw new Error("expected errors");
+    return r.errors.map((e) => [e.keyword, e.params, e.path]);
+  };
+
+  it("flattens Ajv parameters", () => {
+    expect(
+      params({ $schema: "https://json-schema.org/draft/2020-12/schema", unevaluatedProperties: false }, { x: 1 }),
+    ).toEqual([["unevaluatedProperties", { property: "x" }, "(root)"]]);
+    expect(params({ type: ["string", "null"] }, 1)[0][1]).toEqual({ type: "string,null" });
+    expect(params({ const: 1 }, 2)[0][1]).toEqual({ value: "1" });
+    expect(params({ multipleOf: 3 }, 4)[0][1]).toEqual({ limit: 3 });
+    expect(params({ pattern: "^a" }, "b")[0][1]).toEqual({ pattern: "^a" });
+    expect(params({ uniqueItems: true }, [1, 1])[0][1]).toEqual({ i: 1, j: 0 });
+    expect(params({ dependencies: { a: ["b"] } }, { a: 1 })[0][1]).toEqual({ property: "a", missingProperty: "b" });
+    expect(params({ if: { minimum: 1 }, then: { maximum: 2 } }, 3).at(-1)?.[1]).toEqual({ failingKeyword: "then" });
+    expect(params({ contains: { type: "string" } }, [1]).find(([k]) => k === "contains")?.[1]).toEqual({ min: 1 });
+    expect(
+      params(
+        { $schema: "https://json-schema.org/draft/2020-12/schema", contains: { type: "string" }, maxContains: 1 },
+        ["a", "b"],
+      ).find(([k]) => k === "contains")?.[1],
+    ).toEqual({ min: 1, max: 1 });
+    expect(params({ type: "string", format: "date", formatMinimum: "2024-01-01" }, "2020-01-01")[0][1]).toEqual({
+      limit: "2024-01-01",
+    });
+    expect(params({ not: {} }, 1)[0][1]).toEqual({});
+  });
+
+  it("writes paths with array indexes and nested keys", () => {
+    expect(
+      params({ properties: { a: { items: { properties: { b: { type: "string" } } } } } }, { a: [{ b: 1 }] })[0][2],
+    ).toBe("a[0].b");
+  });
+
+  it("explains errors without a translation", () => {
+    const r = validateJsonSchema('{"not":{}}', "1");
+    expect(r.ok && !r.valid && r.errors[0].message).toBe("must NOT be valid");
+  });
+
+  it("merges inferred schemas of mixed arrays", () => {
+    expect(inferSchema([{ a: 1, b: "x" }, { a: 2 }])).toEqual({
+      type: "array",
+      items: { type: "object", properties: { a: { type: "integer" }, b: { type: "string" } }, required: ["a"] },
+    });
+    expect(inferSchema([{ a: 1 }, { b: 1 }]).items).toEqual({
+      type: "object",
+      properties: { a: { type: "integer" }, b: { type: "integer" } },
+    });
+    expect(inferSchema(["a@b.co", "x"])).toEqual({ type: "array", items: { type: "string" } });
+    expect(inferSchema(["a@b.co", "c@d.co"])).toEqual({ type: "array", items: { type: "string", format: "email" } });
+    expect(inferSchema([[1], [2]])).toEqual({ type: "array", items: { type: "array", items: { type: "integer" } } });
+    expect(inferSchema([])).toEqual({ type: "array" });
+    expect(inferSchema({})).toEqual({ type: "object", properties: {}, additionalProperties: false });
+    expect(inferSchema(true)).toEqual({ type: "boolean" });
+  });
+
+  it("fails to generate from invalid JSON", () => {
+    expect(generateSchema("{oops")).toMatchObject({ ok: false });
+  });
+});

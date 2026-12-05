@@ -11,9 +11,7 @@ import { describe, expect, it } from "vitest";
 //   toSymbolic,
 // } from "./chmod";
 // add-doc:off chmod end
-// add-doc:off cidr start
-// import { addressScope, cidrContains, formatIp, netmaskToPrefix, parseCidr, parseIp, splitCidr } from "./cidr";
-// add-doc:off cidr end
+import { addressScope, cidrContains, formatIp, netmaskToPrefix, parseCidr, parseIp, splitCidr } from "./cidr";
 import { composeToDockerRun } from "./compose-to-run";
 import { parseDockerRun, toCompose, yamlScalar } from "./docker-compose";
 // add-doc:off env-json start
@@ -192,99 +190,97 @@ volumes:
   });
 });
 
-// add-doc:off cidr start
-// describe("CIDR", () => {
-//   it("describes an IPv4 block", () => {
-//     const r = parseCidr("192.168.1.0/24");
-//     expect(r.ok && r.info).toMatchObject({
-//       network: "192.168.1.0",
-//       netmask: "255.255.255.0",
-//       wildcard: "0.0.0.255",
-//       broadcast: "192.168.1.255",
-//       firstHost: "192.168.1.1",
-//       lastHost: "192.168.1.254",
-//       total: "256",
-//       usable: "254",
-//       scope: "private",
-//       normalized: false,
-//       binaryMask: "11111111.11111111.11111111.00000000",
-//     });
-//   });
-//
-//   it("normalises host bits and accepts a dotted netmask", () => {
-//     const r = parseCidr("10.1.2.3 255.255.0.0");
-//     expect(r.ok && r.info.network).toBe("10.1.0.0");
-//     expect(r.ok && r.info.prefix).toBe(16);
-//     expect(r.ok && r.info.normalized).toBe(true);
-//   });
-//
-//   it("handles /31, /32 and /0", () => {
-//     const r31 = parseCidr("10.0.0.0/31");
-//     expect(r31.ok && [r31.info.firstHost, r31.info.lastHost, r31.info.usable]).toEqual(["10.0.0.0", "10.0.0.1", "2"]);
-//     const r32 = parseCidr("8.8.8.8");
-//     expect(r32.ok && [r32.info.prefix, r32.info.usable, r32.info.scope]).toEqual([32, "1", "public"]);
-//     const r0 = parseCidr("0.0.0.0/0");
-//     expect(r0.ok && r0.info.total).toBe("4294967296");
-//   });
-//
-//   it("describes an IPv6 block", () => {
-//     const r = parseCidr("2001:db8:abcd:12::1/64");
-//     expect(r.ok && r.info).toMatchObject({
-//       version: 6,
-//       network: "2001:db8:abcd:12::",
-//       lastHost: "2001:db8:abcd:12:ffff:ffff:ffff:ffff",
-//       total: "18446744073709551616",
-//       scope: "documentation",
-//     });
-//   });
-//
-//   it("parses and formats IPv6 like RFC 5952", () => {
-//     expect(formatIp(parseIp("2001:0db8:0000:0000:0000:ff00:0042:8329")!)).toBe("2001:db8::ff00:42:8329");
-//     expect(formatIp(parseIp("::1")!)).toBe("::1");
-//     expect(formatIp(parseIp("::ffff:192.168.1.1")!)).toBe("::ffff:c0a8:101");
-//     expect(parseIp("1::2::3")).toBeNull();
-//     expect(parseIp("12345::")).toBeNull();
-//   });
-//
-//   it("checks membership", () => {
-//     const r = parseCidr("172.16.0.0/12");
-//     if (!r.ok) throw new Error();
-//     expect(cidrContains(r.info, "172.31.255.1")).toEqual({ ok: true, contains: true });
-//     expect(cidrContains(r.info, "172.32.0.1")).toEqual({ ok: true, contains: false });
-//     expect(cidrContains(r.info, "::1")).toEqual({ ok: false, error: "version-mismatch" });
-//     expect(cidrContains(r.info, "300.1.1.1")).toEqual({ ok: false, error: "invalid-address" });
-//   });
-//
-//   it("splits into subnets", () => {
-//     const r = parseCidr("10.0.0.0/24");
-//     if (!r.ok) throw new Error();
-//     expect(splitCidr(r.info, 26)).toEqual({
-//       subnets: ["10.0.0.0/26", "10.0.0.64/26", "10.0.0.128/26", "10.0.0.192/26"],
-//       total: "4",
-//     });
-//     expect(splitCidr(r.info, 8)).toBeNull();
-//     expect(splitCidr(r.info, 32, 3)?.subnets).toHaveLength(3);
-//   });
-//
-//   it("classifies address scopes", () => {
-//     expect(addressScope(parseIp("100.64.1.1")!)).toBe("cgnat");
-//     expect(addressScope(parseIp("169.254.0.5")!)).toBe("link-local");
-//     expect(addressScope(parseIp("127.0.0.1")!)).toBe("loopback");
-//     expect(addressScope(parseIp("fd12::1")!)).toBe("unique-local");
-//     expect(addressScope(parseIp("224.0.0.251")!)).toBe("multicast");
-//   });
-//
-//   it("rejects invalid input", () => {
-//     expect(parseCidr("")).toEqual({ ok: false, error: "empty" });
-//     expect(parseCidr("10.0.0/24")).toEqual({ ok: false, error: "invalid-address" });
-//     expect(parseCidr("010.0.0.1")).toEqual({ ok: false, error: "invalid-address" });
-//     expect(parseCidr("10.0.0.0/33")).toEqual({ ok: false, error: "invalid-prefix" });
-//     expect(parseCidr("10.0.0.0 255.0.255.0")).toEqual({ ok: false, error: "invalid-prefix" });
-//     expect(netmaskToPrefix("255.255.255.255")).toBe(32);
-//     expect(netmaskToPrefix("0.0.0.0")).toBe(0);
-//   });
-// });
-// add-doc:off cidr end
+describe("CIDR", () => {
+  it("describes an IPv4 block", () => {
+    const r = parseCidr("192.168.1.0/24");
+    expect(r.ok && r.info).toMatchObject({
+      network: "192.168.1.0",
+      netmask: "255.255.255.0",
+      wildcard: "0.0.0.255",
+      broadcast: "192.168.1.255",
+      firstHost: "192.168.1.1",
+      lastHost: "192.168.1.254",
+      total: "256",
+      usable: "254",
+      scope: "private",
+      normalized: false,
+      binaryMask: "11111111.11111111.11111111.00000000",
+    });
+  });
+
+  it("normalises host bits and accepts a dotted netmask", () => {
+    const r = parseCidr("10.1.2.3 255.255.0.0");
+    expect(r.ok && r.info.network).toBe("10.1.0.0");
+    expect(r.ok && r.info.prefix).toBe(16);
+    expect(r.ok && r.info.normalized).toBe(true);
+  });
+
+  it("handles /31, /32 and /0", () => {
+    const r31 = parseCidr("10.0.0.0/31");
+    expect(r31.ok && [r31.info.firstHost, r31.info.lastHost, r31.info.usable]).toEqual(["10.0.0.0", "10.0.0.1", "2"]);
+    const r32 = parseCidr("8.8.8.8");
+    expect(r32.ok && [r32.info.prefix, r32.info.usable, r32.info.scope]).toEqual([32, "1", "public"]);
+    const r0 = parseCidr("0.0.0.0/0");
+    expect(r0.ok && r0.info.total).toBe("4294967296");
+  });
+
+  it("describes an IPv6 block", () => {
+    const r = parseCidr("2001:db8:abcd:12::1/64");
+    expect(r.ok && r.info).toMatchObject({
+      version: 6,
+      network: "2001:db8:abcd:12::",
+      lastHost: "2001:db8:abcd:12:ffff:ffff:ffff:ffff",
+      total: "18446744073709551616",
+      scope: "documentation",
+    });
+  });
+
+  it("parses and formats IPv6 like RFC 5952", () => {
+    expect(formatIp(parseIp("2001:0db8:0000:0000:0000:ff00:0042:8329")!)).toBe("2001:db8::ff00:42:8329");
+    expect(formatIp(parseIp("::1")!)).toBe("::1");
+    expect(formatIp(parseIp("::ffff:192.168.1.1")!)).toBe("::ffff:c0a8:101");
+    expect(parseIp("1::2::3")).toBeNull();
+    expect(parseIp("12345::")).toBeNull();
+  });
+
+  it("checks membership", () => {
+    const r = parseCidr("172.16.0.0/12");
+    if (!r.ok) throw new Error();
+    expect(cidrContains(r.info, "172.31.255.1")).toEqual({ ok: true, contains: true });
+    expect(cidrContains(r.info, "172.32.0.1")).toEqual({ ok: true, contains: false });
+    expect(cidrContains(r.info, "::1")).toEqual({ ok: false, error: "version-mismatch" });
+    expect(cidrContains(r.info, "300.1.1.1")).toEqual({ ok: false, error: "invalid-address" });
+  });
+
+  it("splits into subnets", () => {
+    const r = parseCidr("10.0.0.0/24");
+    if (!r.ok) throw new Error();
+    expect(splitCidr(r.info, 26)).toEqual({
+      subnets: ["10.0.0.0/26", "10.0.0.64/26", "10.0.0.128/26", "10.0.0.192/26"],
+      total: "4",
+    });
+    expect(splitCidr(r.info, 8)).toBeNull();
+    expect(splitCidr(r.info, 32, 3)?.subnets).toHaveLength(3);
+  });
+
+  it("classifies address scopes", () => {
+    expect(addressScope(parseIp("100.64.1.1")!)).toBe("cgnat");
+    expect(addressScope(parseIp("169.254.0.5")!)).toBe("link-local");
+    expect(addressScope(parseIp("127.0.0.1")!)).toBe("loopback");
+    expect(addressScope(parseIp("fd12::1")!)).toBe("unique-local");
+    expect(addressScope(parseIp("224.0.0.251")!)).toBe("multicast");
+  });
+
+  it("rejects invalid input", () => {
+    expect(parseCidr("")).toEqual({ ok: false, error: "empty" });
+    expect(parseCidr("10.0.0/24")).toEqual({ ok: false, error: "invalid-address" });
+    expect(parseCidr("010.0.0.1")).toEqual({ ok: false, error: "invalid-address" });
+    expect(parseCidr("10.0.0.0/33")).toEqual({ ok: false, error: "invalid-prefix" });
+    expect(parseCidr("10.0.0.0 255.0.255.0")).toEqual({ ok: false, error: "invalid-prefix" });
+    expect(netmaskToPrefix("255.255.255.255")).toBe(32);
+    expect(netmaskToPrefix("0.0.0.0")).toBe(0);
+  });
+});
 
 // add-doc:off chmod start
 // const toNumberOf = (p: Parameters<typeof toOctal>[0]) => parseInt(toOctal(p), 8);
