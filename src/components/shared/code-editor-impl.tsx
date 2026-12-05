@@ -30,6 +30,11 @@ import { detectKind } from "@/lib/utils/detect/detectors";
 import { utf8Length } from "@/lib/utils/format/bytes";
 import type { CodeEditorProps, EditorDiagnostic } from "./code-editor";
 
+const readOnlyExtensions = (readOnly: boolean) => [
+  EditorState.readOnly.of(readOnly),
+  EditorView.editable.of(!readOnly),
+];
+
 const theme = EditorView.theme({
   "&": {
     height: "100%",
@@ -197,9 +202,11 @@ export default function CodeEditorImpl({
         ]),
         theme,
         placeholder ? placeholderExt(placeholder) : [],
-        EditorView.contentAttributes.of({ "aria-label": ariaLabel }),
+        // tabindex keeps every editor in the tab order: a read-only one is not contenteditable, and
+        // assistive tech (and axe) only count an explicit tabindex as a way to reach scrolled content.
+        EditorView.contentAttributes.of({ "aria-label": ariaLabel, tabindex: "0" }),
         c.language.of([]),
-        c.readOnly.of([EditorState.readOnly.of(readOnly), EditorView.editable.of(!readOnly)]),
+        c.readOnly.of(readOnlyExtensions(readOnly)),
         c.wrap.of(lineWrapping ? EditorView.lineWrapping : []),
         EditorView.updateListener.of((u) => {
           if (u.docChanged) onChangeRef.current?.(u.state.doc.toString());
@@ -241,10 +248,7 @@ export default function CodeEditorImpl({
 
   useEffect(() => {
     view.current?.dispatch({
-      effects: compartments.current.readOnly.reconfigure([
-        EditorState.readOnly.of(readOnly),
-        EditorView.editable.of(!readOnly),
-      ]),
+      effects: compartments.current.readOnly.reconfigure(readOnlyExtensions(readOnly)),
     });
   }, [readOnly]);
 

@@ -12,3 +12,23 @@ test("mobile: bottom navigation opens the explorer and panels stack", async ({ p
   const hasHorizontalScroll = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(hasHorizontalScroll).toBe(false);
 });
+
+const JSON_FORMATTER = [
+  ["en", "json-formatter", "Example"],
+  ["es", "formatear-json", "Ejemplo"],
+  ["fr", "formater-json", "Exemple"],
+  ["pt", "formatar-json", "Exemplo"],
+] as const;
+
+for (const [locale, slug, example] of JSON_FORMATTER) {
+  test(`mobile (${locale}): a tool loads its example and shows the result`, async ({ page }) => {
+    await page.goto(`/${locale}/${slug}`);
+    await expect(page.locator("html")).toHaveAttribute("lang", new RegExp(`^${locale}`));
+    await page.getByRole("button", { name: example, exact: true }).click();
+    await expect(page.getByRole("region", { name: "output.json" }).locator(".cm-content").first()).toContainText(
+      '"name": "kitforweb"',
+    );
+    const hasHorizontalScroll = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(hasHorizontalScroll).toBe(false);
+  });
+}

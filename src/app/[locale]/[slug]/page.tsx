@@ -13,7 +13,9 @@ import { loadToolContent } from "@/lib/content";
 import { homePath, toolPath } from "@/lib/routes";
 import { absoluteUrl, alternates, logoImage, openGraph, twitter } from "@/lib/seo";
 
-export const dynamicParams = false;
+// Unknown slugs render on demand so notFound() shows the localized [locale]/not-found page
+// (with dynamicParams = false Next.js would skip to the English global-not-found).
+export const dynamicParams = true;
 
 export function generateStaticParams({ params }: { params: { locale: string } }) {
   const locale = params.locale as Locale;

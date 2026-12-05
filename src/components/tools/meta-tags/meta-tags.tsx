@@ -185,7 +185,7 @@ export default function MetaTags() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={image} alt="" className="aspect-[1.91/1] w-full bg-neutral-200 object-cover" />
               ) : (
-                <div className="grid aspect-[1.91/1] place-items-center bg-neutral-200 text-xs text-neutral-500">
+                <div className="grid aspect-[1.91/1] place-items-center bg-neutral-200 text-xs text-neutral-600">
                   1200 × 630
                 </div>
               )}
