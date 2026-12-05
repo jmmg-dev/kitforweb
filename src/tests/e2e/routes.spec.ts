@@ -4,10 +4,10 @@ import { expect, test, type Page } from "@playwright/test";
 const LOCALES = ["en", "es", "fr", "pt"] as const;
 
 const NOT_FOUND = {
-  en: { title: "This page doesn't exist", back: "Back to home" },
-  es: { title: "Esta página no existe", back: "Volver al inicio" },
-  fr: { title: "Cette page n'existe pas", back: "Retour à l'accueil" },
-  pt: { title: "Esta página não existe", back: "Voltar ao início" },
+  en: { title: "Page not found", back: "Back to home" },
+  es: { title: "Página no encontrada", back: "Volver al inicio" },
+  fr: { title: "Page introuvable", back: "Retour à l'accueil" },
+  pt: { title: "Página não encontrada", back: "Voltar ao início" },
 } as const;
 
 /** Paths of every page in the sitemap served by the build, so a new page is covered on its own. */
@@ -50,8 +50,8 @@ async function a11yViolations(page: Page): Promise<string[]> {
 for (const locale of LOCALES) {
   test(`every ${locale} page in the sitemap loads cleanly and passes axe`, async ({ page, baseURL }) => {
     const paths = (await sitemapPaths(page)).filter((p) => p === `/${locale}` || p.startsWith(`/${locale}/`));
-    // Home, about and at least one tool.
-    expect(paths.length).toBeGreaterThan(2);
+    // Home and at least one tool.
+    expect(paths.length).toBeGreaterThan(1);
     test.setTimeout(paths.length * 20_000);
 
     const errors = watchErrors(page, new URL(baseURL!).origin);

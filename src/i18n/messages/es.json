@@ -10,11 +10,15 @@
     "search": "Buscar",
     "favorites": "Favoritos",
     "settings": "Ajustes",
-    "about": "Sobre mí",
+    "about": "Sobre el proyecto",
     "explorer": "Explorador",
     "openTabs": "Herramientas abiertas",
     "closeTab": "Cerrar {name}",
-    "skip": "Saltar al contenido"
+    "skip": "Saltar al contenido",
+    "support": "Apoyar",
+    "supportLong": "Apoya mis proyectos",
+    "author": "Enlaces del autor",
+    "madeWith": "Hecho con <heart>♥</heart> para la comunidad de desarrolladores."
   },
   "explorer": {
     "searchPlaceholder": "Buscar herramienta…",
@@ -104,6 +108,7 @@
   },
   "status": {
     "local": "100% local · 0 bytes enviados",
+    "localShort": "100% local",
     "localHint": "Todo se procesa en tu navegador. Nada de lo que pegas se sube a ningún sitio: puedes comprobarlo en la pestaña Red de las DevTools.",
     "detected": "Detectado: {kind}",
     "position": "Lín {line}, Col {column}",
@@ -201,31 +206,17 @@
     "point3Text": "Una herramienta, una página y resultados en vivo mientras escribes. Aprendes una, sabes usarlas todas.",
     "toolsTitle": "Todas las herramientas",
     "toolsLead": "Cada entrada es una herramienta concreta con el nombre que buscarías.",
-    "aboutTitle": "Hecha por un desarrollador web, para desarrolladores web",
-    "aboutText": "kitforweb es un proyecto personal gratuito y de código abierto, sin anuncios ni rastreadores. Si te ahorra tiempo, puedes invitarme a un café para mantenerlo.",
-    "aboutLink": "¿Quién está detrás?",
-    "source": "Ver el código fuente",
     "ogSubtitle": "JSON, JWT, Regex, Mermaid y más · 100% en tu navegador"
   },
   "about": {
-    "title": "Sobre mí",
-    "description": "Quién está detrás de kitforweb, por qué existe y cómo protege tus datos.",
-    "p1": "¡Hola! Soy el desarrollador web detrás de kitforweb. Me dedico al frontend y, como tú, paso buena parte del día formateando JSON, decodificando tokens y peleándome con el CSS.",
-    "p2": "kitforweb reúne las pequeñas utilidades que uso a diario en un único sitio que se siente como un editor: rápido, cómodo con teclado y sin distracciones.",
-    "whyTitle": "¿Por qué otra web de utilidades?",
-    "why": "Porque la mayoría de herramientas online envían lo que pegas a sus servidores. Es un problema real cuando lo que pegas es un JWT de producción, datos de un cliente o una clave privada. Aquí, todas las herramientas se ejecutan en tu navegador.",
-    "privacyTitle": "No te fíes, compruébalo",
-    "privacy": "El código es <repo>abierto y está en GitHub</repo>. Abre la pestaña Red de las DevTools mientras usas cualquier herramienta: verás que nada de lo que escribes se envía a ningún sitio.",
-    "portfolio": "Portfolio",
-    "donateTitle": "Apoya el proyecto",
-    "donateText": "kitforweb es gratis y no tiene anuncios. Si te ahorra tiempo, un café puntual ayuda a pagar el dominio y a seguir añadiendo herramientas."
-  },
-  "donate": {
-    "button": "Invítame a un café"
+    "title": "Sobre el proyecto",
+    "role": "Software Architect",
+    "p1": "<b>kitforweb</b> es una caja de herramientas para desarrolladores con alma de IDE: formateadores, conversores, generadores y validadores en un único espacio de trabajo.",
+    "p2": "<b>100 % local</b>: todo se procesa en tu navegador y nada viaja a ningún servidor. <b>Sin anuncios, sin cuentas, código abierto.</b>"
   },
   "notFound": {
-    "title": "Esta página no existe",
-    "text": "Puede que la herramienta haya cambiado de sitio. Prueba con el explorador de la izquierda o pulsa Ctrl+K.",
+    "title": "Página no encontrada",
+    "text": "La página que buscas no existe o se ha movido. Prueba con el explorador o pulsa Ctrl+K.",
     "back": "Volver al inicio"
   },
   "seo": {
@@ -278,5 +269,11 @@
     },
     "explanation": "Explicación",
     "noExplanation": "Todavía no hay nada que explicar."
+  },
+  "support": {
+    "title": "Apoya mis proyectos",
+    "text": "Si te gusta mi trabajo, puedes contribuir con una pequeña aportación a su mantenimiento y a la creación de nuevos proyectos. Así puedo seguir ofreciéndolos sin publicidad y con la mejor experiencia posible.",
+    "thanks": "¡Muchas gracias! :)",
+    "kofi": "Invítame a un café en Ko-fi"
   }
 }

@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
 import { ArrowRight, ShieldCheck, WifiOff, Zap } from "lucide-react";
-import { GithubIcon } from "@/components/shared/brand-icons";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AboutSection } from "@/components/home/about-section";
+import { HomeFooter } from "@/components/home/home-footer";
 import { SmartDetector } from "@/components/home/smart-detector";
+import { SupportSection } from "@/components/home/support-section";
 import { JsonLd } from "@/components/seo/json-ld";
-import { DonateButton } from "@/components/shared/donate-button";
 import { Logo } from "@/components/shared/logo";
 import { site } from "@/config/site";
 import { groupedTools } from "@/config/tools";
 import { isLocale, localeTags, type Locale } from "@/i18n/routing";
-import { aboutPath, homePath, toolPath } from "@/lib/routes";
+import { homePath, toolPath } from "@/lib/routes";
 import { absoluteUrl, alternates, logoImage, openGraph, twitter } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -148,27 +149,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <section aria-labelledby="about-teaser" className="mt-14 rounded-xl border bg-surface-1 p-6 md:p-8">
-        <h2 id="about-teaser" className="font-heading text-lg font-semibold">
-          {t("home.aboutTitle")}
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">{t("home.aboutText")}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <DonateButton />
-          <Link href={aboutPath(locale)} className="text-sm text-accent-text underline-offset-4 hover:underline">
-            {t("home.aboutLink")}
-          </Link>
-          <a
-            href={site.repository}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <GithubIcon className="size-4" aria-hidden />
-            {t("home.source")}
-          </a>
-        </div>
-      </section>
+      <AboutSection />
+      <SupportSection />
+      <HomeFooter />
     </div>
   );
 }

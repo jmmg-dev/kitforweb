@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    // The about page became a section at the end of the home page.
+    return [{ source: "/:locale(en|es|fr|pt)/about", destination: "/:locale#about", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

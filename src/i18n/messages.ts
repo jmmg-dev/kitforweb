@@ -47,7 +47,6 @@ const SHELL_NAMESPACES = [
   "settings",
   "kinds",
   "detector",
-  "donate",
 ];
 
 /**

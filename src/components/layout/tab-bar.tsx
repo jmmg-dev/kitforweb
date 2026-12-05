@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Command, UserRound, X } from "lucide-react";
+import { Command, Heart, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getTool, type ToolId } from "@/config/tools";
 import { useAppLocale } from "@/hooks/use-app-locale";
 import { useWorkspace } from "@/hooks/use-workspace";
-import { aboutPath, homePath, toolFromPath, toolPath } from "@/lib/routes";
+import { homePath, supportPath, toolFromPath, toolPath } from "@/lib/routes";
 import { workspaceActions } from "@/lib/workspace-store";
 import { cn } from "cn";
 import { useIde } from "./ide-context";
@@ -46,7 +46,6 @@ export function TabBar() {
   };
 
   const isHome = pathname === homePath(locale);
-  const isAbout = pathname === aboutPath(locale);
 
   return (
     <div className="flex h-9 shrink-0 items-stretch border-b bg-surface-1">
@@ -59,12 +58,6 @@ export function TabBar() {
           <Link href={homePath(locale)} aria-current="page" aria-label={t("nav.home")} className={tabClass(true)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icon.svg" alt="" width={24} height={24} className="size-6" />
-          </Link>
-        )}
-        {isAbout && (
-          <Link href={aboutPath(locale)} aria-current="page" className={cn(tabClass(true), "italic")}>
-            <UserRound className="size-3.5 text-primary" aria-hidden />
-            {t("nav.about")}
           </Link>
         )}
         {tabs.map((id) => {
@@ -106,6 +99,15 @@ export function TabBar() {
           );
         })}
       </nav>
+      {/* Support my projects: the #support section at the end of the home page. */}
+      <Link
+        href={supportPath(locale)}
+        aria-label={t("nav.supportLong")}
+        title={t("nav.supportLong")}
+        className="grid w-9 shrink-0 place-items-center border-s text-primary transition-colors hover:bg-surface-2"
+      >
+        <Heart className="size-4 fill-current" aria-hidden />
+      </Link>
       <button
         type="button"
         onClick={() => openPalette()}

@@ -28,7 +28,7 @@ export function GET() {
     "## About",
     "",
     `- [Home](${absoluteUrl(homePath("en"))})`,
-    `- [About the author](${absoluteUrl(aboutPath("en"))})`,
+    `- [About the project](${absoluteUrl(aboutPath("en"))})`,
     `- [Source code](${site.repository})`,
     "",
   ].join("\n");

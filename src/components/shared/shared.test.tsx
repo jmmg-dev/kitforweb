@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from "vitest";
 import { dropFile, renderWithIntl, stubClipboard } from "@/tests/render";
 import { GithubIcon, LinkedinIcon } from "./brand-icons";
 import { CodeCopyButton, CopyButton } from "./copy-button";
-import { DonateButton } from "./donate-button";
 import { FileDrop, FileOpenButton } from "./file-drop";
 import { ImageDrop } from "./image-drop";
 import { InfoDialog } from "./info-dialog";
@@ -12,8 +11,6 @@ import { RegexExplanation } from "./regex-explanation";
 import { RegexMatches } from "./regex-matches";
 import { SplitPane } from "./split-pane";
 import { ToolWorkspace } from "../tools/tool-workspace";
-
-vi.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) => `donate.${key}` }));
 
 const drag = (target: Element, types: string[]) => fireEvent.dragOver(target, { dataTransfer: { types, files: [] } });
 
@@ -101,7 +98,7 @@ describe("InfoDialog", () => {
 });
 
 describe("Brand pieces", () => {
-  it("draws the logo, the brand icons and the Ko-fi link", async () => {
+  it("draws the logo and the brand icons", async () => {
     const { rerender } = render(<Logo />);
     expect(screen.getByRole("img", { name: "kitforweb" })).toBeInTheDocument();
     expect(document.querySelector(".kfw-logo-blink")).toBeNull();
@@ -116,12 +113,6 @@ describe("Brand pieces", () => {
     );
     expect(screen.getByTestId("gh").tagName).toBe("svg");
     expect(screen.getByTestId("in").tagName).toBe("svg");
-
-    rerender(await DonateButton({ className: "extra" }));
-    const link = screen.getByRole("link", { name: "donate.button" });
-    expect(link).toHaveAttribute("href", "https://ko-fi.com/kitforweb");
-    expect(link).toHaveAttribute("rel", "noopener noreferrer");
-    expect(link).toHaveClass("extra");
   });
 });
 

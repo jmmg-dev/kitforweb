@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
-/** Home, a tool and About in every language. */
+/** Home and a tool in every language. */
 const pages = [
   "/en",
   "/es",
@@ -10,8 +10,6 @@ const pages = [
   "/es/formatear-json",
   "/fr/formater-json",
   "/pt/formatar-json",
-  "/en/about",
-  "/es/about",
 ];
 
 type Attrs = Record<string, string>;
@@ -96,7 +94,5 @@ test("JSON-LD points to the 512px logo", async ({ request }) => {
   const home = await (await request.get("/en")).text();
   expect(home).toContain('"@type":"Organization"');
   expect(home).toContain('"logo":{"@type":"ImageObject","url":"https://kitforweb.com/brand/icon-512.png"');
-  const about = await (await request.get("/es/about")).text();
-  expect(about).toContain('"image":{"@type":"ImageObject","url":"https://kitforweb.com/brand/icon-512.png"');
   await expectAsset(request, "/brand/icon-512.png", /^image\/png/);
 });

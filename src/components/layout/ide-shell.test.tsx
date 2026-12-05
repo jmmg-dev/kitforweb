@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { handoff } from "@/lib/handoff";
-import { aboutPath, homePath, toolPath } from "@/lib/routes";
+import { aboutPath, homePath, supportPath, toolPath } from "@/lib/routes";
 import { statusStore } from "@/lib/status-store";
 import { workspaceActions, workspaceStore } from "@/lib/workspace-store";
 import { navigation } from "@/tests/next-mocks";
@@ -19,12 +19,12 @@ describe("IDE shell", () => {
     const { user } = renderShell();
     expect(screen.getByRole("main")).toHaveTextContent("page");
     expect(within(explorer()).getByRole("link", { name: "Formatear JSON" })).toBeInTheDocument();
-    expect(within(explorer()).getByRole("link", { name: "Sobre mí" })).toBeInTheDocument();
+    expect(within(explorer()).getByRole("link", { name: "Sobre el proyecto" })).toBeInTheDocument();
 
     const search = screen.getByRole("searchbox", { name: "Buscar herramienta…" });
     fireEvent.change(search, { target: { value: "jwt" } });
     expect(within(explorer()).queryByRole("link", { name: "Formatear JSON" })).not.toBeInTheDocument();
-    expect(within(explorer()).queryByRole("link", { name: "Sobre mí" })).not.toBeInTheDocument();
+    expect(within(explorer()).queryByRole("link", { name: "Sobre el proyecto" })).not.toBeInTheDocument();
     fireEvent.change(search, { target: { value: "zzzz" } });
     expect(screen.getByText("Ninguna herramienta coincide con tu búsqueda.")).toBeInTheDocument();
     fireEvent.keyDown(search, { key: "Escape" });
@@ -42,13 +42,17 @@ describe("IDE shell", () => {
   });
 
   it("collapses to a rail and expands again", async () => {
-    at(aboutPath("es"));
+    at(homePath("es"));
     const { user } = renderShell();
-    expect(within(explorer()).getByRole("link", { name: "Sobre mí" })).toHaveAttribute("aria-current", "page");
+    expect(within(explorer()).getByRole("link", { name: "Sobre el proyecto" })).toHaveAttribute(
+      "href",
+      aboutPath("es"),
+    );
     await user.click(screen.getByRole("button", { name: "Contraer menú" }));
     expect(screen.getByRole("main")).toHaveAttribute("data-explorer", "collapsed");
     const rail = screen.getByRole("navigation", { name: "Explorador" });
-    expect(within(rail).getByRole("link", { name: "Sobre mí" })).toHaveAttribute("aria-current", "page");
+    expect(within(rail).queryByRole("link", { name: "Sobre el proyecto" })).not.toBeInTheDocument();
+    expect(within(rail).getByRole("link", { name: "Apoya mis proyectos" })).toHaveAttribute("href", supportPath("es"));
     expect(within(rail).getByRole("link", { name: "Inicio" })).toBeInTheDocument();
     await user.click(within(rail).getByRole("button", { name: "Ajustes" }));
     expect(await screen.findByRole("dialog", { name: "Ajustes" })).toBeInTheDocument();
@@ -87,6 +91,12 @@ describe("IDE shell", () => {
   it("shows the editor status, switches theme and language from the status bar", async () => {
     const { user } = renderShell();
     expect(screen.getByText("100% local · 0 bytes enviados")).toBeInTheDocument();
+    // Short label for phones, swapped by CSS.
+    expect(screen.getByText("100% local")).toBeInTheDocument();
+    const signature = screen.getByRole("link", { name: "JMMG.dev" });
+    expect(signature).toHaveAttribute("href", "https://jmmg.dev");
+    expect(signature).toHaveAttribute("target", "_blank");
+    expect(signature.parentElement).toHaveTextContent("Powered by JMMG.dev · © 2026");
     act(() => statusStore.set({ line: 2, column: 5, chars: 1234, bytes: 1300, kind: "json" }));
     expect(screen.getByTestId("status-kind")).toHaveTextContent("Detectado: JSON");
     expect(screen.getByText("Lín 2, Col 5")).toBeInTheDocument();
@@ -171,7 +181,7 @@ describe("IDE shell", () => {
     expect(navigation.router.push).toHaveBeenLastCalledWith(homePath("es"));
     await user.keyboard("{Control>}k{/Control}");
     palette = await screen.findByRole("dialog", { name: "Paleta de comandos" });
-    await user.click(within(palette).getByRole("option", { name: "Sobre mí" }));
+    await user.click(within(palette).getByRole("option", { name: "Sobre el proyecto" }));
     expect(navigation.router.push).toHaveBeenLastCalledWith(aboutPath("es"));
     await user.keyboard("{Meta>}k{/Meta}");
     palette = await screen.findByRole("dialog", { name: "Paleta de comandos" });

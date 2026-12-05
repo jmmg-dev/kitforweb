@@ -6,13 +6,12 @@ import { site } from "@/config/site";
 describe("routes", () => {
   it("builds paths for every page kind", () => {
     expect(homePath("es")).toBe("/es");
-    expect(aboutPath("fr")).toBe("/fr/about");
+    expect(aboutPath("fr")).toBe("/fr#about");
     expect(toolPath("base64", "en")).toBe("/en/base64-encode-decode");
   });
 
   it("switches the language of the current page", () => {
     expect(switchLocalePath("/en/base64-encode-decode", "es")).toBe(toolPath("base64", "es"));
-    expect(switchLocalePath("/en/about", "pt")).toBe("/pt/about");
     expect(switchLocalePath("/en/unknown", "es")).toBe("/es");
     expect(switchLocalePath("/xx/base64", "es")).toBe("/es");
     expect(switchLocalePath("/en", "es")).toBe("/es");

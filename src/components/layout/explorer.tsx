@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
-import { PanelLeftClose, PanelLeftOpen, Search, Settings, Star, UserRound, X } from "lucide-react";
+import { Heart, PanelLeftClose, PanelLeftOpen, Search, Settings, Star, UserRound, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/shared/logo";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { groupedTools, getTool, tools, type ToolDefinition, type ToolId } from "@/config/tools";
 import { useAppLocale } from "@/hooks/use-app-locale";
 import { useWorkspace } from "@/hooks/use-workspace";
-import { aboutPath, homePath, toolPath } from "@/lib/routes";
+import { aboutPath, homePath, supportPath, toolPath } from "@/lib/routes";
 import { matchesQuery } from "@/lib/utils/search/match";
 import { workspaceActions } from "@/lib/workspace-store";
 import { cn } from "cn";
@@ -62,12 +62,18 @@ function ToolRow({ tool, favorite }: { tool: ToolDefinition; favorite: boolean }
 const iconButton =
   "grid size-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground";
 
-/** Desktop rail shown while the explorer is collapsed: home (brand icon), expand, about and settings. */
+/**
+ * Desktop rail shown while the explorer is collapsed: home (brand icon), expand, the favorite
+ * tools and, at the bottom, support and settings.
+ */
 function CollapsedRail() {
   const t = useTranslations();
   const locale = useAppLocale();
   const pathname = usePathname();
   const { setExplorerOpen, setSettingsOpen } = useIde();
+  const { favorites } = useWorkspace();
+  // Only tools that are published (a favorite may point to one taken down since).
+  const favs = favorites.filter((id) => tools.some((tool) => tool.id === id)).map(getTool);
 
   const item = (label: string, child: React.ReactNode) => (
     <Tooltip>
@@ -99,18 +105,41 @@ function CollapsedRail() {
           <PanelLeftOpen className="size-4" aria-hidden />
         </button>,
       )}
-      {item(
-        t("nav.about"),
-        <Link
-          href={aboutPath(locale)}
-          aria-label={t("nav.about")}
-          aria-current={pathname === aboutPath(locale) ? "page" : undefined}
-          className={cn(iconButton, "aria-[current=page]:text-primary")}
-        >
-          <UserRound className="size-4" aria-hidden />
-        </Link>,
+      {favs.length > 0 && (
+        <>
+          <hr className="my-2 w-6 shrink-0 border-border/70" />
+          <ul aria-label={t("nav.favorites")} className="flex min-h-0 flex-col items-center gap-1 overflow-y-auto">
+            {favs.map((tool) => {
+              const Icon = tool.icon;
+              const name = t(`tools.${tool.id}.name`);
+              const href = toolPath(tool.id, locale);
+              return (
+                <li key={tool.id}>
+                  {item(
+                    name,
+                    <Link
+                      href={href}
+                      aria-label={name}
+                      aria-current={pathname === href ? "page" : undefined}
+                      className={cn(iconButton, "aria-[current=page]:bg-accent aria-[current=page]:text-primary")}
+                    >
+                      <Icon className="size-4" aria-hidden />
+                    </Link>,
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
-      <div className="mt-auto">
+      {/* Support and settings, together at the bottom. */}
+      <div className="mt-auto flex flex-col items-center gap-1 pt-2">
+        {item(
+          t("nav.supportLong"),
+          <Link href={supportPath(locale)} aria-label={t("nav.supportLong")} className={cn(iconButton, "text-primary")}>
+            <Heart className="size-4 fill-current" aria-hidden />
+          </Link>,
+        )}
         {item(
           t("nav.settings"),
           <button
@@ -130,7 +159,6 @@ function CollapsedRail() {
 export function Explorer() {
   const t = useTranslations();
   const locale = useAppLocale();
-  const pathname = usePathname();
   const { explorerOpen, setExplorerOpen, mobileExplorerOpen, explorerView, showView, searchRef, closeMobileExplorer } =
     useIde();
   const { favorites } = useWorkspace();
@@ -267,14 +295,15 @@ export function Explorer() {
                   <hr className="my-2 border-border/70" />
                   <ul>
                     <li>
-                      <Link
-                        href={aboutPath(locale)}
-                        className={rowClass(pathname === aboutPath(locale))}
-                        aria-current={pathname === aboutPath(locale) ? "page" : undefined}
-                        onClick={closeMobileExplorer}
-                      >
+                      <Link href={aboutPath(locale)} className={rowClass(false)} onClick={closeMobileExplorer}>
                         <UserRound className="size-4 shrink-0" aria-hidden />
                         {t("nav.about")}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={supportPath(locale)} className={rowClass(false)} onClick={closeMobileExplorer}>
+                        <Heart className="size-4 shrink-0 fill-current text-primary" aria-hidden />
+                        {t("nav.support")}
                       </Link>
                     </li>
                   </ul>

@@ -14,7 +14,11 @@
     "explorer": "Explorateur",
     "openTabs": "Outils ouverts",
     "closeTab": "Fermer {name}",
-    "skip": "Aller au contenu"
+    "skip": "Aller au contenu",
+    "support": "Soutenir",
+    "supportLong": "Soutenez mes projets",
+    "author": "Liens de l'auteur",
+    "madeWith": "Fait avec <heart>♥</heart> pour la communauté des développeurs."
   },
   "explorer": {
     "searchPlaceholder": "Rechercher un outil…",
@@ -104,6 +108,7 @@
   },
   "status": {
     "local": "100 % local · 0 octet envoyé",
+    "localShort": "100 % local",
     "localHint": "Tout est traité dans votre navigateur. Rien de ce que vous collez n'est envoyé : vérifiez-le dans l'onglet Réseau des DevTools.",
     "detected": "Détecté : {kind}",
     "position": "Ligne {line}, Col {column}",
@@ -201,31 +206,17 @@
     "point3Text": "Un outil, une page, des résultats en direct pendant la saisie. Qui en connaît un les connaît tous.",
     "toolsTitle": "Tous les outils",
     "toolsLead": "Chaque entrée est un outil concret, avec le nom que vous chercheriez.",
-    "aboutTitle": "Créé par un développeur web, pour les développeurs web",
-    "aboutText": "kitforweb est un projet personnel gratuit et open source, sans publicité ni traceurs. S'il vous fait gagner du temps, vous pouvez m'offrir un café.",
-    "aboutLink": "Qui est derrière ?",
-    "source": "Voir le code source",
     "ogSubtitle": "JSON, JWT, Regex, Mermaid et plus · 100 % dans votre navigateur"
   },
   "about": {
-    "title": "À propos",
-    "description": "Qui est derrière kitforweb, pourquoi il existe et comment il protège vos données.",
-    "p1": "Bonjour ! Je suis le développeur web derrière kitforweb. Je fais du frontend et, comme vous, je passe une bonne partie de la journée à formater du JSON, décoder des tokens et me battre avec le CSS.",
-    "p2": "kitforweb réunit les petits utilitaires que j'utilise chaque jour dans un seul endroit qui ressemble à un éditeur : rapide, pratique au clavier et sans distractions.",
-    "whyTitle": "Pourquoi un site d'outils de plus ?",
-    "why": "Parce que la plupart des outils en ligne envoient ce que vous collez à leurs serveurs. C'est un vrai problème quand il s'agit d'un JWT de production, de données clients ou d'une clé privée. Ici, chaque outil tourne dans votre navigateur.",
-    "privacyTitle": "Ne me croyez pas, vérifiez",
-    "privacy": "Le code est <repo>open source sur GitHub</repo>. Ouvrez l'onglet Réseau des DevTools pendant que vous utilisez un outil : rien de ce que vous tapez n'est envoyé.",
-    "portfolio": "Portfolio",
-    "donateTitle": "Soutenir le projet",
-    "donateText": "kitforweb est gratuit et sans publicité. S'il vous fait gagner du temps, un café ponctuel aide à payer le domaine et à ajouter de nouveaux outils."
-  },
-  "donate": {
-    "button": "Offrez-moi un café"
+    "title": "À propos du projet",
+    "role": "Software Architect",
+    "p1": "<b>kitforweb</b> est une boîte à outils pour les développeurs avec l'âme d'un IDE : formateurs, convertisseurs, générateurs et validateurs dans un seul espace de travail.",
+    "p2": "<b>100 % local</b> : tout est traité dans votre navigateur et rien ne part vers un serveur. <b>Sans publicité, sans compte, open source.</b>"
   },
   "notFound": {
-    "title": "Cette page n'existe pas",
-    "text": "L'outil a peut-être changé d'adresse. Essayez l'explorateur à gauche ou appuyez sur Ctrl+K.",
+    "title": "Page introuvable",
+    "text": "La page que vous cherchez n'existe pas ou a été déplacée. Essayez l'explorateur ou appuyez sur Ctrl+K.",
     "back": "Retour à l'accueil"
   },
   "seo": {
@@ -278,5 +269,11 @@
     },
     "explanation": "Explication",
     "noExplanation": "Rien à expliquer pour l'instant."
+  },
+  "support": {
+    "title": "Soutenez mes projets",
+    "text": "Si mon travail vous plaît, vous pouvez faire une petite contribution à son entretien et à la création de nouveaux projets. Cela me permet de continuer à les proposer sans publicité et avec la meilleure expérience possible.",
+    "thanks": "Merci beaucoup ! :)",
+    "kofi": "Offrez-moi un café sur Ko-fi"
   }
 }

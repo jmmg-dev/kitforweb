@@ -50,12 +50,15 @@ test("the explorer collapses to a rail and filters by favorites", async ({ page 
   await explorer.getByRole("button", { name: "Show only favorites" }).click();
   await expect(explorer.getByRole("link", { name: "JWT Decoder" })).toBeVisible();
 
-  // Collapsed: brand icon (home), expand, about and settings.
+  // Collapsed: brand icon (home), expand, support, favorites and settings.
   await explorer.getByRole("button", { name: "Collapse sidebar" }).click();
   await expect(explorer).toBeHidden();
   const rail = page.getByRole("navigation", { name: "Explorer" });
   await expect(rail.getByRole("link", { name: "Home" })).toBeVisible();
-  await expect(rail.getByRole("link", { name: "About" })).toBeVisible();
+  await expect(rail.getByRole("link", { name: "About" })).toHaveCount(0);
+  await expect(rail.getByRole("link", { name: "Support my projects" })).toBeVisible();
+  // Favorites show up as icons in the rail.
+  await expect(rail.getByRole("link", { name: "JSON Formatter" })).toBeVisible();
   await rail.getByRole("button", { name: "Settings" }).click();
   await expect(page.getByRole("dialog").getByRole("radiogroup", { name: "Theme" })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -131,4 +134,27 @@ test("sitemap, robots and llms.txt", async ({ request }) => {
   const llms = await (await request.get("/llms.txt")).text();
   expect(llms).toContain("# kitforweb");
   expect(llms).toContain("[JSON Formatter](https://kitforweb.com/en/json-formatter)");
+});
+
+test("the old /about page redirects to the 'About the project' section of the home page", async ({ request, page }) => {
+  const res = await request.get("/es/about", { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers()["location"]).toBe("/es#about");
+
+  await page.goto("/es/about");
+  await expect(page).toHaveURL(/\/es#about$/);
+  const about = page.getByRole("region", { name: "Sobre el proyecto" });
+  await expect(about).toBeInViewport();
+  await expect(about.getByRole("img", { name: "Juan Manuel Muñoz González" })).toBeVisible();
+  await expect(about.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/jmmg-dev/kitforweb",
+  );
+});
+
+test("the explorer's About link scrolls to the section from any tool", async ({ page }) => {
+  await page.goto("/en/json-formatter");
+  await page.getByRole("complementary").getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/\/en#about$/);
+  await expect(page.getByRole("region", { name: "About the project" })).toBeInViewport();
 });

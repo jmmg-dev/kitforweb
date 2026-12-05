@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { tools } from "@/config/tools";
 import { defaultLocale, locales, localeTags, type Locale } from "@/i18n/routing";
-import { aboutPath, homePath, toolPath } from "@/lib/routes";
+import { homePath, toolPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/seo";
 
 function entries(pathFor: (l: Locale) => string, priority: number): MetadataRoute.Sitemap {
@@ -18,9 +18,5 @@ function entries(pathFor: (l: Locale) => string, priority: number): MetadataRout
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    ...entries(homePath, 1),
-    ...tools.flatMap((tool) => entries((l) => toolPath(tool.id, l), 0.8)),
-    ...entries(aboutPath, 0.3),
-  ];
+  return [...entries(homePath, 1), ...tools.flatMap((tool) => entries((l) => toolPath(tool.id, l), 0.8))];
 }

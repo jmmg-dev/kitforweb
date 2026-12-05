@@ -10,11 +10,15 @@
     "search": "Buscar",
     "favorites": "Favoritos",
     "settings": "Configurações",
-    "about": "Sobre mim",
+    "about": "Sobre o projeto",
     "explorer": "Explorador",
     "openTabs": "Ferramentas abertas",
     "closeTab": "Fechar {name}",
-    "skip": "Pular para o conteúdo"
+    "skip": "Pular para o conteúdo",
+    "support": "Apoiar",
+    "supportLong": "Apoie meus projetos",
+    "author": "Links do autor",
+    "madeWith": "Feito com <heart>♥</heart> para a comunidade de desenvolvedores."
   },
   "explorer": {
     "searchPlaceholder": "Buscar ferramenta…",
@@ -104,6 +108,7 @@
   },
   "status": {
     "local": "100% local · 0 bytes enviados",
+    "localShort": "100% local",
     "localHint": "Tudo é processado no seu navegador. Nada do que você cola é enviado: confira na aba Rede das DevTools.",
     "detected": "Detectado: {kind}",
     "position": "Lin {line}, Col {column}",
@@ -201,31 +206,17 @@
     "point3Text": "Uma ferramenta, uma página, resultados ao vivo enquanto você digita. Aprendeu uma, sabe usar todas.",
     "toolsTitle": "Todas as ferramentas",
     "toolsLead": "Cada item é uma ferramenta concreta, com o nome que você buscaria.",
-    "aboutTitle": "Feito por um desenvolvedor web, para desenvolvedores web",
-    "aboutText": "kitforweb é um projeto pessoal gratuito e de código aberto, sem anúncios nem rastreadores. Se ele te poupa tempo, você pode me pagar um café.",
-    "aboutLink": "Quem está por trás?",
-    "source": "Ver o código-fonte",
     "ogSubtitle": "JSON, JWT, Regex, Mermaid e mais · 100% no seu navegador"
   },
   "about": {
-    "title": "Sobre mim",
-    "description": "Quem está por trás do kitforweb, por que ele existe e como protege seus dados.",
-    "p1": "Olá! Sou o desenvolvedor web por trás do kitforweb. Trabalho com frontend e, como você, passo boa parte do dia formatando JSON, decodificando tokens e brigando com CSS.",
-    "p2": "O kitforweb reúne os pequenos utilitários que uso todo dia em um só lugar que parece um editor: rápido, prático no teclado e sem distrações.",
-    "whyTitle": "Por que mais um site de ferramentas?",
-    "why": "Porque a maioria das ferramentas online envia o que você cola para os servidores delas. Isso é um problema real quando se trata de um JWT de produção, dados de clientes ou uma chave privada. Aqui, toda ferramenta roda no seu navegador.",
-    "privacyTitle": "Não confie, confira",
-    "privacy": "O código é <repo>aberto no GitHub</repo>. Abra a aba Rede das DevTools enquanto usa qualquer ferramenta: nada do que você digita é enviado.",
-    "portfolio": "Portfólio",
-    "donateTitle": "Apoie o projeto",
-    "donateText": "O kitforweb é grátis e sem anúncios. Se ele te poupa tempo, um café avulso ajuda a pagar o domínio e a trazer novas ferramentas."
-  },
-  "donate": {
-    "button": "Me pague um café"
+    "title": "Sobre o projeto",
+    "role": "Software Architect",
+    "p1": "<b>kitforweb</b> é uma caixa de ferramentas para desenvolvedores com alma de IDE: formatadores, conversores, geradores e validadores em um único espaço de trabalho.",
+    "p2": "<b>100% local</b>: tudo é processado no seu navegador e nada viaja para nenhum servidor. <b>Sem anúncios, sem contas, código aberto.</b>"
   },
   "notFound": {
-    "title": "Esta página não existe",
-    "text": "A ferramenta pode ter mudado de lugar. Tente o explorador à esquerda ou pressione Ctrl+K.",
+    "title": "Página não encontrada",
+    "text": "A página que você procura não existe ou foi movida. Tente o explorador ou pressione Ctrl+K.",
     "back": "Voltar ao início"
   },
   "seo": {
@@ -278,5 +269,11 @@
     },
     "explanation": "Explicação",
     "noExplanation": "Ainda não há nada para explicar."
+  },
+  "support": {
+    "title": "Apoie meus projetos",
+    "text": "Se você gosta do meu trabalho, pode contribuir com uma pequena ajuda para a manutenção e a criação de novos projetos. Assim posso continuar oferecendo-os sem anúncios e com a melhor experiência possível.",
+    "thanks": "Muito obrigado! :)",
+    "kofi": "Me pague um café no Ko-fi"
   }
 }

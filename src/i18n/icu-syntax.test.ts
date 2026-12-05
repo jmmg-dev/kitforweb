@@ -25,7 +25,7 @@ const sources: [string, Tree][] = [
 ];
 
 /** Rich-text tags that components render with t.rich(). */
-const ALLOWED_TAGS = new Set(["repo"]);
+const ALLOWED_TAGS = new Set(["b", "heart"]);
 
 interface AstNode {
   type: number;

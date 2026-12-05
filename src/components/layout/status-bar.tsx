@@ -4,9 +4,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Languages, Moon, ShieldCheck, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { GithubIcon } from "@/components/shared/brand-icons";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useAppLocale } from "@/hooks/use-app-locale";
+import { site } from "@/config/site";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { statusStore } from "@/lib/status-store";
 import { formatBytes } from "@/lib/utils/format/bytes";
@@ -37,7 +39,9 @@ export function StatusBar() {
           <TooltipTrigger asChild>
             <span className={`${item} text-accent-text`} tabIndex={0}>
               <ShieldCheck className="size-3.5" aria-hidden />
-              {t("status.local")}
+              {/* Phones only fit the short label next to the signature; the tooltip has the details. */}
+              <span className="sm:hidden">{t("status.localShort")}</span>
+              <span className="hidden sm:inline">{t("status.local")}</span>
             </span>
           </TooltipTrigger>
           <TooltipContent side="top" className="max-w-xs font-sans">
@@ -60,6 +64,23 @@ export function StatusBar() {
             <span className={`${item} hidden sm:flex`}>{formatBytes(status.bytes, locale)}</span>
           </>
         )}
+        {/* Source code on GitHub. */}
+        <a href={site.repository} target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" className={item}>
+          <GithubIcon className="size-3.5" aria-hidden />
+        </a>
+        {/* Signature: "Powered by" stays in English everywhere; the year is when the site was created. */}
+        <span className="flex h-full items-center px-2 whitespace-pre">
+          {"Powered by "}
+          <a
+            href="https://jmmg.dev"
+            target="_blank"
+            rel="noopener"
+            className="hover:text-foreground hover:underline focus-visible:text-foreground"
+          >
+            JMMG.dev
+          </a>
+          {" · © 2026"}
+        </span>
         <Popover open={langOpen} onOpenChange={setLangOpen}>
           <PopoverTrigger asChild>
             <button type="button" className={item} aria-label={`${t("settings.language")}: ${locale.toUpperCase()}`}>

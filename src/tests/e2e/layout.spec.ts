@@ -48,8 +48,8 @@ test("no page scrolls the document, even with its example loaded", async ({ page
   test.setTimeout(300_000);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/en(?:\/[^<]*)?)<\/loc>/g)].map(([, p]) => p);
-  // Home, about and at least one tool: how many tools depends on docs/tools.md.
-  expect(paths.length).toBeGreaterThan(2);
+  // Home and at least one tool: how many tools depends on docs/tools.md.
+  expect(paths.length).toBeGreaterThan(1);
 
   // Records the tallest the document gets on every frame: some overflow is transient (e.g. while rendering).
   await page.addInitScript(() => {
@@ -67,7 +67,7 @@ test("no page scrolls the document, even with its example loaded", async ({ page
   const overflowing: string[] = [];
   for (const path of paths) {
     await page.goto(path);
-    const isTool = path !== "/en" && path !== "/en/about";
+    const isTool = path !== "/en";
     if (isTool) {
       // The tool is a client component: wait until it mounts before loading its example.
       await expect(page.getByRole("toolbar", { name: "Actions" })).toBeVisible({ timeout: 15_000 });

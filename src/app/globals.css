@@ -220,13 +220,47 @@
 .kfw-logo-blink {
   animation: kfw-blink 1.1s steps(1, end) infinite;
 }
+/* 404 page (components/shared/not-found-view.tsx): the big number rises in once.
+   The global prefers-reduced-motion rule above cancels it. */
+.kfw-404 {
+  animation: kfw-404-in 0.5s ease-out both;
+}
+@keyframes kfw-404-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.12em);
+  }
+}
+/* Support section heart (components/home/support-section.tsx): beats like a heart, a double
+   "lub-dub" then a rest, every 1.4 s. Off with prefers-reduced-motion (below). */
+.support-heart {
+  transform-origin: center;
+  animation: support-beat 1.4s ease-in-out infinite;
+}
+@keyframes support-beat {
+  0%,
+  45%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.22);
+  }
+  24% {
+    transform: scale(1.04);
+  }
+  34% {
+    transform: scale(1.16);
+  }
+}
 @keyframes kfw-blink {
   50% {
     opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kfw-logo-blink {
+  .kfw-logo-blink,
+  .support-heart {
     animation: none;
   }
 }

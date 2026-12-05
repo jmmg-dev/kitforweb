@@ -14,7 +14,11 @@
     "explorer": "Explorer",
     "openTabs": "Open tools",
     "closeTab": "Close {name}",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "support": "Support",
+    "supportLong": "Support my projects",
+    "author": "Author links",
+    "madeWith": "Made with <heart>♥</heart> for the developer community."
   },
   "explorer": {
     "searchPlaceholder": "Search tools…",
@@ -104,6 +108,7 @@
   },
   "status": {
     "local": "100% local · 0 bytes sent",
+    "localShort": "100% local",
     "localHint": "Everything is processed in your browser. Nothing you paste is uploaded anywhere — you can check it in the Network tab of DevTools.",
     "detected": "Detected: {kind}",
     "position": "Ln {line}, Col {column}",
@@ -201,31 +206,17 @@
     "point3Text": "One tool, one page, live results as you type. Learn one, know them all.",
     "toolsTitle": "All tools",
     "toolsLead": "Every entry is a concrete tool with the name you'd search for.",
-    "aboutTitle": "Made by a web developer, for web developers",
-    "aboutText": "kitforweb is a free, open-source side project with no ads and no trackers. If it saves you time, you can buy me a coffee to keep it going.",
-    "aboutLink": "Who's behind this?",
-    "source": "View the source code",
     "ogSubtitle": "JSON, JWT, Regex, Mermaid and more · 100% in your browser"
   },
   "about": {
-    "title": "About",
-    "description": "Who is behind kitforweb, why it exists and how it protects your data.",
-    "p1": "Hi! I'm the web developer behind kitforweb. I build frontends for a living and, like you, I spend a good part of the day formatting JSON, decoding tokens and fighting with CSS.",
-    "p2": "kitforweb gathers the small utilities I reach for every day in a single place that feels like an editor: fast, keyboard-friendly and without distractions.",
-    "whyTitle": "Why another tools site?",
-    "why": "Because most online tools send what you paste to their servers. That's a real problem when what you paste is a production JWT, a customer's data or a private key. Here, every tool runs in your browser.",
-    "privacyTitle": "Don't trust me, check it",
-    "privacy": "The code is <repo>open source on GitHub</repo>. Open the Network tab of your browser's DevTools while you use any tool: you'll see that nothing you type is sent anywhere.",
-    "portfolio": "Portfolio",
-    "donateTitle": "Support the project",
-    "donateText": "kitforweb is free and has no ads. If it saves you time, a one-off coffee helps pay for the domain and keeps new tools coming."
-  },
-  "donate": {
-    "button": "Buy me a coffee"
+    "title": "About the project",
+    "role": "Software Architect",
+    "p1": "<b>kitforweb</b> is a toolbox for developers with the soul of an IDE: formatters, converters, generators and validators in a single workspace.",
+    "p2": "<b>100% local</b>: everything runs in your browser and nothing travels to any server. <b>No ads, no accounts, open source.</b>"
   },
   "notFound": {
-    "title": "This page doesn't exist",
-    "text": "The tool may have moved. Try the explorer on the left or press Ctrl+K.",
+    "title": "Page not found",
+    "text": "The page you're looking for doesn't exist or has moved. Try the explorer or press Ctrl+K.",
     "back": "Back to home"
   },
   "seo": {
@@ -278,5 +269,11 @@
     },
     "explanation": "Explanation",
     "noExplanation": "Nothing to explain yet."
+  },
+  "support": {
+    "title": "Support my projects",
+    "text": "If you like my work, you can make a small contribution towards its upkeep and the creation of new projects. It helps me keep them ad-free and give you the best possible experience.",
+    "thanks": "Thank you so much! :)",
+    "kofi": "Buy me a coffee on Ko-fi"
   }
 }
