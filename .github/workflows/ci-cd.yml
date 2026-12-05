@@ -1,4 +1,4 @@
-# Checks every push and pull request to main/master. Vercel waits for the `checks` and `e2e` jobs
+# Checks every push and pull request to main/master. Vercel waits for the `checks` job
 # (Deployment Checks) before promoting a deployment to production.
 name: CI/CD
 
@@ -28,19 +28,8 @@ jobs:
         with:
           name: coverage
           path: coverage/
-
-  # End-to-end tests against the production build, on desktop and an emulated phone.
-  # Runs after `checks` so a failing lint or unit test doesn't spend browser minutes.
-  e2e:
-    needs: checks
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
+      # End-to-end tests against the production build, on desktop and an emulated phone.
+      # They run last, so a failing lint or unit test doesn't spend browser minutes.
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       # Serves the build with `next start` (webServer in playwright.config.ts).
