@@ -9,6 +9,7 @@ import { clientMessages } from "@/i18n/messages";
 import { isLocale, locales, localeTags } from "@/i18n/routing";
 import { absoluteUrl, alternates, openGraph, twitter } from "@/lib/seo";
 import { homePath } from "@/lib/routes";
+import { layoutBootScript } from "@/lib/layout-prefs";
 import { themeBootScript } from "@/lib/workspace-store";
 import "../globals.css";
 
@@ -60,7 +61,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript + layoutBootScript }} />
       </head>
       <body>
         <NextIntlClientProvider messages={messages}>

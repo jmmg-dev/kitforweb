@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { useWorkspace } from "@/hooks/use-workspace";
+import { layoutActions } from "@/lib/layout-prefs";
 import { clearStorage } from "@/lib/storage";
 import { workspaceActions } from "@/lib/workspace-store";
 import { useIde } from "./ide-context";
@@ -75,6 +76,7 @@ export function SettingsDialog() {
               onClick={() => {
                 clearStorage();
                 workspaceActions.reset();
+                layoutActions.reset();
                 setCleared(true);
               }}
             >

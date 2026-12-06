@@ -22,18 +22,12 @@ function LazySettings() {
 }
 
 /**
- * Page content. `data-explorer` lets pages use the width the collapsed explorer frees
- * (`group-data-[explorer=collapsed]/main:…`).
+ * Page content. Pages use the width the collapsed explorer frees with the
+ * `[html[data-explorer=collapsed]_&]:…` variant (see src/lib/layout-prefs.ts).
  */
 function Main({ children }: { children: ReactNode }) {
-  const { explorerOpen } = useIde();
   return (
-    <main
-      id="main"
-      tabIndex={-1}
-      data-explorer={explorerOpen ? "open" : "collapsed"}
-      className="group/main relative min-h-0 flex-1 overflow-y-auto outline-none"
-    >
+    <main id="main" tabIndex={-1} className="relative min-h-0 flex-1 overflow-y-auto outline-none">
       {children}
     </main>
   );

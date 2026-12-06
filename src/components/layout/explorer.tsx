@@ -2,14 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Heart, PanelLeftClose, PanelLeftOpen, Search, Settings, Star, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/shared/logo";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { groupedTools, getTool, tools, type ToolDefinition, type ToolId } from "@/config/tools";
 import { useAppLocale } from "@/hooks/use-app-locale";
+import { useHydrated } from "@/hooks/use-layout-prefs";
 import { useWorkspace } from "@/hooks/use-workspace";
+import { FAVORITES_BOOT_STYLE_ID } from "@/lib/layout-prefs";
+
+/**
+ * The star looks pressed from the cookie's mark on <html> (set before the first paint), not
+ * from React state, so it is already blue while the page loads.
+ */
+const FAVORITES_ON_TEXT = "[html[data-favorites=on]_&]:text-primary";
 import { homePath, supportPath, toolPath } from "@/lib/routes";
 import { matchesQuery } from "@/lib/utils/search/match";
 import { workspaceActions } from "@/lib/workspace-store";
@@ -33,7 +41,7 @@ function ToolRow({ tool, favorite }: { tool: ToolDefinition; favorite: boolean }
   const name = t(`tools.${tool.id}.name`);
 
   return (
-    <li className="relative">
+    <li className="relative" data-tool={tool.id}>
       <Link
         href={href}
         className={rowClass(active)}
@@ -88,7 +96,7 @@ function CollapsedRail() {
   return (
     <nav
       aria-label={t("nav.explorer")}
-      className="hidden w-12 shrink-0 flex-col items-center gap-1 border-e bg-surface-1 py-2 md:flex"
+      className="kfw-rail hidden w-12 shrink-0 flex-col items-center gap-1 border-e bg-surface-1 py-2 md:flex"
     >
       {item(
         t("nav.home"),
@@ -120,12 +128,12 @@ function CollapsedRail() {
         t("explorer.favoritesOnly"),
         <button
           type="button"
-          className={cn(iconButton, favoritesOnly && "text-primary")}
+          className={cn(iconButton, FAVORITES_ON_TEXT)}
           onClick={() => setExplorerView(favoritesOnly ? "tools" : "favorites")}
           aria-pressed={favoritesOnly}
           aria-label={t("explorer.favoritesOnly")}
         >
-          <Star className={cn("size-4", favoritesOnly && "fill-primary")} aria-hidden />
+          <Star className="size-4 [html[data-favorites=on]_&]:fill-primary" aria-hidden />
         </button>,
       )}
       <hr className="my-1 w-6 shrink-0 border-border/70" />
@@ -137,6 +145,7 @@ function CollapsedRail() {
         {groups.map(({ group, items }, i) => (
           <ul
             key={group}
+            data-tool-group
             className={cn("flex flex-col items-center gap-1", i > 0 && "mt-1 border-t border-border/70 pt-2")}
           >
             {items.map((tool) => {
@@ -144,7 +153,7 @@ function CollapsedRail() {
               const name = t(`tools.${tool.id}.name`);
               const href = toolPath(tool.id, locale);
               return (
-                <li key={tool.id}>
+                <li key={tool.id} data-tool={tool.id}>
                   {item(
                     name,
                     <Link
@@ -203,6 +212,12 @@ export function Explorer() {
   const { favorites } = useWorkspace();
   const [query, setQuery] = useState("");
   const favoritesOnly = explorerView === "favorites";
+  const hydrated = useHydrated();
+
+  // Once React renders the saved view, the boot script's "hide the non-favorites" style goes.
+  useEffect(() => {
+    if (hydrated) document.getElementById(FAVORITES_BOOT_STYLE_ID)?.remove();
+  }, [hydrated]);
 
   const visible = useMemo(() => {
     const match = (tool: ToolDefinition) =>
@@ -232,11 +247,11 @@ export function Explorer() {
       <aside
         aria-label={title}
         className={cn(
-          "flex-col border-e bg-surface-1",
+          "kfw-explorer flex-col border-e bg-surface-1",
           // Mobile: overlay drawer above the bottom nav. Desktop: collapsible side panel.
           "fixed inset-y-0 start-0 bottom-12 z-40 w-[min(20rem,85vw)] shadow-2xl md:static md:z-auto md:w-64 md:shadow-none",
           mobileExplorerOpen ? "flex" : "hidden",
-          explorerOpen ? "md:flex" : "md:hidden",
+          !hydrated || explorerOpen ? "md:flex" : "md:hidden",
         )}
       >
         <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b ps-3 pe-2">
@@ -281,13 +296,18 @@ export function Explorer() {
           {/* Filters the list (and the search) to the favorite tools. */}
           <button
             type="button"
-            className={cn(iconButton, "size-8 shrink-0 border", favoritesOnly && "border-primary/60 text-primary")}
+            className={cn(
+              iconButton,
+              "size-8 shrink-0 border",
+              FAVORITES_ON_TEXT,
+              "[html[data-favorites=on]_&]:border-primary/60",
+            )}
             onClick={() => showView(favoritesOnly ? "tools" : "favorites")}
             aria-pressed={favoritesOnly}
             aria-label={t("explorer.favoritesOnly")}
             title={t("explorer.favoritesOnly")}
           >
-            <Star className={cn("size-4", favoritesOnly && "fill-primary")} aria-hidden />
+            <Star className="size-4 [html[data-favorites=on]_&]:fill-primary" aria-hidden />
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
@@ -313,6 +333,7 @@ export function Explorer() {
                 .map(({ group, items }, i) => (
                   <section
                     key={group}
+                    data-tool-group
                     aria-labelledby={`explorer-${group}`}
                     className={cn(i > 0 && "mt-2 border-t border-border/70 pt-1")}
                   >
@@ -330,7 +351,7 @@ export function Explorer() {
                   </section>
                 ))}
               {!searching && (
-                <>
+                <div data-explorer-extras>
                   <hr className="my-2 border-border/70" />
                   <ul>
                     <li>
@@ -353,13 +374,14 @@ export function Explorer() {
                       </button>
                     </li>
                   </ul>
-                </>
+                </div>
               )}
             </>
           )}
         </div>
       </aside>
-      {!explorerOpen && <CollapsedRail />}
+      {/* Until hydration both are rendered and the CSS (html[data-explorer]) shows the right one. */}
+      {(!hydrated || !explorerOpen) && <CollapsedRail />}
     </>
   );
 }

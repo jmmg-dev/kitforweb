@@ -6,6 +6,7 @@ import { site } from "@/config/site";
 import { defaultLocale, localeNames, locales } from "@/i18n/routing";
 import en from "@/i18n/messages/en.json";
 import { homePath } from "@/lib/routes";
+import { layoutBootScript } from "@/lib/layout-prefs";
 import { themeBootScript } from "@/lib/workspace-store";
 import "./globals.css";
 
@@ -26,7 +27,7 @@ export default function GlobalNotFound() {
     <html lang="en" className={`dark ${geist.variable} ${jetbrainsMono.variable} antialiased`} suppressHydrationWarning>
       <head>
         {/* The theme the user chose (light or dark), before first paint. */}
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript + layoutBootScript }} />
       </head>
       <body className="min-h-dvh bg-background text-foreground">
         <main className="grid min-h-dvh">

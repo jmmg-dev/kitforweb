@@ -1,6 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { handoff } from "@/lib/handoff";
+import { layoutStore } from "@/lib/layout-prefs";
 import { aboutPath, homePath, supportPath, toolPath } from "@/lib/routes";
 import { statusStore } from "@/lib/status-store";
 import { workspaceActions, workspaceStore } from "@/lib/workspace-store";
@@ -35,7 +36,7 @@ describe("IDE shell", () => {
     expect(workspaceStore.getSnapshot().favorites).toEqual(["json-format"]);
     await user.click(screen.getByRole("button", { name: "Mostrar solo favoritos" }));
     expect(screen.getByRole("complementary", { name: "Favoritos" })).toBeInTheDocument();
-    expect(workspaceStore.getSnapshot().favoritesOnly).toBe(true);
+    expect(layoutStore.getSnapshot().favoritesOnly).toBe(true);
     await user.click(screen.getByRole("button", { name: "Quitar Formatear JSON de favoritos" }));
     expect(screen.getByText(/Aún no tienes favoritos/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Mostrar solo favoritos" }));
@@ -48,9 +49,9 @@ describe("IDE shell", () => {
     expect(within(explorer()).queryByRole("link", { name: "Sobre el proyecto" })).not.toBeInTheDocument();
     workspaceActions.toggleFavorite("uuid");
     await user.click(screen.getByRole("button", { name: "Contraer menú" }));
-    expect(screen.getByRole("main")).toHaveAttribute("data-explorer", "collapsed");
+    expect(document.documentElement.dataset.explorer).toBe("collapsed");
     // Remembered in this browser.
-    expect(workspaceStore.getSnapshot().explorerOpen).toBe(false);
+    expect(layoutStore.getSnapshot().explorerOpen).toBe(false);
     const rail = screen.getByRole("navigation", { name: "Explorador" });
     expect(within(rail).queryByRole("link", { name: "Sobre el proyecto" })).not.toBeInTheDocument();
 
@@ -60,7 +61,7 @@ describe("IDE shell", () => {
       toolPath("json-format", "es"),
     );
     await user.click(within(rail).getByRole("button", { name: "Mostrar solo favoritos" }));
-    expect(workspaceStore.getSnapshot().favoritesOnly).toBe(true);
+    expect(layoutStore.getSnapshot().favoritesOnly).toBe(true);
     expect(within(rail).queryByRole("link", { name: "Formatear JSON" })).not.toBeInTheDocument();
     expect(within(rail).getByRole("link", { name: "UUID" })).toBeInTheDocument();
     await user.click(within(rail).getByRole("button", { name: "Mostrar solo favoritos" }));
@@ -78,7 +79,7 @@ describe("IDE shell", () => {
     expect(await screen.findByRole("dialog", { name: "Ajustes" })).toBeInTheDocument();
     await user.keyboard("{Escape}");
     await user.click(within(rail).getByRole("button", { name: "Expandir menú" }));
-    expect(screen.getByRole("main")).toHaveAttribute("data-explorer", "open");
+    expect(document.documentElement.dataset.explorer).toBe("open");
   });
 
   it("opens a tab for each visited tool and closes them", async () => {
@@ -157,7 +158,7 @@ describe("IDE shell", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 
     // Clearing local data also restores the expanded explorer, which has its own Settings entry.
-    expect(workspaceStore.getSnapshot().explorerOpen).toBe(true);
+    expect(layoutStore.getSnapshot().explorerOpen).toBe(true);
     await user.click(within(explorer()).getByRole("button", { name: "Ajustes" }));
     const reopened = await screen.findByRole("dialog", { name: "Ajustes" });
     expect(within(reopened).getByRole("button", { name: "Borrar todos los datos locales" })).toBeInTheDocument();

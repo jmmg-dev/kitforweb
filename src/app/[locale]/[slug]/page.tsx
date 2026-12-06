@@ -93,7 +93,7 @@ export default async function ToolPage({ params }: PageProps<"/[locale]/[slug]">
   // Desktop: the page is exactly as tall as <main> and the tool fills what the header leaves.
   // With the explorer collapsed (w-64 → w-12 rail) the tool grows by the 208px it frees.
   return (
-    <div className="mx-auto flex w-full max-w-[1600px] flex-col px-3 pt-3 pb-16 group-data-[explorer=collapsed]/main:max-w-[1808px] md:h-full md:px-4 md:pb-3">
+    <div className="mx-auto flex w-full max-w-[1600px] flex-col px-3 pt-3 pb-16 md:h-full md:px-4 md:pb-3 [html[data-explorer=collapsed]_&]:max-w-[1808px]">
       <JsonLd data={structuredData} />
       <header className="mb-3 flex shrink-0 flex-col gap-1 md:flex-row md:items-baseline md:gap-4">
         <h1 className="shrink-0 font-heading text-lg font-semibold tracking-tight md:text-xl">

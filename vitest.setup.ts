@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, configure } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
+import { layoutActions } from "@/lib/layout-prefs";
 import { workspaceActions } from "@/lib/workspace-store";
 import { navigation } from "@/tests/next-mocks";
 
@@ -84,4 +85,5 @@ afterEach(() => {
   localStorage.clear();
   window.location.hash = "";
   workspaceActions.reset();
+  layoutActions.reset();
 });

@@ -10,8 +10,8 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { useWorkspace } from "@/hooks/use-workspace";
-import { workspaceActions } from "@/lib/workspace-store";
+import { useLayoutPrefs } from "@/hooks/use-layout-prefs";
+import { layoutActions } from "@/lib/layout-prefs";
 
 export type ExplorerView = "tools" | "favorites";
 
@@ -39,14 +39,11 @@ interface IdeContextValue {
 const IdeContext = createContext<IdeContextValue | null>(null);
 
 export function IdeProvider({ children }: { children: ReactNode }) {
-  // Collapsed explorer and favorites filter are remembered in this browser (workspace store).
-  const { explorerOpen, favoritesOnly } = useWorkspace();
+  // Collapsed explorer and favorites filter live in cookies, applied before the first paint.
+  const { explorerOpen, favoritesOnly } = useLayoutPrefs();
   const explorerView: ExplorerView = favoritesOnly ? "favorites" : "tools";
-  const setExplorerOpen = workspaceActions.setExplorerOpen;
-  const setExplorerView = useCallback(
-    (view: ExplorerView) => workspaceActions.setFavoritesOnly(view === "favorites"),
-    [],
-  );
+  const setExplorerOpen = layoutActions.setExplorerOpen;
+  const setExplorerView = useCallback((view: ExplorerView) => layoutActions.setFavoritesOnly(view === "favorites"), []);
   const [mobileExplorerOpen, setMobileExplorerOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState("");
