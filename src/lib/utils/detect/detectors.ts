@@ -10,6 +10,7 @@ import { isTimeZone } from "../time/zones";
 export const dataKinds = [
   "curl",
   "docker-run",
+  "docker-compose",
   "jwt",
   "pem",
   "url",
@@ -36,6 +37,7 @@ export const dataKinds = [
   "invisible-chars",
   "pem-key",
   "bcrypt",
+  "hex-digest",
   "jwk",
   "regex",
   "timezone",
@@ -355,6 +357,10 @@ export const detectSqlDdl: KindDetector = (input) =>
     ? hit("sql-ddl", 0.9)
     : null;
 
+/** docker-compose files: a top-level `services:` block with a service that has an image or a build. */
+export const detectDockerCompose: KindDetector = (input) =>
+  /^services:\s*$/m.test(input) && /^\s+(image|build):/m.test(input) ? hit("docker-compose", 0.9) : null;
+
 /** OpenAPI 3 or Swagger 2 documents, in YAML or JSON. */
 export const detectOpenApi: KindDetector = (input) =>
   /^\s*(?:openapi:\s*["']?3\.|swagger:\s*["']?2\.0)|^\s*\{[\s\S]{0,200}"(?:openapi"\s*:\s*"3\.|swagger"\s*:\s*"2\.0)/m.test(
@@ -445,9 +451,15 @@ export const detectRadix: KindDetector = (input) => {
 export const detectInvisibleChars: KindDetector = (input) =>
   /[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/.test(input) ? hit("invisible-chars", 0.9) : null;
 
+/** A hex checksum: MD5, SHA-1, SHA-256, SHA-384 or SHA-512 (32, 40, 64, 96 or 128 hex digits). */
+const HEX_DIGEST = /^(?:[0-9a-f]{32}|[0-9a-f]{40}|[0-9a-f]{64}|[0-9a-f]{96}|[0-9a-f]{128})$/i;
+
+export const detectHexDigest: KindDetector = (input) =>
+  HEX_DIGEST.test(input.trim()) ? hit("hex-digest", 0.85) : null;
+
 export const detectBase64: KindDetector = (input) => {
   const text = input.trim();
-  if (text.length < 8 || /\s/.test(text) || detectGzip(text)) return null;
+  if (text.length < 8 || /\s/.test(text) || detectGzip(text) || HEX_DIGEST.test(text)) return null;
   if (!/^[A-Za-z0-9+/]+={0,2}$/.test(text) && !/^[A-Za-z0-9_-]+$/.test(text)) return null;
   if (/^\d+$/.test(text) || /^[a-z]+$/i.test(text)) return null;
   try {
@@ -495,7 +507,8 @@ export const detectMarkdown: KindDetector = (input) => {
   if (/^[{[<]/.test(text) || !text.includes("\n")) return null;
   const signals = MARKDOWN_SIGNALS.filter((re) => re.test(text)).length;
   if (signals >= 3) return hit("markdown", 0.85);
-  return signals === 2 ? hit("markdown", 0.6) : null;
+  // Two weak signals in YAML are a "# comment" and a "- item" list, not Markdown.
+  return signals === 2 && !detectYaml(input) ? hit("markdown", 0.6) : null;
 };
 
 /** A single identifier in a programming case style (userId, user_id, USER_ID, user-id). */
@@ -549,6 +562,7 @@ export const detectors: readonly KindDetector[] = [
   detectTimeZone,
   detectUuid,
   detectBcrypt,
+  detectHexDigest,
   detectRadix,
   detectSemver,
   detectHttpStatus,
@@ -560,6 +574,7 @@ export const detectors: readonly KindDetector[] = [
   detectCron,
   detectMermaid,
   detectOpenApi,
+  detectDockerCompose,
   detectSqlDdl,
   detectSql,
   detectSvg,

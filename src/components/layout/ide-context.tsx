@@ -10,6 +10,8 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { useWorkspace } from "@/hooks/use-workspace";
+import { workspaceActions } from "@/lib/workspace-store";
 
 export type ExplorerView = "tools" | "favorites";
 
@@ -22,6 +24,8 @@ interface IdeContextValue {
   explorerView: ExplorerView;
   /** Shows a view; selecting the visible view again collapses the explorer (like VS Code). */
   showView: (view: ExplorerView, opts?: { toggle?: boolean; focusSearch?: boolean }) => void;
+  /** Changes the view without opening the explorer (the collapsed rail filters its own icons). */
+  setExplorerView: (view: ExplorerView) => void;
   closeMobileExplorer: () => void;
   searchRef: RefObject<HTMLInputElement | null>;
   paletteOpen: boolean;
@@ -35,9 +39,15 @@ interface IdeContextValue {
 const IdeContext = createContext<IdeContextValue | null>(null);
 
 export function IdeProvider({ children }: { children: ReactNode }) {
-  const [explorerOpen, setExplorerOpen] = useState(true);
+  // Collapsed explorer and favorites filter are remembered in this browser (workspace store).
+  const { explorerOpen, favoritesOnly } = useWorkspace();
+  const explorerView: ExplorerView = favoritesOnly ? "favorites" : "tools";
+  const setExplorerOpen = workspaceActions.setExplorerOpen;
+  const setExplorerView = useCallback(
+    (view: ExplorerView) => workspaceActions.setFavoritesOnly(view === "favorites"),
+    [],
+  );
   const [mobileExplorerOpen, setMobileExplorerOpen] = useState(false);
-  const [explorerView, setExplorerView] = useState<ExplorerView>("tools");
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -55,7 +65,7 @@ export function IdeProvider({ children }: { children: ReactNode }) {
       setMobileExplorerOpen(true);
       if (focusSearch) requestAnimationFrame(() => searchRef.current?.focus());
     },
-    [explorerOpen, explorerView],
+    [explorerOpen, explorerView, setExplorerOpen, setExplorerView],
   );
 
   const openPalette = useCallback((query = "") => {
@@ -69,6 +79,7 @@ export function IdeProvider({ children }: { children: ReactNode }) {
       setExplorerOpen,
       explorerView,
       showView,
+      setExplorerView,
       mobileExplorerOpen,
       closeMobileExplorer: () => setMobileExplorerOpen(false),
       searchRef,
@@ -79,7 +90,18 @@ export function IdeProvider({ children }: { children: ReactNode }) {
       settingsOpen,
       setSettingsOpen,
     }),
-    [explorerOpen, mobileExplorerOpen, explorerView, showView, paletteOpen, paletteQuery, openPalette, settingsOpen],
+    [
+      explorerOpen,
+      setExplorerOpen,
+      mobileExplorerOpen,
+      explorerView,
+      showView,
+      setExplorerView,
+      paletteOpen,
+      paletteQuery,
+      openPalette,
+      settingsOpen,
+    ],
   );
 
   return <IdeContext.Provider value={value}>{children}</IdeContext.Provider>;

@@ -52,7 +52,10 @@ export default function JsonYaml() {
       toolId="json-yaml"
       directions={[
         { input: { label: "input.json", language: "json" }, output: { label: "output.yaml", language: "yaml" } },
-        { input: { label: "input.yaml", language: "yaml" }, output: { label: "output.json", language: "json" } },
+        {
+          input: { label: "input.yaml", language: "yaml", kinds: ["yaml", "openapi"] },
+          output: { label: "output.json", language: "json" },
+        },
       ]}
       convert={convert}
       example={(d) => (d === 0 ? JSON_EXAMPLE : YAML_EXAMPLE)}

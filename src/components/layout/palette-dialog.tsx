@@ -70,7 +70,7 @@ function PaletteBody({ initialQuery }: { initialQuery: string }) {
   };
 
   const openWith = (id: ToolId) => {
-    handoff.put(id, content);
+    handoff.put(id, content, detection?.candidates.find((c) => c.toolId === id)?.kind);
     go(toolPath(id, locale));
   };
 

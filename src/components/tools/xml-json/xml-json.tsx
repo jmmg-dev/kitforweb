@@ -47,7 +47,10 @@ export default function XmlJson() {
     <ConverterTool
       toolId="xml-json"
       directions={[
-        { input: { label: "input.xml", language: "xml" }, output: { label: "output.json", language: "json" } },
+        {
+          input: { label: "input.xml", language: "xml", kinds: ["xml"] },
+          output: { label: "output.json", language: "json" },
+        },
         { input: { label: "input.json", language: "json" }, output: { label: "output.xml", language: "xml" } },
       ]}
       convert={convert}

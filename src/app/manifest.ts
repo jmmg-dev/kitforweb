@@ -9,7 +9,9 @@ export default function manifest(): MetadataRoute.Manifest {
     name: site.name,
     short_name: site.name,
     start_url: homePath(defaultLocale),
-    display: "standalone",
+    // A plain website, not an installable app: "browser" keeps the icons and colours without
+    // the browser offering to install it.
+    display: "browser",
     theme_color: site.brandColor,
     background_color: site.brandColor,
     icons: [

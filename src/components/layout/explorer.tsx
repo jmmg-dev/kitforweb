@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
-import { Heart, PanelLeftClose, PanelLeftOpen, Search, Settings, Star, UserRound, X } from "lucide-react";
+import { Heart, PanelLeftClose, PanelLeftOpen, Search, Settings, Star, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/shared/logo";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { groupedTools, getTool, tools, type ToolDefinition, type ToolId } from "@/config/tools";
 import { useAppLocale } from "@/hooks/use-app-locale";
 import { useWorkspace } from "@/hooks/use-workspace";
-import { aboutPath, homePath, supportPath, toolPath } from "@/lib/routes";
+import { homePath, supportPath, toolPath } from "@/lib/routes";
 import { matchesQuery } from "@/lib/utils/search/match";
 import { workspaceActions } from "@/lib/workspace-store";
 import { cn } from "cn";
@@ -70,10 +70,13 @@ function CollapsedRail() {
   const t = useTranslations();
   const locale = useAppLocale();
   const pathname = usePathname();
-  const { setExplorerOpen, setSettingsOpen } = useIde();
+  const { setExplorerOpen, setSettingsOpen, explorerView, setExplorerView, openPalette } = useIde();
   const { favorites } = useWorkspace();
-  // Only tools that are published (a favorite may point to one taken down since).
-  const favs = favorites.filter((id) => tools.some((tool) => tool.id === id)).map(getTool);
+  const favoritesOnly = explorerView === "favorites";
+  // Every tool by group or, with the star on, only the favorites (that are still published).
+  const groups = favoritesOnly
+    ? [{ group: "favorites", items: favorites.filter((id) => tools.some((tool) => tool.id === id)).map(getTool) }]
+    : groupedTools().map(({ group, tools: items }) => ({ group, items }));
 
   const item = (label: string, child: React.ReactNode) => (
     <Tooltip>
@@ -105,11 +108,38 @@ function CollapsedRail() {
           <PanelLeftOpen className="size-4" aria-hidden />
         </button>,
       )}
-      {favs.length > 0 && (
-        <>
-          <hr className="my-2 w-6 shrink-0 border-border/70" />
-          <ul aria-label={t("nav.favorites")} className="flex min-h-0 flex-col items-center gap-1 overflow-y-auto">
-            {favs.map((tool) => {
+      <hr className="my-1 w-6 shrink-0 border-border/70" />
+      {item(
+        t("nav.search"),
+        <button type="button" className={iconButton} onClick={() => openPalette()} aria-label={t("nav.search")}>
+          <Search className="size-4" aria-hidden />
+        </button>,
+      )}
+      {/* Same filter as the star in the expanded explorer: both show the favorites. */}
+      {item(
+        t("explorer.favoritesOnly"),
+        <button
+          type="button"
+          className={cn(iconButton, favoritesOnly && "text-primary")}
+          onClick={() => setExplorerView(favoritesOnly ? "tools" : "favorites")}
+          aria-pressed={favoritesOnly}
+          aria-label={t("explorer.favoritesOnly")}
+        >
+          <Star className={cn("size-4", favoritesOnly && "fill-primary")} aria-hidden />
+        </button>,
+      )}
+      <hr className="my-1 w-6 shrink-0 border-border/70" />
+      <div
+        aria-label={t(favoritesOnly ? "nav.favorites" : "nav.explorer")}
+        role="group"
+        className="flex min-h-0 flex-col items-center gap-1 overflow-y-auto"
+      >
+        {groups.map(({ group, items }, i) => (
+          <ul
+            key={group}
+            className={cn("flex flex-col items-center gap-1", i > 0 && "mt-1 border-t border-border/70 pt-2")}
+          >
+            {items.map((tool) => {
               const Icon = tool.icon;
               const name = t(`tools.${tool.id}.name`);
               const href = toolPath(tool.id, locale);
@@ -130,10 +160,11 @@ function CollapsedRail() {
               );
             })}
           </ul>
-        </>
-      )}
+        ))}
+      </div>
       {/* Support and settings, together at the bottom. */}
-      <div className="mt-auto flex flex-col items-center gap-1 pt-2">
+      <div className="mt-auto flex flex-col items-center gap-1 pt-1">
+        <hr className="mb-1 w-6 shrink-0 border-border/70" />
         {item(
           t("nav.supportLong"),
           <Link href={supportPath(locale)} aria-label={t("nav.supportLong")} className={cn(iconButton, "text-primary")}>
@@ -159,8 +190,16 @@ function CollapsedRail() {
 export function Explorer() {
   const t = useTranslations();
   const locale = useAppLocale();
-  const { explorerOpen, setExplorerOpen, mobileExplorerOpen, explorerView, showView, searchRef, closeMobileExplorer } =
-    useIde();
+  const {
+    explorerOpen,
+    setExplorerOpen,
+    setSettingsOpen,
+    mobileExplorerOpen,
+    explorerView,
+    showView,
+    searchRef,
+    closeMobileExplorer,
+  } = useIde();
   const { favorites } = useWorkspace();
   const [query, setQuery] = useState("");
   const favoritesOnly = explorerView === "favorites";
@@ -295,16 +334,23 @@ export function Explorer() {
                   <hr className="my-2 border-border/70" />
                   <ul>
                     <li>
-                      <Link href={aboutPath(locale)} className={rowClass(false)} onClick={closeMobileExplorer}>
-                        <UserRound className="size-4 shrink-0" aria-hidden />
-                        {t("nav.about")}
-                      </Link>
-                    </li>
-                    <li>
                       <Link href={supportPath(locale)} className={rowClass(false)} onClick={closeMobileExplorer}>
                         <Heart className="size-4 shrink-0 fill-current text-primary" aria-hidden />
                         {t("nav.support")}
                       </Link>
+                    </li>
+                    <li>
+                      <button
+                        type="button"
+                        className={cn(rowClass(false), "w-full")}
+                        onClick={() => {
+                          closeMobileExplorer();
+                          setSettingsOpen(true);
+                        }}
+                      >
+                        <Settings className="size-4 shrink-0" aria-hidden />
+                        {t("nav.settings")}
+                      </button>
                     </li>
                   </ul>
                 </>

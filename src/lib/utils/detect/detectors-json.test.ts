@@ -1,9 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { detectCsv, detectHttpHeaders, detectKind, detectYaml } from "./detectors";
+import { detectCsv, detectDockerCompose, detectHttpHeaders, detectKind, detectYaml } from "./detectors";
 
 describe("detectYaml", () => {
+  it("detects a docker-compose file as YAML, and as docker-compose first", () => {
+    const compose = "# app\nservices:\n  web:\n    image: nginx\n    ports:\n      - 80:80\n";
+    expect(detectYaml(compose)?.kind).toBe("yaml");
+    expect(detectDockerCompose(compose)?.kind).toBe("docker-compose");
+    expect(detectKind(compose)?.kind).toBe("docker-compose");
+    expect(detectDockerCompose("services:\n  - a\n  - b\n")).toBeNull();
+    expect(detectDockerCompose("name: app\nimage: nginx\n")).toBeNull();
+  });
+
   it.each([
-    ["docker-compose", "services:\n  web:\n    image: nginx\n    ports:\n      - 80:80\n"],
     ["GitHub Actions", "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  build:\n    runs-on: ubuntu-latest\n"],
     ["document marker", "---\ntitle: Hello\ntags:\n  - a\n"],
     ["list at root", "- name: a\n  value: 1\n- name: b\n  value: 2\n"],

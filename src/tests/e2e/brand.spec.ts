@@ -79,7 +79,7 @@ test("the manifest icons exist with their declared sizes", async ({ request }) =
   expect(manifest).toMatchObject({
     name: "kitforweb",
     short_name: "kitforweb",
-    display: "standalone",
+    display: "browser",
     theme_color: "#0B1120",
     background_color: "#0B1120",
   });

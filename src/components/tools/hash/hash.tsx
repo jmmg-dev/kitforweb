@@ -13,6 +13,7 @@ import { useAppLocale } from "@/hooks/use-app-locale";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useSettled } from "@/hooks/use-settled";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { handoff } from "@/lib/handoff";
 import { findMatch, hashAll, sriFromDigest } from "@/lib/utils/crypto/hash";
 import { formatBytes } from "@/lib/utils/format/bytes";
 import { cn } from "cn";
@@ -23,9 +24,11 @@ export default function HashTool() {
   const t = useTranslations("tools.hash");
   const tc = useTranslations("common");
   const locale = useAppLocale();
-  const [text, setText] = useToolInput("hash", "");
+  // A checksum pasted on the home page arrives as the expected hash, ready to verify a file or text.
+  const handedDigest = handoff.peekKind("hash") === "hex-digest" ? handoff.peek("hash")?.trim() : undefined;
+  const [text, setText] = useToolInput("hash", "", { skipHandoff: handedDigest !== undefined });
   const [file, setFile] = useState<{ name: string; bytes: Uint8Array } | null>(null);
-  const [expected, setExpected] = useState("");
+  const [expected, setExpected] = useState(handedDigest ?? "");
   const fileInput = useRef<HTMLInputElement>(null);
   const debounced = useDebounced(text, 150);
 

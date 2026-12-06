@@ -140,6 +140,7 @@
   "kinds": {
     "curl": "cURL command",
     "docker-run": "docker run command",
+    "docker-compose": "docker-compose file",
     "jwt": "JWT",
     "pem": "PEM certificate",
     "url": "URL",
@@ -166,6 +167,7 @@
     "invisible-chars": "text with invisible characters",
     "pem-key": "PEM key",
     "bcrypt": "bcrypt hash",
+    "hex-digest": "hash (checksum)",
     "jwk": "JSON Web Key",
     "regex": "regular expression",
     "timezone": "time zone",
@@ -187,13 +189,18 @@
     "qr-payload": "WiFi or contact for a QR code"
   },
   "detector": {
-    "title": "Paste anything",
-    "placeholder": "Paste a JSON, a JWT, a Mermaid diagram… (or press Ctrl+V anywhere on this page)",
-    "hint": "We recognise what you paste and open the right tool. It never leaves your browser.",
+    "title": "Paste or drop the information. The site automatically detects the right tool.",
+    "placeholder": "Paste a JSON, a JWT, a Mermaid diagram… or drop a file here (Ctrl+V works anywhere on this page)",
     "looksLike": "Looks like {kind}:",
     "or": "or",
     "nothing": "We couldn't recognise this. Try the tool list below.",
-    "noToolYet": "Looks like {kind}, but there's no tool for it yet."
+    "noToolYet": "Looks like {kind}, but there's no tool for it yet.",
+    "opening": "Opening {tool} in {seconds} s…",
+    "cancel": "Stay here",
+    "image": "It's an image ({name}):",
+    "binary": "{name} is neither text nor an image we can open.",
+    "clearFile": "Remove file",
+    "private": "100% local: everything is processed in your browser and nothing travels to any server."
   },
   "home": {
     "title": "One kit. Every tool. Zero uploads.",

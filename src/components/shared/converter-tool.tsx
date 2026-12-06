@@ -7,6 +7,8 @@ import type { ToolId } from "@/config/tools";
 import { useSettled } from "@/hooks/use-settled";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { handoff } from "@/lib/handoff";
+import type { DataKind } from "@/lib/utils/detect/detectors";
 import { errorMessage, fail, type ConvertResult } from "@/lib/utils/convert/result";
 import { cn } from "cn";
 import { CodeEditor, type EditorDiagnostic, type EditorLanguage } from "./code-editor";
@@ -16,6 +18,8 @@ import { ToolShell } from "./tool-shell";
 export interface ConverterSide {
   label: string;
   language?: EditorLanguage;
+  /** Detector kinds this side reads: content handed over with one of them opens in this direction. */
+  kinds?: DataKind[];
 }
 
 export interface ConverterDirection {
@@ -77,7 +81,12 @@ export function ConverterTool({
   const tj = useTranslations("jsonErrors");
   const tx = useTranslations("xmlErrors");
   const [input, setInput] = useToolInput(toolId, "");
-  const [direction, setDirection] = useState(0);
+  // Content from the smart detector opens in the direction whose input reads its kind (YAML → JSON).
+  const [direction, setDirection] = useState(() => {
+    const kind = handoff.peekKind(toolId);
+    const i = kind ? directions.findIndex((d) => d.input.kinds?.includes(kind)) : -1;
+    return Math.max(i, 0);
+  });
   const debounced = useDebounced(input, debounce);
   const current = useMemo(
     () => (debounced.trim() ? runSafely(convert, debounced, direction) : null),

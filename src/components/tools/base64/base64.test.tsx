@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import * as download from "@/lib/download";
 import { editorValue, renderWithIntl, setEditor } from "@/tests/render";
+import { handoff } from "@/lib/handoff";
 import Base64 from "./base64";
 
 const ENCODED = "SG9sYSwga2l0Zm9yd2ViIPCfkYs=";
@@ -10,6 +11,12 @@ const pickFile = (file: File) =>
   fireEvent.change(document.querySelector('input[type="file"]')!, { target: { files: [file] } });
 
 describe("Base64", () => {
+  it("decodes Base64 handed over by the smart detector instead of encoding it again", async () => {
+    handoff.put("base64", ENCODED, "base64");
+    renderWithIntl(<Base64 />);
+    await waitFor(() => expect(editorValue("Texto")).toBe("Hola, kitforweb 👋"));
+  });
+
   it("encodes the example, as Base64URL and as a data URL", async () => {
     const { user } = renderWithIntl(<Base64 />);
     expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();

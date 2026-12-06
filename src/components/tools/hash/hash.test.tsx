@@ -1,11 +1,19 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { pickFile, renderWithIntl } from "@/tests/render";
+import { handoff } from "@/lib/handoff";
 import HashTool from "./hash";
 
 const FOX_SHA256 = "d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592";
 
 describe("Hash", () => {
+  it("puts a checksum from the smart detector in the expected hash, not in the text", () => {
+    handoff.put("hash", ` ${FOX_SHA256}  `, "hex-digest");
+    renderWithIntl(<HashTool />);
+    expect(screen.getByLabelText("Hash esperado (opcional)")).toHaveValue(FOX_SHA256);
+    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+  });
+
   it("hashes the example in every algorithm and encoding, and finds the expected hash", async () => {
     const { user } = renderWithIntl(<HashTool />);
     expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();

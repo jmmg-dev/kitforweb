@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { downloadBlob } from "@/lib/download";
 import { brandExamples, exampleFile } from "@/lib/examples";
+import { fileHandoff } from "@/lib/handoff";
 import { canEncode, canvasToBlob, createCanvas, loadImage } from "@/lib/image-canvas";
 import { formatBytes } from "@/lib/utils/format/bytes";
 import { MIME, outputName, savings, scaledSize, type ImageFormat } from "@/lib/utils/image/convert";
@@ -26,7 +27,12 @@ interface Output {
 export default function WebpConverter() {
   const t = useTranslations("tools.webp");
   const locale = useLocale();
-  const [source, setSource] = useState<{ file: File; url: string } | null>(null);
+  // An image dropped on the home page detector arrives through the hand-off.
+  const [source, setSource] = useState<{ file: File; url: string } | null>(() => {
+    const handed = fileHandoff.peek("webp");
+    return handed ? { file: handed, url: URL.createObjectURL(handed) } : null;
+  });
+  useEffect(() => fileHandoff.clear("webp"), []);
   const file = source?.file ?? null;
   const sourceUrl = source?.url ?? null;
   const setFile = (f: File | null) =>

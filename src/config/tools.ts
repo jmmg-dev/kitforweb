@@ -370,7 +370,7 @@ export const tools: readonly ToolDefinition[] = [
     keywords: ["hash", "md5", "sha1", "sha256", "sha512", "checksum", "integrity", "sri", "digest", "file"],
     sensitive: true,
     shareable: false,
-    detects: [],
+    detects: ["hex-digest"],
     load: () => import("@/components/tools/hash/hash"),
   },
   // add-doc:off hmac start
@@ -788,7 +788,7 @@ export const tools: readonly ToolDefinition[] = [
     keywords: ["docker", "docker run", "docker-compose", "compose", "yaml", "container", "composerize"],
     sensitive: false,
     shareable: false,
-    detects: ["docker-run"],
+    detects: ["docker-run", "docker-compose"],
     load: () => import("@/components/tools/docker-compose/docker-compose"),
   },
   // add-doc:off cidr start

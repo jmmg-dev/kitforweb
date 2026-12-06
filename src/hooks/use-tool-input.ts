@@ -13,6 +13,8 @@ interface ToolInputOptions {
   field?: string;
   /** Higher-priority initial value, e.g. state from a share link. */
   initial?: () => string | null;
+  /** The tool takes the detector's content elsewhere (Hash puts a digest in "expected"). */
+  skipHandoff?: boolean;
 }
 
 /**
@@ -23,9 +25,9 @@ interface ToolInputOptions {
 export function initialToolInput(
   toolId: ToolId,
   fallback: string,
-  { field = "main", initial }: ToolInputOptions = {},
+  { field = "main", initial, skipHandoff = false }: ToolInputOptions = {},
 ): string {
-  const handed = field === "main" ? handoff.peek(toolId) : undefined;
+  const handed = field === "main" && !skipHandoff ? handoff.peek(toolId) : undefined;
   if (handed !== undefined) return handed;
   const preferred = initial?.();
   if (preferred != null) return preferred;

@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { downloadBlob } from "@/lib/download";
 import { brandExamples, exampleFile } from "@/lib/examples";
+import { fileHandoff } from "@/lib/handoff";
 import { canvasToBlob, createCanvas, loadImage, type LoadedImage } from "@/lib/image-canvas";
 import { buildIco, fitRect, ICO_SIZES, ICON_SPECS, linkTags, webManifest } from "@/lib/utils/image/favicon";
 
@@ -47,7 +48,9 @@ async function render(img: LoadedImage, padding: number, background: string): Pr
 
 export default function Favicon() {
   const t = useTranslations("tools.favicon");
-  const [file, setFile] = useState<File | null>(null);
+  // An image dropped on the home page detector arrives through the hand-off.
+  const [file, setFile] = useState<File | null>(() => fileHandoff.peek("favicon") ?? null);
+  useEffect(() => fileHandoff.clear("favicon"), []);
   const [padding, setPadding] = useState(0);
   const [background, setBackground] = useState("#ffffff");
   const [name, setName] = useState("My App");

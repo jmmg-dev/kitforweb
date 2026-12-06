@@ -9,6 +9,10 @@ export interface WorkspaceState {
   theme: Theme;
   /** Remember the last input of each (non-sensitive) tool. */
   persistInputs: boolean;
+  /** Desktop explorer expanded (false = collapsed to the rail). */
+  explorerOpen: boolean;
+  /** The explorer and the rail list only the favorite tools. */
+  favoritesOnly: boolean;
 }
 
 const KEY = "workspace";
@@ -19,6 +23,8 @@ export const defaultWorkspace: WorkspaceState = {
   tabs: [],
   theme: "dark",
   persistInputs: true,
+  explorerOpen: true,
+  favoritesOnly: false,
 };
 
 const toolList = (v: unknown): ToolId[] =>
@@ -34,6 +40,8 @@ function load(): WorkspaceState {
       tabs: toolList(v.tabs).slice(0, MAX_TABS),
       theme: v.theme === "light" ? "light" : "dark",
       persistInputs: v.persistInputs !== false,
+      explorerOpen: v.explorerOpen !== false,
+      favoritesOnly: v.favoritesOnly === true,
     };
   } catch {
     return defaultWorkspace;
@@ -90,6 +98,12 @@ export const workspaceActions = {
   },
   setPersistInputs(persistInputs: boolean) {
     workspaceStore.update((s) => ({ ...s, persistInputs }));
+  },
+  setExplorerOpen(explorerOpen: boolean) {
+    workspaceStore.update((s) => ({ ...s, explorerOpen }));
+  },
+  setFavoritesOnly(favoritesOnly: boolean) {
+    workspaceStore.update((s) => ({ ...s, favoritesOnly }));
   },
   reset() {
     state = defaultWorkspace;

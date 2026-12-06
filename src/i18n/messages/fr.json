@@ -140,6 +140,7 @@
   "kinds": {
     "curl": "commande cURL",
     "docker-run": "commande docker run",
+    "docker-compose": "fichier docker-compose",
     "jwt": "JWT",
     "pem": "certificat PEM",
     "url": "URL",
@@ -166,6 +167,7 @@
     "invisible-chars": "texte avec caractères invisibles",
     "pem-key": "clé PEM",
     "bcrypt": "hash bcrypt",
+    "hex-digest": "empreinte (checksum)",
     "jwk": "JSON Web Key",
     "regex": "expression régulière",
     "timezone": "fuseau horaire",
@@ -187,13 +189,18 @@
     "qr-payload": "WiFi ou contact pour un QR code"
   },
   "detector": {
-    "title": "Collez n'importe quoi",
-    "placeholder": "Collez un JSON, un JWT, un diagramme Mermaid… (ou appuyez sur Ctrl+V n'importe où sur cette page)",
-    "hint": "Nous reconnaissons ce que vous collez et ouvrons le bon outil. Rien ne quitte votre navigateur.",
+    "title": "Collez ou déposez l'information. Le site détecte automatiquement l'outil adapté.",
+    "placeholder": "Collez un JSON, un JWT, un diagramme Mermaid… ou déposez un fichier ici (Ctrl+V fonctionne partout sur cette page)",
     "looksLike": "On dirait {kind} :",
     "or": "ou",
     "nothing": "Contenu non reconnu. Essayez la liste des outils ci-dessous.",
-    "noToolYet": "On dirait {kind}, mais il n'y a pas encore d'outil pour cela."
+    "noToolYet": "On dirait {kind}, mais il n'y a pas encore d'outil pour cela.",
+    "opening": "Ouverture de {tool} dans {seconds} s…",
+    "cancel": "Rester ici",
+    "image": "C'est une image ({name}) :",
+    "binary": "{name} n'est ni du texte ni une image que nous pouvons ouvrir.",
+    "clearFile": "Retirer le fichier",
+    "private": "100 % local : tout est traité dans votre navigateur et rien ne transite par un serveur."
   },
   "home": {
     "title": "Un kit. Tous les outils. Zéro envoi.",

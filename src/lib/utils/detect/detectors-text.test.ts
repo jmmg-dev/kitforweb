@@ -34,7 +34,11 @@ describe("detectMarkdown", () => {
   });
 
   it("is a weak guess with only two constructs", () => {
-    expect(detectMarkdown("# Title\n\n- one\n- two")?.confidence).toBe(0.6);
+    expect(detectMarkdown("# Title\n\nSome **bold** text")?.confidence).toBe(0.6);
+  });
+
+  it("leaves YAML with a # comment and a list to YAML", () => {
+    expect(detectMarkdown("# Title\n\n- one\n- two")).toBeNull();
   });
 
   it.each(["just a line", "# only a heading\nand text", '{"a": "# b\\n- c"}', "<h1>x</h1>\n<ul><li>a</li></ul>"])(

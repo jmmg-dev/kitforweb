@@ -43,7 +43,7 @@ export default function JsonCsv() {
       toolId="json-csv"
       directions={[
         { input: { label: "input.json", language: "json" }, output: { label: "output.csv" } },
-        { input: { label: "input.csv" }, output: { label: "output.json", language: "json" } },
+        { input: { label: "input.csv", kinds: ["csv"] }, output: { label: "output.json", language: "json" } },
       ]}
       convert={convert}
       example={(d) => (d === 0 ? JSON_EXAMPLE : CSV_EXAMPLE)}

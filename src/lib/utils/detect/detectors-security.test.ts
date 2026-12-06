@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { detectBase64, detectBcrypt, detectJwk, detectKind, detectPem, detectRegex } from "./detectors";
+import {
+  detectBase64,
+  detectBcrypt,
+  detectHexDigest,
+  detectJwk,
+  detectKind,
+  detectPem,
+  detectRegex,
+} from "./detectors";
 import { resolveDetections } from "./resolve";
 
 describe("detectPem splits certificates and keys", () => {
@@ -30,6 +38,24 @@ describe("detectBcrypt", () => {
     expect(detectBcrypt(hash.slice(0, -1))).toBeNull();
     expect(detectBcrypt("$6$rounds=5000$salt$hash")).toBeNull();
     expect(detectBase64(hash)).toBeNull();
+  });
+});
+
+describe("detectHexDigest", () => {
+  it.each([
+    ["MD5", "5d41402abc4b2a76b9719d911017c592"],
+    ["SHA-1", "aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d"],
+    ["SHA-256", "2CF24DBA5FB0A30E26E83B2AC5B9E29E1B161E5C1FA7425E73043362938B9824"],
+    ["SHA-512", "a".repeat(128)],
+  ])("detects a %s checksum, not Base64", (_, digest) => {
+    expect(detectHexDigest(` ${digest}\n`)).toEqual({ kind: "hex-digest", confidence: 0.85 });
+    expect(detectBase64(digest)).toBeNull();
+    expect(detectKind(digest)?.kind).toBe("hex-digest");
+  });
+
+  it("ignores hex of other lengths and non-hex text", () => {
+    expect(detectHexDigest("deadbeef")).toBeNull();
+    expect(detectHexDigest("z".repeat(64))).toBeNull();
   });
 });
 

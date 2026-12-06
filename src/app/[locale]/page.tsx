@@ -42,7 +42,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pt-8 pb-20 md:px-8 md:pt-14">
+    <div className="mx-auto w-full max-w-7xl px-5 pt-8 pb-20 md:px-10 md:pt-14">
       <JsonLd
         data={[
           {
@@ -89,6 +89,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </p>
       </header>
 
+      <div className="mt-8">
+        <SmartDetector />
+      </div>
+
       <ul className="mt-8 grid gap-3 sm:grid-cols-3">
         {points.map(({ Icon, title, text }) => (
           <li key={title} className="rounded-lg border bg-surface-1 p-4">
@@ -98,10 +102,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </li>
         ))}
       </ul>
-
-      <div className="mt-8">
-        <SmartDetector />
-      </div>
 
       <section aria-labelledby="all-tools" className="mt-14">
         <h2 id="all-tools" className="font-heading text-xl font-semibold">

@@ -19,12 +19,12 @@ describe("IDE shell", () => {
     const { user } = renderShell();
     expect(screen.getByRole("main")).toHaveTextContent("page");
     expect(within(explorer()).getByRole("link", { name: "Formatear JSON" })).toBeInTheDocument();
-    expect(within(explorer()).getByRole("link", { name: "Sobre el proyecto" })).toBeInTheDocument();
+    expect(within(explorer()).getByRole("button", { name: "Ajustes" })).toBeInTheDocument();
 
     const search = screen.getByRole("searchbox", { name: "Buscar herramienta…" });
     fireEvent.change(search, { target: { value: "jwt" } });
     expect(within(explorer()).queryByRole("link", { name: "Formatear JSON" })).not.toBeInTheDocument();
-    expect(within(explorer()).queryByRole("link", { name: "Sobre el proyecto" })).not.toBeInTheDocument();
+    expect(within(explorer()).queryByRole("button", { name: "Ajustes" })).not.toBeInTheDocument();
     fireEvent.change(search, { target: { value: "zzzz" } });
     expect(screen.getByText("Ninguna herramienta coincide con tu búsqueda.")).toBeInTheDocument();
     fireEvent.keyDown(search, { key: "Escape" });
@@ -35,6 +35,7 @@ describe("IDE shell", () => {
     expect(workspaceStore.getSnapshot().favorites).toEqual(["json-format"]);
     await user.click(screen.getByRole("button", { name: "Mostrar solo favoritos" }));
     expect(screen.getByRole("complementary", { name: "Favoritos" })).toBeInTheDocument();
+    expect(workspaceStore.getSnapshot().favoritesOnly).toBe(true);
     await user.click(screen.getByRole("button", { name: "Quitar Formatear JSON de favoritos" }));
     expect(screen.getByText(/Aún no tienes favoritos/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Mostrar solo favoritos" }));
@@ -44,14 +45,33 @@ describe("IDE shell", () => {
   it("collapses to a rail and expands again", async () => {
     at(homePath("es"));
     const { user } = renderShell();
-    expect(within(explorer()).getByRole("link", { name: "Sobre el proyecto" })).toHaveAttribute(
-      "href",
-      aboutPath("es"),
-    );
+    expect(within(explorer()).queryByRole("link", { name: "Sobre el proyecto" })).not.toBeInTheDocument();
+    workspaceActions.toggleFavorite("uuid");
     await user.click(screen.getByRole("button", { name: "Contraer menú" }));
     expect(screen.getByRole("main")).toHaveAttribute("data-explorer", "collapsed");
+    // Remembered in this browser.
+    expect(workspaceStore.getSnapshot().explorerOpen).toBe(false);
     const rail = screen.getByRole("navigation", { name: "Explorador" });
     expect(within(rail).queryByRole("link", { name: "Sobre el proyecto" })).not.toBeInTheDocument();
+
+    // Every tool as an icon; the star narrows them to the favorites, like in the explorer.
+    expect(within(rail).getByRole("link", { name: "Formatear JSON" })).toHaveAttribute(
+      "href",
+      toolPath("json-format", "es"),
+    );
+    await user.click(within(rail).getByRole("button", { name: "Mostrar solo favoritos" }));
+    expect(workspaceStore.getSnapshot().favoritesOnly).toBe(true);
+    expect(within(rail).queryByRole("link", { name: "Formatear JSON" })).not.toBeInTheDocument();
+    expect(within(rail).getByRole("link", { name: "UUID" })).toBeInTheDocument();
+    await user.click(within(rail).getByRole("button", { name: "Mostrar solo favoritos" }));
+    expect(within(rail).getByRole("link", { name: "Formatear JSON" })).toBeInTheDocument();
+
+    // The magnifier opens the search palette.
+    await user.click(within(rail).getByRole("button", { name: "Buscar" }));
+    expect(await screen.findByRole("dialog", { name: "Paleta de comandos" })).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+
     expect(within(rail).getByRole("link", { name: "Apoya mis proyectos" })).toHaveAttribute("href", supportPath("es"));
     expect(within(rail).getByRole("link", { name: "Inicio" })).toBeInTheDocument();
     await user.click(within(rail).getByRole("button", { name: "Ajustes" }));
@@ -136,8 +156,9 @@ describe("IDE shell", () => {
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 
-    const rail = screen.getByRole("navigation", { name: "Explorador" });
-    await user.click(within(rail).getByRole("button", { name: "Ajustes" }));
+    // Clearing local data also restores the expanded explorer, which has its own Settings entry.
+    expect(workspaceStore.getSnapshot().explorerOpen).toBe(true);
+    await user.click(within(explorer()).getByRole("button", { name: "Ajustes" }));
     const reopened = await screen.findByRole("dialog", { name: "Ajustes" });
     expect(within(reopened).getByRole("button", { name: "Borrar todos los datos locales" })).toBeInTheDocument();
     await user.click(within(reopened).getByRole("link", { name: /Français/ }));

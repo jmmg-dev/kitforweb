@@ -9,6 +9,7 @@ import { ToolShell } from "@/components/shared/tool-shell";
 import { Segmented, ToolbarSwitch } from "@/components/shared/toolbar-controls";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { handoff } from "@/lib/handoff";
 import { urlDecode, urlEncodeAll, type UrlEncodings } from "@/lib/utils/encoding/url-encode";
 
 type Mode = "encode" | "decode";
@@ -19,7 +20,10 @@ export default function UrlEncode() {
   const t = useTranslations("tools.url-encode");
   const tc = useTranslations("common");
   const [input, setInput] = useToolInput("url-encode", "");
-  const [mode, setMode] = useState<Mode>("encode");
+  // URL-encoded text from the smart detector opens decoding it.
+  const [mode, setMode] = useState<Mode>(() =>
+    handoff.peekKind("url-encode") === "url-encoded" ? "decode" : "encode",
+  );
   const [plus, setPlus] = useState(false);
   const debounced = useDebounced(input, 150);
 

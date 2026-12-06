@@ -50,15 +50,26 @@ test("the explorer collapses to a rail and filters by favorites", async ({ page 
   await explorer.getByRole("button", { name: "Show only favorites" }).click();
   await expect(explorer.getByRole("link", { name: "JWT Decoder" })).toBeVisible();
 
-  // Collapsed: brand icon (home), expand, support, favorites and settings.
+  // Collapsed: brand icon (home), expand, search, star, every tool as an icon, support and settings.
   await explorer.getByRole("button", { name: "Collapse sidebar" }).click();
   await expect(explorer).toBeHidden();
   const rail = page.getByRole("navigation", { name: "Explorer" });
   await expect(rail.getByRole("link", { name: "Home" })).toBeVisible();
   await expect(rail.getByRole("link", { name: "About" })).toHaveCount(0);
   await expect(rail.getByRole("link", { name: "Support my projects" })).toBeVisible();
-  // Favorites show up as icons in the rail.
+  await expect(rail.getByRole("link", { name: "JWT Decoder" })).toBeVisible();
+  // The rail's star shows only the favorites, and it is remembered after reloading.
+  await rail.getByRole("button", { name: "Show only favorites" }).click();
+  await expect(rail.getByRole("link", { name: "JWT Decoder" })).toHaveCount(0);
+  await page.reload();
+  await expect(rail.getByRole("button", { name: "Show only favorites" })).toHaveAttribute("aria-pressed", "true");
   await expect(rail.getByRole("link", { name: "JSON Formatter" })).toBeVisible();
+  await expect(rail.getByRole("link", { name: "JWT Decoder" })).toHaveCount(0);
+  await rail.getByRole("button", { name: "Show only favorites" }).click();
+  // The magnifier opens the search palette.
+  await rail.getByRole("button", { name: "Search" }).click();
+  await expect(page.getByPlaceholder("Search a tool or paste anything…")).toBeVisible();
+  await page.keyboard.press("Escape");
   await rail.getByRole("button", { name: "Settings" }).click();
   await expect(page.getByRole("dialog").getByRole("radiogroup", { name: "Theme" })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -87,14 +98,26 @@ test("Ctrl+K opens the palette and jumps to a tool", async ({ page }) => {
   ).toBeVisible();
 });
 
+const detector = (page: import("@playwright/test").Page) =>
+  page.getByRole("textbox", { name: /^Paste or drop the information/ });
+
 test("the smart detector opens the right tool with the content, not via the URL", async ({ page }) => {
   await page.goto("/en");
-  await page.getByRole("textbox", { name: "Paste anything" }).fill(JWT);
+  await detector(page).fill(JWT);
   await expect(page.getByText("Looks like JWT:")).toBeVisible();
   await page.getByRole("button", { name: "JWT Decoder", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/jwt-decoder$/);
   expect(page.url()).not.toContain("eyJ");
   await expect(page.getByText('"name": "Ada Lovelace"')).toBeVisible();
+});
+
+test("the smart detector counts down and opens YAML in the YAML → JSON direction", async ({ page }) => {
+  await page.goto("/en");
+  await detector(page).fill(["name: kitforweb", "features:", "  - json", "  - yaml", ""].join("\n"));
+  await expect(page.getByText(/Opening JSON ↔ YAML in \d s…/)).toBeVisible();
+  await expect(page).toHaveURL(/\/en\/json-to-yaml$/, { timeout: 6000 });
+  await expect(page.getByTestId("tool-workspace").getByText("YAML → JSON", { exact: true })).toBeVisible();
+  await expect(page.getByText('"name": "kitforweb"')).toBeVisible();
 });
 
 test("tool pages ship SEO content and metadata in the server HTML", async ({ request }) => {
@@ -152,9 +175,9 @@ test("the old /about page redirects to the 'About the project' section of the ho
   );
 });
 
-test("the explorer's About link scrolls to the section from any tool", async ({ page }) => {
+test("the explorer's Support link scrolls to the section from any tool", async ({ page }) => {
   await page.goto("/en/json-formatter");
-  await page.getByRole("complementary").getByRole("link", { name: "About" }).click();
-  await expect(page).toHaveURL(/\/en#about$/);
-  await expect(page.getByRole("region", { name: "About the project" })).toBeInViewport();
+  await page.getByRole("complementary").getByRole("link", { name: "Support", exact: true }).click();
+  await expect(page).toHaveURL(/\/en#support$/);
+  await expect(page.getByRole("region", { name: "Support my projects" })).toBeInViewport();
 });

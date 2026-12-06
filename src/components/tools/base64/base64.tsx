@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useAppLocale } from "@/hooks/use-app-locale";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { handoff } from "@/lib/handoff";
 import { downloadBlob } from "@/lib/download";
 import { bytesToBase64, decodeBase64, encodeBase64 } from "@/lib/utils/encoding/base64";
 import { formatBytes } from "@/lib/utils/format/bytes";
@@ -38,7 +39,8 @@ export default function Base64Tool() {
   const tc = useTranslations("common");
   const locale = useAppLocale();
   const [input, setInput] = useToolInput("base64", "");
-  const [mode, setMode] = useState<Mode>("encode");
+  // Base64 from the smart detector opens decoding it, not encoding it again.
+  const [mode, setMode] = useState<Mode>(() => (handoff.peekKind("base64") === "base64" ? "decode" : "encode"));
   const [urlSafe, setUrlSafe] = useState(false);
   const [dataUrl, setDataUrl] = useState(false);
   const [file, setFile] = useState<LoadedFile | null>(null);

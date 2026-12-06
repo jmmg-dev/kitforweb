@@ -49,7 +49,10 @@ export default function DockerCompose() {
       toolId="docker-compose"
       directions={[
         { input: { label: "docker run" }, output: { label: "docker-compose.yml", language: "yaml" } },
-        { input: { label: "docker-compose.yml", language: "yaml" }, output: { label: "docker run" } },
+        {
+          input: { label: "docker-compose.yml", language: "yaml", kinds: ["docker-compose"] },
+          output: { label: "docker run" },
+        },
       ]}
       convert={convert}
       example={(direction) => (direction === 1 ? exampleCompose() : EXAMPLE)}
