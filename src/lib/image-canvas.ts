@@ -42,22 +42,19 @@ export function canvasToBlob(canvas: HTMLCanvasElement, type: string, quality?: 
   );
 }
 
-const support = new Map<string, Promise<boolean>>();
-
-/** Whether this browser can encode `type` from a canvas (it silently falls back to PNG when not). */
-export function canEncode(type: string): Promise<boolean> {
-  let p = support.get(type);
-  if (!p) {
-    p = (async () => {
-      try {
-        const [canvas] = createCanvas(2, 2);
-        const blob = await canvasToBlob(canvas, type, 0.5);
-        return blob.type === type;
-      } catch {
-        return false;
-      }
-    })();
-    support.set(type, p);
-  }
-  return p;
+/**
+ * Draws an emoji as a square PNG data URL with a transparent background, so it can be placed like
+ * any logo and looks the same in the downloaded SVG and PNG whatever fonts the viewer has.
+ */
+export function emojiToDataUrl(emoji: string, size = 256): string {
+  const [canvas, ctx] = createCanvas(size, size);
+  ctx.font = `${Math.round(size * 0.8)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  const m = ctx.measureText(emoji);
+  // Centre the glyph's real box, not the font's line box (emoji sit high on the baseline).
+  const ascent = m.actualBoundingBoxAscent || size * 0.7;
+  const descent = m.actualBoundingBoxDescent || size * 0.1;
+  ctx.fillText(emoji, size / 2, size / 2 + (ascent - descent) / 2);
+  return canvas.toDataURL("image/png");
 }

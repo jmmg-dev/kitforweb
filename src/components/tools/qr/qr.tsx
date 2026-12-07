@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import { CircleAlert, Download, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { EmojiPicker } from "./emoji-picker";
 import { ColorField } from "@/components/shared/color-field";
 import { ImageDrop } from "@/components/shared/image-drop";
 import { ToolShell } from "@/components/shared/tool-shell";
@@ -13,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { downloadBlob } from "@/lib/download";
+import { emojiToDataUrl } from "@/lib/image-canvas";
 import { brandExamples, exampleFile } from "@/lib/examples";
 import { svgToPng } from "@/lib/svg-export";
 import { convertColor } from "@/lib/utils/css/color";
@@ -212,7 +214,11 @@ export default function Qr() {
                 </Button>
               </div>
             ) : (
-              <ImageDrop onFile={([f]) => readLogo(f)} label={t("chooseLogo")} className="p-3" />
+              <>
+                <ImageDrop onFile={([f]) => readLogo(f)} label={t("chooseLogo")} className="p-3" />
+                <p className="pt-1 text-xs text-muted-foreground">{t("emoji")}</p>
+                <EmojiPicker onPick={(emoji) => setLogo(emojiToDataUrl(emoji))} />
+              </>
             )}
           </div>
         </div>
@@ -260,7 +266,7 @@ export default function Qr() {
               </Button>
             </div>
             <pre
-              className="max-h-40 overflow-auto rounded-md bg-editor p-3 font-mono text-xs break-all whitespace-pre-wrap"
+              className="rounded-md bg-editor p-3 font-mono text-xs break-all whitespace-pre-wrap"
               data-testid="qr-payload"
             >
               {mode === "wifi" ? payload.replace(/P:(?:\\.|[^;])*/, "P:••••") : payload}

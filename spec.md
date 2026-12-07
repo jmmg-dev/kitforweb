@@ -169,7 +169,7 @@ Marca la columna **Decisión** con ✅ (entra) o ❌ (fuera).
 | Optimizar SVG | Limpia y reduce un SVG (metadatos, decimales, grupos sobrantes) mostrando el ahorro y la vista previa antes/después.                                                                                 | `svgo` (browser)  | ☐        |
 | SVG → React   | Convierte un SVG en un componente React/TSX con props (`size`, `color`) y `currentColor`.                                                                                                            | `@svgr/core`      | ☐        |
 | Favicon       | Subes una imagen y genera todos los iconos (`favicon.ico` 16/32/48, `favicon.svg`, `apple-touch-icon` 180, PWA 192/512 y maskable), el `site.webmanifest` y las etiquetas `<link>`. Descarga en ZIP. | `canvas`, `jszip` | ☐        |
-| WebP          | Convierte imágenes a WebP (y AVIF si el navegador lo soporta) con calidad ajustable, comparando tamaño y aspecto.                                                                                    | `canvas`          | ☐        |
+| WebP          | Convierte imágenes a WebP con calidad ajustable, comparando tamaño y aspecto.                                                                                                                        | `canvas`          | ☐        |
 | QR            | Genera códigos QR de texto, URL, WiFi o contacto, con colores y logo, exportables a PNG/SVG.                                                                                                         | `qrcode`          | ☐        |
 
 ### 3.12 Editores en vivo

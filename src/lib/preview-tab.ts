@@ -9,7 +9,21 @@ const escapeHtml = (s: string) =>
  * scripts, in a page whose CSP allows nothing but data: images and inline styles.
  */
 export function openSvgInTab(svg: string, title: string): void {
-  const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  openDataImageInTab(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, title);
+}
+
+/** Opens an image file (the original or a converted WebP) in the same checkerboard page. */
+export async function openImageInTab(image: Blob, title: string): Promise<void> {
+  const src = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(image);
+  });
+  openDataImageInTab(src, title);
+}
+
+function openDataImageInTab(src: string, title: string): void {
   const html = `<!doctype html>
 <html>
 <head>

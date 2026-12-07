@@ -207,8 +207,6 @@
     "lead": "Formate JSON, decodifique JWTs, teste expressões regulares ou desenhe diagramas. Tudo é processado no seu navegador: o que você cola nunca é enviado a um servidor e fica no seu dispositivo.",
     "point1Title": "Privado por design",
     "point1Text": "Nenhum servidor processa o que você digita. 0 bytes do que você cola são enviados.",
-    "point2Title": "Funciona offline",
-    "point2Text": "Depois que a página carrega, a ferramenta continua funcionando sem conexão.",
     "point3Title": "Direto ao ponto",
     "point3Text": "Uma ferramenta, uma página, resultados ao vivo enquanto você digita. Aprendeu uma, sabe usar todas.",
     "toolsTitle": "Todas as ferramentas",
@@ -217,7 +215,7 @@
   },
   "about": {
     "title": "Sobre o projeto",
-    "role": "Software Architect",
+    "role": "Solution Architect",
     "p1": "<b>kitforweb</b> é uma caixa de ferramentas para desenvolvedores com alma de IDE: formatadores, conversores, geradores e validadores em um único espaço de trabalho.",
     "p2": "<b>100% local</b>: tudo é processado no seu navegador e nada viaja para nenhum servidor. <b>Sem anúncios, sem contas, código aberto.</b>"
   },

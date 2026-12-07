@@ -589,7 +589,7 @@ export const tools: readonly ToolDefinition[] = [
     group: "images",
     icon: ImageDown,
     slugs: { en: "webp-converter", es: "convertir-a-webp", fr: "convertir-en-webp", pt: "converter-para-webp" },
-    keywords: ["webp", "avif", "image", "convert", "compress", "jpeg", "png", "resize"],
+    keywords: ["webp", "image", "convert", "compress", "jpeg", "png", "resize"],
     sensitive: false,
     shareable: false,
     detects: [],

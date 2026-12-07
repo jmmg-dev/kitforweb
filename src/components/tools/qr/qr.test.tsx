@@ -5,6 +5,9 @@ import { choose, pickFile, renderWithIntl } from "@/tests/render";
 import Qr from "./qr";
 
 vi.mock("@/lib/svg-export", () => ({ svgToPng: vi.fn(async () => new Blob(["png"])) }));
+vi.mock("@/lib/image-canvas", () => ({
+  emojiToDataUrl: vi.fn((emoji: string) => `data:image/png;base64,${btoa(encodeURIComponent(emoji))}`),
+}));
 vi.mock("@/lib/examples", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/examples")>()),
   exampleFile: vi.fn(async () => new File(["<svg/>"], "icon.svg", { type: "image/svg+xml" })),
@@ -59,6 +62,28 @@ describe("QR code", () => {
     expect(screen.getByTestId("qr-payload")).toHaveTextContent("BEGIN:VCARD");
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
     expect(screen.getByLabelText("Nombre")).toHaveValue("");
+  });
+
+  it("puts an emoji from any category in the center of the QR", async () => {
+    const { user } = renderWithIntl(<Qr />);
+    fireEvent.change(screen.getByLabelText("Texto o URL"), { target: { value: "hola" } });
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs).toHaveLength(8);
+    expect(screen.getByRole("tab", { name: "Caras y emociones" })).toHaveAttribute("aria-selected", "true");
+    // Hearts are smileys for Unicode, not symbols.
+    expect(screen.getByRole("tabpanel", { name: "Caras y emociones" })).toContainElement(
+      screen.getByRole("button", { name: "❤️" }),
+    );
+    await user.click(screen.getByRole("tab", { name: "Comida y bebida" }));
+    expect(screen.getByRole("tabpanel", { name: "Comida y bebida" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "❤️" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "🍔" }));
+    expect(await screen.findByRole("button", { name: "Quitar logo" })).toBeInTheDocument();
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    expect(info()).toHaveTextContent("nivel H");
+    expect(decodeURIComponent(screen.getByTestId("qr-image").getAttribute("src")!)).toContain(
+      `<image href="data:image/png;base64,${btoa(encodeURIComponent("🍔"))}"`,
+    );
   });
 
   it("reports text too long for a QR code and accepts a logo file", async () => {

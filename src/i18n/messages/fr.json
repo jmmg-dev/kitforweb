@@ -207,8 +207,6 @@
     "lead": "Formatez du JSON, décodez des JWT, testez des expressions régulières ou dessinez des diagrammes. Tout est traité dans votre navigateur : ce que vous collez n'est jamais envoyé à un serveur et reste sur votre appareil.",
     "point1Title": "Privé par conception",
     "point1Text": "Aucun serveur ne traite votre saisie. 0 octet de ce que vous collez n'est envoyé.",
-    "point2Title": "Fonctionne hors ligne",
-    "point2Text": "Une fois la page chargée, l'outil continue de fonctionner sans connexion.",
     "point3Title": "Droit au but",
     "point3Text": "Un outil, une page, des résultats en direct pendant la saisie. Qui en connaît un les connaît tous.",
     "toolsTitle": "Tous les outils",
@@ -217,7 +215,7 @@
   },
   "about": {
     "title": "À propos du projet",
-    "role": "Software Architect",
+    "role": "Solution Architect",
     "p1": "<b>kitforweb</b> est une boîte à outils pour les développeurs avec l'âme d'un IDE : formateurs, convertisseurs, générateurs et validateurs dans un seul espace de travail.",
     "p2": "<b>100 % local</b> : tout est traité dans votre navigateur et rien ne part vers un serveur. <b>Sans publicité, sans compte, open source.</b>"
   },

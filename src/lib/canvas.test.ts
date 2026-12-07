@@ -64,18 +64,29 @@ describe("image-canvas", () => {
     stubCanvas({ ctx: null });
     expect(() => createCanvas(1, 1)).toThrow("Canvas 2D is not available");
   });
+});
 
-  it("tells which formats the browser encodes, once per type", async () => {
-    const { canEncode } = await load();
-    stubCanvas({ blobType: "same" });
-    expect(await canEncode("image/webp")).toBe(true);
-    vi.restoreAllMocks();
-    stubCanvas({ blobType: "image/png" });
-    expect(await canEncode("image/webp")).toBe(true);
-    expect(await canEncode("image/avif")).toBe(false);
-    vi.restoreAllMocks();
-    stubCanvas({ ctx: null });
-    expect(await canEncode("image/jpeg")).toBe(false);
+describe("emojiToDataUrl", () => {
+  it("draws the emoji centred on its real box, as a PNG data URL", async () => {
+    const { emojiToDataUrl } = await load();
+    const ctx = {
+      ...context(),
+      font: "",
+      textAlign: "",
+      textBaseline: "",
+      fillText: vi.fn(),
+      measureText: vi.fn(() => ({ actualBoundingBoxAscent: 180, actualBoundingBoxDescent: 20 })),
+    };
+    stubCanvas({ ctx });
+    vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:image/png;base64,AAA");
+    expect(emojiToDataUrl("🍕")).toBe("data:image/png;base64,AAA");
+    expect(ctx.font).toMatch(/^205px .*Segoe UI Emoji/);
+    expect(ctx.fillText).toHaveBeenCalledWith("🍕", 128, 128 + 80);
+
+    // Without glyph metrics it falls back to typical emoji proportions.
+    ctx.measureText.mockReturnValue({ actualBoundingBoxAscent: 0, actualBoundingBoxDescent: 0 });
+    emojiToDataUrl("🍕", 100);
+    expect(ctx.fillText).toHaveBeenLastCalledWith("🍕", 50, 50 + 30);
   });
 });
 

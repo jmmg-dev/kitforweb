@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { downloadBlob } from "./download";
 import { brandExamples, exampleFile, exampleText } from "./examples";
-import { openSvgInTab } from "./preview-tab";
+import { openImageInTab, openSvgInTab } from "./preview-tab";
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -42,6 +42,18 @@ describe("openSvgInTab", () => {
     expect(html).not.toContain("<script>");
     vi.advanceTimersByTime(60_000);
     expect(URL.revokeObjectURL).toHaveBeenCalled();
+  });
+});
+
+describe("openImageInTab", () => {
+  it("shows an image file as a data: URL in the same script-free page", async () => {
+    vi.useRealTimers();
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    await openImageInTab(new Blob(["RIFF"], { type: "image/webp" }), "Convertida");
+    expect(open).toHaveBeenCalledWith("blob:test", "_blank", "noopener");
+    const html = await (vi.mocked(URL.createObjectURL).mock.calls[0][0] as Blob).text();
+    expect(html).toContain('src="data:image/webp;base64,');
+    expect(html).toContain("<title>Convertida</title>");
   });
 });
 

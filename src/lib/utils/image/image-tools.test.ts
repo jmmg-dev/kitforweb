@@ -245,8 +245,8 @@ describe("QR", () => {
 
 describe("image conversion helpers", () => {
   it("names outputs, measures savings and scales down", () => {
-    expect(outputName("photo.final.JPG", "webp")).toBe("photo.final.webp");
-    expect(outputName("scan", "jpeg")).toBe("scan.jpg");
+    expect(outputName("photo.final.JPG")).toBe("photo.final.webp");
+    expect(outputName("scan")).toBe("scan.webp");
     expect(savings(1000, 250)).toBe(75);
     expect(savings(100, 150)).toBe(-50);
     expect(savings(0, 10)).toBe(0);

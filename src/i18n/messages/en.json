@@ -207,8 +207,6 @@
     "lead": "Format JSON, decode JWTs, test regular expressions or draw diagrams. Everything is processed in your browser: what you paste is never sent to a server and stays on your device.",
     "point1Title": "Private by design",
     "point1Text": "No backend processes your input. 0 bytes of what you paste are sent anywhere.",
-    "point2Title": "Works offline",
-    "point2Text": "Once a page has loaded, the tool keeps working without a connection.",
     "point3Title": "Straight to the point",
     "point3Text": "One tool, one page, live results as you type. Learn one, know them all.",
     "toolsTitle": "All tools",
@@ -217,7 +215,7 @@
   },
   "about": {
     "title": "About the project",
-    "role": "Software Architect",
+    "role": "Solution Architect",
     "p1": "<b>kitforweb</b> is a toolbox for developers with the soul of an IDE: formatters, converters, generators and validators in a single workspace.",
     "p2": "<b>100% local</b>: everything runs in your browser and nothing travels to any server. <b>No ads, no accounts, open source.</b>"
   },

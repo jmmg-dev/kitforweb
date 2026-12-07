@@ -1,18 +1,9 @@
-/** Pure helpers for the image converter: names, sizes and savings. */
+/** Pure helpers for the WebP converter: names, sizes and savings. */
 
-export type ImageFormat = "webp" | "avif" | "jpeg" | "png";
-
-export const MIME: Record<ImageFormat, string> = {
-  webp: "image/webp",
-  avif: "image/avif",
-  jpeg: "image/jpeg",
-  png: "image/png",
-};
-
-/** "photo.final.JPG" + webp → "photo.final.webp". */
-export function outputName(name: string, format: ImageFormat): string {
+/** "photo.final.JPG" → "photo.final.webp". */
+export function outputName(name: string): string {
   const base = name.replace(/\.[^./\\]+$/, "") || "image";
-  return `${base}.${format === "jpeg" ? "jpg" : format}`;
+  return `${base}.webp`;
 }
 
 /** Percent saved (negative when the output is larger). */

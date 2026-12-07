@@ -1,11 +1,11 @@
 export const faq = [
   {
-    q: "¿WebP o AVIF?",
-    a: "AVIF suele comprimir un 20–30% más que WebP con la misma calidad, pero codifica más despacio y no todos los navegadores pueden generarlo. WebP se admite hoy en todas partes y es una opción segura para fotos y capturas.",
+    q: "¿Por qué WebP?",
+    a: "WebP suele pesar un 25–35% menos que JPEG con la misma calidad, conserva la transparencia como PNG y lo admiten todos los navegadores actuales, así que es una opción segura para fotos y capturas.",
   },
   {
     q: "¿Qué calidad debo usar?",
-    a: "Entre 70 y 85 es un buen rango para fotos: la diferencia apenas se ve y el fichero es mucho más pequeño. Para capturas con texto, prueba 85–90 o PNG.",
+    a: "Entre 70 y 85 es un buen rango para fotos: la diferencia apenas se ve y el fichero es mucho más pequeño. Para capturas con texto, prueba 85–95.",
   },
   {
     q: "¿Se suben mis imágenes?",
@@ -15,14 +15,14 @@ export const faq = [
 
 ## ¿Qué hace?
 
-Convierte imágenes a **WebP**, **AVIF** (si tu navegador puede codificarlo), **JPEG** o **PNG**, con **calidad ajustable** y un **ancho máximo** opcional, y muestra el nuevo tamaño junto al original para que veas cuánto ahorras.
+Convierte imágenes JPEG, PNG y de otros formatos a **WebP**, con **calidad ajustable** y un **ancho máximo** opcional, y muestra el nuevo tamaño junto al original para que veas cuánto ahorras.
 
 ## Por qué importa
 
-Las imágenes suelen ser lo que más pesa en una página. Servir WebP o AVIF en lugar de JPEG y PNG suele reducir su peso a la mitad, lo que mejora el Largest Contentful Paint y ahorra datos móviles.
+Las imágenes suelen ser lo que más pesa en una página. Servir WebP en lugar de JPEG y PNG suele reducir su peso a la mitad, lo que mejora el Largest Contentful Paint y ahorra datos móviles.
 
 ## Consejos
 
 - Redimensiona antes de comprimir: una foto de 4000px mostrada a 800px desperdicia la mayoría de sus bytes.
-- Usa PNG para imágenes que necesitan píxeles exactos, como diagramas con líneas finas.
-- Las imágenes transparentes pasan a fondo blanco al convertirlas a JPEG.
+- Para diagramas con líneas finas, sube la calidad a 90–100 para que los bordes queden nítidos.
+- La transparencia se conserva: los logos e iconos con fondo transparente siguen así.

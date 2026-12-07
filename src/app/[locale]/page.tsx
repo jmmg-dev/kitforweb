@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
-import { ArrowRight, ShieldCheck, WifiOff, Zap } from "lucide-react";
+import { ArrowRight, ShieldCheck, Zap } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AboutSection } from "@/components/home/about-section";
 import { HomeFooter } from "@/components/home/home-footer";
@@ -37,7 +37,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   const points = [
     { Icon: ShieldCheck, title: t("home.point1Title"), text: t("home.point1Text") },
-    { Icon: WifiOff, title: t("home.point2Title"), text: t("home.point2Text") },
     { Icon: Zap, title: t("home.point3Title"), text: t("home.point3Text") },
   ];
 
@@ -93,7 +92,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <SmartDetector />
       </div>
 
-      <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+      <ul className="mt-8 grid gap-3 sm:grid-cols-2">
         {points.map(({ Icon, title, text }) => (
           <li key={title} className="rounded-lg border bg-surface-1 p-4">
             <Icon className="mb-2 size-5 text-primary" aria-hidden />

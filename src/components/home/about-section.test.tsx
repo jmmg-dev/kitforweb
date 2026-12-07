@@ -23,7 +23,7 @@ describe("AboutSection", () => {
     const section = screen.getByRole("region", { name: "Sobre el proyecto" });
     expect(section).toHaveAttribute("id", "about");
     expect(screen.getByRole("img", { name: site.author.name })).toBeInTheDocument();
-    expect(screen.getByText("Software Architect")).toBeInTheDocument();
+    expect(screen.getByText("Solution Architect")).toBeInTheDocument();
 
     const link = (name: string) => screen.getByRole("link", { name });
     expect(link("LinkedIn")).toHaveAttribute("href", site.author.linkedin);
@@ -38,6 +38,6 @@ describe("AboutSection", () => {
     expect(section.querySelectorAll("p")).toHaveLength(4);
 
     const person = JSON.parse(section.querySelector('script[type="application/ld+json"]')!.textContent!);
-    expect(person).toMatchObject({ "@type": "Person", name: site.author.name, jobTitle: "Software Architect" });
+    expect(person).toMatchObject({ "@type": "Person", name: site.author.name, jobTitle: "Solution Architect" });
   });
 });

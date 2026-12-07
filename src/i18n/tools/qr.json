@@ -31,6 +31,17 @@
     "logo": "Logo in the center (optional)",
     "removeLogo": "Remove logo",
     "chooseLogo": "Choose a logo",
+    "emoji": "Or use an emoji",
+    "emojiGroups": {
+      "smileys": "Smileys & emotion",
+      "people": "People & body",
+      "animals": "Animals & nature",
+      "food": "Food & drink",
+      "travel": "Travel & places",
+      "activities": "Activities",
+      "objects": "Objects",
+      "symbols": "Symbols"
+    },
     "hint": "Type a text or URL, or fill in a WiFi network or a contact.",
     "errors": {
       "empty": "There is nothing to encode.",
@@ -71,6 +82,17 @@
     "logo": "Logo en el centro (opcional)",
     "removeLogo": "Quitar logo",
     "chooseLogo": "Elige un logo",
+    "emoji": "O usa un emoji",
+    "emojiGroups": {
+      "smileys": "Caras y emociones",
+      "people": "Personas y cuerpo",
+      "animals": "Animales y naturaleza",
+      "food": "Comida y bebida",
+      "travel": "Viajes y lugares",
+      "activities": "Actividades",
+      "objects": "Objetos",
+      "symbols": "Símbolos"
+    },
     "hint": "Escribe un texto o una URL, o rellena una red WiFi o un contacto.",
     "errors": {
       "empty": "No hay nada que codificar.",

@@ -1,20 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CircleAlert, Download, LoaderCircle } from "lucide-react";
+import { CircleAlert, Download, ExternalLink, LoaderCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { ImageDrop } from "@/components/shared/image-drop";
 import { NumberField } from "@/components/shared/number-field";
 import { ToolShell } from "@/components/shared/tool-shell";
-import { Segmented } from "@/components/shared/toolbar-controls";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { downloadBlob } from "@/lib/download";
 import { brandExamples, exampleFile } from "@/lib/examples";
 import { fileHandoff } from "@/lib/handoff";
-import { canEncode, canvasToBlob, createCanvas, loadImage } from "@/lib/image-canvas";
+import { canvasToBlob, createCanvas, loadImage } from "@/lib/image-canvas";
+import { openImageInTab } from "@/lib/preview-tab";
 import { formatBytes } from "@/lib/utils/format/bytes";
-import { MIME, outputName, savings, scaledSize, type ImageFormat } from "@/lib/utils/image/convert";
+import { outputName, savings, scaledSize } from "@/lib/utils/image/convert";
 
 interface Output {
   key: string;
@@ -40,16 +40,10 @@ export default function WebpConverter() {
       if (prev) URL.revokeObjectURL(prev.url);
       return f ? { file: f, url: URL.createObjectURL(f) } : null;
     });
-  const [format, setFormat] = useState<ImageFormat>("webp");
   const [quality, setQuality] = useState(80);
   const [maxWidth, setMaxWidth] = useState(0);
-  const [avif, setAvif] = useState(false);
   const [out, setOut] = useState<Output | { key: string; error: true } | null>(null);
-  const key = file ? `${file.name}:${file.size}:${format}:${quality}:${maxWidth}` : "";
-
-  useEffect(() => {
-    void canEncode("image/avif").then(setAvif);
-  }, []);
+  const key = file ? `${file.name}:${file.size}:${quality}:${maxWidth}` : "";
 
   useEffect(() => {
     if (!file) return;
@@ -61,14 +55,9 @@ export default function WebpConverter() {
         const img = await loadImage(file);
         const size = scaledSize(img.width, img.height, Number.isFinite(maxWidth) ? maxWidth : 0);
         const [canvas, ctx] = createCanvas(size.width, size.height);
-        if (format === "jpeg") {
-          // JPEG has no transparency: flatten on white instead of black.
-          ctx.fillStyle = "#fff";
-          ctx.fillRect(0, 0, size.width, size.height);
-        }
         ctx.drawImage(img.source, 0, 0, size.width, size.height);
         img.dispose();
-        const blob = await canvasToBlob(canvas, MIME[format], quality / 100);
+        const blob = await canvasToBlob(canvas, "image/webp", quality / 100);
         made = URL.createObjectURL(blob);
         if (!cancelled) setOut({ key, blob, url: made, ...size });
       } catch {
@@ -80,10 +69,20 @@ export default function WebpConverter() {
       window.clearTimeout(id);
       if (made) URL.revokeObjectURL(made);
     };
-  }, [file, format, quality, maxWidth, key]);
+  }, [file, quality, maxWidth, key]);
 
   const current = out && out.key === key ? out : null;
-  const lossless = format === "png";
+  const openButton = (image: Blob, label: string) => (
+    <Button
+      variant="ghost"
+      size="icon-xs"
+      onClick={() => void openImageInTab(image, `${label} · ${t("name")}`)}
+      aria-label={t("openInTab", { label })}
+      title={t("openInTab", { label })}
+    >
+      <ExternalLink />
+    </Button>
+  );
 
   return (
     <ToolShell
@@ -99,27 +98,12 @@ export default function WebpConverter() {
             type="button"
             variant="ghost"
             size="xs"
-            onClick={() => downloadBlob(current.blob, outputName(file!.name, format))}
+            onClick={() => downloadBlob(current.blob, outputName(file!.name))}
           >
             <Download />
-            {format.toUpperCase()}
+            WEBP
           </Button>
         )
-      }
-      toolbar={
-        <>
-          <Segmented
-            label={t("format")}
-            value={format}
-            onChange={setFormat}
-            options={[
-              { value: "webp", label: "WebP" },
-              ...(avif ? [{ value: "avif" as const, label: "AVIF" }] : []),
-              { value: "jpeg", label: "JPEG" },
-              { value: "png", label: "PNG" },
-            ]}
-          />
-        </>
       }
       input={
         <div className="space-y-4 p-4">
@@ -128,27 +112,28 @@ export default function WebpConverter() {
             <figure className="space-y-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={sourceUrl} alt={file.name} className="max-h-64 w-full rounded-md border object-contain" />
-              <figcaption className="font-mono text-xs text-muted-foreground" data-testid="webp-original">
-                {file.name} · {formatBytes(file.size, locale)}
+              <figcaption className="flex items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
+                <span data-testid="webp-original">
+                  {file.name} · {formatBytes(file.size, locale)}
+                </span>
+                {openButton(file, t("original"))}
               </figcaption>
             </figure>
           )}
-          {!lossless && (
-            <div className="space-y-2">
-              <div className="flex justify-between text-xs text-muted-foreground">
-                <span>{t("quality")}</span>
-                <span className="font-mono">{quality}</span>
-              </div>
-              <Slider
-                min={1}
-                max={100}
-                step={1}
-                value={[quality]}
-                onValueChange={([v]) => setQuality(v)}
-                aria-label={t("quality")}
-              />
+          <div className="space-y-2">
+            <div className="flex justify-between text-xs text-muted-foreground">
+              <span>{t("quality")}</span>
+              <span className="font-mono">{quality}</span>
             </div>
-          )}
+            <Slider
+              min={1}
+              max={100}
+              step={1}
+              value={[quality]}
+              onValueChange={([v]) => setQuality(v)}
+              aria-label={t("quality")}
+            />
+          </div>
           <NumberField
             label={t("maxWidth")}
             suffix="px"
@@ -157,7 +142,6 @@ export default function WebpConverter() {
             onChange={setMaxWidth}
             className="w-40"
           />
-          {!avif && <p className="text-xs text-muted-foreground">{t("noAvif")}</p>}
         </div>
       }
       output={
@@ -175,12 +159,15 @@ export default function WebpConverter() {
           </p>
         ) : (
           <div className="space-y-3 p-4">
-            <p role="status" className="font-mono text-sm" data-testid="webp-result">
-              {format.toUpperCase()} · {current.width}×{current.height} · {formatBytes(current.blob.size, locale)}{" "}
-              <span className={savings(file.size, current.blob.size) > 0 ? "text-success" : "text-destructive"}>
-                {t("saved", { percent: savings(file.size, current.blob.size) })}
-              </span>
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p role="status" className="font-mono text-sm" data-testid="webp-result">
+                WEBP · {current.width}×{current.height} · {formatBytes(current.blob.size, locale)}{" "}
+                <span className={savings(file.size, current.blob.size) > 0 ? "text-success" : "text-destructive"}>
+                  {t("saved", { percent: savings(file.size, current.blob.size) })}
+                </span>
+              </p>
+              {openButton(current.blob, t("converted"))}
+            </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={current.url}

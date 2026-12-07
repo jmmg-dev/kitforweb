@@ -1,12 +1,12 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as download from "@/lib/download";
+import * as previewTab from "@/lib/preview-tab";
 import { pickFile, renderWithIntl } from "@/tests/render";
 import WebpConverter from "./webp";
 
 const canvas = vi.hoisted(() => ({
   fail: false,
-  avif: true,
   ctx: { fillRect: vi.fn(), drawImage: vi.fn(), fillStyle: "" },
 }));
 vi.mock("@/lib/image-canvas", () => ({
@@ -16,7 +16,6 @@ vi.mock("@/lib/image-canvas", () => ({
   }),
   createCanvas: vi.fn((w: number, h: number) => [{ width: w, height: h }, canvas.ctx]),
   canvasToBlob: vi.fn(async (_c: unknown, type: string) => new Blob(["x".repeat(100)], { type })),
-  canEncode: vi.fn(async () => canvas.avif),
 }));
 vi.mock("@/lib/examples", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/examples")>()),
@@ -24,17 +23,19 @@ vi.mock("@/lib/examples", async (importOriginal) => ({
 }));
 
 beforeEach(() => {
-  Object.assign(canvas, { fail: false, avif: true });
+  Object.assign(canvas, { fail: false });
   URL.createObjectURL = vi.fn(() => "blob:img");
   URL.revokeObjectURL = vi.fn();
 });
 
 describe("Image converter", () => {
-  it("converts the example to WebP, resizes it and downloads it", async () => {
+  it("converts the example to WebP, resizes it, opens it in a tab and downloads it", async () => {
     const save = vi.spyOn(download, "downloadBlob").mockImplementation(() => {});
+    const open = vi.spyOn(previewTab, "openImageInTab").mockResolvedValue();
     const { user } = renderWithIntl(<WebpConverter />);
     expect(screen.getByText(/Elige o suelta una imagen/)).toBeInTheDocument();
-    expect(await screen.findByRole("radio", { name: "AVIF" })).toBeInTheDocument();
+    // WebP is the only output: there is no format to choose.
+    expect(screen.queryByRole("radio")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     expect(await screen.findByTestId("webp-original")).toHaveTextContent("banner.png");
     expect(screen.getByText("Codificando…")).toBeInTheDocument();
@@ -51,19 +52,20 @@ describe("Image converter", () => {
     await user.click(screen.getByRole("button", { name: "WEBP" }));
     expect(save).toHaveBeenCalledWith(expect.any(Blob), "banner.webp");
 
-    await user.click(screen.getByRole("radio", { name: "JPEG" }));
-    await waitFor(() => expect(screen.getByTestId("webp-result")).toHaveTextContent("JPEG"));
-    expect(canvas.ctx.fillRect).toHaveBeenCalled();
-    await user.click(screen.getByRole("radio", { name: "PNG" }));
-    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Ver «Original» en una pestaña nueva" }));
+    expect(open).toHaveBeenLastCalledWith(
+      expect.objectContaining({ name: "banner.png" }),
+      "Original · Convertir a WebP",
+    );
+    await user.click(screen.getByRole("button", { name: "Ver «Convertida» en una pestaña nueva" }));
+    expect(open).toHaveBeenLastCalledWith(expect.any(Blob), "Convertida · Convertir a WebP");
+    expect(open.mock.lastCall![0].type).toBe("image/webp");
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
     expect(screen.getByText(/Elige o suelta una imagen/)).toBeInTheDocument();
   });
 
-  it("explains missing AVIF support, bigger outputs and unreadable images", async () => {
-    canvas.avif = false;
+  it("explains bigger outputs and unreadable images", async () => {
     renderWithIntl(<WebpConverter />);
-    expect(await screen.findByText(/no puede codificar AVIF/)).toBeInTheDocument();
     pickFile(new File(["tiny"], "tiny.png", { type: "image/png" }));
     expect(await screen.findByTestId("webp-result")).toHaveTextContent("ahorro -2400%");
 
