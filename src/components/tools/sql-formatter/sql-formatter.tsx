@@ -4,8 +4,8 @@ import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { Segmented, ToolbarSelect } from "@/components/shared/toolbar-controls";
-import { ok } from "@/lib/utils/convert/result";
-import { formatSql, minifySql, SQL_DIALECTS, type SqlDialect } from "@/lib/utils/sql/format";
+import { ok, type ConvertResult } from "@/lib/utils/convert/result";
+import { formatSql, minifySql, SQL_DIALECTS, type SqlDialect, unclosedComment } from "@/lib/utils/sql/format";
 
 const EXAMPLE = `select u.id, u.email, count(o.id) as orders, sum(o.total) as spent from users u left join orders o on o.user_id = u.id and o.status in ('paid','shipped') where u.created_at >= '2024-01-01' and u.deleted_at is null group by u.id, u.email having count(o.id) > 2 order by spent desc limit 20;`;
 
@@ -29,11 +29,14 @@ export default function SqlFormatter() {
   const [indent, setIndent] = useState<"2" | "4">("2");
 
   const convert = useCallback(
-    (sql: string) =>
-      mode === "minify"
+    (sql: string): ConvertResult => {
+      const comment = unclosedComment(sql);
+      if (comment) return { ok: false, error: t("unclosedComment"), ...comment, length: 2 };
+      return mode === "minify"
         ? ok(minifySql(sql))
-        : formatSql(sql, { dialect, keywordCase, indent: Number(indent) as 2 | 4 }),
-    [mode, dialect, keywordCase, indent],
+        : formatSql(sql, { dialect, keywordCase, indent: Number(indent) as 2 | 4 });
+    },
+    [mode, dialect, keywordCase, indent, t],
   );
 
   return (

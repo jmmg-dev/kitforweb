@@ -179,3 +179,107 @@ describe("useMermaid", () => {
     expect(mermaid.initialize).toHaveBeenLastCalledWith(expect.objectContaining({ theme: "default" }));
   });
 });
+
+/** A tiny ER diagram shaped like Mermaid's: hand-drawn outlines, rows and dividers. */
+const ER_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 100.4 80.2" style="max-width: 100.4px;">' +
+  '<g class="nodes"><g class="node default" id="t1" transform="translate(50.3, 40.6)">' +
+  '<g class="outer-path"><path d="M-40 -30 L40 -30 L40 30 L-40 30" fill="#111"/>' +
+  '<path d="M-40 -30 C0 -30 0 -30 40 -30" fill="none" stroke="#999"/></g>' +
+  '<g class="row-rect-odd"><path d="M-40 -10 L40 -10 L40 10 L-40 10" fill="#222"/>' +
+  '<path d="M-40 -10 C0 -10 40 -10 40 -10" fill="none" stroke="#999"/></g>' +
+  '<g class="row-rect-even"><path d="M-40 -30 L40 -30 L40 -10 L-40 -10" fill="#333"/></g>' +
+  '<g class="divider"><path d="M0 -10 C0 0 0 0 0 30" fill="none"/><path d="M0.4 -10 C0 0 0 0 0.2 30" fill="none"/></g>' +
+  '<g class="divider"><path d="M-40 5 L40 5.3" fill="none"/></g><g class="divider"></g>' +
+  '<g class="label name"><text>t1</text></g></g>' +
+  '<g class="node default"><g class="outer-path"><path d="M0 0" fill="none"/></g></g></g>' +
+  '<g class="edgeLabel"><g class="label"><g><rect class="background" style="stroke: none"/></g></g></g></svg>';
+
+describe("flattenErTables", () => {
+  it("redraws Mermaid's ER tables like the panel: one rounded border and thin lines on the pixel grid", async () => {
+    const { flattenErTables } = await import("./use-mermaid");
+    const doc = new DOMParser().parseFromString(flattenErTables(ER_SVG, "#272e38", 8, "#121921"), "image/svg+xml");
+    const svg = doc.documentElement;
+    // Whole pixels, so the diagram is drawn at scale 1
+    expect(svg.getAttribute("viewBox")).toBe("4 4 101 81");
+    expect(svg.getAttribute("style")).toBe("max-width: 101px;");
+    const table = doc.getElementById("t1")!;
+    // The hand-drawn outlines are gone; the fills stay, clipped to the rounded shape
+    expect(
+      table.querySelectorAll('[class*="row-rect"] > path[fill="none"], .outer-path > path[fill="none"]'),
+    ).toHaveLength(0);
+    expect(table.querySelector("clipPath#t1-clip rect")!.getAttribute("rx")).toBe("8");
+    expect(table.querySelector(".outer-path")!.getAttribute("clip-path")).toBe("url(#t1-clip)");
+    // The border: the table's box, its edges in the middle of a pixel (50.3 - 4 = 46.3 → 6.5)
+    const border = table.lastElementChild!;
+    expect(border.tagName).toBe("rect");
+    expect(border.getAttribute("style")).toBe("fill:none;stroke:#272e38;stroke-width:0.5px");
+    expect(Number(border.getAttribute("x")) + 46.3).toBeCloseTo(6.5);
+    expect(Number(border.getAttribute("y")) + 36.6).toBeCloseTo(6.5);
+    // A line above the second row only (the first row starts at the top edge)
+    expect(table.querySelectorAll(".row-rect-odd > path")[1].getAttribute("d")).toMatch(/^M-39\.[78]\d* .+H/);
+    expect(table.querySelectorAll(".row-rect-even > path")).toHaveLength(1);
+    // Dividers become single straight lines, vertical or horizontal
+    const dividers = table.querySelectorAll(".divider > path");
+    expect(dividers).toHaveLength(2);
+    expect(dividers[0].getAttribute("d")).toContain("V");
+    expect(dividers[1].getAttribute("d")).toContain("H");
+    // Relationship labels on the table colour
+    expect(doc.querySelector(".edgeLabel rect")!.getAttribute("style")).toBe("stroke:none;fill:#121921");
+  });
+
+  it("leaves other diagrams, broken SVG and labels without a colour alone", async () => {
+    const { flattenErTables } = await import("./use-mermaid");
+    const flow = '<svg xmlns="http://www.w3.org/2000/svg"><g class="node"><rect/></g></svg>';
+    expect(flattenErTables(flow, "#000", 8)).toBe(flow);
+    expect(flattenErTables("<svg><g>", "#000", 8)).toBe("<svg><g>");
+    const noView = ER_SVG.replace(/ viewBox="[^"]+"/, "");
+    const out = flattenErTables(noView, "#000", 8);
+    expect(out).not.toContain("viewBox");
+    expect(out).toContain('style="stroke: none"');
+  });
+});
+
+describe("useMermaid with the site colours", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("passes the theme colours to Mermaid and flattens ER tables", async () => {
+    const ctx = {
+      clearRect: vi.fn(),
+      fillRect: vi.fn(),
+      fillStyle: "",
+      getImageData: () => ({ data: [18, 25, 33, 255] }),
+    };
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(ctx as unknown as CanvasRenderingContext2D);
+    const { useMermaid } = await import("./use-mermaid");
+    mermaid.parse.mockResolvedValue(true);
+    mermaid.render.mockResolvedValue({ svg: ER_SVG });
+    act(() => workspaceActions.setTheme("dark"));
+    const { result, rerender } = renderHook(({ code }) => useMermaid(code), { initialProps: { code: "erDiagram" } });
+    await waitFor(() => expect(result.current.svg).toContain("t1-clip"));
+    expect(result.current.svg).toContain("fill:#121921");
+    expect(mermaid.initialize).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        theme: "base",
+        fontFamily: expect.stringContaining("system-ui"),
+        themeVariables: expect.objectContaining({
+          darkMode: true,
+          nodeBorder: "#121921",
+          lineColor: "#121921",
+          dropShadow: "",
+          useGradient: false,
+          strokeWidth: 1,
+        }),
+      }),
+    );
+    // In light mode the labels keep Mermaid's own background
+    act(() => workspaceActions.setTheme("light"));
+    rerender({ code: "erDiagram " });
+    await waitFor(() =>
+      expect(mermaid.initialize).toHaveBeenLastCalledWith(
+        expect.objectContaining({ themeVariables: expect.objectContaining({ darkMode: false }) }),
+      ),
+    );
+    await waitFor(() => expect(result.current.svg).toContain("stroke: none"));
+  });
+});

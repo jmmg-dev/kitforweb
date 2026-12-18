@@ -18,7 +18,13 @@
     "placeholder": "Paste or drop text…",
     "hidden": "{count, plural, one {# unchanged line} other {# unchanged lines}}",
     "identical": "Both texts are identical.",
-    "summary": "{added, plural, one {# line added} other {# lines added}}, {removed, plural, one {# removed} other {# removed}}"
+    "modifiedLines": "{count, plural, one {# modified} other {# modified}}",
+    "addedLines": "{count, plural, one {# added} other {# added}}",
+    "removedLines": "{count, plural, one {# removed} other {# removed}}",
+    "changes": "{count, plural, one {# change} other {# changes}}",
+    "changeOf": "Change {current} of {total}",
+    "prevChange": "Previous change",
+    "nextChange": "Next change"
   },
   "es": {
     "name": "Comparar textos",
@@ -39,7 +45,13 @@
     "placeholder": "Pega o arrastra un texto…",
     "hidden": "{count, plural, one {# línea sin cambios} other {# líneas sin cambios}}",
     "identical": "Los dos textos son idénticos.",
-    "summary": "{added, plural, one {# línea añadida} other {# líneas añadidas}}, {removed, plural, one {# eliminada} other {# eliminadas}}"
+    "modifiedLines": "{count, plural, one {# modificada} other {# modificadas}}",
+    "addedLines": "{count, plural, one {# añadida} other {# añadidas}}",
+    "removedLines": "{count, plural, one {# eliminada} other {# eliminadas}}",
+    "changes": "{count, plural, one {# cambio} other {# cambios}}",
+    "changeOf": "Cambio {current} de {total}",
+    "prevChange": "Cambio anterior",
+    "nextChange": "Cambio siguiente"
   },
   "fr": {
     "name": "Comparer des textes",

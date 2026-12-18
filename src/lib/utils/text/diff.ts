@@ -111,6 +111,28 @@ export function computeDiff(req: DiffRequest): DiffResult {
   return { rows: req.context === undefined ? rows : collapse(rows, req.context), added, removed, identical };
 }
 
+/** A run of consecutive changed rows: one change to jump to. `start` and `end` are row indexes. */
+export interface ChangeBlock {
+  start: number;
+  end: number;
+  /** "replace" when the run mixes kinds or has replaced lines. */
+  kind: "insert" | "delete" | "replace";
+}
+
+/** The changes of a diff, in row order, for navigating between them. */
+export function changeBlocks(rows: DiffRow[]): ChangeBlock[] {
+  const blocks: ChangeBlock[] = [];
+  rows.forEach((r, i) => {
+    if (r.kind === "equal" || r.kind === "skip") return;
+    const last = blocks[blocks.length - 1];
+    if (last && last.end === i - 1) {
+      last.end = i;
+      if (last.kind !== r.kind) last.kind = "replace";
+    } else blocks.push({ start: i, end: i, kind: r.kind });
+  });
+  return blocks;
+}
+
 /** Replaces long runs of unchanged rows by a "skip" marker, keeping `context` rows around changes. */
 export function collapse(rows: DiffRow[], context: number): DiffRow[] {
   const keep = rows.map(() => false);

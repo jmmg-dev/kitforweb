@@ -10,6 +10,10 @@
     "diagram": "Diagram",
     "view": "View",
     "openMermaid": "Open in Mermaid editor",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Reset zoom",
+    "zoomIn": "Zoom in",
+    "fit": "Reset view",
     "noTables": "No CREATE TABLE statements found.",
     "summary": "{tables, plural, one {# table} other {# tables}} · {relations, plural, one {# relation} other {# relations}}"
   },
@@ -24,6 +28,10 @@
     "diagram": "Diagrama",
     "view": "Vista",
     "openMermaid": "Abrir en el editor de Mermaid",
+    "zoomOut": "Alejar",
+    "zoomReset": "Restablecer zoom",
+    "zoomIn": "Acercar",
+    "fit": "Restablecer vista",
     "noTables": "No hay ninguna sentencia CREATE TABLE.",
     "summary": "{tables, plural, one {# tabla} other {# tablas}} · {relations, plural, one {# relación} other {# relaciones}}"
   },

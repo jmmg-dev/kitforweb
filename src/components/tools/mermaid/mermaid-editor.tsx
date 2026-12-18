@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { CircleAlert, Download, ImageDown, Maximize, ZoomIn, ZoomOut } from "lucide-react";
+import { CircleAlert, Download, ImageDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
+import { useDiagramZoom, ZoomControls } from "@/components/shared/diagram-zoom";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -12,14 +12,11 @@ import { useShareHash } from "@/hooks/use-share-hash";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { useMermaid } from "@/hooks/use-mermaid";
 import { downloadBlob } from "@/lib/download";
-import { svgToPng } from "@/lib/svg-export";
+import { embedFont, svgToPng } from "@/lib/svg-export";
 import { mermaidTemplates, type MermaidTemplate } from "./templates";
 
 const isShared = (v: unknown): v is { code: string } =>
   typeof v === "object" && v !== null && typeof (v as { code?: unknown }).code === "string";
-
-const MIN_ZOOM = 0.25;
-const MAX_ZOOM = 4;
 
 export default function MermaidEditor() {
   const t = useTranslations("tools.mermaid");
@@ -30,21 +27,7 @@ export default function MermaidEditor() {
   });
   const debounced = useDebounced(code, 300);
   const { svg, error } = useMermaid(debounced);
-  const [zoom, setZoom] = useState(1);
-
-  // Ctrl/Cmd + wheel zooms. Native listener: React's wheel handlers are passive.
-  const previewRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = previewRef.current;
-    if (!el) return;
-    const onWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey) return;
-      e.preventDefault();
-      setZoom((z) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z * (e.deltaY < 0 ? 1.1 : 0.9))));
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, []);
+  const { zoom, setZoom, ref: previewRef } = useDiagramZoom();
 
   return (
     <ToolShell
@@ -74,41 +57,19 @@ export default function MermaidEditor() {
       }
       outputActions={
         <>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            aria-label={t("zoomOut")}
-            onClick={() => setZoom((z) => Math.max(MIN_ZOOM, z / 1.25))}
-          >
-            <ZoomOut />
-          </Button>
-          <button
-            type="button"
-            onClick={() => setZoom(1)}
-            className="w-12 text-center font-mono text-xs text-muted-foreground tabular-nums hover:text-foreground"
-            aria-label={`${t("zoomReset")} ${Math.round(zoom * 100)}%`}
-          >
-            {Math.round(zoom * 100)}%
-          </button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            aria-label={t("zoomIn")}
-            onClick={() => setZoom((z) => Math.min(MAX_ZOOM, z * 1.25))}
-          >
-            <ZoomIn />
-          </Button>
-          <Button type="button" variant="ghost" size="icon-xs" aria-label={t("fit")} onClick={() => setZoom(1)}>
-            <Maximize />
-          </Button>
+          <ZoomControls
+            zoom={zoom}
+            setZoom={setZoom}
+            labels={{ zoomOut: t("zoomOut"), zoomReset: t("zoomReset"), zoomIn: t("zoomIn"), fit: t("fit") }}
+          />
           <Button
             type="button"
             variant="ghost"
             size="xs"
             disabled={!svg}
-            onClick={() => downloadBlob(new Blob([svg], { type: "image/svg+xml" }), "diagram.svg")}
+            onClick={async () =>
+              downloadBlob(new Blob([await embedFont(svg)], { type: "image/svg+xml" }), "diagram.svg")
+            }
           >
             <Download />
             SVG
@@ -118,7 +79,7 @@ export default function MermaidEditor() {
             variant="ghost"
             size="xs"
             disabled={!svg}
-            onClick={async () => downloadBlob(await svgToPng(svg), "diagram.png")}
+            onClick={async () => downloadBlob(await svgToPng(await embedFont(svg)), "diagram.png")}
           >
             <ImageDown />
             PNG

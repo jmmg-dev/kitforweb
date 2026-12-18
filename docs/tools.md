@@ -76,7 +76,6 @@ rename the ids in backticks: they are the registry ids.
 
 ## DevOps
 
-- [x] `docker-compose` docker run → Compose (/en/docker-run-to-compose)
 - [ ] `cidr` CIDR Calculator (/en/cidr-calculator)
 - [ ] `chmod` chmod Calculator (/en/chmod-calculator)
 - [ ] `semver` Semver (/en/semver-checker)
@@ -107,5 +106,6 @@ rename the ids in backticks: they are the registry ids.
 - [x] `markdown` Markdown Editor (/en/markdown-editor)
 - [x] `mermaid` Mermaid Editor (/en/mermaid-editor)
 - [x] `regex-tester` Regex Tester (/en/regex-tester)
+- [x] `docker-compose` docker run → Compose (/en/docker-run-to-compose)
 - [ ] `regex-builder` Regex Builder (/en/regex-builder)
 - [ ] `regex-library` Common Regex (/en/common-regex-patterns)

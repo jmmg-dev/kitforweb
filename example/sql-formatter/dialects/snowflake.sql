@@ -1,0 +1,1 @@
+select raw:customer.name::string as customer, f.value:sku::string as sku, f.value:qty::number as qty from orders, lateral flatten(input => raw:items) f where raw:status::string = 'paid' qualify row_number() over (partition by sku order by qty desc) = 1;

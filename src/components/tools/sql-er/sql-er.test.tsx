@@ -6,7 +6,10 @@ import SqlEr from "./sql-er";
 
 const mermaid = vi.hoisted(() => ({ svg: "<svg data-testid='er-svg'></svg>", error: null as string | null }));
 vi.mock("@/hooks/use-mermaid", () => ({ useMermaid: (code: string) => (code ? mermaid : { svg: "", error: null }) }));
-vi.mock("@/lib/svg-export", () => ({ svgToPng: vi.fn(async () => new Blob(["png"])) }));
+vi.mock("@/lib/svg-export", () => ({
+  svgToPng: vi.fn(async () => new Blob(["png"])),
+  embedFont: vi.fn(async (svg: string) => svg),
+}));
 
 describe("SQL → ER diagram", () => {
   it("draws the example, exports it and links to the Mermaid editor", async () => {
@@ -17,8 +20,15 @@ describe("SQL → ER diagram", () => {
     expect(await screen.findByTestId("er-summary")).toHaveTextContent(/4 tablas/);
     expect(screen.getByTestId("er-svg")).toBeInTheDocument();
 
+    // Zoom, like the Mermaid editor
+    const zoomed = () => (screen.getByTestId("er-svg").closest("[style]") as HTMLElement).style.transform;
+    await user.click(screen.getByRole("button", { name: "Acercar" }));
+    expect(zoomed()).toBe("scale(1.25)");
+    await user.click(screen.getByRole("button", { name: "Restablecer vista" }));
+    expect(zoomed()).toBe("scale(1)");
+
     await user.click(screen.getByRole("button", { name: "SVG" }));
-    expect(save).toHaveBeenCalledWith(expect.any(Blob), "schema.svg");
+    await waitFor(() => expect(save).toHaveBeenCalledWith(expect.any(Blob), "schema.svg"));
     await user.click(screen.getByRole("button", { name: "PNG" }));
     await waitFor(() => expect(save).toHaveBeenLastCalledWith(expect.any(Blob), "schema.png"));
     expect(screen.getByRole("link", { name: "Abrir en el editor de Mermaid" }).getAttribute("href")).toMatch(

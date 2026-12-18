@@ -38,11 +38,19 @@ test.describe("3.9 Text and code", () => {
   test("Text diff highlights the changed lines and words", async ({ page }) => {
     await openTool(page, "/en/text-diff");
     await loadExample(page);
-    await expect(page.getByTestId("diff-summary")).toContainText("+3");
-    await expect(page.getByTestId("diff-summary")).toContainText("−3");
+    const summary = page.getByTestId("diff-summary");
+    await expect(summary).toContainText("0 added");
+    await expect(summary).toContainText("0 removed");
+    await expect(summary).toContainText("3 modified");
     const table = page.getByTestId("diff-table");
     await expect(table.locator('tr[data-kind="replace"]')).toHaveCount(3);
     await expect(table).toContainText("sum += item.price * item.quantity;");
+    // Jump between the three changes with the arrows and the markers beside the scrollbar
+    await expect(page.getByTestId("diff-markers").getByRole("button")).toHaveCount(3);
+    await page.getByRole("button", { name: "Next change" }).click();
+    await expect(page.getByText("Change 1 of 3")).toBeVisible();
+    await page.getByRole("button", { name: "Previous change" }).click();
+    await expect(page.getByText("Change 3 of 3")).toBeVisible();
     await page.getByRole("radio", { name: "Inline" }).click();
     await expect(table.locator('tr[data-kind="del"]')).toHaveCount(3);
   });

@@ -32,6 +32,38 @@ export function formatSql(sql: string, { dialect, keywordCase, indent }: SqlForm
 }
 
 /**
+ * Where a block comment starts that is never closed, or null. sql-formatter reads an unclosed
+ * `/*` as a division and turns the comment into code, and minifying drops everything after it,
+ * so the tool reports it instead. Quoted text and line comments are skipped.
+ */
+export function unclosedComment(sql: string): { offset: number; line: number; column: number } | null {
+  let i = 0;
+  while (i < sql.length) {
+    const c = sql[i];
+    const next = sql[i + 1];
+    if (c === "'" || c === '"' || c === "`") {
+      let j = i + 1;
+      while (j < sql.length) {
+        if (sql[j] === c && sql[j + 1] === c) j += 2;
+        else if (sql[j] === c) break;
+        else j++;
+      }
+      i = j + 1;
+    } else if (c === "-" && next === "-") {
+      while (i < sql.length && sql[i] !== "\n") i++;
+    } else if (c === "/" && next === "*") {
+      const end = sql.indexOf("*/", i + 2);
+      if (end < 0) {
+        const before = sql.slice(0, i).split("\n");
+        return { offset: i, line: before.length, column: before[before.length - 1].length + 1 };
+      }
+      i = end + 2;
+    } else i++;
+  }
+  return null;
+}
+
+/**
  * Collapses a query onto one line: removes comments and extra whitespace,
  * keeping string literals and quoted identifiers intact.
  */

@@ -1,0 +1,11 @@
+Bienvenido a la guía de instalación.
+
+Antes de empezar, comprueba que tienes Node.js 20 o superior instalado.
+Clona el proyecto desde el repositorio con git clone.
+Abre una terminal en esa carpeta y ejecuta npm install.
+
+La instalación tarda unos dos minutos con una conexión normal.
+
+Cuando termine, ejecuta npm run dev y abre el navegador en el puerto 3000.
+También puedes ejecutar npm run build para generar la versión de producción.
+Para cualquier duda, escribe al equipo de soporte.

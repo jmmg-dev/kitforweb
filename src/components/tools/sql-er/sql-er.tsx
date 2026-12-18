@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { CircleAlert, Download, ExternalLink, ImageDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
+import { useDiagramZoom, ZoomControls } from "@/components/shared/diagram-zoom";
 import { FileDrop, FileOpenButton } from "@/components/shared/file-drop";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { Segmented } from "@/components/shared/toolbar-controls";
@@ -14,7 +15,7 @@ import { useMermaid } from "@/hooks/use-mermaid";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { downloadBlob } from "@/lib/download";
 import { toolPath } from "@/lib/routes";
-import { svgToPng } from "@/lib/svg-export";
+import { embedFont, svgToPng } from "@/lib/svg-export";
 import { encodeShareState } from "@/lib/utils/share/hash";
 import { parseSchema, toMermaidEr } from "@/lib/utils/sql/er";
 
@@ -58,6 +59,7 @@ export default function SqlEr() {
   const schema = useMemo(() => parseSchema(debounced), [debounced]);
   const mermaidCode = useMemo(() => (schema.tables.length ? toMermaidEr(schema) : ""), [schema]);
   const { svg, error } = useMermaid(mermaidCode);
+  const { zoom, setZoom, ref: diagramRef } = useDiagramZoom();
   const mermaidHref = `${toolPath("mermaid", locale)}#${encodeShareState({ code: mermaidCode })}`;
 
   return (
@@ -85,12 +87,21 @@ export default function SqlEr() {
       outputActions={
         mermaidCode && (
           <>
+            {view === "diagram" && (
+              <ZoomControls
+                zoom={zoom}
+                setZoom={setZoom}
+                labels={{ zoomOut: t("zoomOut"), zoomReset: t("zoomReset"), zoomIn: t("zoomIn"), fit: t("fit") }}
+              />
+            )}
             <Button
               type="button"
               variant="ghost"
               size="xs"
               disabled={!svg}
-              onClick={() => downloadBlob(new Blob([svg], { type: "image/svg+xml" }), "schema.svg")}
+              onClick={async () =>
+                downloadBlob(new Blob([await embedFont(svg)], { type: "image/svg+xml" }), "schema.svg")
+              }
             >
               <Download />
               SVG
@@ -100,7 +111,7 @@ export default function SqlEr() {
               variant="ghost"
               size="xs"
               disabled={!svg}
-              onClick={async () => downloadBlob(await svgToPng(svg), "schema.png")}
+              onClick={async () => downloadBlob(await svgToPng(await embedFont(svg)), "schema.png")}
             >
               <ImageDown />
               PNG
@@ -145,11 +156,13 @@ export default function SqlEr() {
                 <CodeEditor value={mermaidCode} readOnly ariaLabel="Mermaid" reportStatus={false} />
               </div>
             ) : (
-              <div
-                className="min-h-0 flex-1 overflow-auto p-4 [&_svg]:h-auto [&_svg]:max-w-none"
-                data-testid="er-diagram"
-                dangerouslySetInnerHTML={{ __html: svg }}
-              />
+              <div ref={diagramRef} className="min-h-0 flex-1 overflow-auto p-4" data-testid="er-diagram">
+                <div
+                  className="origin-top-left transition-transform [&_svg]:h-auto [&_svg]:max-w-none"
+                  style={{ transform: `scale(${zoom})` }}
+                  dangerouslySetInnerHTML={{ __html: svg }}
+                />
+              </div>
             )}
           </div>
         )

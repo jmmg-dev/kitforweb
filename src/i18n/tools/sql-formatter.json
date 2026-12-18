@@ -14,7 +14,8 @@
     "keywordCase": "Keywords",
     "preserve": "As written",
     "indent": "Indentation",
-    "spaces": "{n} spaces"
+    "spaces": "{n} spaces",
+    "unclosedComment": "Unclosed comment: this /* has no closing */."
   },
   "es": {
     "name": "Formatear SQL",
@@ -31,7 +32,8 @@
     "keywordCase": "Palabras clave",
     "preserve": "Como están",
     "indent": "Sangría",
-    "spaces": "{n} espacios"
+    "spaces": "{n} espacios",
+    "unclosedComment": "Comentario sin cerrar: a este /* le falta su */."
   },
   "fr": {
     "name": "Formater SQL",

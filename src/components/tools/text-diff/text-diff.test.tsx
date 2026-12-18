@@ -21,7 +21,7 @@ describe("Text diff", () => {
     expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     await waitFor(() =>
-      expect(screen.getByTestId("diff-summary")).toHaveTextContent("3 líneas añadidas, 3 eliminadas"),
+      expect(screen.getByTestId("diff-summary")).toHaveTextContent("0 añadidas0 eliminadas3 modificadas"),
     );
     const table = screen.getByTestId("diff-table");
     expect(table.querySelectorAll('tr[data-kind="replace"]').length).toBeGreaterThan(0);
@@ -45,7 +45,9 @@ describe("Text diff", () => {
     const { user } = renderWithIntl(<TextDiff />);
     setEditor("Original", "a\nb\nc");
     setEditor("Modificado", "a\nc\nd");
-    await waitFor(() => expect(screen.getByTestId("diff-summary")).toHaveTextContent("1 línea añadida, 1 eliminada"));
+    await waitFor(() =>
+      expect(screen.getByTestId("diff-summary")).toHaveTextContent("1 añadida1 eliminada0 modificadas"),
+    );
     await user.click(screen.getByRole("radio", { name: "En línea" }));
     const table = screen.getByTestId("diff-table");
     expect(within(table).getByText("+")).toBeInTheDocument();
@@ -56,6 +58,42 @@ describe("Text diff", () => {
     expect(await screen.findByText("Los dos textos son idénticos.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
     expect(await screen.findByText(/Pega o escribe algo/)).toBeInTheDocument();
+  });
+
+  it("jumps between changes with the arrows and the markers beside the scrollbar", async () => {
+    const scrollTo = vi.fn();
+    Element.prototype.scrollTo = scrollTo;
+    const { user } = renderWithIntl(<TextDiff />);
+    await user.click(screen.getByRole("button", { name: "Ejemplo" }));
+    // The example changes lines 1, 4 and 6: three separate changes
+    expect(await screen.findByText("3 cambios")).toBeInTheDocument();
+    const markers = within(screen.getByTestId("diff-markers")).getAllByRole("button");
+    expect(markers).toHaveLength(3);
+    expect(markers[0].className).toContain("bg-warning");
+    // Modified lines are drawn in the warning colour, their changed words in orange
+    const table = screen.getByTestId("diff-table");
+    expect(table.querySelector('tr[data-kind="replace"] td.bg-warning\\/15')).not.toBeNull();
+    expect(table.querySelector('tr[data-kind="replace"] span.bg-modified\\/50')).not.toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Cambio siguiente" }));
+    expect(screen.getByText("Cambio 1 de 3")).toBeInTheDocument();
+    expect(scrollTo).toHaveBeenCalled();
+    const current = () => table.querySelectorAll('tr[class*="shadow"]');
+    expect(current()).toHaveLength(1);
+    expect(current()[0]).toHaveAttribute("data-block", "0");
+
+    await user.click(screen.getByRole("button", { name: "Cambio anterior" }));
+    expect(screen.getByText("Cambio 3 de 3")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Cambio siguiente" }));
+    expect(screen.getByText("Cambio 1 de 3")).toBeInTheDocument();
+    await user.click(markers[1]);
+    expect(screen.getByText("Cambio 2 de 3")).toBeInTheDocument();
+
+    // Inline: both rows of the modified line are marked; a new diff starts over
+    await user.click(screen.getByRole("radio", { name: "En línea" }));
+    expect(screen.getByTestId("diff-table").querySelectorAll('tr[class*="shadow"]')).toHaveLength(2);
+    setEditor("Modificado", "other");
+    await waitFor(() => expect(screen.queryByText(/Cambio \d de/)).toBeNull());
   });
 
   it("opens files into each side and reports worker errors", async () => {

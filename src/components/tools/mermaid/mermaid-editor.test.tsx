@@ -13,7 +13,10 @@ vi.mock("@/hooks/use-mermaid", () => ({
     error: code ? mermaid.error : null,
   }),
 }));
-vi.mock("@/lib/svg-export", () => ({ svgToPng: vi.fn(async () => new Blob(["png"])) }));
+vi.mock("@/lib/svg-export", () => ({
+  svgToPng: vi.fn(async () => new Blob(["png"])),
+  embedFont: vi.fn(async (svg: string) => svg),
+}));
 
 const scale = () => (screen.getByTestId("diagram").parentElement as HTMLElement).style.transform;
 
@@ -41,7 +44,7 @@ describe("Mermaid editor", () => {
     expect(scale()).toBe("scale(1)");
 
     await user.click(screen.getByRole("button", { name: "SVG" }));
-    expect(save).toHaveBeenCalledWith(expect.any(Blob), "diagram.svg");
+    await waitFor(() => expect(save).toHaveBeenCalledWith(expect.any(Blob), "diagram.svg"));
     await user.click(screen.getByRole("button", { name: "PNG" }));
     await waitFor(() => expect(save).toHaveBeenLastCalledWith(expect.any(Blob), "diagram.png"));
   });

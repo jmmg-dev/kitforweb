@@ -1,0 +1,1 @@
+with monthly as (select date_trunc('month', created_at) as month, customer_id, sum(total) as spent from orders group by 1, 2), ranked as (select month, customer_id, spent, rank() over (partition by month order by spent desc) as position from monthly) select * from ranked where position <= 3 order by month, position;

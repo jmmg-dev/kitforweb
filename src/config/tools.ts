@@ -125,7 +125,6 @@ export const toolIds = [
   "date-diff",
   "cron",
   // DevOps
-  "docker-compose",
   "cidr",
   "chmod",
   "semver",
@@ -150,6 +149,7 @@ export const toolIds = [
   "markdown",
   "mermaid",
   "regex-tester",
+  "docker-compose",
   "regex-builder",
   "regex-library",
 ] as const;
@@ -775,22 +775,6 @@ export const tools: readonly ToolDefinition[] = [
   //   load: () => import("@/components/tools/cron/cron"),
   // },
   // add-doc:off cron end
-  {
-    id: "docker-compose",
-    group: "devops",
-    icon: Container,
-    slugs: {
-      en: "docker-run-to-compose",
-      es: "docker-run-a-compose",
-      fr: "docker-run-vers-compose",
-      pt: "docker-run-para-compose",
-    },
-    keywords: ["docker", "docker run", "docker-compose", "compose", "yaml", "container", "composerize"],
-    sensitive: false,
-    shareable: false,
-    detects: ["docker-run", "docker-compose"],
-    load: () => import("@/components/tools/docker-compose/docker-compose"),
-  },
   // add-doc:off cidr start
   // {
   //   id: "cidr",
@@ -1099,6 +1083,22 @@ export const tools: readonly ToolDefinition[] = [
     detects: ["regex"],
     messages: ["regex"],
     load: () => import("@/components/tools/regex-tester/regex-tester"),
+  },
+  {
+    id: "docker-compose",
+    group: "other",
+    icon: Container,
+    slugs: {
+      en: "docker-run-to-compose",
+      es: "docker-run-a-compose",
+      fr: "docker-run-vers-compose",
+      pt: "docker-run-para-compose",
+    },
+    keywords: ["docker", "docker run", "docker-compose", "compose", "yaml", "container", "composerize"],
+    sensitive: false,
+    shareable: false,
+    detects: ["docker-run", "docker-compose"],
+    load: () => import("@/components/tools/docker-compose/docker-compose"),
   },
   // add-doc:off regex-builder start
   // {

@@ -17,4 +17,12 @@ describe("SQL Formatter", () => {
     await user.click(screen.getByRole("radio", { name: "Una línea" }));
     await waitFor(() => expect(editorValue("query.min.sql")).toBe("select a from t where b = 1"));
   });
+
+  it("reports a /* comment that is never closed, in both modes", async () => {
+    const { user } = renderWithIntl(<SqlFormatter />);
+    setEditor("query.sql", "SELECT 1 /* open");
+    expect(await screen.findByText(/Comentario sin cerrar: a este \/\* le falta su \*\//)).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "Una línea" }));
+    expect(await screen.findByText(/Comentario sin cerrar/)).toBeInTheDocument();
+  });
 });

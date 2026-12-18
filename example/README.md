@@ -421,3 +421,82 @@ Diferencias entre `head.html` y lo que genera la herramienta:
   herramienta no genera.
 - La herramienta siempre escribe `og:image:width` 1200 y `og:image:height` 630; las tres webs
   usan ese tamaño, así que coincide.
+
+## sql-formatter/
+
+Para **Formatear SQL** (`/es/formatear-sql`). Ábrelos o pégalos con las opciones por defecto
+(modo **Formatear**, dialecto **PostgreSQL**, palabras clave en **MAYÚSCULAS**, sangría **2**)
+salvo los de `dialects/`, que necesitan su dialecto. Los resultados se han comprobado con la
+misma librería que usa la herramienta (`sql-formatter`).
+
+### Consultas (dialecto PostgreSQL)
+
+| Fichero                           | Qué prueba                                                         | Resultado esperado                                                                 |
+| --------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| 01-one-line-select.sql            | `SELECT` en una línea, en minúsculas                               | 13 líneas: una cláusula por línea, palabras clave en mayúsculas                    |
+| 02-joins-and-aggregates.sql       | `JOIN`, `GROUP BY`, `HAVING`, `SUM`, `COUNT`                       | 16 líneas; cada `JOIN` en su línea con su `ON`                                     |
+| 03-subqueries.sql                 | Subconsulta en el `SELECT`, `IN (SELECT …)` y `EXISTS`             | 31 líneas; cada subconsulta sangrada dentro de sus paréntesis                      |
+| 04-cte-and-window.sql             | Dos CTE (`WITH … AS`) y `RANK() OVER (PARTITION BY …)`             | 35 líneas; cada CTE en su bloque                                                   |
+| 05-insert-update-delete.sql       | Tres sentencias seguidas                                           | 18 líneas, con una línea en blanco entre sentencias                                |
+| 06-create-table.sql               | `CREATE TABLE` con restricciones, `CREATE INDEX` y `ALTER TABLE`   | 16 líneas; una columna por línea                                                   |
+| 07-case-and-strings.sql           | `CASE`, comilla escapada `''` y un `--` dentro de un texto         | 11 líneas; el texto `'It''s -- not a comment'` queda intacto                       |
+| 08-comments.sql                   | Comentarios `--` y `/* */`                                         | 13 líneas; los comentarios se conservan                                            |
+| 09-already-formatted-lowercase.sql | Ya formateado, con identificadores en mayúscula inicial           | 7 líneas, igual que la entrada: los identificadores (`Id`, `Users`) no se tocan    |
+
+Prueba de **Minificar** (modo Minificar):
+
+- `07-case-and-strings.sql`: una sola línea; el `--` dentro del texto no se toma por comentario.
+- `08-comments.sql`: una sola línea, sin ningún comentario.
+
+Prueba de opciones con `01-one-line-select.sql`: **minúsculas** deja `select`, `from`…;
+**conservar** respeta lo que escribiste; sangría **4** usa 4 espacios.
+
+### dialects/
+
+Cada fichero usa sintaxis propia de un dialecto. Con su dialecto se formatea bien; con
+PostgreSQL, algunos dan error:
+
+| Fichero          | Dialecto      | Sintaxis propia                                             | Con su dialecto | Con PostgreSQL                         |
+| ---------------- | ------------- | ----------------------------------------------------------- | --------------- | -------------------------------------- |
+| postgresql.sql   | PostgreSQL    | `->>`, `::text`, `@>`, `$1`, `ON CONFLICT`, `RETURNING`     | 23 líneas       | (es su dialecto)                       |
+| mysql.sql        | MySQL         | Comillas invertidas, `GROUP_CONCAT … SEPARATOR`, `LIMIT 10, 20`, `ON DUPLICATE KEY` | 24 líneas | Error en la línea 1, columna 8 |
+| sqlserver.sql    | SQL Server    | `TOP`, `[corchetes]`, `WITH (NOLOCK)`, `DATEADD`            | 13 líneas       | Error en la línea 1, columna 19        |
+| sqlite.sql       | SQLite        | `AUTOINCREMENT`, `INSERT OR REPLACE`, `COLLATE NOCASE`      | 21 líneas       | Se formatea                            |
+| oracle-plsql.sql | Oracle PL/SQL | `NVL`, `ROWNUM`, `:dept_id`, bloque `BEGIN … END`           | 23 líneas       | Se formatea                            |
+| bigquery.sql     | BigQuery      | Tabla `` `proyecto.dataset.tabla*` ``, `UNNEST`, `QUALIFY`  | 19 líneas       | Error en la línea 1, columna 67        |
+| snowflake.sql    | Snowflake     | `raw:campo::string`, `LATERAL FLATTEN`, `QUALIFY`           | 16 líneas       | Se formatea                            |
+
+### errors/
+
+| Fichero                     | Resultado esperado                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------- |
+| unclosed-string.sql         | Error de sintaxis en la línea 1: el texto `'Ada;` no se cierra                        |
+| backticks-in-postgresql.sql | Error en la línea 1, columna 8 (con MySQL, MariaDB o BigQuery se formatea bien)       |
+| not-sql.txt                 | Error en la línea 1, columna 32 (el `{` del JSON)                                     |
+| unclosed-comment.sql        | Lín 1, Col 11 · «Comentario sin cerrar: a este /* le falta su */.», con el `/*` marcado en el editor; en los dos modos |
+
+## text-diff/
+
+Para **Comparar textos** (`/es/comparar-textos`): abre o pega `original.*` en el editor
+de arriba y `modified.*` en el de abajo, con los interruptores apagados salvo que se
+indique. El resumen cuenta líneas añadidas, eliminadas y modificadas (una línea que
+cambia por otra), y a la derecha dice cuántos cambios hay: cada bloque de líneas
+seguidas que cambian es uno, y las flechas o las marcas junto al scroll saltan entre
+ellos. Los resultados se han comprobado con la misma librería que usa la herramienta
+(`diff`).
+
+| Carpeta        | Qué prueba                                                                | Resultado esperado                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1-prose        | Texto con palabras cambiadas, una línea quitada y otra nueva              | 1 añadida, 1 eliminada, 3 modificadas · 3 cambios. Dentro de las modificadas se resaltan en naranja las palabras (`18` → `20`, `cinco` → `dos`…)       |
+| 2-code         | Refactor de JavaScript: constante nueva, `if` → `??=`, `async`/`await`    | 1 añadida, 6 eliminadas, 5 modificadas · 6 cambios; la función `unused` del final sale entera como eliminada                                            |
+| 3-whitespace   | Solo cambian espacios: tabuladores, espacios repetidos y al final         | 0 añadidas, 0 eliminadas, 8 modificadas · 1 cambio. Con **Ignorar espacios**: «Los dos textos son idénticos.»                                         |
+| 4-case         | SQL con las palabras clave en otra caja y un cambio real                  | 1 añadida, 0 eliminadas, 4 modificadas. Con **Ignorar mayúsculas**: 1 añadida, 0 eliminadas, 1 modificada (falta el `;` y aparece `limit 50;`)         |
+| 5-only-changes | 120 líneas con solo dos cambios (líneas 10 y 100)                         | 0 añadidas, 0 eliminadas, 2 modificadas · 2 cambios. Con **Solo cambios**: 3 líneas alrededor de cada uno y los avisos «6 líneas sin cambios», «83…» y «17…» |
+| 6-unicode      | Tildes, `€`, emojis, japonés, árabe (derecha a izquierda), cirílico y `²` | 0 añadidas, 0 eliminadas, 6 modificadas · 2 cambios (la línea en árabe no cambia). Las palabras resaltadas deben verse enteras, sin caracteres rotos   |
+| 7-empty        | Original vacío                                                            | 3 añadidas, 0 eliminadas, 0 modificadas · 1 cambio                                                                                                      |
+| 8-large        | CSV de 5.000 líneas con 4 cambios repartidos                              | 1 añadida, 1 eliminada, 2 modificadas · 4 cambios, en las líneas 251, 1801, 3201 y 4501; «Cambio siguiente» salta a cada una sin bloquear la página    |
+| 9-identical    | El mismo texto; al modificado le falta el salto de línea final            | «Los dos textos son idénticos.»                                                                                                                         |
+
+Prueba también la vista **En línea** (las líneas eliminadas y añadidas una debajo de otra)
+y **Copiar** en el panel de diferencias, que copia un parche unificado (`--- original`,
+`+++ modified`, bloques `@@`).

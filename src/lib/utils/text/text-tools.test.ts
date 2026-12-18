@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { convertCase, detectCase } from "./case";
-import { collapse, computeDiff, unifiedPatch } from "./diff";
+import { changeBlocks, collapse, computeDiff, unifiedPatch } from "./diff";
 // add-doc:off html-to-jsx start
 // import { htmlToJsx, jsxAttributeName, styleToObject } from "./html-to-jsx";
 // import { jsxToHtml } from "./jsx-to-html";
@@ -77,6 +77,38 @@ describe("text diff", () => {
   it("treats a missing final newline and CRLF as equal", () => {
     expect(computeDiff({ left: "a\r\nb", right: "a\nb\n" }).identical).toBe(true);
     expect(computeDiff({ left: "", right: "" }).identical).toBe(true);
+  });
+
+  it("groups consecutive changed rows into changes to jump between", () => {
+    // 1 replaced, 4 deleted + 5 inserted next to each other, 8 deleted alone, a new last line
+    const left = "a\nb\nc\nd\ne\nf\ng\nh";
+    const right = "A\nb\nc\nD\ne\nf\ng\nx";
+    expect(changeBlocks(computeDiff({ left, right }).rows)).toEqual([
+      { start: 0, end: 0, kind: "replace" },
+      { start: 3, end: 3, kind: "replace" },
+      { start: 7, end: 7, kind: "replace" },
+    ]);
+    const mixed = computeDiff({ left: "a\nb\nc\nz", right: "a\nB\nnew\nz" }).rows;
+    expect(changeBlocks(mixed)).toEqual([{ start: 1, end: 2, kind: "replace" }]);
+    expect(changeBlocks(computeDiff({ left: "a\nb", right: "a" }).rows)).toEqual([
+      { start: 1, end: 1, kind: "delete" },
+    ]);
+    expect(changeBlocks(computeDiff({ left: "a", right: "a\nb\nc" }).rows)).toEqual([
+      { start: 1, end: 2, kind: "insert" },
+    ]);
+    // A delete next to an insert is one change, of mixed kind
+    expect(
+      changeBlocks([
+        { kind: "delete", left: { n: 1, parts: [] } },
+        { kind: "insert", right: { n: 1, parts: [] } },
+        { kind: "skip", count: 4 },
+        { kind: "insert", right: { n: 6, parts: [] } },
+      ]),
+    ).toEqual([
+      { start: 0, end: 1, kind: "replace" },
+      { start: 3, end: 3, kind: "insert" },
+    ]);
+    expect(changeBlocks([])).toEqual([]);
   });
 
   it("collapses unchanged regions around the changes", () => {

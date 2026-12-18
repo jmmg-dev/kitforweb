@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { IntlMessageFormat } from "intl-messageformat";
-import { formatSql, minifySql } from "../sql/format";
+import { formatSql, minifySql, unclosedComment } from "../sql/format";
 import { parseSchema, toMermaidEr, unquote } from "../sql/er";
 import { formatXml, jsonToXml, minifyXml, validateXml, xmlToJson } from "../xml/xml";
 import { generateSchema, inferSchema, validateJsonSchema } from "./json-schema";
@@ -36,6 +36,17 @@ describe("SQL formatter", () => {
   it("reports parse errors", () => {
     const r = formatSql("SELECT * FROM t WHERE 'unclosed", { dialect: "sql", keywordCase: "upper", indent: 2 });
     expect(r.ok).toBe(false);
+  });
+
+  it("finds a /* comment that is never closed, skipping quotes and -- comments", () => {
+    expect(unclosedComment("SELECT 1 /* open")).toEqual({ offset: 9, line: 1, column: 10 });
+    expect(unclosedComment("SELECT 1\nFROM t\n  /* open")).toEqual({ offset: 18, line: 3, column: 3 });
+    expect(unclosedComment("SELECT 1 /* closed */ FROM t")).toBeNull();
+    // Inside strings, quoted identifiers (with doubled quotes) and line comments, /* is text
+    expect(unclosedComment('SELECT \'/* no\', "a""/*", `b/*` -- /* no\nFROM t')).toBeNull();
+    expect(unclosedComment("SELECT 'it''s /* text'")).toBeNull();
+    expect(unclosedComment("SELECT 'unclosed /* text")).toBeNull();
+    expect(unclosedComment("SELECT a / b * c")).toBeNull();
   });
 
   it("minifies, keeping strings and dropping comments", () => {

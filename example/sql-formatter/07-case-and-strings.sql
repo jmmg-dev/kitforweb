@@ -1,0 +1,1 @@
+select id, case when total >= 1000 then 'VIP' when total >= 100 then 'regular' else 'new' end as segment, 'It''s -- not a comment' as tricky_text, concat(first_name, ' ', last_name) as full_name from customers;
