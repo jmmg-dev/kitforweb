@@ -98,4 +98,17 @@ describe("Base64", () => {
     expect(screen.getByRole("textbox", { name: "Base64" })).toBeInTheDocument();
     fireEvent.change(document.querySelector('input[type="file"]')!, { target: { files: [] } });
   });
+
+  it("remembers the mode, unless the smart detector brings other content", async () => {
+    const { user, unmount } = renderWithIntl(<Base64 />);
+    await user.click(screen.getByRole("radio", { name: "Decodificar" }));
+    await waitFor(() => expect(localStorage.getItem("kfw:input:base64:mode")).toContain("decode"));
+    unmount();
+    const again = renderWithIntl(<Base64 />);
+    await waitFor(() => expect(screen.getByRole("radio", { name: "Decodificar" })).toBeChecked());
+    again.unmount();
+    handoff.put("base64", "plain text");
+    renderWithIntl(<Base64 />);
+    expect(screen.getByRole("radio", { name: "Codificar" })).toBeChecked();
+  });
 });

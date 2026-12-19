@@ -1,5 +1,5 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { handoff } from "@/lib/handoff";
 import { layoutStore } from "@/lib/layout-prefs";
 import { aboutPath, homePath, supportPath, toolPath } from "@/lib/routes";
@@ -109,11 +109,30 @@ describe("IDE shell", () => {
     expect(navigation.router.push).toHaveBeenLastCalledWith(homePath("es"));
   });
 
+  it("scrolls the tabs until the current one is whole in view", () => {
+    at(toolPath("json-format", "es"));
+    let tab = { left: 250, right: 350 };
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return (this.tagName === "NAV" ? { left: 0, right: 300 } : tab) as DOMRect;
+    });
+    const { rerender } = renderShell();
+    expect(tabs().scrollLeft).toBe(50);
+    tab = { left: -20, right: 80 };
+    at(toolPath("uuid", "es"));
+    rerender(<IdeShell>page</IdeShell>);
+    expect(tabs().scrollLeft).toBe(30);
+    rect.mockRestore();
+  });
+
   it("shows the editor status, switches theme and language from the status bar", async () => {
     const { user } = renderShell();
     expect(screen.getByText("100% local · 0 bytes enviados")).toBeInTheDocument();
     // Short label for phones, swapped by CSS.
-    expect(screen.getByText("100% local")).toBeInTheDocument();
+    expect(screen.getByText("100%")).toBeInTheDocument();
+    // The link to the source code closes the bar.
+    expect(within(screen.getByRole("contentinfo")).getAllByRole("link").at(-1)).toHaveAccessibleName("GitHub");
     const signature = screen.getByRole("link", { name: "JMMG.dev" });
     expect(signature).toHaveAttribute("href", "https://jmmg.dev");
     expect(signature).toHaveAttribute("target", "_blank");
@@ -179,8 +198,6 @@ describe("IDE shell", () => {
     await waitFor(() => expect(screen.getByRole("searchbox", { name: "Buscar herramienta…" })).toHaveFocus());
     await user.click(screen.getByRole("button", { name: "Cerrar" }));
     expect(within(nav).getByRole("button", { name: "Buscar" })).toHaveAttribute("aria-pressed", "false");
-    await user.click(within(nav).getByRole("button", { name: "Buscar" }));
-    await user.click(document.querySelector<HTMLElement>(".backdrop-blur-sm")!);
     await user.click(within(nav).getByRole("button", { name: "Buscar" }));
     await user.click(within(explorer()).getByRole("link", { name: "Formatear JSON" }));
     expect(within(nav).getByRole("button", { name: "Buscar" })).toHaveAttribute("aria-pressed", "false");

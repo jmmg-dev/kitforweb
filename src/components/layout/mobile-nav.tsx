@@ -16,10 +16,10 @@ export function MobileNav() {
   const { mobileExplorerOpen, explorerView, showView, closeMobileExplorer, setSettingsOpen } = useIde();
   const viewActive = (v: ExplorerView) => mobileExplorerOpen && explorerView === v;
   const btn =
-    "flex flex-1 flex-col items-center gap-0.5 py-1.5 text-[10px] text-muted-foreground aria-[current=page]:text-primary aria-pressed:text-primary";
+    "flex flex-1 flex-col items-center justify-center gap-0.5 py-1 text-[10px] text-muted-foreground aria-[current=page]:text-primary aria-pressed:text-primary";
 
   return (
-    <nav aria-label={t("activity")} className="flex shrink-0 border-t bg-surface-2 md:hidden">
+    <nav aria-label={t("activity")} className="flex h-13 shrink-0 border-t bg-surface-2 md:hidden">
       {/* Home is just the brand icon, as tall as the other items (icon + label). */}
       <Link
         href={homePath(locale)}

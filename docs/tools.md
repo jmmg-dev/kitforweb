@@ -36,7 +36,7 @@ rename the ids in backticks: they are the registry ids.
 - [ ] `keypair` RSA/EC keys (/en/rsa-ec-key-generator)
 - [ ] `x509` X.509 certificates (/en/x509-certificate-decoder)
 
-## HTTP and Web
+## URL, HTTP and SEO
 
 - [x] `url-encode` URL Encode (/en/url-encode-decode)
 - [x] `url-params` URL Parameters (/en/url-parser)
@@ -53,6 +53,11 @@ rename the ids in backticks: they are the registry ids.
 - [x] `favicon` Favicon Generator (/en/favicon-generator)
 - [x] `webp` WebP Converter (/en/webp-converter)
 - [x] `qr` QR Code Generator (/en/qr-code-generator)
+
+## Editors
+
+- [x] `markdown` Markdown Editor (/en/markdown-editor)
+- [x] `mermaid` Mermaid Editor (/en/mermaid-editor)
 
 ## SQL
 
@@ -102,10 +107,8 @@ rename the ids in backticks: they are the registry ids.
 ## Other
 
 - [x] `text-diff` Text Diff (/en/text-diff)
-- [x] `case-converter` Case Converter (/en/case-converter)
-- [x] `markdown` Markdown Editor (/en/markdown-editor)
-- [x] `mermaid` Mermaid Editor (/en/mermaid-editor)
 - [x] `regex-tester` Regex Tester (/en/regex-tester)
 - [x] `docker-compose` docker run → Compose (/en/docker-run-to-compose)
 - [ ] `regex-builder` Regex Builder (/en/regex-builder)
 - [ ] `regex-library` Common Regex (/en/common-regex-patterns)
+- [x] `case-converter` Case Converter (/en/case-converter)

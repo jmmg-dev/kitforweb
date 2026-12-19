@@ -13,6 +13,8 @@ export interface DockerRunParse {
   services: ComposeService[];
   volumes: string[];
   networks: string[];
+  /** Networks the commands create (`docker network create`), with their options; the others already exist. */
+  created?: ComposeMap;
   /** Flags that have no compose equivalent or were not recognised. */
   ignored: string[];
 }
@@ -75,6 +77,26 @@ const VALUE_FLAGS: Record<string, string> = {
   "--pid": "pid",
   "--ipc": "ipc",
   "--gpus": "gpus",
+  "--cgroup-parent": "cgroup_parent",
+  "--blkio-weight": "blkio_weight",
+  "--userns": "userns_mode",
+  "--pids-limit": "pids_limit",
+  "--memory-swap": "memswap_limit",
+  "--memory-swappiness": "mem_swappiness",
+  "--oom-score-adj": "oom_score_adj",
+  "--cpuset-cpus": "cpuset",
+  "--cpu-period": "cpu_period",
+  "--cpu-quota": "cpu_quota",
+  "--domainname": "domainname",
+  "--mac-address": "mac_address",
+  "--runtime": "runtime",
+  "--isolation": "isolation",
+  "--cgroupns": "cgroup",
+  "--uts": "uts",
+  "--group-add": "group_add",
+  "--volumes-from": "volumes_from",
+  "--dns-option": "dns_opt",
+  "--device-cgroup-rule": "device_cgroup_rules",
 };
 
 /** Boolean flags and the compose key they set to true (null: no compose equivalent). */
@@ -92,25 +114,93 @@ const BOOL_FLAGS: Record<string, string | null> = {
   "-P": null,
   "--publish-all": null,
   "--no-healthcheck": "no_healthcheck",
+  "--oom-kill-disable": "oom_kill_disable",
 };
 
-/** Splits the text into commands: one per line once continuations are joined, or separated by && / ;. */
+/** Scalar keys that Compose takes as numbers. */
+const NUMBER_KEYS = new Set([
+  "cpus",
+  "cpu_shares",
+  "pids_limit",
+  "mem_swappiness",
+  "oom_score_adj",
+  "cpu_period",
+  "cpu_quota",
+]);
+
+/** A boolean flag can be turned off: --init=false. */
+const isOff = (value: string | undefined) => /^(false|f|0)$/i.test(value ?? "");
+
+/** Stands for a "$" the shell keeps as text ('…', \$): Compose needs it written as "$$". */
+const LITERAL_DOLLAR = "\uE000";
+
+/**
+ * Splits the text into commands like a shell would: one per line once continuations are joined, or
+ * separated by && / ;, but not inside quotes. Comments are dropped.
+ */
 function splitCommands(text: string): { command: string; line: number }[] {
+  const src = text.replace(/\r\n/g, "\n");
   const out: { command: string; line: number }[] = [];
-  const lines = text.split(/\r?\n/);
   let current = "";
-  let start = 0;
-  lines.forEach((raw, i) => {
-    if (current === "") start = i + 1;
-    const continued = /[\\^`]\s*$/.test(raw);
-    current += (current ? " " : "") + (continued ? raw.replace(/[\\^`]\s*$/, "") : raw);
-    if (!continued) {
-      for (const part of current.split(/\s(?:&&|;)\s/))
-        if (part.trim()) out.push({ command: part.trim(), line: start });
-      current = "";
+  let line = 1;
+  let start = 1;
+  let quote: "" | "'" | '"' | "$'" = "";
+  const flush = () => {
+    if (current.trim()) out.push({ command: current.trim(), line: start });
+    current = "";
+  };
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    const next = src[i + 1] ?? "";
+    if (!current.trim()) start = line;
+    if (c === "\n") line++;
+
+    if (quote === "'" || quote === "$'") {
+      if (quote === "$'" && c === "\\" && next) {
+        current += c + next;
+        i++;
+        continue;
+      }
+      if (c === "'") quote = "";
+      current += c === "$" ? LITERAL_DOLLAR : c;
+      continue;
     }
-  });
-  if (current.trim()) out.push({ command: current.trim(), line: start });
+    // A line break after \, ^ (cmd) or ` (PowerShell) continues the command
+    const continuation = /^[\\^`][^\S\n]*\n/.exec(src.slice(i, i + 80))?.[0];
+    if (continuation && (!quote || c === "\\")) {
+      if (!quote) current += " ";
+      line++;
+      i += continuation.length - 1;
+    } else if (c === "\\" && next) {
+      current += next === "$" ? LITERAL_DOLLAR : c + next;
+      i++;
+    } else if (src.startsWith("$(pwd)", i) || src.startsWith("`pwd`", i)) {
+      // Compose runs no commands, but it replaces variables
+      current += "${PWD}";
+      i += c === "$" ? 5 : 4;
+    } else if (c === "$" && !quote && next === "'") {
+      quote = "$'";
+      current += "$'";
+      i++;
+    } else if (c === "$") {
+      // Only $NAME, ${NAME} and $(command) mean something to the shell
+      current += /[\w{(]/.test(next) ? c : LITERAL_DOLLAR;
+    } else if (quote) {
+      if (c === '"') quote = "";
+      current += c;
+    } else if (c === "'" || c === '"') {
+      quote = c;
+      current += c;
+    } else if (c === "\n") flush();
+    else if (c === "#" && (!current || /\s$/.test(current))) {
+      while (i + 1 < src.length && src[i + 1] !== "\n") i++;
+    } else if (c === "&" && next === "&") {
+      flush();
+      i++;
+    } else if (c === ";" && /^(\s|$|docker\b|sudo\b)/.test(src.slice(i + 1, i + 8))) flush();
+    else current += c;
+  }
+  flush();
   return out;
 }
 
@@ -149,7 +239,7 @@ function serviceName(image: string, containerName: string | undefined, taken: Se
 
 function parseOne(tokens: string[], startAt: number, taken: Set<string>, parse: DockerRunParse) {
   const raw: Record<string, string[]> = {};
-  const flags: Record<string, true> = {};
+  const flags: Record<string, boolean> = {};
   let i = startAt;
   let image: string | undefined;
 
@@ -176,23 +266,22 @@ function parseOne(tokens: string[], startAt: number, taken: Set<string>, parse: 
       (raw[VALUE_FLAGS[flag]] ??= []).push(value);
     } else if (flag in BOOL_FLAGS) {
       const key = BOOL_FLAGS[flag];
-      if (key) flags[key] = true;
+      if (key) flags[key] = !isOff(value);
     } else if (/^-[a-zA-Z]./.test(flag)) {
-      // Grouped short flags (-dit) or a short flag with its value attached (-p8080:80).
+      // Grouped short flags (-dit); the last one can take a value, attached (-p8080:80, -p=8080:80) or not.
       const letters = flag.slice(1);
-      const valueFlag = `-${letters[0]}`;
-      if (valueFlag in VALUE_FLAGS && !(valueFlag in BOOL_FLAGS)) {
-        (raw[VALUE_FLAGS[valueFlag]] ??= []).push(letters.slice(1));
-      } else {
-        for (const l of letters) {
-          const f = `-${l}`;
-          if (f in BOOL_FLAGS) {
-            const key = BOOL_FLAGS[f];
-            if (key) flags[key] = true;
-          } else if (f in VALUE_FLAGS) {
-            (raw[VALUE_FLAGS[f]] ??= []).push(tokens[++i] ?? "");
-          } else parse.ignored.push(f);
-        }
+      for (let j = 0; j < letters.length; j++) {
+        const f = `-${letters[j]}`;
+        if (f in BOOL_FLAGS) {
+          const key = BOOL_FLAGS[f];
+          const given = letters[j + 1] === "=" ? letters.slice(j + 2) : undefined;
+          if (key) flags[key] = !isOff(given);
+          if (given !== undefined) break;
+        } else if (f in VALUE_FLAGS) {
+          const attached = letters.slice(j + 1);
+          (raw[VALUE_FLAGS[f]] ??= []).push(attached ? attached.replace(/^=/, "") : (tokens[++i] ?? ""));
+          break;
+        } else parse.ignored.push(f);
       }
     } else {
       parse.ignored.push(flag);
@@ -229,13 +318,27 @@ function parseOne(tokens: string[], startAt: number, taken: Set<string>, parse: 
     "mem_reservation",
     "cpus",
     "cpu_shares",
+    "cgroup_parent",
+    "userns_mode",
+    "pids_limit",
+    "memswap_limit",
+    "mem_swappiness",
+    "oom_score_adj",
+    "cpuset",
+    "cpu_period",
+    "cpu_quota",
+    "domainname",
+    "mac_address",
+    "runtime",
+    "isolation",
+    "cgroup",
+    "uts",
   ];
   for (const k of keys) {
     const v = one(k);
     if (v === undefined) continue;
     if (k === "stop_grace_period") svc[k] = /^\d+$/.test(v) ? `${v}s` : v;
-    else if (k === "cpus") svc[k] = Number.isFinite(Number(v)) ? Number(v) : v;
-    else if (k === "cpu_shares") svc[k] = Number.isFinite(Number(v)) ? Number(v) : v;
+    else if (NUMBER_KEYS.has(k)) svc[k] = Number.isFinite(Number(v)) ? Number(v) : v;
     else svc[k] = v;
   }
 
@@ -255,6 +358,10 @@ function parseOne(tokens: string[], startAt: number, taken: Set<string>, parse: 
     "devices",
     "tmpfs",
     "security_opt",
+    "group_add",
+    "volumes_from",
+    "dns_opt",
+    "device_cgroup_rules",
   ]) {
     if (raw[k]) svc[k] = raw[k];
   }
@@ -314,6 +421,11 @@ function parseOne(tokens: string[], startAt: number, taken: Set<string>, parse: 
   if (flags.privileged) svc.privileged = true;
   if (flags.read_only) svc.read_only = true;
   if (flags.init) svc.init = true;
+  if (flags.oom_kill_disable) svc.oom_kill_disable = true;
+
+  const blkioWeight = one("blkio_weight");
+  if (blkioWeight)
+    svc.blkio_config = { weight: Number.isFinite(Number(blkioWeight)) ? Number(blkioWeight) : blkioWeight };
 
   const health: ComposeMap = {};
   const healthCmd = one("health_cmd");
@@ -355,21 +467,143 @@ function parseOne(tokens: string[], startAt: number, taken: Set<string>, parse: 
   return true;
 }
 
-/** Parses one or more `docker run` commands into compose services. */
+/** Flags and positional arguments of a command. `takesValue` lists the flags followed by a value. */
+function splitArgs(tokens: string[], takesValue: string[]) {
+  const flags: [flag: string, value: string][] = [];
+  const args: string[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const [, flag, value] = /^(--?[^=]+)(?:=([\s\S]*))?$/.exec(tokens[i]) ?? [];
+    if (!flag) args.push(tokens[i]);
+    else flags.push([flag, value ?? (takesValue.includes(flag) ? (tokens[++i] ?? "") : "")]);
+  }
+  return { flags, args };
+}
+
+/** `docker build -f` takes a path from the current directory; Compose, from the build context. */
+function dockerfileFromContext(context: string, file: string): string {
+  const parts = (p: string) => p.split("/").filter((x) => x && x !== ".");
+  const from = parts(context);
+  const to = parts(file);
+  if (/^(\/|[A-Za-z]:|\w+:\/\/|git@)/.test(context) || /^(\/|[A-Za-z]:)/.test(file) || from.includes("..")) {
+    return file.startsWith(`${context}/`) ? file.slice(context.length + 1) : file;
+  }
+  while (from.length > 0 && from[0] === to[0]) {
+    from.shift();
+    to.shift();
+  }
+  return [...from.map(() => ".."), ...to].join("/");
+}
+
+/** `docker build` arguments as the tag of the image and the `build` key of its service. */
+function parseBuild(tokens: string[], parse: DockerRunParse): { tag: string; build: ComposeValue } {
+  const { flags, args } = splitArgs(tokens, ["-t", "--tag", "-f", "--file", "--build-arg", "--target"]);
+  const context = args[0] ?? ".";
+  const build: ComposeMap = { context };
+  const buildArgs: string[] = [];
+  let tag = "";
+  for (const [flag, value] of flags) {
+    if (flag === "-t" || flag === "--tag") tag ||= value;
+    else if (flag === "-f" || flag === "--file") build.dockerfile = dockerfileFromContext(context, value);
+    else if (flag === "--target") build.target = value;
+    else if (flag === "--build-arg") buildArgs.push(value);
+    else parse.ignored.push(flag);
+  }
+  if (buildArgs.length > 0) build.args = buildArgs;
+  return { tag, build: Object.keys(build).length === 1 ? context : build };
+}
+
+/** `docker network connect` arguments: the network is added to the service of that container. */
+function connectNetwork(tokens: string[], parse: DockerRunParse) {
+  const { flags, args } = splitArgs(tokens, ["--alias", "--ip", "--ip6", "--link", "--driver-opt"]);
+  const [network, container] = args;
+  const target = parse.services.find((s) => (s.service.container_name ?? s.name) === container)?.service;
+  if (!target || !network || target.network_mode) {
+    parse.ignored.push("docker network connect");
+    return;
+  }
+  const aliases = flags.filter(([f]) => f === "--alias").map(([, v]) => v);
+  parse.ignored.push(...flags.filter(([f]) => f !== "--alias").map(([f]) => f));
+  const current = target.networks ?? [];
+  if (aliases.length === 0 && Array.isArray(current)) target.networks = [...current, network];
+  else {
+    const map = Array.isArray(current)
+      ? Object.fromEntries(current.map((n) => [String(n), {}]))
+      : (current as ComposeMap);
+    target.networks = { ...map, [network]: aliases.length > 0 ? { aliases } : {} };
+  }
+  if (!parse.networks.includes(network)) parse.networks.push(network);
+}
+
+/**
+ * Parses one or more `docker run` commands into compose services, with the `docker build`,
+ * `docker network` and `docker volume create` commands that prepare them.
+ */
 export function parseDockerRun(text: string): DockerRunResult {
   const commands = splitCommands(text);
   if (commands.length === 0) return { ok: false, error: "not-docker-run" };
-  const parse: DockerRunParse = { services: [], volumes: [], networks: [], ignored: [] };
+  const created: ComposeMap = {};
+  const parse: DockerRunParse = { services: [], volumes: [], networks: [], created, ignored: [] };
   const taken = new Set<string>();
+  const builds: { tag: string; build: ComposeValue }[] = [];
+  const connects: string[][] = [];
   for (const { command, line } of commands) {
-    if (command.startsWith("#")) continue;
     const tokens = tokenize(command);
     if (!tokens) return { ok: false, error: "quotes", line };
+    const [docker, verb, action, ...rest] = tokens[0] === "sudo" ? tokens.slice(1) : tokens;
+    if (docker === "docker") {
+      if (verb === "build") {
+        builds.push(parseBuild(action === undefined ? [] : [action, ...rest], parse));
+        continue;
+      }
+      if ((verb === "buildx" || verb === "image") && action === "build") {
+        builds.push(parseBuild(rest, parse));
+        continue;
+      }
+      if (verb === "network" && action === "connect") {
+        connects.push(rest);
+        continue;
+      }
+      if ((verb === "network" || verb === "volume") && action === "create") {
+        const { flags, args } = splitArgs(rest, [
+          "-d",
+          "--driver",
+          "--subnet",
+          "--gateway",
+          "--ip-range",
+          "-o",
+          "--opt",
+          "--label",
+        ]);
+        const options: ComposeMap = {};
+        for (const [flag, value] of flags) {
+          if (verb === "network" && (flag === "-d" || flag === "--driver")) options.driver = value;
+          else if (verb === "network" && (flag === "--internal" || flag === "--attachable"))
+            options[flag.slice(2)] = true;
+          else parse.ignored.push(flag);
+        }
+        const name = args[0];
+        if (name && verb === "network") {
+          created[name] = options;
+          if (!parse.networks.includes(name)) parse.networks.push(name);
+        } else if (name && !parse.volumes.includes(name)) parse.volumes.push(name);
+        continue;
+      }
+    }
     const start = isDockerRun(tokens);
     if (start < 0) return { ok: false, error: "not-docker-run", line };
     if (!parseOne(tokens, start, taken, parse)) return { ok: false, error: "no-image", line };
   }
-  if (parse.services.length === 0) return { ok: false, error: "not-docker-run" };
+  if (parse.services.length === 0) return { ok: false, error: "not-docker-run", line: commands[0].line };
+  connects.forEach((c) => connectNetwork(c, parse));
+  for (const { tag, build } of builds) {
+    const users = parse.services.filter((s) => tag && [tag, `${tag}:latest`].includes(String(s.service.image)));
+    if (users.length === 0) parse.ignored.push("docker build");
+    for (const s of users) {
+      const { image, ...rest } = s.service;
+      // Compose names the image after the service: only another name has to be written
+      s.service = image === s.name ? { build, ...rest } : { image, build, ...rest };
+    }
+  }
   parse.ignored = [...new Set(parse.ignored)];
   return { ok: true, compose: parse };
 }
@@ -436,10 +670,21 @@ export function toYaml(value: ComposeMap): string {
   return lines.join("\n") + "\n";
 }
 
+/** Compose replaces $VAR only in the values: a literal "$" is "$$" in them and stays "$" in the keys. */
+function escapeDollars(value: ComposeValue): ComposeValue {
+  if (typeof value === "string") return value.replaceAll(LITERAL_DOLLAR, "$$$$");
+  if (Array.isArray(value)) return value.map(escapeDollars);
+  if (typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([k, v]) => [k.replaceAll(LITERAL_DOLLAR, "$$"), escapeDollars(v)]),
+  );
+}
+
 /** The docker-compose.yml text for parsed `docker run` commands. */
 export function toCompose(parse: DockerRunParse): string {
   const doc: ComposeMap = { services: Object.fromEntries(parse.services.map((s) => [s.name, s.service])) };
   if (parse.volumes.length > 0) doc.volumes = Object.fromEntries(parse.volumes.map((v) => [v, {}]));
-  if (parse.networks.length > 0) doc.networks = Object.fromEntries(parse.networks.map((n) => [n, { external: true }]));
-  return toYaml(doc);
+  if (parse.networks.length > 0)
+    doc.networks = Object.fromEntries(parse.networks.map((n) => [n, parse.created?.[n] ?? { external: true }]));
+  return toYaml(escapeDollars(doc) as ComposeMap);
 }

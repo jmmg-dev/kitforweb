@@ -580,3 +580,71 @@ han calculado con la misma función que usa la herramienta.
 | catastrophic-backtracking | `(a+)+` con 40 letras `a` y un `!` | «La regex tardaba demasiado y se ha detenido…», sin bloquear la página |
 
 Los mensajes en inglés son los de Chrome; en otros navegadores cambian.
+
+## docker-compose/
+
+Para **docker run → Compose** (`/es/docker-run-a-compose`): arrastra el fichero al editor o
+pega su contenido. Para los `.yml`, pulsa antes **Intercambiar**. Los resultados se han
+calculado con las mismas funciones que usa la herramienta; no se han ejecutado con Docker.
+
+Con cualquiera de ellos, pulsa **Intercambiar** sobre el resultado: debe convertirse de vuelta
+sin errores. Se pierde lo que salía en los avisos (`depends_on`…) y, si hay varios servicios,
+aparece la red `app-network`, que en Compose es implícita.
+
+### run-to-compose/
+
+| Fichero                     | Qué prueba                                                    | Resultado esperado                                                                                  |
+| --------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 01-basic.sh                 | Puerto, volumen de solo lectura y reinicio                    | Un servicio `web`, con `"8080:80"` entre comillas                                                   |
+| 02-database-healthcheck.sh  | Continuaciones con `\`, variables con espacios y healthcheck  | `pgdata` declarado en `volumes`; `./init.sql` no, porque es una ruta                                |
+| 03-several-services.sh      | Comentario, líneas en blanco, `&&`, red común y alias         | 4 servicios (`cache`, `api`, `web`, `nginx`) y la red `shop` con `external: true`                   |
+| 04-compact-flags.sh         | `sudo`, `docker container run`, `-dit`, `-p8081:80`, `-eA=b`  | Dos puertos, `stdin_open`, `tty` y `restart: on-failure:3`                                          |
+| 05-mounts.sh                | `--mount` (bind, volume, tmpfs), `--tmpfs` y `-v`             | Solo `uploads` y `logs` se declaran en `volumes`                                                    |
+| 06-limits-and-security.sh   | Memoria, CPU, ulimits, sysctls, capabilities y logging        | `nofile` con `soft` y `hard`; `nproc: 256`; `stop_grace_period: 30s`                                |
+| 07-gpu.sh                   | `--gpus all` y `--gpus 2`                                     | `deploy.resources.reservations.devices` con `count: all` y `count: 2`                               |
+| 08-network-and-hosts.sh     | Red del host, DNS, hosts, UDP y rango de puertos              | `network_mode: host` en `proxy` y ninguna red declarada                                             |
+| 09-yaml-quoting.sh          | Valores que YAML interpretaría con otro tipo                  | Entre comillas: `"22:22"`, `"true"`, `"yes"`, `"NO"`, `"1.10"`, `"08001"` y `""`                    |
+| 10-entrypoint-and-command.sh| `--entrypoint` y comando con espacios y `;` dentro            | `backup` con el comando en lista; `one-word` con `command: redis-server`                            |
+| 11-environment-from-host.sh | Dos `--env-file` y una variable sin valor (`API_TOKEN`)       | `environment` pasa a ser una lista, con `API_TOKEN` sin valor                                       |
+| 12-ignored-flags.sh         | Flags que la herramienta no convierte                         | Aviso con `--cidfile --sig-proxy`; `--rm` y `-P` no se avisan                                       |
+| 13-same-image-twice.sh      | Contenedores sin nombre, registro con puerto y digest         | `redis`, `redis-2` y `redis-3`                                                                      |
+| 14-powershell.txt           | Continuaciones de PowerShell (`` ` ``)                        | Un servicio `mssql`, con `ACCEPT_EULA: "Y"`                                                         |
+| 15-windows-cmd.txt          | Continuaciones de cmd (`^`)                                   | Un servicio `adminer`                                                                               |
+| 16-operators-in-quotes.sh   | `&&` dentro de las comillas                                   | Un servicio, con `npm run migrate && npm start` en un solo argumento                                |
+| 17-semicolons.sh            | Dos comandos separados por `;`                                | Dos servicios, `one` y `two`                                                                        |
+| 18-short-flag-equals.sh     | `-p=8082:80` y `-w=/app`                                      | `"8082:80"` y `/app`, sin el `=`                                                                    |
+| 19-literal-dollar.sh        | `$` literal (`'…'`, `\$`) y variable (`"$HOME"`)              | `pa$$word`, `$$5` y `$$POSTGRES_USER`; `$HOME/app` queda igual, porque Compose también la sustituye |
+| 20-cgroup-and-blkio.sh      | `--cgroup-parent`, `--blkio-weight`, `--oom-kill-disable`, `--userns` | `cgroup_parent`, `blkio_config.weight`, `oom_kill_disable` y `userns_mode`, sin avisos      |
+| 21-flags-set-to-false.sh    | Flags con `=false` y `=true`                                  | Solo `stdin_open: true` y `privileged: true`                                                        |
+| 22-current-directory.sh     | `$(pwd)` y `` `pwd` `` en los volúmenes                       | `${PWD}` en los cuatro volúmenes; `$$(pwd)` en `LITERAL`, que va entre comillas simples             |
+| 23-more-limits.sh           | `--pids-limit`, `--memory-swap`, `--cpuset-cpus`, `--group-add`… | Todos convertidos, sin avisos                                                                    |
+
+### compose-to-run/
+
+| Fichero                      | Qué prueba                                             | Resultado esperado                                                                                        |
+| ---------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| 01-basic.yml                 | Un servicio                                            | Un `docker run`, sin crear ninguna red                                                                    |
+| 02-full-stack.yml            | `depends_on`, `build` y healthcheck                    | `docker build`, la red `app-network` y los servicios en el orden `db`, `api`, `web`. Aviso: `depends_on`  |
+| 03-networks.yml              | Red externa, red con otro nombre, alias y red del host | Solo crea `shop-private` (`public` es externa); al final, `docker network connect shop-private proxy`     |
+| 04-long-syntax.yml           | Sintaxis larga de puertos, volúmenes y `env_file`      | `-p 127.0.0.1:8080:80`, `-p 53:53/udp` y dos `--mount`                                                    |
+| 05-variables.yml             | `${VAR}` y `${VAR:-valor}`                             | Entre comillas dobles, para que las sustituya la shell                                                    |
+| 06-deploy-and-limits.yml     | Límites, GPU, ulimits y duración `1m30s`               | `--stop-timeout 90`, `--memory 2G`, `--cpus 1.5`, `--gpus all`. Aviso: `deploy.replicas`                  |
+| 07-entrypoint-and-command.yml| Entrypoint en lista, comando en texto y sin healthcheck| `--entrypoint /bin/sh` con `-c` después de la imagen; `--no-healthcheck`                                  |
+| 08-ignored-keys.yml          | Claves que la herramienta no convierte                 | Aviso: `profiles, secrets, configs, develop`                                                              |
+| 09-escaped-dollar.yml        | `$$`, que en Compose es un `$` literal                 | `'PRICE=$5'`, `"MIXED=\$5 for ${CUSTOMER}"` y `sh -c 'echo $PRICE'`                                      |
+| 10-merge-keys.yml            | Herencia con `<<: *common`                             | Los dos con `--restart unless-stopped` y `TZ`; `LOG_LEVEL` es `info` en `one` y `debug` en `two`          |
+| 11-dockerfile-path.yml       | `dockerfile` dentro de otro contexto                   | `docker build -t api -f ./api/Dockerfile.prod ./api`                                                      |
+| 12-cgroup-and-blkio.yml      | Las mismas opciones que 20-cgroup-and-blkio.sh         | Los cuatro flags. Aviso: `blkio_config.device_read_bps`                                                   |
+| 13-more-limits.yml           | `pids` en `deploy`, swap, CPU concretas y grupos       | `--pids-limit 200`, `--memory-swap 1g`, `--cpuset-cpus 0,1`, dos `--group-add` y `-v "${PWD}/data:/data"` |
+
+### errors/
+
+| Fichero                 | Qué tiene                                | Mensaje esperado                                         |
+| ----------------------- | ---------------------------------------- | -------------------------------------------------------- |
+| not-docker-run.sh       | `docker build`                           | No es un comando docker run. (línea 1)                   |
+| second-command-wrong.sh | El segundo comando es `docker ps`        | No es un comando docker run. (línea 3)                   |
+| no-image.sh             | Falta la imagen                          | El comando no tiene imagen. (línea 1)                    |
+| unclosed-quote.sh       | `"hello` sin cerrar                      | Hay unas comillas sin cerrar. (línea 1, donde empieza)   |
+| bad-indentation.yml     | `ports` con un espacio menos             | El YAML no es válido. (línea 4)                          |
+| no-services.yml         | Formato antiguo, sin `services`          | Falta la sección services con al menos un servicio.      |
+| empty-services.yml      | `services` vacío                         | Falta la sección services con al menos un servicio.      |

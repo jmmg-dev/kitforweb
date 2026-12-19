@@ -96,7 +96,7 @@ export const toolIds = [
   "uuid",
   "keypair",
   "x509",
-  // HTTP and Web
+  // URL, HTTP and SEO
   "url-encode",
   "url-params",
   "curl-to-fetch",
@@ -110,6 +110,9 @@ export const toolIds = [
   "favicon",
   "webp",
   "qr",
+  // Editors
+  "markdown",
+  "mermaid",
   // SQL
   "sql-formatter",
   "sql-er",
@@ -145,13 +148,11 @@ export const toolIds = [
   "gradient",
   // Other
   "text-diff",
-  "case-converter",
-  "markdown",
-  "mermaid",
   "regex-tester",
   "docker-compose",
   "regex-builder",
   "regex-library",
+  "case-converter",
 ] as const;
 export type ToolId = (typeof toolIds)[number];
 
@@ -166,6 +167,7 @@ export const toolGroups = [
   "security",
   "http",
   "images",
+  "editors",
   "sql",
   "encoding",
   "time",
@@ -607,6 +609,28 @@ export const tools: readonly ToolDefinition[] = [
     load: () => import("@/components/tools/qr/qr"),
   },
   {
+    id: "markdown",
+    group: "editors",
+    icon: FileText,
+    slugs: { en: "markdown-editor", es: "editor-markdown", fr: "editeur-markdown", pt: "editor-markdown" },
+    keywords: ["markdown", "md", "readme", "preview", "gfm", "github", "editor", "mermaid", "html"],
+    sensitive: false,
+    shareable: false,
+    detects: ["markdown"],
+    load: () => import("@/components/tools/markdown/markdown"),
+  },
+  {
+    id: "mermaid",
+    group: "editors",
+    icon: Workflow,
+    slugs: { en: "mermaid-editor", es: "editor-mermaid", fr: "editeur-mermaid", pt: "editor-mermaid" },
+    keywords: ["mermaid", "diagram", "flowchart", "sequence", "gantt", "chart", "uml", "er", "live editor"],
+    sensitive: false,
+    shareable: true,
+    detects: ["mermaid"],
+    load: () => import("@/components/tools/mermaid/mermaid-editor"),
+  },
+  {
     id: "sql-formatter",
     group: "sql",
     icon: Database,
@@ -1035,44 +1059,6 @@ export const tools: readonly ToolDefinition[] = [
     load: () => import("@/components/tools/text-diff/text-diff"),
   },
   {
-    id: "case-converter",
-    group: "other",
-    icon: CaseSensitive,
-    slugs: {
-      en: "case-converter",
-      es: "convertir-mayusculas-camelcase",
-      fr: "convertisseur-casse",
-      pt: "conversor-de-caixa",
-    },
-    keywords: ["camelcase", "snake_case", "kebab-case", "pascalcase", "constant", "title case", "case", "identifier"],
-    sensitive: false,
-    shareable: false,
-    detects: ["identifier"],
-    load: () => import("@/components/tools/case-converter/case-converter"),
-  },
-  {
-    id: "markdown",
-    group: "other",
-    icon: FileText,
-    slugs: { en: "markdown-editor", es: "editor-markdown", fr: "editeur-markdown", pt: "editor-markdown" },
-    keywords: ["markdown", "md", "readme", "preview", "gfm", "github", "editor", "mermaid", "html"],
-    sensitive: false,
-    shareable: false,
-    detects: ["markdown"],
-    load: () => import("@/components/tools/markdown/markdown"),
-  },
-  {
-    id: "mermaid",
-    group: "other",
-    icon: Workflow,
-    slugs: { en: "mermaid-editor", es: "editor-mermaid", fr: "editeur-mermaid", pt: "editor-mermaid" },
-    keywords: ["mermaid", "diagram", "flowchart", "sequence", "gantt", "chart", "uml", "er", "live editor"],
-    sensitive: false,
-    shareable: true,
-    detects: ["mermaid"],
-    load: () => import("@/components/tools/mermaid/mermaid-editor"),
-  },
-  {
     id: "regex-tester",
     group: "other",
     icon: Regex,
@@ -1139,6 +1125,22 @@ export const tools: readonly ToolDefinition[] = [
   //   load: () => import("@/components/tools/regex-library/regex-library"),
   // },
   // add-doc:off regex-library end
+  {
+    id: "case-converter",
+    group: "other",
+    icon: CaseSensitive,
+    slugs: {
+      en: "case-converter",
+      es: "convertir-mayusculas-camelcase",
+      fr: "convertisseur-casse",
+      pt: "conversor-de-caixa",
+    },
+    keywords: ["camelcase", "snake_case", "kebab-case", "pascalcase", "constant", "title case", "case", "identifier"],
+    sensitive: false,
+    shareable: false,
+    detects: ["identifier"],
+    load: () => import("@/components/tools/case-converter/case-converter"),
+  },
 ];
 
 const byId = new Map(tools.map((t) => [t.id, t]));

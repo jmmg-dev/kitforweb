@@ -1,0 +1,16 @@
+services:
+  app:
+    image: acme/app
+    profiles: [dev]
+    secrets: [db_password]
+    configs: [app_config]
+    develop:
+      watch:
+        - path: ./src
+          action: rebuild
+secrets:
+  db_password:
+    file: ./db_password.txt
+configs:
+  app_config:
+    file: ./app.yml

@@ -24,9 +24,10 @@ import { workspaceActions } from "@/lib/workspace-store";
 import { cn } from "cn";
 import { useIde } from "./ide-context";
 
+/** Explorer row: tall and with bigger text on phones, where the explorer is a full-screen menu. */
 const rowClass = (active: boolean) =>
   cn(
-    "group flex h-8 items-center gap-2 rounded-e-md px-2 text-[13px] text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:bg-surface-3 focus-visible:text-foreground focus-visible:outline-none",
+    "group flex h-13 items-center gap-4 rounded-e-md px-3 text-lg text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:bg-surface-3 focus-visible:text-foreground focus-visible:outline-none md:h-8 md:gap-2 md:px-2 md:text-[13px]",
     active && "bg-accent text-foreground shadow-[inset_2px_0_0_var(--primary)] focus-visible:bg-accent",
   );
 
@@ -48,8 +49,8 @@ function ToolRow({ tool, favorite }: { tool: ToolDefinition; favorite: boolean }
         aria-current={active ? "page" : undefined}
         onClick={closeMobileExplorer}
       >
-        <Icon className={cn("size-4 shrink-0", active && "text-primary")} aria-hidden />
-        <span className="truncate pe-6">{name}</span>
+        <Icon className={cn("size-6 shrink-0 md:size-4", active && "text-primary")} aria-hidden />
+        <span className="truncate pe-12 md:pe-6">{name}</span>
       </Link>
       <button
         type="button"
@@ -57,11 +58,12 @@ function ToolRow({ tool, favorite }: { tool: ToolDefinition; favorite: boolean }
         aria-label={favorite ? t("explorer.removeFavorite", { name }) : t("explorer.addFavorite", { name })}
         aria-pressed={favorite}
         className={cn(
-          "absolute inset-y-0 end-1 my-auto grid size-6 place-items-center rounded text-muted-foreground hover:text-primary focus-visible:opacity-100",
-          favorite ? "opacity-100" : "opacity-0 group-hover:opacity-100 [li:hover_&]:opacity-100",
+          "absolute inset-y-0 end-1 my-auto grid size-11 place-items-center rounded text-muted-foreground hover:text-primary focus-visible:opacity-100 md:size-6",
+          // Always visible on phones: there is no hover to show it
+          !favorite && "md:opacity-0 md:group-hover:opacity-100 md:[li:hover_&]:opacity-100",
         )}
       >
-        <Star className={cn("size-3.5", favorite && "fill-primary text-primary")} aria-hidden />
+        <Star className={cn("size-5 md:size-3.5", favorite && "fill-primary text-primary")} aria-hidden />
       </button>
     </li>
   );
@@ -237,26 +239,19 @@ export function Explorer() {
 
   return (
     <>
-      {mobileExplorerOpen && (
-        <div
-          className="fixed inset-0 z-30 bg-background/60 backdrop-blur-sm md:hidden"
-          onClick={closeMobileExplorer}
-          aria-hidden
-        />
-      )}
       <aside
         aria-label={title}
         className={cn(
-          "kfw-explorer flex-col border-e bg-surface-1",
-          // Mobile: overlay drawer above the bottom nav. Desktop: collapsible side panel.
-          "fixed inset-y-0 start-0 bottom-12 z-40 w-[min(20rem,85vw)] shadow-2xl md:static md:z-auto md:w-64 md:shadow-none",
+          "kfw-explorer flex-col bg-surface-1",
+          // Mobile: fills the screen down to the bottom nav (same height as its h-13). Desktop: collapsible side panel.
+          "fixed inset-x-0 top-0 bottom-13 z-40 md:static md:z-auto md:w-64 md:border-e",
           mobileExplorerOpen ? "flex" : "hidden",
           !hydrated || explorerOpen ? "md:flex" : "md:hidden",
         )}
       >
-        <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b ps-3 pe-2">
+        <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b ps-5 pe-3 md:h-12 md:ps-3 md:pe-2">
           <Link href={homePath(locale)} onClick={closeMobileExplorer} className="rounded-sm text-foreground">
-            <Logo className="h-5 w-auto" />
+            <Logo className="h-7 w-auto md:h-5" />
           </Link>
           <button
             type="button"
@@ -269,17 +264,17 @@ export function Explorer() {
           </button>
           <button
             type="button"
-            className={cn(iconButton, "md:hidden")}
+            className={cn(iconButton, "size-11 md:hidden")}
             onClick={closeMobileExplorer}
             aria-label={t("common.close")}
           >
-            <X className="size-4" aria-hidden />
+            <X className="size-6" aria-hidden />
           </button>
         </div>
-        <div className="flex shrink-0 items-center gap-1 p-2">
+        <div className="flex shrink-0 items-center gap-2 px-4 py-3 md:gap-1 md:p-2">
           <div className="relative min-w-0 flex-1">
             <Search
-              className="pointer-events-none absolute inset-y-0 start-2 my-auto size-3.5 text-muted-foreground"
+              className="pointer-events-none absolute inset-y-0 start-3 my-auto size-5 text-muted-foreground md:start-2 md:size-3.5"
               aria-hidden
             />
             <input
@@ -290,7 +285,7 @@ export function Explorer() {
               onKeyDown={(e) => e.key === "Escape" && setQuery("")}
               placeholder={t("explorer.searchPlaceholder")}
               aria-label={t("explorer.searchPlaceholder")}
-              className="h-8 w-full rounded-md border bg-background ps-7 pe-2 text-[13px] outline-none placeholder:text-muted-foreground focus:border-primary focus:shadow-glow"
+              className="h-12 w-full rounded-md border bg-background ps-10 pe-3 text-base outline-none placeholder:text-muted-foreground focus:border-primary focus:shadow-glow md:h-8 md:ps-7 md:pe-2 md:text-[13px]"
             />
           </div>
           {/* Filters the list (and the search) to the favorite tools. */}
@@ -298,7 +293,7 @@ export function Explorer() {
             type="button"
             className={cn(
               iconButton,
-              "size-8 shrink-0 border",
+              "size-12 shrink-0 border md:size-8",
               FAVORITES_ON_TEXT,
               "[html[data-favorites=on]_&]:border-primary/60",
             )}
@@ -307,25 +302,29 @@ export function Explorer() {
             aria-label={t("explorer.favoritesOnly")}
             title={t("explorer.favoritesOnly")}
           >
-            <Star className="size-4 [html[data-favorites=on]_&]:fill-primary" aria-hidden />
+            <Star className="size-5 md:size-4 [html[data-favorites=on]_&]:fill-primary" aria-hidden />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
+        <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-8 md:px-2 md:pb-4">
           {explorerView === "favorites" ? (
             favs.length ? (
-              <ul>
+              <ul className="space-y-1 md:space-y-0">
                 {favs.map((tool) => (
                   <ToolRow key={tool.id} tool={tool} favorite />
                 ))}
               </ul>
             ) : (
-              <p className="px-2 py-3 text-xs leading-5 text-muted-foreground">{t("explorer.noFavorites")}</p>
+              <p className="px-3 py-3 text-base text-muted-foreground md:px-2 md:text-xs md:leading-5">
+                {t("explorer.noFavorites")}
+              </p>
             )
           ) : (
             <>
               {/* No "Home" row (the logo links home) and no favorites block (the star filters them). */}
               {visible.size === 0 && (
-                <p className="px-2 py-3 text-xs text-muted-foreground">{t("explorer.noResults")}</p>
+                <p className="px-3 py-3 text-base text-muted-foreground md:px-2 md:text-xs">
+                  {t("explorer.noResults")}
+                </p>
               )}
               {groupedTools()
                 .map(({ group, tools: list }) => ({ group, items: list.filter((tool) => visible.has(tool.id)) }))
@@ -335,15 +334,15 @@ export function Explorer() {
                     key={group}
                     data-tool-group
                     aria-labelledby={`explorer-${group}`}
-                    className={cn(i > 0 && "mt-2 border-t border-border/70 pt-1")}
+                    className={cn(i > 0 && "mt-4 border-t border-border/70 pt-2 md:mt-2 md:pt-1")}
                   >
                     <h2
                       id={`explorer-${group}`}
-                      className="px-2 pt-3 pb-1 font-mono text-[10px] font-semibold tracking-wider text-muted-foreground/80 uppercase"
+                      className="px-3 pt-4 pb-2 font-mono text-[11px] font-semibold tracking-wider text-muted-foreground/80 uppercase md:px-2 md:pt-3 md:pb-1 md:text-[10px]"
                     >
                       {t(`groups.${group}`)}
                     </h2>
-                    <ul>
+                    <ul className="space-y-1 md:space-y-0">
                       {items.map((tool) => (
                         <ToolRow key={tool.id} tool={tool} favorite={favorites.includes(tool.id)} />
                       ))}
@@ -352,11 +351,11 @@ export function Explorer() {
                 ))}
               {!searching && (
                 <div data-explorer-extras>
-                  <hr className="my-2 border-border/70" />
-                  <ul>
+                  <hr className="my-4 border-border/70 md:my-2" />
+                  <ul className="space-y-1 md:space-y-0">
                     <li>
                       <Link href={supportPath(locale)} className={rowClass(false)} onClick={closeMobileExplorer}>
-                        <Heart className="size-4 shrink-0 fill-current text-primary" aria-hidden />
+                        <Heart className="size-6 shrink-0 fill-current text-primary md:size-4" aria-hidden />
                         {t("nav.support")}
                       </Link>
                     </li>
@@ -369,7 +368,7 @@ export function Explorer() {
                           setSettingsOpen(true);
                         }}
                       >
-                        <Settings className="size-4 shrink-0" aria-hidden />
+                        <Settings className="size-6 shrink-0 md:size-4" aria-hidden />
                         {t("nav.settings")}
                       </button>
                     </li>

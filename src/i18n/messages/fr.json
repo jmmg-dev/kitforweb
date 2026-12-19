@@ -36,11 +36,12 @@
     "encoding": "Encodage",
     "security": "Sécurité et jetons",
     "time": "Date et heure",
-    "http": "HTTP et web",
+    "http": "URL, HTTP et SEO",
     "devops": "DevOps",
     "frontend": "Front-end",
     "css": "CSS et couleur",
     "images": "Images",
+    "editors": "Éditeurs",
     "other": "Autres"
   },
   "jsonErrors": {
@@ -108,7 +109,7 @@
   },
   "status": {
     "local": "100 % local · 0 octet envoyé",
-    "localShort": "100 % local",
+    "localShort": "100 %",
     "localHint": "Tout est traité dans votre navigateur. Rien de ce que vous collez n'est envoyé : vérifiez-le dans l'onglet Réseau des DevTools.",
     "detected": "Détecté : {kind}",
     "position": "Ligne {line}, Col {column}",

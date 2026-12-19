@@ -20,10 +20,15 @@ export default function UrlEncode() {
   const t = useTranslations("tools.url-encode");
   const tc = useTranslations("common");
   const [input, setInput] = useToolInput("url-encode", "");
-  // URL-encoded text from the smart detector opens decoding it.
-  const [mode, setMode] = useState<Mode>(() =>
-    handoff.peekKind("url-encode") === "url-encoded" ? "decode" : "encode",
-  );
+  // Remembered with the input. URL-encoded text from the smart detector opens decoding it.
+  const [savedMode, setMode] = useToolInput("url-encode", "encode", {
+    field: "mode",
+    initial: () => {
+      if (handoff.peek("url-encode") === undefined) return null;
+      return handoff.peekKind("url-encode") === "url-encoded" ? "decode" : "encode";
+    },
+  });
+  const mode: Mode = savedMode === "decode" ? "decode" : "encode";
   const [plus, setPlus] = useState(false);
   const debounced = useDebounced(input, 150);
 
@@ -52,7 +57,7 @@ export default function UrlEncode() {
       onClear={() => setInput("")}
       onSwap={() => {
         if (main) setInput(main);
-        setMode((m) => (m === "encode" ? "decode" : "encode"));
+        setMode(mode === "encode" ? "decode" : "encode");
       }}
       inputCopy={input}
       toolbar={

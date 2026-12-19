@@ -64,10 +64,6 @@ export function StatusBar() {
             <span className={`${item} hidden sm:flex`}>{formatBytes(status.bytes, locale)}</span>
           </>
         )}
-        {/* Source code on GitHub. */}
-        <a href={site.repository} target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" className={item}>
-          <GithubIcon className="size-3.5" aria-hidden />
-        </a>
         {/* Signature: "Powered by" stays in English everywhere; the year is when the site was created. */}
         <span className="flex h-full items-center px-2 whitespace-pre">
           {"Powered by "}
@@ -100,6 +96,10 @@ export function StatusBar() {
         >
           {theme === "dark" ? <Sun className="size-3.5" aria-hidden /> : <Moon className="size-3.5" aria-hidden />}
         </button>
+        {/* Source code on GitHub. */}
+        <a href={site.repository} target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" className={item}>
+          <GithubIcon className="size-3.5" aria-hidden />
+        </a>
       </div>
     </footer>
   );

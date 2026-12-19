@@ -1,5 +1,6 @@
 import { screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { handoff } from "@/lib/handoff";
 import { editorValue, renderWithIntl, setEditor } from "@/tests/render";
 import UrlEncode from "./url-encode";
 
@@ -31,5 +32,18 @@ describe("URL encode", () => {
     expect(screen.getByRole("radio", { name: "Codificar" })).toBeChecked();
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
     expect(editorValue("Texto")).toBe("");
+  });
+
+  it("remembers the mode, unless the smart detector brings other content", async () => {
+    const { user, unmount } = renderWithIntl(<UrlEncode />);
+    await user.click(screen.getByRole("radio", { name: "Decodificar" }));
+    await waitFor(() => expect(localStorage.getItem("kfw:input:url-encode:mode")).toContain("decode"));
+    unmount();
+    const again = renderWithIntl(<UrlEncode />);
+    await waitFor(() => expect(screen.getByRole("radio", { name: "Decodificar" })).toBeChecked());
+    again.unmount();
+    handoff.put("url-encode", "plain text");
+    renderWithIntl(<UrlEncode />);
+    expect(screen.getByRole("radio", { name: "Codificar" })).toBeChecked();
   });
 });

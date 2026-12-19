@@ -12,10 +12,21 @@ describe("docker run ↔ Compose", () => {
 
   it("warns about flags without an equivalent and reports errors", async () => {
     renderWithIntl(<DockerCompose />);
-    setEditor("docker run", "docker run --rm -P --oom-kill-disable nginx");
-    expect(await screen.findByTestId("converter-warnings")).toHaveTextContent("--oom-kill-disable");
+    setEditor("docker run", "docker run --rm -P --ip 10.0.0.2 nginx");
+    expect(await screen.findByTestId("converter-warnings")).toHaveTextContent("--ip");
     setEditor("docker run", "ls -la");
     expect(await screen.findByRole("alert")).toHaveTextContent("No es un comando docker run.");
+  });
+
+  it("remembers the direction with the content", async () => {
+    const { user, unmount } = renderWithIntl(<DockerCompose />);
+    await user.click(screen.getByRole("button", { name: "Intercambiar" }));
+    setEditor("docker-compose.yml", "services:\n  a:\n    image: a\n");
+    await waitFor(() => expect(localStorage.getItem("kfw:input:docker-compose:direction")).toContain("1"));
+    await waitFor(() => expect(editorValue("docker run")).toContain("--name a"));
+    unmount();
+    renderWithIntl(<DockerCompose />);
+    await waitFor(() => expect(editorValue("docker run")).toContain("--name a"));
   });
 
   it("turns a compose file back into commands", async () => {

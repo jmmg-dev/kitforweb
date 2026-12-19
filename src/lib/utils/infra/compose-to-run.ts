@@ -1,5 +1,6 @@
 import { parseDocument } from "yaml";
 import { shellQuote } from "../shell/quote";
+import { tokenize } from "../shell/tokenize";
 
 /**
  * A docker-compose.yml back into the `docker run` commands that start the same
@@ -14,7 +15,30 @@ type Map = Record<string, unknown>;
 
 const isMap = (v: unknown): v is Map => v !== null && typeof v === "object" && !Array.isArray(v);
 const list = (v: unknown): unknown[] => (v === undefined || v === null ? [] : Array.isArray(v) ? v : [v]);
-const quote = (v: string) => shellQuote(v, { expand: /\$\{?\w/.test(v) });
+
+/** Stands for "$$", the way Compose writes a literal "$". */
+const LITERAL_DOLLAR = "\uE000";
+
+/**
+ * Quotes a value of the file for the shell. Compose replaces ${VAR} from the environment: double
+ * quotes let the shell do the same, with any literal "$" escaped.
+ */
+function quote(value: string): string {
+  const v = value.replaceAll("$$", LITERAL_DOLLAR);
+  if (/\$\{?\w/.test(v)) return shellQuote(v, { expand: true }).replaceAll(LITERAL_DOLLAR, "\\$");
+  return shellQuote(v.replaceAll(LITERAL_DOLLAR, "$"));
+}
+
+/** The arguments of a command or entrypoint, written as a list or as text that Compose splits. */
+const words = (v: unknown): string[] => (typeof v === "string" ? (tokenize(v) ?? v.split(/\s+/)) : list(v).map(text));
+
+/** The Dockerfile path as `docker build` takes it: Compose reads it from the context, not from here. */
+function dockerfilePath(context: string, file: string): string {
+  const remote = /^(https?:|git@|git:|ssh:|github\.com\/)/.test(context);
+  if (remote || context === "." || /^(\/|[A-Za-z]:[\\/])/.test(file)) return file;
+  return `${context.replace(/\/+$/, "")}/${file.replace(/^\.\//, "")}`;
+}
+
 const text = (v: unknown): string => (typeof v === "string" ? v : JSON.stringify(v));
 
 /** `KEY: value` maps and `- KEY=value` lists both become KEY=value strings. */
@@ -101,6 +125,27 @@ const HANDLED = new Set([
   "healthcheck",
   "logging",
   "deploy",
+  "cgroup_parent",
+  "blkio_config",
+  "userns_mode",
+  "oom_kill_disable",
+  "pids_limit",
+  "memswap_limit",
+  "mem_swappiness",
+  "oom_score_adj",
+  "cpuset",
+  "cpu_period",
+  "cpu_quota",
+  "domainname",
+  "mac_address",
+  "runtime",
+  "isolation",
+  "cgroup",
+  "uts",
+  "group_add",
+  "volumes_from",
+  "dns_opt",
+  "device_cgroup_rules",
 ]);
 
 function port(p: unknown): string {
@@ -151,7 +196,7 @@ function ordered(services: Map): string[] {
 }
 
 export function composeToDockerRun(yamlText: string): ComposeToRunResult {
-  const doc = parseDocument(yamlText);
+  const doc = parseDocument(yamlText, { merge: true });
   if (doc.errors.length > 0) return { ok: false, error: "yaml", line: doc.errors[0].linePos?.[0].line };
   const root = doc.toJS({ maxAliasCount: 100 }) as unknown;
   if (!isMap(root) || !isMap(root.services) || Object.keys(root.services).length === 0)
@@ -174,8 +219,7 @@ export function composeToDockerRun(yamlText: string): ComposeToRunResult {
   for (const name of ordered(services)) {
     const svc = isMap(services[name]) ? (services[name] as Map) : {};
     const container = svc.container_name ? text(svc.container_name) : name;
-    const args: string[] = ["docker run -d", `--name ${shellQuote(container)}`];
-    // Compose replaces ${VAR} from the environment: double quotes let the shell do the same.
+    const args: string[] = ["docker run -d", `--name ${quote(container)}`];
     const add = (flag: string, value: unknown) => args.push(`${flag} ${quote(text(value))}`);
 
     for (const key of Object.keys(svc)) {
@@ -198,7 +242,7 @@ export function composeToDockerRun(yamlText: string): ComposeToRunResult {
           aliases.forEach((a) => add("--network-alias", a));
         } else
           connects.push(
-            `docker network connect ${aliases.map((a) => `--alias ${shellQuote(a)} `).join("")}${shellQuote(real)} ${shellQuote(container)}`,
+            `docker network connect ${aliases.map((a) => `--alias ${quote(a)} `).join("")}${quote(real)} ${quote(container)}`,
           );
       });
     } else if (useDefault) {
@@ -229,6 +273,21 @@ export function composeToDockerRun(yamlText: string): ComposeToRunResult {
       ["mem_reservation", "--memory-reservation"],
       ["cpus", "--cpus"],
       ["cpu_shares", "--cpu-shares"],
+      ["cgroup_parent", "--cgroup-parent"],
+      ["userns_mode", "--userns"],
+      ["pids_limit", "--pids-limit"],
+      ["memswap_limit", "--memory-swap"],
+      ["mem_swappiness", "--memory-swappiness"],
+      ["oom_score_adj", "--oom-score-adj"],
+      ["cpuset", "--cpuset-cpus"],
+      ["cpu_period", "--cpu-period"],
+      ["cpu_quota", "--cpu-quota"],
+      ["domainname", "--domainname"],
+      ["mac_address", "--mac-address"],
+      ["runtime", "--runtime"],
+      ["isolation", "--isolation"],
+      ["cgroup", "--cgroupns"],
+      ["uts", "--uts"],
     ];
     for (const [key, flag] of simple) if (svc[key] !== undefined) add(flag, svc[key]);
     if (svc.stop_grace_period !== undefined) add("--stop-timeout", seconds(svc.stop_grace_period));
@@ -241,6 +300,13 @@ export function composeToDockerRun(yamlText: string): ComposeToRunResult {
     for (const d of list(svc.devices)) add("--device", isMap(d) ? `${text(d.source)}:${text(d.target)}` : d);
     for (const t of list(svc.tmpfs)) add("--tmpfs", t);
     for (const s of list(svc.security_opt)) add("--security-opt", s);
+    const repeated: [string, string][] = [
+      ["group_add", "--group-add"],
+      ["volumes_from", "--volumes-from"],
+      ["dns_opt", "--dns-option"],
+      ["device_cgroup_rules", "--device-cgroup-rule"],
+    ];
+    for (const [key, flag] of repeated) for (const v of list(svc[key])) add(flag, v);
     for (const s of pairs(svc.sysctls)) add("--sysctl", s);
     if (isMap(svc.ulimits))
       for (const [k, v] of Object.entries(svc.ulimits))
@@ -250,6 +316,11 @@ export function composeToDockerRun(yamlText: string): ComposeToRunResult {
     if (svc.privileged) args.push("--privileged");
     if (svc.read_only) args.push("--read-only");
     if (svc.init) args.push("--init");
+    if (svc.oom_kill_disable) args.push("--oom-kill-disable");
+    if (isMap(svc.blkio_config)) {
+      if (svc.blkio_config.weight !== undefined) add("--blkio-weight", svc.blkio_config.weight);
+      for (const k of Object.keys(svc.blkio_config)) if (k !== "weight") ignored.add(`blkio_config.${k}`);
+    }
 
     if (isMap(svc.healthcheck)) {
       const h = svc.healthcheck;
@@ -272,6 +343,7 @@ export function composeToDockerRun(yamlText: string): ComposeToRunResult {
       const limits = isMap(resources.limits) ? resources.limits : {};
       if (limits.memory !== undefined && svc.mem_limit === undefined) add("--memory", limits.memory);
       if (limits.cpus !== undefined && svc.cpus === undefined) add("--cpus", limits.cpus);
+      if (limits.pids !== undefined && svc.pids_limit === undefined) add("--pids-limit", limits.pids);
       const reservations = isMap(resources.reservations) ? resources.reservations : {};
       const gpu = list(reservations.devices).find((d) => isMap(d) && list(d.capabilities).includes("gpu"));
       if (isMap(gpu)) add("--gpus", gpu.count === undefined || gpu.count === "all" ? "all" : gpu.count);
@@ -279,30 +351,35 @@ export function composeToDockerRun(yamlText: string): ComposeToRunResult {
     }
 
     // The entrypoint flag takes only the program; its arguments go before the command.
-    const entry = list(svc.entrypoint).map(text);
-    const entryString = typeof svc.entrypoint === "string" ? svc.entrypoint.split(/\s+/) : entry;
-    if (entryString.length > 0) add("--entrypoint", entryString[0]);
+    const entrypoint = words(svc.entrypoint);
+    if (entrypoint.length > 0) add("--entrypoint", entrypoint[0]);
 
     let image = svc.image ? text(svc.image) : "";
-    if (!image && svc.build !== undefined) {
-      // Only a build: build the image first and run it.
-      image = name;
+    if (svc.build !== undefined) {
+      // Build the image first and run it.
+      image ||= name;
       const context = isMap(svc.build) ? text(svc.build.context ?? ".") : text(svc.build);
-      const file = isMap(svc.build) && svc.build.dockerfile ? ` -f ${shellQuote(text(svc.build.dockerfile))}` : "";
-      builds.push(`docker build -t ${shellQuote(image)}${file} ${shellQuote(context)}`);
+      const file =
+        isMap(svc.build) && svc.build.dockerfile
+          ? ` -f ${quote(dockerfilePath(context, text(svc.build.dockerfile)))}`
+          : "";
+      const options = isMap(svc.build)
+        ? [
+            ...(svc.build.target !== undefined ? [` --target ${quote(text(svc.build.target))}`] : []),
+            ...pairs(svc.build.args).map((a) => ` --build-arg ${quote(a)}`),
+          ].join("")
+        : "";
+      builds.push(`docker build -t ${quote(image)}${file}${options} ${quote(context)}`);
     }
     args.push(quote(image || name));
-    const command = [
-      ...entryString.slice(1),
-      ...(typeof svc.command === "string" ? [svc.command] : list(svc.command).map((c) => shellQuote(text(c)))),
-    ];
+    const command = [...entrypoint.slice(1), ...words(svc.command)].map(quote);
     if (command.length > 0) args[args.length - 1] += ` ${command.join(" ")}`;
     commands.push(args.join(" \\\n  "));
   }
 
   const blocks = [
     ...builds,
-    ...[...networksToCreate].map((n) => `docker network create ${shellQuote(n)}`),
+    ...[...networksToCreate].map((n) => `docker network create ${quote(n)}`),
     ...commands,
     ...connects,
   ];

@@ -249,7 +249,7 @@ services:
   plain:
     build: {}
 `);
-    expect(output).toContain("docker build -t app -f Dockerfile.dev ./app");
+    expect(output).toContain("docker build -t app -f ./app/Dockerfile.dev ./app");
     expect(output).toContain("docker build -t worker ./worker");
     expect(output).toContain("docker build -t plain .");
   });
@@ -322,5 +322,86 @@ services:
     depends_on: [a]
 `);
     expect(output.indexOf("--name b")).toBeLessThan(output.indexOf("--name a"));
+  });
+});
+
+describe("Compose → docker run: variables, merge keys and limits", () => {
+  it("keeps variables for the shell and escapes the literal dollars", () => {
+    const { output } = run(`
+services:
+  a:
+    image: a
+    environment:
+      HOST: \${HOST}
+      PRICE: $$5
+      BOTH: \${HOST}-$$5
+`);
+    expect(output).toContain('-e "HOST=${HOST}"');
+    expect(output).toContain("-e 'PRICE=$5'");
+    expect(output).toContain('-e "BOTH=${HOST}-\\$5"');
+  });
+
+  it("reads merge keys", () => {
+    const { output } = run(`
+x-base: &base
+  restart: always
+services:
+  a:
+    <<: *base
+    image: a
+`);
+    expect(output).toContain("--restart always");
+  });
+
+  it("writes the build target, arguments and Dockerfile paths", () => {
+    const { output } = run(`
+services:
+  a:
+    image: me/a:1
+    build: { context: ./a/, dockerfile: ./docker/Dockerfile, target: prod, args: { V: 1 } }
+  b:
+    build: { context: ., dockerfile: b.Dockerfile }
+  c:
+    build: { context: "https://github.com/x/y.git", dockerfile: c.Dockerfile }
+  d:
+    build: { context: ./d, dockerfile: /abs/Dockerfile }
+`);
+    expect(output).toContain("docker build -t me/a:1 -f ./a/docker/Dockerfile --target prod --build-arg V=1 ./a/");
+    expect(output).toContain("docker build -t b -f b.Dockerfile .");
+    expect(output).toContain("-f c.Dockerfile https://github.com/x/y.git");
+    expect(output).toContain("-f /abs/Dockerfile ./d");
+  });
+
+  it("writes the cgroup, memory and namespace options", () => {
+    const { output, ignored } = run(`
+services:
+  a:
+    image: a
+    cgroup_parent: p
+    oom_kill_disable: true
+    memswap_limit: 1g
+    cpuset: 0-1
+    group_add: [audio, video]
+    blkio_config: { weight: 300, weight_device: [] }
+    deploy: { resources: { limits: { pids: 50 } } }
+    command: sh -c "echo hi"
+  b:
+    image: b
+    command: echo "unclosed
+    blkio_config: {}
+`);
+    for (const flag of [
+      "--cgroup-parent p",
+      "--oom-kill-disable",
+      "--memory-swap 1g",
+      "--cpuset-cpus 0-1",
+      "--group-add audio",
+      "--group-add video",
+      "--blkio-weight 300",
+      "--pids-limit 50",
+    ])
+      expect(output).toContain(`  ${flag} \\\n`);
+    expect(output).toContain("a sh -c 'echo hi'");
+    expect(ignored).toEqual(["blkio_config.weight_device"]);
   });
 });

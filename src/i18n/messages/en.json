@@ -36,11 +36,12 @@
     "encoding": "Encoding",
     "security": "Security and tokens",
     "time": "Date and time",
-    "http": "HTTP & Web",
+    "http": "URL, HTTP & SEO",
     "devops": "DevOps",
     "frontend": "Front-end",
     "css": "CSS and color",
     "images": "Images",
+    "editors": "Editors",
     "other": "Other"
   },
   "jsonErrors": {
@@ -108,7 +109,7 @@
   },
   "status": {
     "local": "100% local · 0 bytes sent",
-    "localShort": "100% local",
+    "localShort": "100%",
     "localHint": "All processing runs in your browser and the content is not uploaded to any server. You can check it in the Network tab of DevTools.",
     "detected": "Detected: {kind}",
     "position": "Ln {line}, Col {column}",

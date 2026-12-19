@@ -39,8 +39,15 @@ export default function Base64Tool() {
   const tc = useTranslations("common");
   const locale = useAppLocale();
   const [input, setInput] = useToolInput("base64", "");
-  // Base64 from the smart detector opens decoding it, not encoding it again.
-  const [mode, setMode] = useState<Mode>(() => (handoff.peekKind("base64") === "base64" ? "decode" : "encode"));
+  // Remembered with the input. Base64 from the smart detector opens decoding it, not encoding it again.
+  const [savedMode, setMode] = useToolInput("base64", "encode", {
+    field: "mode",
+    initial: () => {
+      if (handoff.peek("base64") === undefined) return null;
+      return handoff.peekKind("base64") === "base64" ? "decode" : "encode";
+    },
+  });
+  const mode: Mode = savedMode === "decode" ? "decode" : "encode";
   const [urlSafe, setUrlSafe] = useState(false);
   const [dataUrl, setDataUrl] = useState(false);
   const [file, setFile] = useState<LoadedFile | null>(null);
@@ -92,7 +99,7 @@ export default function Base64Tool() {
       onSwap={() => {
         if (output && !file) setInput(output);
         setFile(null);
-        setMode((m) => (m === "encode" ? "decode" : "encode"));
+        setMode(mode === "encode" ? "decode" : "encode");
       }}
       inputCopy={input}
       outputCopy={output}

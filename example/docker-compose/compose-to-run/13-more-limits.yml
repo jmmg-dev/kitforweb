@@ -1,0 +1,13 @@
+services:
+  limits:
+    image: nginx
+    memswap_limit: 1g
+    cpuset: "0,1"
+    group_add: [audio, 1001]
+    volumes:
+      - ${PWD}/data:/data
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          pids: 200

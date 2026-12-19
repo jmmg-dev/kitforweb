@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, type ReactNode } from "react";
 import { CircleAlert, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ToolId } from "@/config/tools";
@@ -81,12 +81,18 @@ export function ConverterTool({
   const tj = useTranslations("jsonErrors");
   const tx = useTranslations("xmlErrors");
   const [input, setInput] = useToolInput(toolId, "");
-  // Content from the smart detector opens in the direction whose input reads its kind (YAML → JSON).
-  const [direction, setDirection] = useState(() => {
-    const kind = handoff.peekKind(toolId);
-    const i = kind ? directions.findIndex((d) => d.input.kinds?.includes(kind)) : -1;
-    return Math.max(i, 0);
+  // Remembered with the input, which only makes sense in its direction. Content from the smart
+  // detector opens in the one whose input reads its kind instead (YAML → JSON).
+  const [savedDirection, setSavedDirection] = useToolInput(toolId, "0", {
+    field: "direction",
+    initial: () => {
+      if (handoff.peek(toolId) === undefined) return null;
+      const kind = handoff.peekKind(toolId);
+      const i = kind ? directions.findIndex((d) => d.input.kinds?.includes(kind)) : -1;
+      return String(Math.max(i, 0));
+    },
   });
+  const direction = directions[Number(savedDirection)] ? Number(savedDirection) : 0;
   const debounced = useDebounced(input, debounce);
   const current = useMemo(
     () => (debounced.trim() ? runSafely(convert, debounced, direction) : null),
@@ -124,7 +130,7 @@ export function ConverterTool({
         directions.length === 2
           ? () => {
               if (output) setInput(output);
-              setDirection((d) => (d === 0 ? 1 : 0));
+              setSavedDirection(direction === 0 ? "1" : "0");
             }
           : output
             ? () => setInput(output)

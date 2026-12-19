@@ -1,0 +1,17 @@
+services:
+  proxy:
+    image: traefik:v3.1
+    networks: [public, private]
+  api:
+    image: acme/api
+    networks:
+      private:
+        aliases: [backend, internal-api]
+  metrics:
+    image: prom/node-exporter
+    network_mode: host
+networks:
+  public:
+    external: true
+  private:
+    name: shop-private
