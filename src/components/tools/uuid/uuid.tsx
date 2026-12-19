@@ -8,6 +8,7 @@ import { Segmented, ToolbarField, ToolbarSwitch } from "@/components/shared/tool
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { generateUuids, inspectUuid, type UuidVersion } from "@/lib/utils/crypto/uuid";
 
 const SAMPLE = "0190a5b8-6e1f-7c3a-9b2d-4e5f6a7b8c9d";
@@ -15,13 +16,13 @@ const SAMPLE = "0190a5b8-6e1f-7c3a-9b2d-4e5f6a7b8c9d";
 export default function UuidTool() {
   const t = useTranslations("tools.uuid");
   const format = useFormatter();
-  const [version, setVersion] = useState<UuidVersion>(4);
-  const [count, setCount] = useState("5");
-  const [uppercase, setUppercase] = useState(false);
-  const [hyphens, setHyphens] = useState(true);
-  const [braces, setBraces] = useState(false);
+  const [version, setVersion] = useToolOption<UuidVersion>("uuid", "version", 4, [4, 7]);
+  const [count, setCount] = useToolOption("uuid", "count", "5");
+  const [uppercase, setUppercase] = useToolOption("uuid", "uppercase", false);
+  const [hyphens, setHyphens] = useToolOption("uuid", "hyphens", true);
+  const [braces, setBraces] = useToolOption("uuid", "braces", false);
   const [seed, setSeed] = useState(0);
-  const [check, setCheck] = useState("");
+  const [check, setCheck] = useToolOption("uuid", "check", "");
 
   // `seed` only forces a new batch when "Regenerate" is pressed.
   const ids = useMemo(

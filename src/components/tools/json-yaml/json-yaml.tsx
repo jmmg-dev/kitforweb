@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { ToolbarSelect } from "@/components/shared/toolbar-controls";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { jsonToYaml, yamlToJson } from "@/lib/utils/json/yaml";
 
 const JSON_EXAMPLE = `{
@@ -39,7 +40,7 @@ volumes:
 
 export default function JsonYaml() {
   const t = useTranslations("tools.json-yaml");
-  const [indent, setIndent] = useState<"2" | "4">("2");
+  const [indent, setIndent] = useToolOption<"2" | "4">("json-yaml", "indent", "2", ["2", "4"]);
 
   const convert = useCallback(
     (input: string, direction: number) =>

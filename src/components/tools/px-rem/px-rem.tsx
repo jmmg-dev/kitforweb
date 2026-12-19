@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
 import { CopyButton } from "@/components/shared/copy-button";
@@ -9,6 +9,7 @@ import { ToolShell } from "@/components/shared/tool-shell";
 import { Segmented, ToolbarSwitch } from "@/components/shared/toolbar-controls";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { convertCss, convertUnit, referenceTable, type CssUnit } from "@/lib/utils/css/units";
 
 const EXAMPLE = `.card {
@@ -25,10 +26,10 @@ const UNITS: CssUnit[] = ["px", "rem", "em"];
 export default function PxRem() {
   const t = useTranslations("tools.px-rem");
   const [text, setText] = useToolInput("px-rem", "");
-  const [base, setBase] = useState(16);
-  const [from, setFrom] = useState<CssUnit>("px");
-  const [to, setTo] = useState<CssUnit>("rem");
-  const [hairlines, setHairlines] = useState(true);
+  const [base, setBase] = useToolOption("px-rem", "base", 16);
+  const [from, setFrom] = useToolOption<CssUnit>("px-rem", "from", "px", ["px", "rem", "em"]);
+  const [to, setTo] = useToolOption<CssUnit>("px-rem", "to", "rem", ["px", "rem", "em"]);
+  const [hairlines, setHairlines] = useToolOption("px-rem", "hairlines", true);
   const debounced = useDebounced(text, 150);
   const validBase = Number.isFinite(base) && base > 0 ? base : 16;
 

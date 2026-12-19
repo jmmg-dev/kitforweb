@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { CircleAlert, CircleCheck, Wand2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor, type EditorDiagnostic } from "@/components/shared/code-editor";
@@ -11,6 +11,7 @@ import { Segmented } from "@/components/shared/toolbar-controls";
 import { Button } from "@/components/ui/button";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { generateSchema, validateJsonSchema, type SchemaError } from "@/lib/utils/api/json-schema";
 import { schemaToOpenApi, schemaToZod, type OpenApiVersion } from "@/lib/utils/api/schema-export";
 import { analyzeJson, type JsonIssue } from "@/lib/utils/json/analyze";
@@ -53,8 +54,11 @@ export default function JsonSchemaTool() {
   const s = useDebounced(schema, 250);
   const d = useDebounced(data, 250);
   const result = useMemo(() => (s.trim() && d.trim() ? validateJsonSchema(s, d) : null), [s, d]);
-  const [view, setView] = useState<View>("validation");
-  const [openapiVersion, setOpenapiVersion] = useState<OpenApiVersion>("3.1");
+  const [view, setView] = useToolOption<View>("json-schema", "view", "validation", ["validation", "zod", "openapi"]);
+  const [openapiVersion, setOpenapiVersion] = useToolOption<OpenApiVersion>("json-schema", "openapiVersion", "3.1", [
+    "3.1",
+    "3.0",
+  ]);
   // The schema exported to Zod or OpenAPI: it only needs the schema, not the data.
   const exported = useMemo(() => {
     if (view === "validation" || !s.trim()) return null;

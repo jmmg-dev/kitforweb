@@ -3,6 +3,7 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { getTool, type ToolId } from "@/config/tools";
 import { handoff } from "@/lib/handoff";
+import { acceptLinked, toolLink } from "@/lib/tool-link";
 import { readStorage, writeStorage } from "@/lib/storage";
 import { workspaceStore } from "@/lib/workspace-store";
 import { useWorkspace } from "./use-workspace";
@@ -18,8 +19,8 @@ interface ToolInputOptions {
 }
 
 /**
- * Initial value of a tool input, by priority: content handed off by the smart
- * detector → `initial` → last persisted input → `fallback`. Tools render
+ * Initial value of a tool input, by priority: the link the page was opened with
+ * (lib/tool-link.ts) → content handed off by the smart detector → `initial` → last persisted input → `fallback`. Tools render
  * client-only (ssr: false), so reading storage here is safe.
  */
 export function initialToolInput(
@@ -27,6 +28,9 @@ export function initialToolInput(
   fallback: string,
   { field = "main", initial, skipHandoff = false }: ToolInputOptions = {},
 ): string {
+  // A link is the whole state: a field it leaves out takes its default, not the stored value.
+  const linked = toolLink.peek(toolId);
+  if (linked) return acceptLinked(linked[field], fallback);
   const handed = field === "main" && !skipHandoff ? handoff.peek(toolId) : undefined;
   if (handed !== undefined) return handed;
   const preferred = initial?.();

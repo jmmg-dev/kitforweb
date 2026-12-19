@@ -417,10 +417,10 @@ async function verify(args) {
         if (text.includes(`"${id}":{"name"`)) problems.push(`${where} ships the messages of "${id}"`);
     };
 
-    // Sitemap: exactly the enabled tools (plus home and about), hreflang included.
+    // Sitemap: exactly the enabled tools (plus home, about and the MCP page), hreflang included.
     const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
     const locs = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]);
-    const toolLocs = locs.filter((p) => !/^\/(en|es|fr|pt)(\/about)?$/.test(p));
+    const toolLocs = locs.filter((p) => !/^\/(en|es|fr|pt)(\/(about|mcp))?$/.test(p));
     const missing = enabledPaths.filter((p) => !toolLocs.includes(p));
     const extra = toolLocs.filter((p) => !enabledPaths.includes(p));
     if (missing.length) problems.push(`sitemap is missing ${missing.join(", ")}`);
@@ -440,7 +440,7 @@ async function verify(args) {
     }
 
     // Every published page: no link, URL or messages of a disabled tool.
-    const pages = [...LOCALES.flatMap((l) => [`/${l}`, `/${l}/about`]), ...enabledPaths];
+    const pages = [...LOCALES.flatMap((l) => [`/${l}`, `/${l}/about`, `/${l}/mcp`]), ...enabledPaths];
     for (let i = 0; i < pages.length; i += 6) {
       await Promise.all(
         pages.slice(i, i + 6).map(async (p) => {

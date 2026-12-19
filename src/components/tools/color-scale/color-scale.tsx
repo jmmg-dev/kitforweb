@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { CircleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ColorField } from "@/components/shared/color-field";
@@ -9,6 +9,7 @@ import { CopyButton } from "@/components/shared/copy-button";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { Segmented, ToolbarField } from "@/components/shared/toolbar-controls";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { colorScale, contrastReport, exportScale, parseColor, type ScaleFormat } from "@/lib/utils/css/color";
 import { cn } from "cn";
 
@@ -18,9 +19,14 @@ const BLACK = parseColor("#000")!;
 export default function ColorScale() {
   const t = useTranslations("tools.color-scale");
   const [text, setText] = useToolInput("color-scale", "");
-  const [name, setName] = useState("brand");
-  const [format, setFormat] = useState<ScaleFormat>("tailwind4");
-  const [space, setSpace] = useState<"oklch" | "hex">("oklch");
+  const [name, setName] = useToolOption("color-scale", "name", "brand");
+  const [format, setFormat] = useToolOption<ScaleFormat>("color-scale", "format", "tailwind4", [
+    "css",
+    "tailwind4",
+    "tailwind3",
+    "scss",
+  ]);
+  const [space, setSpace] = useToolOption<"oklch" | "hex">("color-scale", "space", "oklch", ["oklch", "hex"]);
 
   const color = useMemo(() => (text.trim() ? parseColor(text) : null), [text]);
   const scale = useMemo(() => (color ? colorScale(color) : null), [color]);

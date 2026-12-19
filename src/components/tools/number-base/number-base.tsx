@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo } from "react";
 import { CircleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import {
   bytesToText,
   formatInteger,
@@ -67,11 +68,17 @@ function BaseField({
 export default function NumberBase() {
   const t = useTranslations("tools.number-base");
   const tc = useTranslations("common");
-  const [mode, setMode] = useState<Mode>("number");
-  const [source, setSource] = useState<{ radix: Radix; text: string }>({ radix: 10, text: "" });
+  const [mode, setMode] = useToolOption<Mode>("number-base", "mode", "number", ["number", "text"]);
+  const [source, setSource] = useToolOption<{ radix: Radix; text: string }>("number-base", "source", {
+    radix: 10,
+    text: "",
+  });
   const [text, setText] = useToolInput("number-base", "");
-  const [direction, setDirection] = useState<Direction>("toBytes");
-  const [format, setFormat] = useState<ByteFormat>("hex");
+  const [direction, setDirection] = useToolOption<Direction>("number-base", "direction", "toBytes", [
+    "toBytes",
+    "toText",
+  ]);
+  const [format, setFormat] = useToolOption<ByteFormat>("number-base", "format", "hex", ["hex", "binary", "decimal"]);
   const debounced = useDebounced(text, 150);
 
   const parsed = useMemo(() => (source.text.trim() ? parseInteger(source.text, source.radix) : null), [source]);

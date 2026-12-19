@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { Segmented, ToolbarField, ToolbarSwitch } from "@/components/shared/toolbar-controls";
 import { useDebounced } from "@/hooks/use-debounced";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { fail } from "@/lib/utils/convert/result";
 import { looksLikeTypeScript, tsToJson } from "@/lib/utils/json/ts-to-json";
 import { toTypeName } from "@/lib/utils/json/type-name";
@@ -45,10 +46,10 @@ export interface Address {
 
 export default function JsonToTs() {
   const t = useTranslations("tools.json-to-ts");
-  const [rootName, setRootName] = useState("User");
-  const [kind, setKind] = useState<"interface" | "type">("interface");
-  const [readonly, setReadonly] = useState(false);
-  const [includeOptional, setIncludeOptional] = useState(true);
+  const [rootName, setRootName] = useToolOption("json-to-ts", "rootName", "User");
+  const [kind, setKind] = useToolOption<"interface" | "type">("json-to-ts", "kind", "interface", ["interface", "type"]);
+  const [readonly, setReadonly] = useToolOption("json-to-ts", "readonly", false);
+  const [includeOptional, setIncludeOptional] = useToolOption("json-to-ts", "includeOptional", true);
   const name = useDebounced(rootName, 300);
 
   const convert = useCallback(

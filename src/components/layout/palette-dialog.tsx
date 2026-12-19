@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { Heart, House, Moon, Settings, Sparkles, Sun, UserRound } from "lucide-react";
+import { Heart, House, Moon, Plug, Settings, Sparkles, Sun, UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   Command,
@@ -19,7 +19,7 @@ import { useAppLocale } from "@/hooks/use-app-locale";
 import { useWorkspace } from "@/hooks/use-workspace";
 import { detectTools } from "@/lib/detect-tools";
 import { handoff } from "@/lib/handoff";
-import { aboutPath, homePath, supportPath, toolPath } from "@/lib/routes";
+import { aboutPath, homePath, mcpPath, supportPath, toolPath } from "@/lib/routes";
 import { matchesQuery, matchRank } from "@/lib/utils/search/match";
 import { workspaceActions } from "@/lib/workspace-store";
 import { useIde } from "./ide-context";
@@ -134,6 +134,10 @@ function PaletteBody({ initialQuery }: { initialQuery: string }) {
               <CommandItem value="about" onSelect={() => go(aboutPath(locale))}>
                 <UserRound aria-hidden />
                 {t("nav.about")}
+              </CommandItem>
+              <CommandItem value="mcp" onSelect={() => go(mcpPath(locale))}>
+                <Plug aria-hidden />
+                {t("nav.mcp")}
               </CommandItem>
               <CommandItem value="support" onSelect={() => go(supportPath(locale))}>
                 <Heart aria-hidden />

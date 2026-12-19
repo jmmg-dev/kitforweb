@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo } from "react";
 import { CircleAlert, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CopyButton } from "@/components/shared/copy-button";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import {
   applySymbolic,
   BITS,
@@ -85,7 +86,7 @@ export default function Chmod() {
   const t = useTranslations("tools.chmod");
   const id = useId();
   const [text, setText] = useToolInput("chmod", "");
-  const [expr, setExpr] = useState("");
+  const [expr, setExpr] = useToolOption("chmod", "expr", "");
 
   const parsed = useMemo(() => (text.trim() ? parseChmodInput(text) : null), [text]);
   const perms = parsed?.ok ? parsed.perms : EMPTY;

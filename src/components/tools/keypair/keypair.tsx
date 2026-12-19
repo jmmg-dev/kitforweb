@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useSettled } from "@/hooks/use-settled";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import {
   generateKeyPairPem,
   jwkToPem,
@@ -45,10 +46,10 @@ function KeyBlock({ title, value, testId }: { title: string; value: string; test
 export default function KeyPairTool() {
   const t = useTranslations("tools.keypair");
   const tc = useTranslations("common");
-  const [mode, setMode] = useState<Mode>("generate");
-  const [type, setType] = useState<KeyType>("EC");
-  const [rsaSize, setRsaSize] = useState<RsaSize>(2048);
-  const [curve, setCurve] = useState<Curve>("P-256");
+  const [mode, setMode] = useToolOption<Mode>("keypair", "mode", "generate", ["generate", "convert"]);
+  const [type, setType] = useToolOption<KeyType>("keypair", "type", "EC", ["RSA", "EC", "Ed25519"]);
+  const [rsaSize, setRsaSize] = useToolOption<RsaSize>("keypair", "rsaSize", 2048, [2048, 3072, 4096]);
+  const [curve, setCurve] = useToolOption<Curve>("keypair", "curve", "P-256", ["P-256", "P-384", "P-521"]);
   const [generating, setGenerating] = useState(false);
   const [pair, setPair] = useState<ExportedKeyPair | null>(null);
   // Sensitive tool: useToolInput never persists it.

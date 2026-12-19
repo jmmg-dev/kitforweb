@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool, type ConverterDirection } from "@/components/shared/converter-tool";
 import { Segmented } from "@/components/shared/toolbar-controls";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { fail, ok } from "@/lib/utils/convert/result";
 import { parseCurl, toAngular, toAxios, toCurl, toFetch } from "@/lib/utils/http/curl";
 import { jsToCurl } from "@/lib/utils/http/curl-from-js";
@@ -27,7 +28,7 @@ function exampleCode(target: Target): string {
 
 export default function CurlToFetch() {
   const t = useTranslations("tools.curl-to-fetch");
-  const [target, setTarget] = useState<Target>("fetch");
+  const [target, setTarget] = useToolOption<Target>("curl-to-fetch", "target", "fetch", ["fetch", "axios", "angular"]);
 
   const convert = useCallback(
     (input: string, direction: number) => {

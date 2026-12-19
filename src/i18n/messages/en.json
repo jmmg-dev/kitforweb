@@ -18,7 +18,8 @@
     "support": "Support",
     "supportLong": "Support my projects",
     "author": "Author links",
-    "madeWith": "Made with <heart>♥</heart> for the developer community."
+    "madeWith": "Made with <heart>♥</heart> for the developer community.",
+    "mcp": "MCP server"
   },
   "explorer": {
     "searchPlaceholder": "Search tools…",
@@ -105,7 +106,8 @@
     "input": "Input",
     "output": "Output",
     "options": "Options",
-    "invalid": "Invalid input"
+    "invalid": "Invalid input",
+    "linkDamaged": "The link is incomplete or damaged and its content cannot be read. Copy the whole link again."
   },
   "status": {
     "local": "100% local · 0 bytes sent",
@@ -281,5 +283,70 @@
     "text": "If you like my work, you can make a small contribution towards its upkeep and the creation of new projects. It helps me keep them ad-free and give you the best possible experience.",
     "thanks": "Thank you so much! :)",
     "kofi": "Buy me a coffee on Ko-fi"
+  },
+  "mcp": {
+    "metaTitle": "MCP server: the kitforweb tools in your AI assistant",
+    "metaDescription": "Connect kitforweb to Claude, Cursor or VS Code through MCP: validate, format and convert JSON, XML, YAML, SQL, regex or Mermaid and open the result on the site.",
+    "eyebrow": "Model Context Protocol",
+    "title": "The kitforweb tools in your AI assistant",
+    "lead": "The MCP server lets an AI assistant validate, format, convert and generate content with the same code the site uses. Every answer includes a link that opens the tool with the content loaded.",
+    "endpoint": "Server address",
+    "featuresTitle": "What it adds",
+    "features": {
+      "exact": {
+        "title": "Calculated results",
+        "text": "The assistant does not infer whether a JSON is valid: it runs the validator and gets every error with its line and column."
+      },
+      "direction": {
+        "title": "Conversions in both directions",
+        "text": "The link keeps the direction of the conversion. If you ask for a JSON from your TypeScript models, the page opens in TS → JSON."
+      },
+      "link": {
+        "title": "A link to the tool",
+        "text": "The content and the options travel compressed in the URL fragment. When you open it, the input and the result are already on screen."
+      }
+    },
+    "installTitle": "Installation",
+    "installText": "It is a remote server: there are no packages to install and no account to create. Choose your client and add the configuration.",
+    "clients": {
+      "claudeCode": {
+        "title": "Claude Code",
+        "text": "Run this command in the terminal."
+      },
+      "claude": {
+        "title": "Claude (web and desktop)",
+        "text": "In Settings → Connectors, add a custom connector with this address."
+      },
+      "cursor": {
+        "title": "Cursor",
+        "text": "Add the server to ~/.cursor/mcp.json, or to .cursor/mcp.json for a single project."
+      },
+      "vscode": {
+        "title": "VS Code",
+        "text": "Add the server to .vscode/mcp.json in your project."
+      },
+      "other": {
+        "title": "Other clients",
+        "text": "Any client that supports remote MCP servers over HTTP (Streamable HTTP) works, without authentication."
+      }
+    },
+    "usageTitle": "Usage",
+    "usageText": "Ask for the task in your own words and the assistant chooses the tool. For example:",
+    "examples": {
+      "validate": "Validate this JSON and show it to me in kitforweb.",
+      "models": "Generate a sample JSON from the interfaces in models.ts.",
+      "regex": "Write a regex for ISO dates and test it with several cases.",
+      "docker": "Convert this docker run into a Docker Compose file."
+    },
+    "toolsTitle": "Available tools",
+    "toolsText": "The server offers the {count} tools published on the site. New ones are added when they are published.",
+    "manualText": "The JWT, hash, bcrypt and password tools receive no data: they return the page with its options set, and you enter the content in your browser. The favicon and WebP tools open the page so you can choose the image, because a file does not fit in a URL.",
+    "privacyTitle": "What data is sent",
+    "privacyText": "On the site, everything is processed in your browser. The MCP server works differently: what the assistant sends is processed on the kitforweb server, which does not store or log it. The content of the link goes in the URL fragment, which the browser does not transmit.",
+    "panelTitle": "Use these tools from your AI assistant",
+    "panelText": "The kitforweb MCP server validates, formats and converts content from Claude, Cursor or VS Code, and returns a link to see it on the site.",
+    "panelCta": "Set up the MCP server",
+    "errorAt": "(line {line}, column {column})",
+    "secretsText": "The server does not ask for passwords, tokens or keys: the tools that use them only return their page, and the value is entered in the browser. If the content you convert includes one, such as a curl with an authorization header or a docker run with a password, replace it with a sample value first. Do the same with personal data."
   }
 }

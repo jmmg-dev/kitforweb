@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { CircleAlert, Download, ExternalLink } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useSettled } from "@/hooks/use-settled";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { downloadBlob } from "@/lib/download";
 import { brandExamples, exampleText } from "@/lib/examples";
 import { formatBytes } from "@/lib/utils/format/bytes";
@@ -25,7 +26,7 @@ export default function SvgOptimize() {
   const tc = useTranslations("common");
   const locale = useLocale();
   const [svg, setSvg] = useToolInput("svg-optimize", "");
-  const [options, setOptions] = useState<SvgOptimizeOptions>(DEFAULT_SVG_OPTIONS);
+  const [options, setOptions] = useToolOption<SvgOptimizeOptions>("svg-optimize", "options", DEFAULT_SVG_OPTIONS);
   const debounced = useDebounced(svg, 300);
   const set = <K extends keyof SvgOptimizeOptions>(k: K, v: SvgOptimizeOptions[K]) =>
     setOptions((o) => ({ ...o, [k]: v }));

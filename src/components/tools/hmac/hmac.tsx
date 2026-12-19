@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useSettled } from "@/hooks/use-settled";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { hmac, signatureMatches, type HmacAlgorithm, type KeyEncoding } from "@/lib/utils/crypto/hmac";
 
 const EXAMPLE_MESSAGE = '{"event":"payment.succeeded","id":"evt_123"}';
@@ -21,8 +22,13 @@ export default function HmacTool() {
   const tc = useTranslations("common");
   const [message, setMessage] = useToolInput("hmac", "");
   const [key, setKey] = useState("");
-  const [algorithm, setAlgorithm] = useState<HmacAlgorithm>("SHA-256");
-  const [encoding, setEncoding] = useState<KeyEncoding>("utf8");
+  const [algorithm, setAlgorithm] = useToolOption<HmacAlgorithm>("hmac", "algorithm", "SHA-256", [
+    "SHA-1",
+    "SHA-256",
+    "SHA-384",
+    "SHA-512",
+  ]);
+  const [encoding, setEncoding] = useToolOption<KeyEncoding>("hmac", "encoding", "utf8", ["utf8", "hex", "base64"]);
   const [expected, setExpected] = useState("");
   const m = useDebounced(message, 150);
   const k = useDebounced(key, 150);

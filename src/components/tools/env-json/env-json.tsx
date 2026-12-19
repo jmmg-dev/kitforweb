@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { ToolbarSwitch } from "@/components/shared/toolbar-controls";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { fail, ok } from "@/lib/utils/convert/result";
 import { envToObject, jsonToEnv, parseEnv } from "@/lib/utils/infra/dotenv";
 
@@ -29,9 +30,9 @@ const JSON_EXAMPLE = `{
 
 export default function EnvJson() {
   const t = useTranslations("tools.env-json");
-  const [typed, setTyped] = useState(false);
-  const [nest, setNest] = useState(false);
-  const [uppercase, setUppercase] = useState(true);
+  const [typed, setTyped] = useToolOption("env-json", "typed", false);
+  const [nest, setNest] = useToolOption("env-json", "nest", false);
+  const [uppercase, setUppercase] = useToolOption("env-json", "uppercase", true);
 
   const convert = useCallback(
     (input: string, direction: number) => {

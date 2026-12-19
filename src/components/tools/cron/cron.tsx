@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { CircleAlert } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { ToolShell } from "@/components/shared/tool-shell";
@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { useAppLocale } from "@/hooks/use-app-locale";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { analyzeCron, buildCron, CRON_PRESETS, splitCron, type CronParts } from "@/lib/utils/time/cron";
 
 const FIELDS: (keyof CronParts)[] = ["minute", "hour", "dayOfMonth", "month", "dayOfWeek"];
@@ -20,7 +21,7 @@ export default function CronTool() {
   const locale = useAppLocale();
   const format = useFormatter();
   const [expr, setExpr] = useToolInput("cron", "");
-  const [zone, setZone] = useState<"local" | "UTC">("local");
+  const [zone, setZone] = useToolOption<"local" | "UTC">("cron", "zone", "local", ["local", "UTC"]);
   const debounced = useDebounced(expr, 150);
   const parts = splitCron(expr);
 

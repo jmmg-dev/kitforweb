@@ -10,6 +10,7 @@ import { Segmented, ToolbarSelect } from "@/components/shared/toolbar-controls";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { useShareHash } from "@/hooks/use-share-hash";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { evaluateClamp, buildClamp } from "@/lib/utils/css/clamp";
 import {
   exportTypeScale,
@@ -43,8 +44,12 @@ export default function TypeScale() {
   const t = useTranslations("tools.type-scale");
   const tc = useTranslations("common");
   const share = useShareHash("type-scale", isInput);
-  const [input, setInput] = useState<TypeScaleInput>(() => share.readInitial() ?? DEFAULTS);
-  const [format, setFormat] = useState<TypeScaleFormat>("css");
+  const [input, setInput] = useToolOption<TypeScaleInput>("type-scale", "input", () => share.readInitial() ?? DEFAULTS);
+  const [format, setFormat] = useToolOption<TypeScaleFormat>("type-scale", "format", "css", [
+    "css",
+    "tailwind4",
+    "tailwind3",
+  ]);
   const [viewport, setViewport] = useState(1024);
   const set = <K extends keyof TypeScaleInput>(k: K, v: TypeScaleInput[K]) => setInput((s) => ({ ...s, [k]: v }));
 

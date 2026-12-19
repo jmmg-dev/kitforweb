@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { ToolbarField } from "@/components/shared/toolbar-controls";
 import { Button } from "@/components/ui/button";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { generateMock } from "@/lib/utils/json/mock";
 
 const EXAMPLE = `{
@@ -25,8 +26,8 @@ const randomSeed = () => Math.floor(Math.random() * 1_000_000);
 
 export default function JsonMock() {
   const t = useTranslations("tools.json-mock");
-  const [count, setCount] = useState("5");
-  const [seed, setSeed] = useState(randomSeed);
+  const [count, setCount] = useToolOption("json-mock", "count", "5");
+  const [seed, setSeed] = useToolOption("json-mock", "seed", randomSeed);
 
   const convert = useCallback((json: string) => generateMock(json, { count: Number(count), seed }), [count, seed]);
 

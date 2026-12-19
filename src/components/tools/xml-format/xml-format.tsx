@@ -1,17 +1,18 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { Segmented, ToolbarSelect } from "@/components/shared/toolbar-controls";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { formatXml, minifyXml } from "@/lib/utils/xml/xml";
 
 const EXAMPLE = `<?xml version="1.0" encoding="UTF-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><!-- order lookup --><GetOrder xmlns="urn:shop"><OrderId>1042</OrderId><Fields><Field>status</Field><Field>total</Field></Fields><Note><![CDATA[Ship <fast> & safe]]></Note></GetOrder></soap:Body></soap:Envelope>`;
 
 export default function XmlFormat() {
   const t = useTranslations("tools.xml-format");
-  const [mode, setMode] = useState<"format" | "minify">("format");
-  const [indent, setIndent] = useState<"2" | "4">("2");
+  const [mode, setMode] = useToolOption<"format" | "minify">("xml-format", "mode", "format", ["format", "minify"]);
+  const [indent, setIndent] = useToolOption<"2" | "4">("xml-format", "indent", "2", ["2", "4"]);
 
   const convert = useCallback(
     (xml: string) => (mode === "minify" ? minifyXml(xml) : formatXml(xml, Number(indent))),

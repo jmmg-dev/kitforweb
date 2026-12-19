@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { ToolbarSelect } from "@/components/shared/toolbar-controls";
 import { useAppLocale } from "@/hooks/use-app-locale";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { fail, okWithNotes } from "@/lib/utils/convert/result";
 import { formatBytes } from "@/lib/utils/format/bytes";
 import { compressText, decompressBase64, type CompressionFormat } from "@/lib/utils/encoding/gzip";
@@ -26,7 +27,12 @@ type FormatOption = CompressionFormat | "auto";
 export default function Gzip() {
   const t = useTranslations("tools.gzip");
   const locale = useAppLocale();
-  const [format, setFormat] = useState<FormatOption>("gzip");
+  const [format, setFormat] = useToolOption<FormatOption>("gzip", "format", "gzip", [
+    "gzip",
+    "deflate",
+    "deflate-raw",
+    "auto",
+  ]);
 
   const convert = useCallback(
     async (input: string, direction: number) => {

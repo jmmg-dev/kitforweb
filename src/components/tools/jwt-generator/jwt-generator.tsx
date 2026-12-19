@@ -15,6 +15,7 @@ import { useAppLocale } from "@/hooks/use-app-locale";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useSettled } from "@/hooks/use-settled";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { handoff } from "@/lib/handoff";
 import { toolPath } from "@/lib/routes";
 import { generateDemoKeys, isHmac, jwtAlgorithms, signJwt, type JwtAlgorithm } from "@/lib/utils/jwt/sign";
@@ -32,12 +33,12 @@ export default function JwtGenerator() {
   const router = useRouter();
   // Sensitive tool: useToolInput never persists it.
   const [payload, setPayload] = useToolInput("jwt-generator", "");
-  const [alg, setAlg] = useState<JwtAlgorithm>("HS256");
+  const [alg, setAlg] = useToolOption<JwtAlgorithm>("jwt-generator", "alg", "HS256", jwtAlgorithms);
   const [key, setKey] = useState("");
   const [publicKey, setPublicKey] = useState("");
-  const [iat, setIat] = useState(true);
-  const [expMinutes, setExpMinutes] = useState("60");
-  const [kid, setKid] = useState("");
+  const [iat, setIat] = useToolOption("jwt-generator", "iat", true);
+  const [expMinutes, setExpMinutes] = useToolOption("jwt-generator", "expMinutes", "60");
+  const [kid, setKid] = useToolOption("jwt-generator", "kid", "");
   const debouncedPayload = useDebounced(payload, 200);
   const debouncedKey = useDebounced(key, 200);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Blocks, FlaskConical, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CopyButton } from "@/components/shared/copy-button";
@@ -11,6 +11,7 @@ import { Segmented } from "@/components/shared/toolbar-controls";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppLocale } from "@/hooks/use-app-locale";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { toolPath } from "@/lib/routes";
 import { exportRegex, toLiteral, type ExportTarget } from "@/lib/utils/regex/export";
 import { libraryPatterns } from "@/lib/utils/regex/library";
@@ -23,9 +24,21 @@ import { cn } from "cn";
 export default function RegexLibrary() {
   const t = useTranslations("tools.regex-library");
   const locale = useAppLocale();
-  const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState(libraryPatterns[0].id);
-  const [target, setTarget] = useState<ExportTarget>("js");
+  const [query, setQuery] = useToolOption("regex-library", "query", "");
+  const [selectedId, setSelectedId] = useToolOption(
+    "regex-library",
+    "selectedId",
+    libraryPatterns[0].id,
+    libraryPatterns.map((p) => p.id),
+  );
+  const [target, setTarget] = useToolOption<ExportTarget>("regex-library", "target", "js", [
+    "js",
+    "ts",
+    "html",
+    "zod",
+    "angular",
+    "python",
+  ]);
 
   const visible = useMemo(
     () =>

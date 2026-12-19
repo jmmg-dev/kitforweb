@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { Segmented, ToolbarSelect } from "@/components/shared/toolbar-controls";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { ok, type ConvertResult } from "@/lib/utils/convert/result";
 import { formatSql, minifySql, SQL_DIALECTS, type SqlDialect, unclosedComment } from "@/lib/utils/sql/format";
 
@@ -23,10 +24,15 @@ const DIALECT_LABEL: Record<SqlDialect, string> = {
 
 export default function SqlFormatter() {
   const t = useTranslations("tools.sql-formatter");
-  const [mode, setMode] = useState<"format" | "minify">("format");
-  const [dialect, setDialect] = useState<SqlDialect>("postgresql");
-  const [keywordCase, setKeywordCase] = useState<"upper" | "lower" | "preserve">("upper");
-  const [indent, setIndent] = useState<"2" | "4">("2");
+  const [mode, setMode] = useToolOption<"format" | "minify">("sql-formatter", "mode", "format", ["format", "minify"]);
+  const [dialect, setDialect] = useToolOption<SqlDialect>("sql-formatter", "dialect", "postgresql", SQL_DIALECTS);
+  const [keywordCase, setKeywordCase] = useToolOption<"upper" | "lower" | "preserve">(
+    "sql-formatter",
+    "keywordCase",
+    "upper",
+    ["upper", "lower", "preserve"],
+  );
+  const [indent, setIndent] = useToolOption<"2" | "4">("sql-formatter", "indent", "2", ["2", "4"]);
 
   const convert = useCallback(
     (sql: string): ConvertResult => {

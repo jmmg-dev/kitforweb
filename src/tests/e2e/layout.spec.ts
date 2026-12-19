@@ -67,7 +67,7 @@ test("no page scrolls the document, even with its example loaded", async ({ page
   const overflowing: string[] = [];
   for (const path of paths) {
     await page.goto(path);
-    const isTool = path !== "/en";
+    const isTool = path !== "/en" && path !== "/en/mcp";
     if (isTool) {
       // The tool is a client component: wait until it mounts before loading its example.
       await expect(page.getByRole("toolbar", { name: "Actions" })).toBeVisible({ timeout: 15_000 });

@@ -1,11 +1,12 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { Segmented } from "@/components/shared/toolbar-controls";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { dateDifference, parseLocalInput, shiftDate, toLocalInput, type DurationInput } from "@/lib/utils/time/diff";
 
 const UNITS = ["years", "months", "weeks", "days", "hours", "minutes"] as const;
@@ -31,11 +32,11 @@ function DateField({ label, value, onChange }: { label: string; value: string; o
 export default function DateDiff() {
   const t = useTranslations("tools.date-diff");
   const format = useFormatter();
-  const [start, setStart] = useState(() => toLocalInput(new Date()).slice(0, 10) + "T00:00");
-  const [end, setEnd] = useState("");
-  const [base, setBase] = useState(() => toLocalInput(new Date()));
-  const [op, setOp] = useState<"add" | "subtract">("add");
-  const [amounts, setAmounts] = useState<Record<(typeof UNITS)[number], string>>({
+  const [start, setStart] = useToolOption("date-diff", "start", () => toLocalInput(new Date()).slice(0, 10) + "T00:00");
+  const [end, setEnd] = useToolOption("date-diff", "end", "");
+  const [base, setBase] = useToolOption("date-diff", "base", () => toLocalInput(new Date()));
+  const [op, setOp] = useToolOption<"add" | "subtract">("date-diff", "op", "add", ["add", "subtract"]);
+  const [amounts, setAmounts] = useToolOption<Record<(typeof UNITS)[number], string>>("date-diff", "amounts", {
     years: "",
     months: "",
     weeks: "",

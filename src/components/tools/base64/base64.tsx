@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useAppLocale } from "@/hooks/use-app-locale";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { handoff } from "@/lib/handoff";
 import { downloadBlob } from "@/lib/download";
 import { bytesToBase64, decodeBase64, encodeBase64 } from "@/lib/utils/encoding/base64";
@@ -48,8 +49,8 @@ export default function Base64Tool() {
     },
   });
   const mode: Mode = savedMode === "decode" ? "decode" : "encode";
-  const [urlSafe, setUrlSafe] = useState(false);
-  const [dataUrl, setDataUrl] = useState(false);
+  const [urlSafe, setUrlSafe] = useToolOption("base64", "urlSafe", false);
+  const [dataUrl, setDataUrl] = useToolOption("base64", "dataUrl", false);
   const [file, setFile] = useState<LoadedFile | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const debounced = useDebounced(input, 150);

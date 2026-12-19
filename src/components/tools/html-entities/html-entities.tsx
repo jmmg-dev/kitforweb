@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { ToolbarSelect, ToolbarSwitch } from "@/components/shared/toolbar-controls";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { ok } from "@/lib/utils/convert/result";
 import { decodeEntities, encodeEntities, type EntityStyle } from "@/lib/utils/encoding/entities";
 
@@ -12,8 +13,8 @@ const ENCODED_EXAMPLE = "&lt;h1&gt;Caf&eacute; &amp; t&#233; &#x2615;&lt;/h1&gt;
 
 export default function HtmlEntities() {
   const t = useTranslations("tools.html-entities");
-  const [style, setStyle] = useState<EntityStyle>("named");
-  const [nonAscii, setNonAscii] = useState(false);
+  const [style, setStyle] = useToolOption<EntityStyle>("html-entities", "style", "named", ["named", "decimal", "hex"]);
+  const [nonAscii, setNonAscii] = useToolOption("html-entities", "nonAscii", false);
 
   const convert = useCallback(
     (input: string, direction: number) =>

@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAppLocale } from "@/hooks/use-app-locale";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { allTimeZones, isTimeZone, timeInZones, toZonedLocalInput, zonedTimeToUtc } from "@/lib/utils/time/zones";
 import { cn } from "cn";
 
@@ -36,8 +37,8 @@ export default function TimeZones() {
     },
   );
   const zones = useMemo(() => parseZones(zonesJson), [zonesJson]);
-  const [reference, setReference] = useState(userZone);
-  const [local, setLocal] = useState(() => toZonedLocalInput(new Date(), userZone));
+  const [reference, setReference] = useToolOption("timezones", "reference", userZone);
+  const [local, setLocal] = useToolOption("timezones", "local", () => toZonedLocalInput(new Date(), userZone));
   const [adding, setAdding] = useState("");
   const all = useMemo(() => allTimeZones(), []);
 

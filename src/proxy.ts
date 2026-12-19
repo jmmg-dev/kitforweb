@@ -1,25 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/routing";
+import { preferredLocale } from "@/i18n/negotiate";
 
 export const LOCALE_COOKIE = "NEXT_LOCALE";
-
-/** Picks the best supported locale from an Accept-Language header. */
-function negotiate(header: string | null): Locale {
-  if (!header) return defaultLocale;
-  const ranked = header
-    .split(",")
-    .map((part) => {
-      const [tag, ...params] = part.trim().split(";");
-      const q = params.find((p) => p.trim().startsWith("q="));
-      return { lang: tag.toLowerCase().split("-")[0], q: q ? Number(q.trim().slice(2)) : 1 };
-    })
-    .filter((x) => x.lang && !Number.isNaN(x.q))
-    .sort((a, b) => b.q - a.q);
-  return (
-    ranked.map((x) => x.lang).find((lang): lang is Locale => (locales as readonly string[]).includes(lang)) ??
-    defaultLocale
-  );
-}
 
 /**
  * Language redirect happens ONLY on "/". Internal pages are never redirected,
@@ -34,8 +16,7 @@ export function proxy(request: NextRequest) {
   if (request.nextUrl.pathname !== "/") {
     return NextResponse.rewrite(new URL("/not-found", request.url));
   }
-  const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
-  const locale = cookie && isLocale(cookie) ? cookie : negotiate(request.headers.get("accept-language"));
+  const locale = preferredLocale(request.cookies.get(LOCALE_COOKIE)?.value, request.headers.get("accept-language"));
   const response = NextResponse.redirect(new URL(`/${locale}`, request.url), 307);
   response.headers.set("Vary", "Accept-Language, Cookie");
   return response;
@@ -43,6 +24,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // "/" plus every path whose first segment is not a locale (keep in sync with i18n/routing),
-  // leaving out Next.js internals and files with an extension (icons, sitemap.xml, robots.txt…).
-  matcher: ["/", "/((?!(?:en|es|fr|pt)(?:/|$)|_next/|_vercel/|.*\\..*).+)"],
+  // leaving out the MCP server, Next.js internals and files with an extension (icons, sitemap.xml, robots.txt…).
+  matcher: ["/", "/((?!(?:en|es|fr|pt)(?:/|$)|mcp$|_next/|_vercel/|.*\\..*).+)"],
 };

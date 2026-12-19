@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor, type EditorDiagnostic } from "@/components/shared/code-editor";
@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { analyzeJson, formatJson, minifyJson, sortKeys, type IndentOption } from "@/lib/utils/json/analyze";
 import { cn } from "cn";
 import { JsonTree } from "./json-tree";
@@ -34,10 +35,10 @@ export default function JsonFormat() {
   const tc = useTranslations("common");
   const tj = useTranslations("jsonErrors");
   const [input, setInput] = useToolInput("json-format", "");
-  const [mode, setMode] = useState<Mode>("format");
-  const [indent, setIndent] = useState<IndentOption>(2);
-  const [sorted, setSorted] = useState(false);
-  const [view, setView] = useState<View>("code");
+  const [mode, setMode] = useToolOption<Mode>("json-format", "mode", "format", ["format", "minify"]);
+  const [indent, setIndent] = useToolOption<IndentOption>("json-format", "indent", 2, [2, 4, "tab"]);
+  const [sorted, setSorted] = useToolOption("json-format", "sorted", false);
+  const [view, setView] = useToolOption<View>("json-format", "view", "code", ["code", "tree"]);
 
   const debounced = useDebounced(input, 150);
   const analysis = useMemo(() => analyzeJson(debounced), [debounced]);

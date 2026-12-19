@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useSettled } from "@/hooks/use-settled";
+import { useToolOption } from "@/hooks/use-tool-option";
 import {
   bcryptCompare,
   bcryptHash,
@@ -56,7 +57,7 @@ export default function BcryptTool() {
   const tc = useTranslations("common");
   // Sensitive tool: plain state, never persisted.
   const [password, setPassword] = useState("");
-  const [cost, setCost] = useState(10);
+  const [cost, setCost] = useToolOption("bcrypt", "cost", 10);
   const [checkPassword, setCheckPassword] = useState("");
   const [checkHash, setCheckHash] = useState("");
   const pw = useDebounced(password, 300);

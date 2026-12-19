@@ -18,7 +18,8 @@
     "support": "Apoiar",
     "supportLong": "Apoie meus projetos",
     "author": "Links do autor",
-    "madeWith": "Feito com <heart>♥</heart> para a comunidade de desenvolvedores."
+    "madeWith": "Feito com <heart>♥</heart> para a comunidade de desenvolvedores.",
+    "mcp": "Servidor MCP"
   },
   "explorer": {
     "searchPlaceholder": "Buscar ferramenta…",
@@ -105,7 +106,8 @@
     "input": "Entrada",
     "output": "Saída",
     "options": "Opções",
-    "invalid": "Entrada inválida"
+    "invalid": "Entrada inválida",
+    "linkDamaged": "O link está incompleto ou danificado e o conteúdo não pode ser lido. Copie-o novamente por inteiro."
   },
   "status": {
     "local": "100% local · 0 bytes enviados",
@@ -281,5 +283,70 @@
     "text": "Se você gosta do meu trabalho, pode contribuir com uma pequena ajuda para a manutenção e a criação de novos projetos. Assim posso continuar oferecendo-os sem anúncios e com a melhor experiência possível.",
     "thanks": "Muito obrigado! :)",
     "kofi": "Me pague um café no Ko-fi"
+  },
+  "mcp": {
+    "metaTitle": "Servidor MCP: as ferramentas do kitforweb no seu assistente de IA",
+    "metaDescription": "Conecte o kitforweb ao Claude, Cursor ou VS Code via MCP: valide, formate e converta JSON, XML, YAML, SQL, regex ou Mermaid e abra o resultado no site.",
+    "eyebrow": "Model Context Protocol",
+    "title": "As ferramentas do kitforweb no seu assistente de IA",
+    "lead": "O servidor MCP permite que um assistente de IA valide, formate, converta e gere conteúdo com o mesmo código usado pelo site. Cada resposta inclui um link que abre a ferramenta com o conteúdo carregado.",
+    "endpoint": "Endereço do servidor",
+    "featuresTitle": "O que ele oferece",
+    "features": {
+      "exact": {
+        "title": "Resultados calculados",
+        "text": "O assistente não deduz se um JSON é válido: executa o validador e recebe cada erro com a linha e a coluna."
+      },
+      "direction": {
+        "title": "Conversões nos dois sentidos",
+        "text": "O link mantém o sentido da conversão. Se você pedir um JSON a partir dos seus modelos de TypeScript, a página abre em TS → JSON."
+      },
+      "link": {
+        "title": "Link para a ferramenta",
+        "text": "O conteúdo e as opções viajam compactados no fragmento da URL. Ao abrir, a entrada e o resultado já estão na tela."
+      }
+    },
+    "installTitle": "Instalação",
+    "installText": "É um servidor remoto: não exige instalar pacotes nem criar uma conta. Escolha seu cliente e adicione a configuração.",
+    "clients": {
+      "claudeCode": {
+        "title": "Claude Code",
+        "text": "Execute este comando no terminal."
+      },
+      "claude": {
+        "title": "Claude (web e desktop)",
+        "text": "Em Configurações → Conectores, adicione um conector personalizado com este endereço."
+      },
+      "cursor": {
+        "title": "Cursor",
+        "text": "Adicione o servidor a ~/.cursor/mcp.json, ou a .cursor/mcp.json para um único projeto."
+      },
+      "vscode": {
+        "title": "VS Code",
+        "text": "Adicione o servidor a .vscode/mcp.json no seu projeto."
+      },
+      "other": {
+        "title": "Outros clientes",
+        "text": "Funciona com qualquer cliente compatível com servidores MCP remotos por HTTP (Streamable HTTP), sem autenticação."
+      }
+    },
+    "usageTitle": "Uso",
+    "usageText": "Peça a tarefa com suas palavras e o assistente escolhe a ferramenta. Por exemplo:",
+    "examples": {
+      "validate": "Valide este JSON e mostre-o no kitforweb.",
+      "models": "Gere um JSON de exemplo a partir das interfaces de models.ts.",
+      "regex": "Escreva uma regex para datas ISO e teste-a com vários casos.",
+      "docker": "Converta este docker run em um arquivo do Docker Compose."
+    },
+    "toolsTitle": "Ferramentas disponíveis",
+    "toolsText": "O servidor oferece as {count} ferramentas publicadas no site. As novas são incluídas ao serem publicadas.",
+    "manualText": "As de JWT, hash, bcrypt e senhas não recebem dados: retornam a página com as opções configuradas para que você insira o conteúdo no navegador. As de favicon e WebP abrem a página para você escolher a imagem, porque um arquivo não cabe em uma URL.",
+    "privacyTitle": "Quais dados são enviados",
+    "privacyText": "No site, tudo é processado no seu navegador. O servidor MCP funciona de outra forma: o que o assistente envia é processado no servidor do kitforweb, que não o armazena nem o registra. O conteúdo do link fica no fragmento da URL, que o navegador não transmite.",
+    "panelTitle": "Use estas ferramentas no seu assistente de IA",
+    "panelText": "O servidor MCP do kitforweb valida, formata e converte conteúdo a partir do Claude, Cursor ou VS Code, e retorna um link para vê-lo no site.",
+    "panelCta": "Configurar o servidor MCP",
+    "errorAt": "(linha {line}, coluna {column})",
+    "secretsText": "O servidor não pede senhas, tokens nem chaves: as ferramentas que os usam retornam apenas a própria página, e o dado é inserido no navegador. Se o conteúdo a converter incluir algum, como um curl com cabeçalho de autorização ou um docker run com uma senha, substitua-o antes por um valor de exemplo. Faça o mesmo com os dados pessoais."
   }
 }

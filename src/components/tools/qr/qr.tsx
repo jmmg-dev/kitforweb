@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { downloadBlob } from "@/lib/download";
 import { emojiToDataUrl } from "@/lib/image-canvas";
 import { brandExamples, exampleFile } from "@/lib/examples";
@@ -66,13 +67,18 @@ export default function Qr() {
   // Only plain text is remembered; WiFi passwords and contacts are not persisted.
   const [text, setText] = useToolInput("qr", "");
   // Payloads handed off by the detector (WIFI:…, vCards) are plain text too.
-  const [mode, setMode] = useState<Mode>("text");
-  const [wifi, setWifi] = useState<WifiInput>({ ssid: "", password: "", encryption: "WPA", hidden: false });
-  const [contact, setContact] = useState<ContactInput>(EMPTY_CONTACT);
-  const [fg, setFg] = useState("#0f172a");
-  const [bg, setBg] = useState("#ffffff");
-  const [level, setLevel] = useState<ErrorLevel>("M");
-  const [margin, setMargin] = useState(true);
+  const [mode, setMode] = useToolOption<Mode>("qr", "mode", "text", ["text", "wifi", "contact"]);
+  const [wifi, setWifi] = useToolOption<WifiInput>("qr", "wifi", {
+    ssid: "",
+    password: "",
+    encryption: "WPA",
+    hidden: false,
+  });
+  const [contact, setContact] = useToolOption<ContactInput>("qr", "contact", EMPTY_CONTACT);
+  const [fg, setFg] = useToolOption("qr", "fg", "#0f172a");
+  const [bg, setBg] = useToolOption("qr", "bg", "#ffffff");
+  const [level, setLevel] = useToolOption<ErrorLevel>("qr", "level", "M", ["L", "M", "Q", "H"]);
+  const [margin, setMargin] = useToolOption("qr", "margin", true);
   const [logo, setLogo] = useState<string | null>(null);
 
   const payload =

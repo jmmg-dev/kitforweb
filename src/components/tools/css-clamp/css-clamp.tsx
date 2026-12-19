@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { useShareHash } from "@/hooks/use-share-hash";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { buildClamp, evaluateClamp, type ClampInput } from "@/lib/utils/css/clamp";
 
 interface ClampState extends ClampInput {
@@ -73,12 +74,15 @@ export default function CssClamp() {
   const t = useTranslations("tools.css-clamp");
   const tc = useTranslations("common");
   const share = useShareHash("css-clamp", isClampState);
-  const [state, setState] = useState<ClampState>(() => share.readInitial() ?? DEFAULTS);
+  const [state, setState] = useToolOption<ClampState>("css-clamp", "state", () => share.readInitial() ?? DEFAULTS);
   const [viewport, setViewport] = useState(() => Math.round((state.minViewport + state.maxViewport) / 2));
 
-  const set = useCallback(<K extends keyof ClampState>(key: K, value: ClampState[K]) => {
-    setState((s) => ({ ...s, [key]: value }));
-  }, []);
+  const set = useCallback(
+    <K extends keyof ClampState>(key: K, value: ClampState[K]) => {
+      setState((s) => ({ ...s, [key]: value }));
+    },
+    [setState],
+  );
 
   const result = useMemo(() => buildClamp(state), [state]);
   const declaration = result.ok ? `${state.property || "font-size"}: ${result.result.css};` : "";

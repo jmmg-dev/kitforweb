@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo } from "react";
 import { CircleAlert, CircleCheck, CircleX } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CopyButton } from "@/components/shared/copy-button";
@@ -9,6 +9,7 @@ import { ToolbarSelect } from "@/components/shared/toolbar-controls";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { cidrContains, parseCidr, splitCidr, type CidrInfo } from "@/lib/utils/infra/cidr";
 
 const LIMIT = 256;
@@ -51,8 +52,8 @@ export default function Cidr() {
   const t = useTranslations("tools.cidr");
   const ipId = useId();
   const [text, setText] = useToolInput("cidr", "");
-  const [probe, setProbe] = useState("");
-  const [split, setSplit] = useState("none");
+  const [probe, setProbe] = useToolOption("cidr", "probe", "");
+  const [split, setSplit] = useToolOption("cidr", "split", "none");
 
   const result = useMemo(() => (text.trim() ? parseCidr(text) : null), [text]);
   const info = result?.ok ? result.info : null;

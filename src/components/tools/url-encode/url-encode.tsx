@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { CircleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
@@ -9,6 +9,7 @@ import { ToolShell } from "@/components/shared/tool-shell";
 import { Segmented, ToolbarSwitch } from "@/components/shared/toolbar-controls";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { handoff } from "@/lib/handoff";
 import { urlDecode, urlEncodeAll, type UrlEncodings } from "@/lib/utils/encoding/url-encode";
 
@@ -29,7 +30,7 @@ export default function UrlEncode() {
     },
   });
   const mode: Mode = savedMode === "decode" ? "decode" : "encode";
-  const [plus, setPlus] = useState(false);
+  const [plus, setPlus] = useToolOption("url-encode", "plus", false);
   const debounced = useDebounced(input, 150);
 
   const encoded = useMemo(() => (mode === "encode" && debounced ? urlEncodeAll(debounced) : null), [mode, debounced]);

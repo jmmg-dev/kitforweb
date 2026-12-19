@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { ToolbarSelect } from "@/components/shared/toolbar-controls";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { csvToJson, jsonToCsv, type Delimiter } from "@/lib/utils/json/csv";
 
 const JSON_EXAMPLE = `[
@@ -22,7 +23,13 @@ type DelimiterOption = Delimiter | "auto";
 
 export default function JsonCsv() {
   const t = useTranslations("tools.json-csv");
-  const [delimiter, setDelimiter] = useState<DelimiterOption>("auto");
+  const [delimiter, setDelimiter] = useToolOption<DelimiterOption>("json-csv", "delimiter", "auto", [
+    "auto",
+    ",",
+    ";",
+    "\t",
+    "|",
+  ]);
 
   const convert = useCallback(
     (input: string, direction: number) =>

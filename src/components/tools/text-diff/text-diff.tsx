@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useSettled } from "@/hooks/use-settled";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { changeBlocks, unifiedPatch, type DiffLine, type DiffResult, type DiffRow } from "@/lib/utils/text/diff";
 import { runDiffInWorker } from "@/lib/workers";
 import { cn } from "cn";
@@ -169,10 +170,10 @@ export default function TextDiff() {
   const tc = useTranslations("common");
   const [left, setLeft] = useToolInput("text-diff", "");
   const [right, setRight] = useToolInput("text-diff", "", { field: "right" });
-  const [view, setView] = useState<View>("split");
-  const [ignoreWhitespace, setIgnoreWhitespace] = useState(false);
-  const [ignoreCase, setIgnoreCase] = useState(false);
-  const [onlyChanges, setOnlyChanges] = useState(false);
+  const [view, setView] = useToolOption<View>("text-diff", "view", "split", ["split", "inline"]);
+  const [ignoreWhitespace, setIgnoreWhitespace] = useToolOption("text-diff", "ignoreWhitespace", false);
+  const [ignoreCase, setIgnoreCase] = useToolOption("text-diff", "ignoreCase", false);
+  const [onlyChanges, setOnlyChanges] = useToolOption("text-diff", "onlyChanges", false);
   const l = useDebounced(left, 250);
   const r = useDebounced(right, 250);
 

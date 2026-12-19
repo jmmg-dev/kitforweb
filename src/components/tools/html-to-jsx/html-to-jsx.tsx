@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { ToolbarField, ToolbarSwitch } from "@/components/shared/toolbar-controls";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { fail, ok } from "@/lib/utils/convert/result";
 import { htmlToJsx } from "@/lib/utils/text/html-to-jsx";
 import { jsxToHtml } from "@/lib/utils/text/jsx-to-html";
@@ -31,9 +32,9 @@ const isIdentifier = (name: string) => /^[A-Z][A-Za-z0-9]*$/.test(name);
 
 export default function HtmlToJsx() {
   const t = useTranslations("tools.html-to-jsx");
-  const [wrap, setWrap] = useState(true);
-  const [name, setName] = useState("SignupCard");
-  const [uncontrolled, setUncontrolled] = useState(true);
+  const [wrap, setWrap] = useToolOption("html-to-jsx", "wrap", true);
+  const [name, setName] = useToolOption("html-to-jsx", "name", "SignupCard");
+  const [uncontrolled, setUncontrolled] = useToolOption("html-to-jsx", "uncontrolled", true);
 
   const convert = useCallback(
     (input: string, direction: number) => {

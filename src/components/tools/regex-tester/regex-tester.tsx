@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { useRegexTest } from "@/hooks/use-regex-test";
 import { useShareHash } from "@/hooks/use-share-hash";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { toLiteral } from "@/lib/utils/regex/export";
 import { parseRegex } from "@/lib/utils/regex/parse";
 import { groupNames, normalizeFlags } from "@/lib/utils/regex/tester";
@@ -53,7 +54,7 @@ export default function RegexTester() {
     initial: () => splitLiteral(pattern)?.flags ?? shared?.flags ?? null,
   });
   const [text, setText] = useToolInput("regex-tester", "", { field: "tests", initial: () => shared?.text ?? null });
-  const [mode, setMode] = useState<"lines" | "text">("lines");
+  const [mode, setMode] = useToolOption<"lines" | "text">("regex-tester", "mode", "lines", ["lines", "text"]);
 
   // While a pattern is typed it is left as written, so one containing slashes can be completed.
   const [typing, setTyping] = useState(false);

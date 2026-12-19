@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { ToolbarField, ToolbarSwitch } from "@/components/shared/toolbar-controls";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { jsonToXml, xmlToJson } from "@/lib/utils/xml/xml";
 
 const XML_EXAMPLE = `<?xml version="1.0" encoding="UTF-8"?>
@@ -32,8 +33,8 @@ const JSON_EXAMPLE = `{
 
 export default function XmlJson() {
   const t = useTranslations("tools.xml-json");
-  const [prefix, setPrefix] = useState("@_");
-  const [parseValues, setParseValues] = useState(true);
+  const [prefix, setPrefix] = useToolOption("xml-json", "prefix", "@_");
+  const [parseValues, setParseValues] = useToolOption("xml-json", "parseValues", true);
 
   const convert = useCallback(
     (input: string, direction: number) =>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo } from "react";
 import { CircleAlert, CircleCheck, CircleX } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CopyButton } from "@/components/shared/copy-button";
@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { checkRange, sortVersions } from "@/lib/utils/http/semver";
 
 const OPERATORS = ["^", "~", ">=", "<", "x", "||", "-"] as const;
@@ -36,10 +37,10 @@ export default function Semver() {
   const t = useTranslations("tools.semver");
   // The detector hands off versions or ranges: they land in the range field.
   const [range, setRange] = useToolInput("semver", "");
-  const [version, setVersion] = useState("");
-  const [pre, setPre] = useState(false);
-  const [list, setList] = useState("");
-  const [order, setOrder] = useState<"asc" | "desc">("asc");
+  const [version, setVersion] = useToolOption("semver", "version", "");
+  const [pre, setPre] = useToolOption("semver", "pre", false);
+  const [list, setList] = useToolOption("semver", "list", "");
+  const [order, setOrder] = useToolOption<"asc" | "desc">("semver", "order", "asc", ["asc", "desc"]);
 
   const check = useMemo(
     () => (range.trim() && version.trim() ? checkRange(version, range, pre) : null),

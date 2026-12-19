@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { Heart, PanelLeftClose, PanelLeftOpen, Search, Settings, Star, X } from "lucide-react";
+import { Heart, PanelLeftClose, PanelLeftOpen, Plug, Search, Settings, Star, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/shared/logo";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -18,7 +18,7 @@ import { FAVORITES_BOOT_STYLE_ID } from "@/lib/layout-prefs";
  * from React state, so it is already blue while the page loads.
  */
 const FAVORITES_ON_TEXT = "[html[data-favorites=on]_&]:text-primary";
-import { homePath, supportPath, toolPath } from "@/lib/routes";
+import { homePath, mcpPath, supportPath, toolPath } from "@/lib/routes";
 import { matchesQuery } from "@/lib/utils/search/match";
 import { workspaceActions } from "@/lib/workspace-store";
 import { cn } from "cn";
@@ -74,7 +74,7 @@ const iconButton =
 
 /**
  * Desktop rail shown while the explorer is collapsed: home (brand icon), expand, the favorite
- * tools and, at the bottom, support and settings.
+ * tools and, at the bottom, the MCP server, settings and support.
  */
 function CollapsedRail() {
   const t = useTranslations();
@@ -173,15 +173,21 @@ function CollapsedRail() {
           </ul>
         ))}
       </div>
-      {/* Support and settings, together at the bottom. */}
+      {/* MCP server, settings and support, at the bottom. */}
       <div className="mt-auto flex flex-col items-center gap-1 pt-1">
         <hr className="mb-1 w-6 shrink-0 border-border/70" />
         {item(
-          t("nav.supportLong"),
-          <Link href={supportPath(locale)} aria-label={t("nav.supportLong")} className={cn(iconButton, "text-primary")}>
-            <Heart className="size-4 fill-current" aria-hidden />
+          t("nav.mcp"),
+          <Link
+            href={mcpPath(locale)}
+            aria-label={t("nav.mcp")}
+            aria-current={pathname === mcpPath(locale) ? "page" : undefined}
+            className={cn(iconButton, "aria-[current=page]:bg-accent aria-[current=page]:text-primary")}
+          >
+            <Plug className="size-4" aria-hidden />
           </Link>,
         )}
+        <hr className="my-1 w-6 shrink-0 border-border/70" />
         {item(
           t("nav.settings"),
           <button
@@ -192,6 +198,13 @@ function CollapsedRail() {
           >
             <Settings className="size-4" aria-hidden />
           </button>,
+        )}
+        <hr className="my-1 w-6 shrink-0 border-border/70" />
+        {item(
+          t("nav.supportLong"),
+          <Link href={supportPath(locale)} aria-label={t("nav.supportLong")} className={cn(iconButton, "text-primary")}>
+            <Heart className="size-4 fill-current" aria-hidden />
+          </Link>,
         )}
       </div>
     </nav>
@@ -212,6 +225,7 @@ export function Explorer() {
     closeMobileExplorer,
   } = useIde();
   const { favorites } = useWorkspace();
+  const pathname = usePathname();
   const [query, setQuery] = useState("");
   const favoritesOnly = explorerView === "favorites";
   const hydrated = useHydrated();
@@ -354,12 +368,17 @@ export function Explorer() {
                   <hr className="my-4 border-border/70 md:my-2" />
                   <ul className="space-y-1 md:space-y-0">
                     <li>
-                      <Link href={supportPath(locale)} className={rowClass(false)} onClick={closeMobileExplorer}>
-                        <Heart className="size-6 shrink-0 fill-current text-primary md:size-4" aria-hidden />
-                        {t("nav.support")}
+                      <Link
+                        href={mcpPath(locale)}
+                        aria-current={pathname === mcpPath(locale) ? "page" : undefined}
+                        className={rowClass(pathname === mcpPath(locale))}
+                        onClick={closeMobileExplorer}
+                      >
+                        <Plug className="size-6 shrink-0 md:size-4" aria-hidden />
+                        {t("nav.mcp")}
                       </Link>
                     </li>
-                    <li>
+                    <li className="mt-4 border-t border-border/70 pt-4 md:mt-2 md:pt-2">
                       <button
                         type="button"
                         className={cn(rowClass(false), "w-full")}
@@ -371,6 +390,12 @@ export function Explorer() {
                         <Settings className="size-6 shrink-0 md:size-4" aria-hidden />
                         {t("nav.settings")}
                       </button>
+                    </li>
+                    <li className="mt-4 border-t border-border/70 pt-4 md:mt-2 md:pt-2">
+                      <Link href={supportPath(locale)} className={rowClass(false)} onClick={closeMobileExplorer}>
+                        <Heart className="size-6 shrink-0 fill-current text-primary md:size-4" aria-hidden />
+                        {t("nav.support")}
+                      </Link>
                     </li>
                   </ul>
                 </div>

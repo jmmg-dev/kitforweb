@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useRegexTest } from "@/hooks/use-regex-test";
 import { useShareHash } from "@/hooks/use-share-hash";
 import { initialToolInput, usePersistInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { compile, type RegexNode } from "@/lib/utils/regex/blocks";
 import { exportRegex, toLiteral, type ExportTarget } from "@/lib/utils/regex/export";
 import { parseRegex } from "@/lib/utils/regex/parse";
@@ -53,9 +54,16 @@ export default function RegexBuilder() {
     toNodes(initialToolInput("regex-builder", "", { initial: () => shared?.source ?? null })),
   );
   const { nodes, set, undo, redo, canUndo, canRedo } = history;
-  const [flags, setFlags] = useState(shared?.flags ?? "");
+  const [flags, setFlags] = useToolOption("regex-builder", "flags", shared?.flags ?? "");
   const [selected, setSelected] = useState<string | null>(null);
-  const [target, setTarget] = useState<ExportTarget>("js");
+  const [target, setTarget] = useToolOption<ExportTarget>("regex-builder", "target", "js", [
+    "js",
+    "ts",
+    "html",
+    "zod",
+    "angular",
+    "python",
+  ]);
   const [tests, setTests] = useState("");
   const [importText, setImportText] = useState("");
   const [importError, setImportError] = useState<string | null>(null);

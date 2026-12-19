@@ -138,12 +138,16 @@ export function SmartDetector() {
 
   return (
     <section aria-labelledby="detector-title" className="rounded-xl border bg-surface-1 p-4 shadow-glow md:p-5">
-      <div className="mb-3 flex items-center gap-2">
-        <Sparkles className="size-4 text-primary" aria-hidden />
-        <h2 id="detector-title" className="font-heading text-sm font-semibold">
+      {/* On phones the two icons share the first row, one at each end, and the title goes below. */}
+      <div className="mb-3 flex flex-wrap items-center gap-2 sm:flex-nowrap">
+        <Sparkles className="size-5 shrink-0 text-primary sm:size-4" aria-hidden />
+        <h2
+          id="detector-title"
+          className="order-last basis-full font-heading text-sm font-semibold sm:order-none sm:basis-auto"
+        >
           {t("detector.title")}
         </h2>
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto -me-2 flex shrink-0 items-center gap-2 sm:me-0">
           <kbd className="hidden rounded border bg-background px-1.5 font-mono text-[10px] text-muted-foreground sm:inline">
             Ctrl V
           </kbd>

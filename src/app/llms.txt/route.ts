@@ -2,8 +2,9 @@ import { site } from "@/config/site";
 import { tools } from "@/config/tools";
 import { toolMessages } from "@/i18n/messages";
 import messages from "@/i18n/messages/en.json";
-import { aboutPath, homePath, toolPath } from "@/lib/routes";
+import { aboutPath, homePath, mcpPath, toolPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/seo";
+import { MCP_URL } from "@/mcp/clients";
 
 export const dynamic = "force-static";
 
@@ -19,7 +20,11 @@ export function GET() {
     "",
     `> ${messages.meta.description}`,
     "",
-    "Every tool runs 100% in the browser: nothing the user pastes is sent to any server, so it is safe to use with tokens, certificates or production data. Available in English, Spanish (/es), French (/fr) and Brazilian Portuguese (/pt).",
+    "On the site, every tool runs 100% in the browser: nothing the user pastes is sent to any server, so it is safe to use with tokens, certificates or production data. Available in English, Spanish (/es), French (/fr) and Brazilian Portuguese (/pt).",
+    "",
+    "## MCP server",
+    "",
+    `AI assistants can run these tools through a remote MCP server (Streamable HTTP, no authentication): ${MCP_URL}. It validates, formats and converts the content and returns a link that opens the tool with it. Unlike the site, it processes what it receives on the server, without storing it. [How to install it](${absoluteUrl(mcpPath("en"))}).`,
     "",
     "## Tools",
     "",

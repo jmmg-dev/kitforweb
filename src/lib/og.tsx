@@ -8,9 +8,15 @@ export { ogSize };
 const fonts = loadOgFonts();
 const wordmarkSrc = loadWordmarkSrc();
 
+interface OgImage {
+  title: string;
+  subtitle: string;
+  footer?: string;
+}
+
 /** Shared Open Graph / Twitter card: wordmark, title, short description and footer. */
-export function ogImage({ title, subtitle }: { title: string; subtitle: string }) {
-  return new ImageResponse(ogCard({ title, subtitle, footer: `100% local · ${site.name}`, wordmarkSrc }), {
+export function ogImage({ title, subtitle, footer = `100% local · ${site.name}` }: OgImage) {
+  return new ImageResponse(ogCard({ title, subtitle, footer, wordmarkSrc }), {
     ...ogSize,
     fonts,
   });

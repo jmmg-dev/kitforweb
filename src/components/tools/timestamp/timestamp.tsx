@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { CircleAlert, Clock } from "lucide-react";
 import { useNow, useTranslations } from "next-intl";
 import { CopyButton } from "@/components/shared/copy-button";
@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAppLocale } from "@/hooks/use-app-locale";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { parseLocalInput, toLocalInput } from "@/lib/utils/time/diff";
 import { formatTime, parseTimeInput, type EpochUnit } from "@/lib/utils/time/timestamp";
 
@@ -22,7 +23,7 @@ export default function TimestampTool() {
   const locale = useAppLocale();
   const now = useNow({ updateInterval: 1000 });
   const [input, setInput] = useToolInput("timestamp", "");
-  const [unit, setUnit] = useState<UnitOption>("auto");
+  const [unit, setUnit] = useToolOption<UnitOption>("timestamp", "unit", "auto", ["auto", "s", "ms", "us", "ns"]);
 
   const parsed = useMemo(() => (input.trim() ? parseTimeInput(input, unit) : null), [input, unit]);
   const formats = parsed?.ok ? formatTime(parsed.date, locale, now) : null;

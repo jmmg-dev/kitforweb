@@ -63,9 +63,7 @@ test("'Remember my last input' keeps the input after reloading, and forgets it w
   await page.getByRole("button", { name: "Example" }).click();
   await expect(input).toContainText('"name"');
   // The input is saved shortly after typing (debounced): wait for it, as a user would before leaving.
-  await expect
-    .poll(() => page.evaluate(() => Object.keys(localStorage).some((k) => k.endsWith("input:json-format:main"))))
-    .toBe(true);
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("kfw:input:json-format:main"))).toContain("name");
 
   await page.reload();
   await expect(input).toContainText('"name"');

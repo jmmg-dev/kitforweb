@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { CircleAlert, Download, ExternalLink, ImageDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
@@ -13,6 +13,7 @@ import { useAppLocale } from "@/hooks/use-app-locale";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useMermaid } from "@/hooks/use-mermaid";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { downloadBlob } from "@/lib/download";
 import { toolPath } from "@/lib/routes";
 import { embedFont, svgToPng } from "@/lib/svg-export";
@@ -53,7 +54,7 @@ export default function SqlEr() {
   const tc = useTranslations("common");
   const locale = useAppLocale();
   const [sql, setSql] = useToolInput("sql-er", "");
-  const [view, setView] = useState<"diagram" | "code">("diagram");
+  const [view, setView] = useToolOption<"diagram" | "code">("sql-er", "view", "diagram", ["diagram", "code"]);
   const debounced = useDebounced(sql, 300);
 
   const schema = useMemo(() => parseSchema(debounced), [debounced]);

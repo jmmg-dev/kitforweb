@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ConverterTool } from "@/components/shared/converter-tool";
 import { ToolbarField, ToolbarSwitch } from "@/components/shared/toolbar-controls";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { brandExamples, exampleText } from "@/lib/examples";
 import { fail, ok } from "@/lib/utils/convert/result";
 import { DEFAULT_REACT_OPTIONS, svgToReact, type SvgToReactOptions } from "@/lib/utils/image/svg-to-react";
@@ -11,7 +12,10 @@ import { jsxToHtml } from "@/lib/utils/text/jsx-to-html";
 
 export default function SvgToReact() {
   const t = useTranslations("tools.svg-to-react");
-  const [options, setOptions] = useState<SvgToReactOptions>({ ...DEFAULT_REACT_OPTIONS, name: "LogoIcon" });
+  const [options, setOptions] = useToolOption<SvgToReactOptions>("svg-to-react", "options", {
+    ...DEFAULT_REACT_OPTIONS,
+    name: "LogoIcon",
+  });
   const set = <K extends keyof SvgToReactOptions>(k: K, v: SvgToReactOptions[K]) =>
     setOptions((o) => ({ ...o, [k]: v }));
 

@@ -18,6 +18,11 @@ esta skill deja el código, los tests y el SEO de acuerdo con él.
   Twitter, menú, Home, `Ctrl+K`, detector y mensajes enviados al navegador.
 - El código de una herramienta desactivada (componente, utilidades, MDX,
   traducciones) **se queda tal cual**: no se borra ni se comenta.
+- El servidor MCP (`/mcp`) ofrece las herramientas del registro: activar o
+  desactivar una la añade o la quita también ahí, sin tocar nada más. Su
+  definición está en `src/mcp/tools/` y **no se comenta**. Una herramienta nueva
+  necesita la suya en `src/mcp/tools/index.ts` (sin ella no compila) y que sus
+  opciones usen `useToolOption`, para que el enlace del MCP pueda fijarlas.
 - Todo lo que se comenta va entre marcadores, con `//` a la sangría del bloque:
 
   ```ts

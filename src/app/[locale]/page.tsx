@@ -5,6 +5,7 @@ import { ArrowRight, ShieldCheck, Zap } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AboutSection } from "@/components/home/about-section";
 import { HomeFooter } from "@/components/home/home-footer";
+import { McpPanel } from "@/components/home/mcp-panel";
 import { SmartDetector } from "@/components/home/smart-detector";
 import { SupportSection } from "@/components/home/support-section";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -101,6 +102,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </li>
         ))}
       </ul>
+
+      <McpPanel locale={locale} />
 
       <section aria-labelledby="all-tools" className="mt-14">
         <h2 id="all-tools" className="font-heading text-xl font-semibold">

@@ -43,6 +43,8 @@ function unreleasedToolCode(): string[] {
     return ["", ".ts", ".tsx", "/index.ts", "/index.tsx"].map((ext) => base + ext).find((p) => existsSync(p));
   };
   for (const file of files) {
+    // The MCP has a definition for every tool, released or not: it does not count as a user.
+    if (posix(file).startsWith("src/mcp/")) continue;
     const code = readFileSync(file, "utf8");
     for (const [, spec] of code.matchAll(/(?:from|import\()\s*"((?:@\/|\.\.?\/)[^"]+)"/g)) {
       const target = resolveImport(file, spec);

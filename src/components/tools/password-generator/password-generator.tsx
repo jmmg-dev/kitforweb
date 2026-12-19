@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { generatePassword, generateSecret, strength, type SecretFormat } from "@/lib/utils/crypto/password";
 import { cn } from "cn";
 
@@ -22,17 +23,29 @@ const strengthStyle = {
 
 export default function PasswordGenerator() {
   const t = useTranslations("tools.password-generator");
-  const [length, setLength] = useState(20);
-  const [sets, setSets] = useState({ lower: true, upper: true, digits: true, symbols: true });
-  const [excludeAmbiguous, setExcludeAmbiguous] = useState(false);
-  const [count, setCount] = useState("5");
-  const [bytes, setBytes] = useState("32");
-  const [format, setFormat] = useState<SecretFormat>("hex");
-  const [envName, setEnvName] = useState("SECRET_KEY");
+  const [length, setLength] = useToolOption("password-generator", "length", 20);
+  const [sets, setSets] = useToolOption("password-generator", "sets", {
+    lower: true,
+    upper: true,
+    digits: true,
+    symbols: true,
+  });
+  const [excludeAmbiguous, setExcludeAmbiguous] = useToolOption("password-generator", "excludeAmbiguous", false);
+  const [count, setCount] = useToolOption("password-generator", "count", "5");
+  const [bytes, setBytes] = useToolOption("password-generator", "bytes", "32");
+  const [format, setFormat] = useToolOption<SecretFormat>("password-generator", "format", "hex", [
+    "hex",
+    "base64",
+    "base64url",
+  ]);
+  const [envName, setEnvName] = useToolOption("password-generator", "envName", "SECRET_KEY");
   const [seed, setSeed] = useState(0);
   // Two generators with nothing in common but the random source: each mode has its options on the left
   // and its result on the right.
-  const [mode, setMode] = useState<"password" | "secret">("password");
+  const [mode, setMode] = useToolOption<"password" | "secret">("password-generator", "mode", "password", [
+    "password",
+    "secret",
+  ]);
 
   // `seed` only forces a new batch when "Regenerate" is pressed.
   const passwords = useMemo(
