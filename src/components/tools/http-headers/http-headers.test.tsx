@@ -6,7 +6,7 @@ import HttpHeaders from "./http-headers";
 describe("HTTP headers", () => {
   it("analyses the example: findings, status line and explained headers", async () => {
     const { user } = renderWithIntl(<HttpHeaders />);
-    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     const issues = await screen.findByTestId("header-issues");
     expect(issues).toHaveTextContent("Sin Content-Security-Policy");
@@ -16,7 +16,7 @@ describe("HTTP headers", () => {
     const list = screen.getByTestId("header-list");
     expect(list).toHaveTextContent("cache-control");
     expect(list).toHaveTextContent("Caché");
-    expect(list).toHaveTextContent("Cómo y durante cuánto tiempo");
+    expect(list).toHaveTextContent("Define cómo y durante cuánto tiempo");
   });
 
   it("says when nothing is wrong and clears", async () => {
@@ -35,6 +35,6 @@ describe("HTTP headers", () => {
     );
     expect(await screen.findByText("No se han encontrado problemas.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
-    expect(await screen.findByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(await screen.findByText(/Introduce contenido en el editor/)).toBeInTheDocument();
   });
 });

@@ -33,7 +33,7 @@ describe("Image converter", () => {
     const save = vi.spyOn(download, "downloadBlob").mockImplementation(() => {});
     const open = vi.spyOn(previewTab, "openImageInTab").mockResolvedValue();
     const { user } = renderWithIntl(<WebpConverter />);
-    expect(screen.getByText(/Elige o suelta una imagen/)).toBeInTheDocument();
+    expect(screen.getByText(/Elige o arrastra una imagen/)).toBeInTheDocument();
     // WebP is the only output: there is no format to choose.
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
@@ -61,7 +61,7 @@ describe("Image converter", () => {
     expect(open).toHaveBeenLastCalledWith(expect.any(Blob), "Convertida · Convertir a WebP");
     expect(open.mock.lastCall![0].type).toBe("image/webp");
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
-    expect(screen.getByText(/Elige o suelta una imagen/)).toBeInTheDocument();
+    expect(screen.getByText(/Elige o arrastra una imagen/)).toBeInTheDocument();
   });
 
   it("explains bigger outputs and unreadable images", async () => {
@@ -71,6 +71,6 @@ describe("Image converter", () => {
 
     canvas.fail = true;
     pickFile(new File(["bad"], "bad.png", { type: "image/png" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("No se ha podido leer esta imagen.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("No se ha podido decodificar la imagen.");
   });
 });

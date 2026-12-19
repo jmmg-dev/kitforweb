@@ -1,35 +1,38 @@
 export const faq = [
   {
     q: "¿Qué motor de regex se usa?",
-    a: "El motor de JavaScript de tu navegador, así que los resultados son exactamente los que obtendrás en JavaScript, TypeScript y Node.js, incluidos los grupos con nombre, el lookbehind y los flags d, s, u y v.",
+    a: "El motor de expresiones regulares de JavaScript de tu navegador (ECMAScript), incluidos los grupos con nombre, el lookbehind y los flags d, s, u y v. Es la misma sintaxis que usan TypeScript y Node.js, aunque la compatibilidad de las funciones más recientes depende de la versión de cada motor.",
   },
   {
-    q: "¿Qué pasa si mi regex se queda colgada?",
-    a: "Las pruebas se ejecutan en un Web Worker que se detiene a los 1,5 segundos. Si ocurre, probablemente el patrón tiene backtracking catastrófico, por ejemplo cuantificadores anidados como (a+)+ o (.*)*.",
+    q: "¿Qué ocurre si la regex no termina de ejecutarse?",
+    a: "Las pruebas se ejecutan en un Web Worker que se detiene a los 1,5 segundos, de modo que la página no se bloquea. La causa habitual es el backtracking catastrófico: los cuantificadores anidados, como (a+)+ o (.*)*, permiten repartir la misma cadena de muchas formas y, si no hay coincidencia, el motor las prueba todas. El número de combinaciones crece de forma exponencial con la longitud.",
   },
   {
-    q: "¿Cada línea o texto completo?",
-    a: "Cada línea trata cada línea como un caso de prueba independiente, ideal para revisar patrones de validación. Texto completo ejecuta la regex sobre todo el texto a la vez, ideal con los flags g y m para encontrar coincidencias dentro de un documento.",
+    q: "¿Qué diferencia hay entre «Cada línea» y «Texto completo»?",
+    a: "Cada línea evalúa la regex por separado en cada línea: es el modo indicado para patrones de validación, como el de un email. Texto completo la ejecuta sobre todo el contenido a la vez: es el indicado para buscar dentro de un documento, normalmente con los flags g y m.",
   },
 ];
 
 ## ¿Qué hace?
 
-Ejecuta una expresión regular contra una **lista de casos de prueba** y muestra, para cada uno, si **coincide** (verde) o **no** (rojo), con la parte que coincide resaltada y todos los **grupos capturados**, numerados o con nombre, debajo. Más abajo, la regex se **explica parte por parte** en lenguaje natural.
+Evalúa una expresión regular contra una **lista de casos de prueba** y muestra, para cada uno, si hay **coincidencia** (verde) o no (rojo), el fragmento que coincide y el contenido de los **grupos de captura**, numerados o con nombre. Debajo, **descompone el patrón** y explica la función de cada componente.
 
 ## Cómo se usa
 
-1. Escribe el patrón sin barras, o pega un literal como `/^\d+$/i`: los flags se recogen solos.
-2. Añade los **flags** que necesites: `g` global, `i` sin distinguir mayúsculas, `m` multilínea, `s` el punto incluye saltos de línea, `u` Unicode.
-3. Escribe un caso de prueba por línea, mezclando textos que deben coincidir y que no.
-4. Pulsa **Compartir** para enviar el patrón y los casos en un enlace.
+1. Escribe el patrón sin delimitadores o pega un literal completo, como `/^\d+$/i`: la herramienta separa el patrón de los flags.
+2. Indica los **flags**, que modifican cómo se interpreta el patrón. Se concatenan en una sola cadena, por ejemplo `gi`.
+3. Escribe un caso de prueba por línea. Incluye tanto cadenas que deban coincidir como cadenas que deban rechazarse: así detectas los patrones demasiado permisivos.
+4. Pulsa **Compartir** para generar un enlace con el patrón y los casos de prueba.
 
-## Flags habituales
+## Flags
+
+Un flag es un modificador de un solo carácter que cambia el comportamiento del motor. Los flags se **concatenan sin separadores** y su orden es irrelevante: `gim` equivale a `mig` y activa la búsqueda global, sin distinción de mayúsculas y multilínea. Cada flag puede aparecer una sola vez, y `u` y `v` son excluyentes. Con el campo vacío se aplica el comportamiento por defecto: la primera coincidencia, distinguiendo mayúsculas de minúsculas.
 
 | Flag | Efecto |
 | --- | --- |
-| `g` | encuentra todas las coincidencias, no solo la primera |
-| `i` | no distingue mayúsculas y minúsculas |
-| `m` | `^` y `$` funcionan en cada línea |
-| `s` | `.` también coincide con saltos de línea |
-| `u` | Unicode completo: emojis y clases `\p{…}` |
+| `g` | global: devuelve todas las coincidencias, no solo la primera |
+| `i` | ignora la diferencia entre mayúsculas y minúsculas |
+| `m` | multilínea: `^` y `$` se anclan al inicio y al final de cada línea |
+| `s` | dotAll: `.` incluye también los saltos de línea |
+| `u` | Unicode: trata cada punto de código como un carácter y habilita `\p{…}` |
+| `v` | amplía `u` con operaciones entre clases de caracteres, como `[\p{L}--[a-z]]` |

@@ -1,23 +1,23 @@
 export const faq = [
   {
     q: "How are XML attributes represented in JSON?",
-    a: "As keys with a prefix, @_ by default: an element with id=\"7\" gets a key @_id. The prefix can be changed. Text next to attributes or child elements goes into #text.",
+    a: "As keys with a configurable prefix, @_ by default, which distinguishes them from child elements: id=\"7\" produces the key @_id. If an element has text as well as attributes or children, the text is stored in the #text key.",
   },
   {
     q: "What happens with repeated elements?",
-    a: "Repeated sibling elements become an array. A single element stays an object, so if a list can have one item, check the shape your code expects.",
+    a: "Sibling elements with the same name are grouped into an array. A single element is not, because XML does not state whether it belongs to a list. If a list can have a single element, your code must handle both shapes.",
   },
   {
     q: "Is the conversion reversible?",
-    a: "Yes, with the same prefix the JSON produced converts back to equivalent XML, attributes included. Whitespace-only formatting and the order of attributes may change.",
+    a: "Yes. With the same prefix, the resulting JSON produces equivalent XML, attributes included. Formatting whitespace may vary, and so may the order of the attributes, which is not significant in XML.",
   },
 ];
 
 ## What does it do?
 
-It **converts XML to JSON** and **JSON to XML** while keeping the information that simple converters lose: attributes, text mixed with child elements, CDATA sections and comments. Optionally, values like `42` or `true` are typed as numbers and booleans.
+It **converts XML to JSON** and **JSON to XML** while keeping the XML features that have no direct equivalent in JSON: attributes, text mixed with child elements, CDATA sections and comments. Optionally, it converts values such as `42` or `true` to number and boolean, since all content in XML is text.
 
-It is meant for **SOAP services, B2B integrations, RSS feeds and legacy APIs**, where you receive XML but your code speaks JSON.
+It is aimed at **SOAP services, B2B integrations, RSS feeds and legacy APIs**, where data is exchanged as XML and the application works with JSON.
 
 ## Example
 

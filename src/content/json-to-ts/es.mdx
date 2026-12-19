@@ -1,33 +1,33 @@
 export const faq = [
   {
-    q: "¿Cómo decide qué campos son opcionales?",
-    a: "Cuando pegas un array de objetos, un campo que falta en al menos uno de ellos se vuelve opcional (campo?: tipo). Pega varios ejemplos reales para obtener tipos más precisos.",
+    q: "¿Cómo se determina qué campos son opcionales?",
+    a: "Se comparan los elementos de un array: si una clave falta en al menos uno de los objetos, la propiedad se declara opcional (campo?: tipo). Con un único objeto no hay información para deducirlo, así que introduce varios ejemplos representativos.",
   },
   {
     q: "¿Qué pasa con los valores null y los arrays mixtos?",
-    a: "Un campo que siempre es null se tipa como null, uno que a veces es null se convierte en una unión con null, y un array que mezcla números y textos pasa a ser Array<number | string>.",
+    a: "Un campo que siempre es null se tipa como null; si solo lo es en algunos elementos, se tipa como una unión con null. Un array con números y cadenas se tipa como Array<number | string>.",
   },
   {
     q: "¿Interface o type? ¿Cuál uso?",
-    a: "Los dos describen la forma de un objeto. Las interfaces se pueden extender y fusionar, lo que encaja con APIs públicas; los type alias también expresan uniones y tipos mapeados. Usa el que ya utilice tu proyecto.",
+    a: "Ambos describen la forma de un objeto. Las interfaces admiten herencia (extends) y fusión de declaraciones, lo que conviene en APIs públicas extensibles; los alias de tipo expresan además uniones, intersecciones y tipos mapeados. Si no necesitas nada de eso, mantén la convención de tu proyecto.",
   },
   {
     q: "¿Puede generar un JSON a partir de tipos de TypeScript?",
-    a: "Sí. Pulsa Intercambiar y pega tus interfaces, types o enums: crea un JSON de ejemplo con valores realistas según el nombre de cada campo (un email, una fecha, un id…). Entiende uniones, arrays, genéricos, Record, Partial, Pick y Omit, y los mismos tipos dan siempre el mismo JSON.",
+    a: "Sí. Pulsa Intercambiar e introduce tus interfaces, types o enums: la herramienta construye un JSON que los cumple, con valores verosímiles según el nombre de cada propiedad. Admite uniones, arrays, genéricos, Record, Partial, Pick y Omit, y el resultado es determinista: los mismos tipos producen el mismo JSON.",
   },
 ];
 
 ## ¿Qué hace?
 
-Lee un **JSON de ejemplo** —la respuesta de una API, un fixture, un archivo de configuración— y escribe las **interfaces de TypeScript** que lo describen. Los objetos anidados se convierten en interfaces con su propio nombre, así que obtienes tipos legibles y reutilizables en lugar de un tipo gigante en línea.
+Analiza un **JSON de ejemplo** —la respuesta de una API, un fixture, un archivo de configuración— e infiere las **interfaces de TypeScript** que lo describen. Cada objeto anidado genera su propia interfaz con nombre, de modo que los tipos se pueden reutilizar por separado.
 
-La inferencia se hace con [quicktype](https://quicktype.io) dentro de un Web Worker, así que ni siquiera los ejemplos grandes congelan la página, y nada sale de tu navegador.
+La inferencia la realiza [quicktype](https://quicktype.io) en un Web Worker, un hilo independiente del de la interfaz: la página sigue respondiendo con ejemplos grandes y los datos no salen de tu navegador.
 
 ## Cómo se usa
 
-1. Pega un objeto JSON o, mejor, un **array con varios ejemplos** de la misma entidad.
-2. Pon nombre al **tipo raíz** (`User`, `Order`…). Los tipos anidados se nombran según su clave.
-3. Elige `interface` o `type` y activa `readonly` si tus datos son inmutables.
+1. Introduce un objeto JSON o, preferiblemente, un **array con varios ejemplos** de la misma entidad.
+2. Asigna un nombre al **tipo raíz** (`User`, `Order`…). Los tipos anidados toman el nombre de su clave.
+3. Elige entre `interface` y `type`, y activa `readonly` si los datos no se modifican tras su creación.
 4. Copia el resultado en tu proyecto.
 
 ## Ejemplo
@@ -47,7 +47,7 @@ export interface User {
 
 ## De TypeScript a JSON
 
-Pulsa **Intercambiar** para ir en el otro sentido: pega tus **interfaces, type alias o enums** y obtén un **JSON de ejemplo** que los cumple, listo para un fixture de tests, la respuesta simulada de una API o el cuerpo de una petición.
+Pulsa **Intercambiar** para realizar la operación inversa: introduce **interfaces, alias de tipo o enums** y obtén un **JSON de ejemplo** que los cumple, válido como fixture, respuesta simulada de una API o cuerpo de una petición.
 
 ```ts
 interface User {
@@ -63,9 +63,9 @@ se convierte en
 { "id": 1, "email": "ada@example.com", "roles": ["admin"] }
 ```
 
-El campo **Tipo raíz** elige desde qué tipo empezar; si está vacío o no existe, la herramienta usa el tipo del que no depende ningún otro. Desactiva **Campos opcionales** para dejar fuera las propiedades `campo?:`.
+El campo **Tipo raíz** indica el tipo de partida. Si está vacío o no existe, se usa el tipo del que no depende ningún otro. Desactiva **Campos opcionales** para omitir las propiedades `campo?:`.
 
 ## Consejos
 
-- Los tipos son tan buenos como el ejemplo: incluye un caso de cada variante que pueda devolver tu API.
-- Si necesitas validar en tiempo de ejecución, genera un JSON Schema a partir de tus datos con el [validador de JSON Schema](/es/validar-json-schema) y expórtalo a Zod.
+- La inferencia solo conoce lo que aparece en el ejemplo: incluye un caso de cada variante que pueda devolver la API.
+- Los tipos de TypeScript desaparecen al compilar. Para validar en tiempo de ejecución, genera un JSON Schema a partir de tus datos con el [validador de JSON Schema](/es/validar-json-schema) y expórtalo a Zod.

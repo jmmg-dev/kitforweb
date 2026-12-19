@@ -44,22 +44,22 @@
     "other": "Other"
   },
   "jsonErrors": {
-    "InvalidSymbol": "Unexpected symbol. Strings need double quotes and keys must be quoted.",
-    "InvalidNumberFormat": "Invalid number format (no leading zeros, hex, NaN or Infinity in JSON).",
-    "PropertyNameExpected": "A property name in double quotes was expected (maybe a trailing comma?).",
-    "ValueExpected": "A value was expected here (maybe a trailing comma or a missing value?).",
-    "ColonExpected": "A colon (:) was expected after the property name.",
-    "CommaExpected": "A comma is missing between these elements.",
+    "InvalidSymbol": "Unexpected symbol. Keys and strings are delimited by double quotes.",
+    "InvalidNumberFormat": "Invalid number format: JSON does not allow leading zeros, hexadecimals, NaN or Infinity.",
+    "PropertyNameExpected": "A property name in double quotes was expected (possible trailing comma).",
+    "ValueExpected": "A value was expected (possible trailing comma or missing value).",
+    "ColonExpected": "The colon (:) between the property name and its value is missing.",
+    "CommaExpected": "The comma that separates these elements is missing.",
     "CloseBraceExpected": "An object is not closed: a closing brace } is missing.",
     "CloseBracketExpected": "An array is not closed: a closing bracket ] is missing.",
-    "EndOfFileExpected": "Extra content after the end of the JSON value.",
-    "InvalidCommentToken": "Comments are not allowed in JSON.",
-    "UnexpectedEndOfComment": "A comment is not closed.",
-    "UnexpectedEndOfString": "A string is not closed: a closing double quote is missing.",
-    "UnexpectedEndOfNumber": "A number ends unexpectedly.",
-    "InvalidUnicode": "Invalid unicode escape (use \\uXXXX with 4 hex digits).",
+    "EndOfFileExpected": "Extra content after the root value: a JSON document contains a single value.",
+    "InvalidCommentToken": "The JSON specification does not allow comments.",
+    "UnexpectedEndOfComment": "Unclosed comment.",
+    "UnexpectedEndOfString": "Unclosed string: the closing double quote is missing.",
+    "UnexpectedEndOfNumber": "Incomplete number.",
+    "InvalidUnicode": "Invalid Unicode escape sequence: use \\uXXXX with 4 hexadecimal digits.",
     "InvalidEscapeCharacter": "Invalid escape sequence inside a string.",
-    "InvalidCharacter": "Invalid character (control characters must be escaped inside strings)."
+    "InvalidCharacter": "Invalid character: control characters must be escaped inside strings."
   },
   "xmlErrors": {
     "spaceAfterOpen": "A tag can’t start with a space: write the name right after the opening bracket.",
@@ -93,11 +93,11 @@
     "linkCopied": "Link copied",
     "actions": "Actions",
     "sensitive": "Sensitive: not saved in the browser",
-    "sensitiveHint": "What you type only lives in this tab: it isn’t saved in the browser and disappears when you close it. Nothing is sent to any server.",
-    "emptyHint": "Paste or type something on the left, or load the example.",
+    "sensitiveHint": "The content only exists in the memory of this tab: it is not saved in the browser, it is lost when you close the tab and it is not sent to any server.",
+    "emptyHint": "Enter content in the editor on the left, or load the example.",
     "openFile": "Open file",
     "close": "Close",
-    "shareHint": "The share link stores everything after the # in the URL, which is never sent to any server.",
+    "shareHint": "The content travels in the URL fragment (the part after the #), which the browser never sends to the server.",
     "working": "Working…",
     "position": "Ln {line}, Col {column}",
     "download": "Download",
@@ -109,7 +109,7 @@
   "status": {
     "local": "100% local · 0 bytes sent",
     "localShort": "100% local",
-    "localHint": "Everything is processed in your browser. Nothing you paste is uploaded anywhere — you can check it in the Network tab of DevTools.",
+    "localHint": "All processing runs in your browser and the content is not uploaded to any server. You can check it in the Network tab of DevTools.",
     "detected": "Detected: {kind}",
     "position": "Ln {line}, Col {column}",
     "chars": "{count} chars"
@@ -117,8 +117,8 @@
   "palette": {
     "open": "Commands",
     "title": "Command palette",
-    "description": "Jump to any tool, or paste content to detect what it is.",
-    "placeholder": "Search a tool or paste anything…",
+    "description": "Open any tool, or paste content to detect its format.",
+    "placeholder": "Search a tool or paste content…",
     "empty": "No results.",
     "detected": "Detected",
     "openWith": "{kind} → open in {tool}",
@@ -133,7 +133,7 @@
     "light": "Light",
     "language": "Language",
     "persist": "Remember my last input",
-    "persistHint": "Keeps the last input of each tool in this browser (localStorage). Sensitive tools such as the JWT decoder are never saved.",
+    "persistHint": "Saves the last input of each tool in the localStorage of this browser. Tools that handle sensitive data, such as the JWT decoder, are excluded.",
     "clearData": "Delete all local data",
     "cleared": "Local data deleted"
   },
@@ -189,39 +189,39 @@
     "qr-payload": "WiFi or contact for a QR code"
   },
   "detector": {
-    "title": "Paste or drop the information. The site automatically detects the right tool.",
+    "title": "Paste or drop content. The site identifies its format and opens the right tool.",
     "placeholder": "Paste a JSON, a JWT, a Mermaid diagram… or drop a file here (Ctrl+V works anywhere on this page)",
     "looksLike": "Looks like {kind}:",
     "or": "or",
-    "nothing": "We couldn't recognise this. Try the tool list below.",
+    "nothing": "The format of this content was not recognised. Choose a tool from the list.",
     "noToolYet": "Looks like {kind}, but there's no tool for it yet.",
     "opening": "Opening {tool} in {seconds} s…",
     "cancel": "Stay here",
     "image": "It's an image ({name}):",
-    "binary": "{name} is neither text nor an image we can open.",
+    "binary": "{name} is neither a text file nor a supported image.",
     "clearFile": "Remove file",
-    "private": "100% local: everything is processed in your browser and nothing travels to any server."
+    "private": "100% local: the content is processed in your browser and is not sent to any server."
   },
   "home": {
     "title": "One kit. Every tool. Zero uploads.",
-    "lead": "Format JSON, decode JWTs, test regular expressions or draw diagrams. Everything is processed in your browser: what you paste is never sent to a server and stays on your device.",
+    "lead": "Format JSON, decode JWTs, test regular expressions or generate diagrams. All processing runs in your browser: what you paste is not sent to any server.",
     "point1Title": "Private by design",
-    "point1Text": "No backend processes your input. 0 bytes of what you paste are sent anywhere.",
-    "point3Title": "Straight to the point",
-    "point3Text": "One tool, one page, live results as you type. Learn one, know them all.",
+    "point1Text": "No backend processes your input: the logic runs on the client and 0 bytes of what you paste are sent.",
+    "point3Title": "One common interface",
+    "point3Text": "Each tool solves one task and shares the same interface as the rest: you enter the input and the result updates in real time.",
     "toolsTitle": "All tools",
-    "toolsLead": "Every entry is a concrete tool with the name you'd search for.",
+    "toolsLead": "Each tool solves one specific task and is named after the operation it performs.",
     "ogSubtitle": "JSON, JWT, Regex, Mermaid and more · 100% in your browser"
   },
   "about": {
     "title": "About the project",
     "role": "Solution Architect",
-    "p1": "<b>kitforweb</b> is a toolbox for developers with the soul of an IDE: formatters, converters, generators and validators in a single workspace.",
-    "p2": "<b>100% local</b>: everything runs in your browser and nothing travels to any server. <b>No ads, no accounts, open source.</b>"
+    "p1": "<b>kitforweb</b> is a workspace for developers with the interface of an IDE: formatters, converters, generators and validators in one place.",
+    "p2": "<b>100% local</b>: all processing runs in your browser and the content is not sent to any server. <b>No ads, no accounts, open source.</b>"
   },
   "notFound": {
     "title": "Page not found",
-    "text": "The page you're looking for doesn't exist or has moved. Try the explorer or press Ctrl+K.",
+    "text": "The requested path does not exist or has changed. Find the tool in the explorer, or open the command palette with Ctrl+K.",
     "back": "Back to home"
   },
   "seo": {
@@ -238,28 +238,28 @@
       "word": "Word character",
       "space": "Whitespace",
       "any": "Any character",
-      "literal": "Exact text",
-      "charset": "One of",
+      "literal": "Literal",
+      "charset": "Character class",
       "group": "Group",
-      "alt": "Either",
+      "alt": "Alternation",
       "raw": "Regex code"
     },
     "explain": {
-      "start": "Start of the text (or of the line with the m flag)",
-      "end": "End of the text (or of the line with the m flag)",
-      "boundary": "A word boundary",
+      "start": "Start of the text (with the m flag, also of each line)",
+      "end": "End of the text (with the m flag, also of each line)",
+      "boundary": "Word boundary: the position between a word character and one that is not",
       "digit": "A digit 0–9",
-      "letter": "A letter A–Z, upper or lower case",
-      "word": "A letter, digit or underscore",
-      "space": "A space, tab or line break",
-      "any": "Any character except a line break",
-      "literal": "The exact text “{value}”",
-      "charset": "One character from: {chars}",
-      "charsetNegated": "Any character except: {chars}",
+      "letter": "A letter A–Z, upper or lower case, without accents",
+      "word": "A word character: unaccented letter, digit or underscore",
+      "space": "A whitespace character: space, tab or line break",
+      "any": "Any character except a line break (with the s flag, it is included too)",
+      "literal": "The literal “{value}”",
+      "charset": "One character from the class: {chars}",
+      "charsetNegated": "One character not in the class: {chars}",
       "groupCapture": "Capture group",
       "groupNamed": "Capture group named “{name}”",
-      "groupPlain": "Group (not captured)",
-      "alt": "One of {count} options",
+      "groupPlain": "Non-capturing group: it groups, but does not store the text",
+      "alt": "Alternation: one of {count} options",
       "branch": "Option {n}",
       "raw": "Advanced construct: {source}"
     },
@@ -270,10 +270,10 @@
       "exactly": "exactly {min} times",
       "atLeast": "{min} or more times",
       "between": "{min} to {max} times",
-      "lazy": "as few as possible"
+      "lazy": "lazy: as few repetitions as possible"
     },
     "explanation": "Explanation",
-    "noExplanation": "Nothing to explain yet."
+    "noExplanation": "Enter a pattern to see its explanation."
   },
   "support": {
     "title": "Support my projects",

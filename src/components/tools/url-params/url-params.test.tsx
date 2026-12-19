@@ -6,7 +6,7 @@ import UrlParams from "./url-params";
 describe("URL params", () => {
   it("breaks the example into path, query and fragment, and rebuilds it after edits", async () => {
     const { user } = renderWithIntl(<UrlParams />);
-    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     const query = await screen.findByRole("region", { name: "Query string" });
     expect(within(query).getByRole("textbox", { name: "Valor de q" })).toHaveValue("café con leche");

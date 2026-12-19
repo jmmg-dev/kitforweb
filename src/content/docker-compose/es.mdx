@@ -1,33 +1,33 @@
 export const faq = [
   {
     q: "¿Qué flags se convierten?",
-    a: "Los que tienen equivalente en Compose: --name, -p, -e, --env-file, -v, --mount, --network, --restart, -w, -u, --entrypoint, -h, etiquetas, --add-host, DNS, capabilities, dispositivos, tmpfs, límites de memoria y CPU, healthcheck, logging, ulimits, sysctls, --gpus y más. Flags como -d o --rm no tienen sentido en un fichero compose y se omiten.",
+    a: "Los que tienen equivalente en Compose: --name, -p, -e, --env-file, -v, --mount, --network, --restart, -w, -u, --entrypoint, -h, etiquetas, --add-host, DNS, capabilities, dispositivos, tmpfs, límites de memoria y CPU, healthcheck, logging, ulimits, sysctls y --gpus, entre otros. Los que solo afectan a la ejecución del comando, como -d o --rm, se omiten.",
   },
   {
     q: "¿Puedo convertir varios contenedores a la vez?",
-    a: "Sí. Pega un docker run por línea (o unidos con &&) y cada uno se convierte en un servicio. Los volúmenes con nombre y las redes propias se declaran en el nivel superior.",
+    a: "Sí. Introduce un docker run por línea, o varios unidos con &&, y cada uno genera un servicio. Los volúmenes con nombre y las redes propias se declaran en el nivel superior del archivo, como exige Compose.",
   },
   {
     q: "¿Por qué las redes se marcan como external?",
-    a: "Un docker run con --network usa una red que ya existe. Marcarla como external mantiene ese comportamiento; quita external: true si quieres que Compose la cree.",
+    a: "Porque docker run con --network se conecta a una red que ya existe, y external: true indica a Compose que no la cree ni la elimine. Quita esa clave si quieres que Compose gestione la red.",
   },
   {
     q: "¿Puedo pasar un docker-compose.yml a comandos docker run?",
-    a: "Sí, con Intercambiar. Cada servicio se convierte en un docker run, precedido de docker network create para sus redes y de docker build para los servicios que solo tienen build. Las claves sin equivalente, como depends_on, se enumeran en los avisos.",
+    a: "Sí, con Intercambiar. Cada servicio genera un docker run, precedido de docker network create para sus redes y de docker build si el servicio solo define build. Las claves sin equivalente, como depends_on, se enumeran en los avisos.",
   },
 ];
 
 ## ¿Qué hace?
 
-Convierte comandos **docker run**, los que encuentras en READMEs y artículos, en el **docker-compose.yml** equivalente. Cada comando se convierte en un servicio, con sus puertos, variables de entorno, volúmenes, redes, política de reinicio y el resto de opciones traducidas a claves de Compose.
+Convierte comandos **docker run** en el **docker-compose.yml** equivalente. El comando es imperativo y hay que repetirlo en cada ejecución; el archivo de Compose es declarativo y se puede versionar. Cada comando genera un servicio, con sus puertos, variables de entorno, volúmenes, redes, política de reinicio y demás opciones.
 
-También funciona al revés: pulsa **Intercambiar** y pega un `docker-compose.yml` para obtener los `docker run` equivalentes, en el orden de `depends_on` y en una red común para que los servicios se sigan encontrando por su nombre.
+También realiza la conversión inversa: pulsa **Intercambiar** e introduce un `docker-compose.yml` para obtener los `docker run` equivalentes. Se generan en el orden de `depends_on` y en una red común, para que los servicios sigan resolviéndose por su nombre.
 
 ## Cómo se usa
 
-1. Pega uno o varios comandos `docker run`. Las continuaciones de línea con `\` funcionan.
+1. Introduce uno o varios comandos `docker run`. Se admiten las continuaciones de línea con `\`.
 2. Copia o descarga el YAML y ejecuta `docker compose up -d`.
-3. Revisa los avisos: los flags sin equivalente en Compose se enumeran para que no se pierda nada sin darte cuenta.
+3. Revisa los avisos, que enumeran los flags sin equivalente en Compose.
 
 ## Ejemplo
 
@@ -49,4 +49,4 @@ services:
       - ./site:/usr/share/nginx/html:ro
 ```
 
-Los puertos siempre van entre comillas: sin ellas, YAML 1.1 lee valores como `22:22` como números en base 60.
+Los puertos se escriben entre comillas porque YAML 1.1 interpreta valores como `22:22` como números en base 60.

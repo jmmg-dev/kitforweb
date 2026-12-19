@@ -1,15 +1,15 @@
 export const faq = [
   {
     q: "Is Base64 encryption?",
-    a: "No. Base64 is an encoding: anyone can decode it. It only turns binary data into text that is safe to put in JSON, URLs, emails or HTML.",
+    a: "No. It is a reversible encoding without a key: anyone can decode it. Its purpose is to represent binary data with ASCII characters so it can be carried in text formats such as JSON, HTML or email.",
   },
   {
     q: "What is the difference between Base64 and Base64URL?",
-    a: "Base64URL replaces + with - and / with _, and usually drops the = padding, so the result can go in a URL or a filename. JWTs use Base64URL.",
+    a: "The alphabet. Base64URL replaces + with - and / with _, which have their own meaning in URLs, and usually omits the = padding. The result can therefore be used in a URL or a file name without further encoding. It is the variant used by JWTs.",
   },
   {
-    q: "Why does my text with accents decode as strange characters elsewhere?",
-    a: "Because the browser's btoa only accepts Latin-1. This tool encodes text as UTF-8 first, which is what every modern system expects.",
+    q: "Why are accented characters decoded incorrectly in other systems?",
+    a: "Because of a character encoding mismatch. The btoa function of the browser works with Latin-1, while most systems expect UTF-8. This tool converts the text to UTF-8 before encoding it.",
   },
 ];
 
@@ -17,17 +17,17 @@ export const faq = [
 
 It **encodes** text or files to Base64 and **decodes** Base64 back to text, images or files. It supports:
 
-- **UTF-8** text, including accents and emoji.
-- **Base64URL** (`-` and `_`, no padding), as used by JWTs.
+- **UTF-8** text, including accented characters and emoji.
+- **Base64URL** (`-` and `_`, no padding), the variant used by JWTs.
 - **Data URLs** (`data:image/png;base64,…`) in both directions.
-- **Files** of any type, with a preview for images and a download button when decoding binary data.
+- **Files** of any type, with a preview of images and a download of the decoded binary data.
 
 ## How to use it
 
-1. To encode, type text or press **Encode a file**.
-2. To decode, switch to **Decode** and paste Base64, Base64URL or a data URL. Whitespace and line breaks are ignored.
-3. Press **Swap** to send the result back to the input in the other mode.
+1. To encode, enter text or press **Encode a file**.
+2. To decode, switch to **Decode** and enter Base64, Base64URL or a data URL. Whitespace and line breaks are ignored.
+3. Press **Swap** to use the result as the input in the opposite mode.
 
-## Size
+## Effect on size
 
-Base64 turns every 3 bytes into 4 characters, so the encoded text is about **33% larger** than the original. Embedding big images as data URLs makes pages heavier and prevents caching; keep it for small icons.
+Each Base64 character represents 6 bits, so every 3 bytes (24 bits) become 4 characters: the result is about **33% larger** than the original. In addition, an image embedded as a data URL cannot be cached separately from the document, so this technique is best reserved for small icons.

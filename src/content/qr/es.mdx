@@ -1,30 +1,30 @@
 export const faq = [
   {
     q: "¿Caducan estos códigos QR?",
-    a: "No. El código contiene directamente tu texto, URL o datos de WiFi. Muchos generadores online codifican en su lugar un enlace corto a su propio servidor, que puede dejar de funcionar o registrar cada escaneo.",
+    a: "No. El código contiene directamente el texto, la URL o los datos de la red. Muchos generadores online codifican en su lugar un enlace corto a su propio servidor (QR dinámico), que puede dejar de funcionar y permite registrar cada escaneo.",
   },
   {
     q: "¿Puedo añadir un logo sin romper el código?",
-    a: "Sí. Con logo, la corrección de errores pasa a H, que tolera alrededor de un 30% de módulos dañados, y los módulos del centro se dejan libres para que el logo no tape datos irrecuperables. Prueba el resultado con la cámara del móvil.",
+    a: "Sí. Al añadir un logo, la corrección de errores pasa al nivel H, que permite recuperar alrededor del 30% de los datos, y se despejan los módulos centrales que el logo cubre. Comprueba el resultado con la cámara de un móvil antes de publicarlo.",
   },
   {
     q: "¿Cómo funciona el QR de WiFi?",
-    a: "Usa el formato WIFI:T:WPA;S:nombre;P:contraseña;; que entienden las cámaras de iOS y Android: al apuntar con la cámara ofrece conectarse a la red. Esta página nunca guarda la contraseña.",
+    a: "Codifica la cadena WIFI:T:WPA;S:nombre;P:contraseña;;, un formato que reconocen las cámaras de iOS y Android y que les permite ofrecer la conexión a la red. La contraseña se incluye en claro en el código: cualquiera que lo escanee puede leerla. Esta página no la guarda.",
   },
 ];
 
 ## ¿Qué hace?
 
-Crea **códigos QR** para:
+Genera **códigos QR** con tres tipos de contenido:
 
-- **Texto o URLs**: enlaces a tu web, una carta, un formulario.
-- **WiFi**: los invitados se conectan a tu red escaneando, sin escribir la contraseña.
-- **Contactos** (vCard): nombre, teléfono, email, empresa y web, guardados con un escaneo.
+- **Texto o URL**: el contenido se codifica tal como lo introduces.
+- **WiFi**: permite conectarse a una red al escanear el código, sin teclear la contraseña.
+- **Contacto** (vCard): nombre, teléfono, email, empresa y web, en el formato estándar de las agendas.
 
-Elige los **colores**, el nivel de **corrección de errores**, añade un **logo** en el centro y descárgalo en **PNG** o **SVG** (vectorial, perfecto para imprimir).
+Configura los **colores**, el nivel de **corrección de errores** y un **logo** central, y descárgalo en **PNG** o en **SVG**, un formato vectorial adecuado para impresión.
 
 ## Consejos
 
-- Mantén un contraste fuerte: módulos oscuros sobre fondo claro. Los colores invertidos fallan en algunos lectores.
-- Deja la zona de silencio (el margen blanco): sin ella, el escaneo es menos fiable.
-- Cuanto más corto el contenido, más pequeño y fácil de escanear es el código.
+- Mantén un contraste alto, con módulos oscuros sobre fondo claro: algunos lectores no reconocen los colores invertidos.
+- Conserva la zona de silencio, el margen vacío que rodea el código: los lectores la usan para delimitarlo.
+- Reduce el contenido al mínimo: a menos datos, menos módulos y mayor facilidad de lectura.

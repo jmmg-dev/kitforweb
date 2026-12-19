@@ -8,7 +8,6 @@ import rehypeHighlight from "rehype-highlight";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { CodeEditor } from "@/components/shared/code-editor";
-import { CopyButton } from "@/components/shared/copy-button";
 import { FileDrop, FileOpenButton } from "@/components/shared/file-drop";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { Button } from "@/components/ui/button";
@@ -16,7 +15,13 @@ import { useDebounced } from "@/hooks/use-debounced";
 import { useMermaid } from "@/hooks/use-mermaid";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { downloadBlob } from "@/lib/download";
-import { extractHeadings, htmlDocument, markdownStats, tableOfContents } from "@/lib/utils/text/markdown";
+import {
+  extractHeadings,
+  htmlDocument,
+  insertTableOfContents,
+  markdownStats,
+  slugify,
+} from "@/lib/utils/text/markdown";
 
 const EXAMPLE = `# kitforweb
 
@@ -64,12 +69,27 @@ type HastNode = {
   type: string;
   value?: string;
   tagName?: string;
-  properties?: { className?: unknown };
+  properties?: { className?: unknown; id?: string };
   children?: HastNode[];
 };
 
 const textOf = (node: HastNode | undefined): string =>
   !node ? "" : node.type === "text" ? (node.value ?? "") : (node.children ?? []).map(textOf).join("");
+
+/** Gives headings their GitHub anchor as id, so the links of a table of contents work. */
+const headingIds = () => (tree: HastNode) => {
+  const seen = new Map<string, number>();
+  const visit = (node: HastNode) => {
+    if (/^h[1-6]$/.test(node.tagName ?? "")) {
+      const base = slugify(textOf(node));
+      const n = seen.get(base) ?? 0;
+      seen.set(base, n + 1);
+      if (base) node.properties = { ...node.properties, id: n === 0 ? base : `${base}-${n}` };
+    }
+    node.children?.forEach(visit);
+  };
+  visit(tree);
+};
 
 function MermaidBlock({ code }: { code: string }) {
   const { svg, error } = useMermaid(code);
@@ -100,6 +120,13 @@ export default function MarkdownTool() {
   const stats = markdownStats(debounced);
   const headings = extractHeadings(debounced);
   const title = headings[0]?.text ?? "document";
+  /** Downloads are named after the first heading. */
+  const fileName =
+    title
+      .toLowerCase()
+      // Any letter or digit, in any alphabet (é, ñ, ü…), stays in the file name.
+      .replace(/[^\p{L}\p{N}]+/gu, "-")
+      .replace(/^-+|-+$/g, "") || "document";
 
   const html = () => previewRef.current?.innerHTML ?? "";
 
@@ -114,12 +141,27 @@ export default function MarkdownTool() {
       outputCopy={debounced.trim() ? html : undefined}
       inputActions={
         <>
-          <CopyButton
-            text={() => tableOfContents(extractHeadings(text))}
-            label={t("copyToc")}
+          <Button
+            type="button"
+            variant="ghost"
+            size="xs"
             disabled={headings.length < 2}
-          />
+            onClick={() => setText(insertTableOfContents(text))}
+          >
+            <ListTree />
+            {t("insertToc")}
+          </Button>
           <FileOpenButton accept=".md,.markdown,text/markdown,text/plain" onText={setText} />
+          <Button
+            type="button"
+            variant="ghost"
+            size="xs"
+            disabled={!text.trim()}
+            onClick={() => downloadBlob(text, `${fileName}.md`, "text/markdown;charset=utf-8")}
+          >
+            <Download />
+            MD
+          </Button>
         </>
       }
       outputActions={
@@ -133,16 +175,7 @@ export default function MarkdownTool() {
             size="xs"
             disabled={!debounced.trim()}
             onClick={() =>
-              downloadBlob(
-                new Blob([htmlDocument(html(), title)], { type: "text/html" }),
-                `${
-                  title
-                    .toLowerCase()
-                    // Any letter or digit, in any alphabet (é, ñ, ü…), stays in the file name.
-                    .replace(/[^\p{L}\p{N}]+/gu, "-")
-                    .replace(/^-+|-+$/g, "") || "document"
-                }.html`,
-              )
+              downloadBlob(new Blob([htmlDocument(html(), title)], { type: "text/html" }), `${fileName}.html`)
             }
           >
             <Download />
@@ -171,10 +204,7 @@ export default function MarkdownTool() {
             >
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
-                rehypePlugins={[
-                  [rehypeSanitize, schema],
-                  [rehypeHighlight, { plainText: ["mermaid"] }],
-                ]}
+                rehypePlugins={[[rehypeSanitize, schema], headingIds, [rehypeHighlight, { plainText: ["mermaid"] }]]}
                 components={components}
               >
                 {debounced}

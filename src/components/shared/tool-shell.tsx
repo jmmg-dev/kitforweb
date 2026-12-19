@@ -43,9 +43,11 @@ export interface ToolShellProps {
 
 function PanelHeader({ label, actions, copy }: { label: string; actions?: ReactNode; copy?: string | (() => string) }) {
   return (
-    <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b bg-surface-1 ps-3 pe-2">
-      <span className="truncate font-mono text-xs text-muted-foreground">{label}</span>
-      <div className="flex items-center gap-1">
+    // In a narrow panel the label gives way first and then the buttons wrap: a wider header would
+    // make the whole panel scroll sideways.
+    <div className="flex min-h-9 shrink-0 items-center justify-between gap-2 border-b bg-surface-1 ps-3 pe-2">
+      <span className="min-w-0 shrink-[999] truncate font-mono text-xs text-muted-foreground">{label}</span>
+      <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-1">
         {copy !== undefined && <CodeCopyButton text={copy} name={label} />}
         {actions}
       </div>

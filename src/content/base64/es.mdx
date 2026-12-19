@@ -1,15 +1,15 @@
 export const faq = [
   {
     q: "¿Base64 es cifrado?",
-    a: "No. Base64 es una codificación: cualquiera puede decodificarla. Solo convierte datos binarios en texto que se puede meter sin problemas en JSON, URLs, emails o HTML.",
+    a: "No. Es una codificación reversible sin clave: cualquiera puede decodificarla. Su función es representar datos binarios con caracteres ASCII para transportarlos en formatos de texto, como JSON, HTML o el correo electrónico.",
   },
   {
     q: "¿Qué diferencia hay entre Base64 y Base64URL?",
-    a: "Base64URL cambia + por - y / por _, y normalmente quita el relleno =, para que el resultado pueda ir en una URL o un nombre de archivo. Los JWT usan Base64URL.",
+    a: "El alfabeto. Base64URL sustituye + por - y / por _, que tienen un significado propio en las URLs, y suele omitir el relleno =. Así, el resultado se puede usar en una URL o en un nombre de archivo sin más codificación. Es la variante de los JWT.",
   },
   {
-    q: "¿Por qué mi texto con tildes sale con caracteres raros en otro sitio?",
-    a: "Porque btoa del navegador solo acepta Latin-1. Esta herramienta codifica primero el texto en UTF-8, que es lo que esperan todos los sistemas modernos.",
+    q: "¿Por qué las tildes se decodifican mal en otros sistemas?",
+    a: "Por una discrepancia en la codificación de caracteres. La función btoa del navegador trabaja con Latin-1, mientras que la mayoría de los sistemas esperan UTF-8. Esta herramienta convierte el texto a UTF-8 antes de codificarlo.",
   },
 ];
 
@@ -17,17 +17,17 @@ export const faq = [
 
 **Codifica** texto o archivos en Base64 y **decodifica** Base64 a texto, imágenes o archivos. Admite:
 
-- Texto **UTF-8**, con tildes y emojis.
-- **Base64URL** (`-` y `_`, sin relleno), como en los JWT.
+- Texto **UTF-8**, incluidos caracteres acentuados y emojis.
+- **Base64URL** (`-` y `_`, sin relleno), la variante de los JWT.
 - **Data URLs** (`data:image/png;base64,…`) en los dos sentidos.
-- **Archivos** de cualquier tipo, con vista previa de imágenes y botón de descarga al decodificar datos binarios.
+- **Archivos** de cualquier tipo, con vista previa de las imágenes y descarga de los datos binarios decodificados.
 
 ## Cómo se usa
 
-1. Para codificar, escribe un texto o pulsa **Codificar un archivo**.
-2. Para decodificar, cambia a **Decodificar** y pega Base64, Base64URL o una data URL. Los espacios y saltos de línea se ignoran.
-3. Pulsa **Intercambiar** para llevar el resultado a la entrada en el modo contrario.
+1. Para codificar, introduce un texto o pulsa **Codificar un archivo**.
+2. Para decodificar, cambia a **Decodificar** e introduce Base64, Base64URL o una data URL. Los espacios y saltos de línea se ignoran.
+3. Pulsa **Intercambiar** para usar el resultado como entrada en el modo contrario.
 
-## Tamaño
+## Impacto en el tamaño
 
-Base64 convierte cada 3 bytes en 4 caracteres, así que el texto codificado ocupa alrededor de un **33% más** que el original. Incrustar imágenes grandes como data URLs hace las páginas más pesadas e impide la caché; resérvalo para iconos pequeños.
+Cada carácter de Base64 representa 6 bits, por lo que cada 3 bytes (24 bits) se convierten en 4 caracteres: el resultado ocupa alrededor de un **33% más** que el original. Además, una imagen incrustada como data URL no se puede almacenar en caché por separado del documento, así que conviene reservar esta técnica para iconos pequeños.

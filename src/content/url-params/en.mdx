@@ -1,37 +1,37 @@
 export const faq = [
   {
     q: "What happens with repeated parameters like tag=a&tag=b?",
-    a: "Each one is shown in its own row, numbered, and kept in the same order when the URL is rebuilt. Many frameworks read them as an array.",
+    a: "Each occurrence has its own numbered row and keeps its order when the URL is rebuilt. The standard allows repeated keys but does not define how to interpret them: many frameworks read them as an array and others only keep the first or the last value.",
   },
   {
     q: "Why are there parameters after the #?",
-    a: "The fragment is never sent to the server, so OAuth implicit flows and single-page apps use it to pass data such as access_token. The tool parses it like a query string.",
+    a: "The browser never sends the fragment to the server. That is why the OAuth implicit flow and some single-page applications use it to deliver data to the client, such as an access_token. The tool parses it with the same rules as the query string.",
   },
   {
     q: "Is a + a space?",
-    a: "In the query string, yes: the application/x-www-form-urlencoded format reads + as a space, and that is how browsers and URLSearchParams decode it.",
+    a: "In the query string, yes: the application/x-www-form-urlencoded format interprets + as a space, and URLSearchParams decodes it that way. In the path, however, + is a literal character.",
   },
   {
     q: "Why is /users/42 not shown as a parameter with a name?",
-    a: "Because the URL does not name it: that 42 is an id is only known to the server, through its route (/users/:id). The tool lists every path segment by position and marks the ones that look like data — numbers, dates, UUIDs, MongoDB ObjectIds, ULIDs, hex hashes, JWTs or Base64 — so you can still read and edit them.",
+    a: "Because the URL does not contain that name: only the server knows, from the definition of its route (/users/:id), that 42 is an identifier. The tool lists each segment by its position and marks the ones that look like data: numbers, dates, UUIDs, MongoDB ObjectIds, ULIDs, hexadecimal hashes, JWTs or Base64. All of them can be edited.",
   },
 ];
 
 ## What does it do?
 
-It breaks a URL — no matter how long — into a **table of decoded parameters**. Tracking links, OAuth redirects and search URLs become readable in a second:
+It parses a URL and breaks it down into a **table of decoded parameters**. It makes tracking links, OAuth redirects and search URLs easier to read:
 
-- `%C3%A9` and `+` are decoded, so `caf%C3%A9+con+leche` reads `café con leche`.
-- Repeated keys are listed one by one.
-- The **path** is split into segments, and those that look like data (`/orders/1042`, a UUID, a date, a token) are marked.
-- Parameters in the **fragment** (`#access_token=…`) get their own section.
-- Values that are **JSON**, **JWT**, **Base64** or **nested URLs** (`redirect_uri`) are recognised and decoded below the value.
+- Sequences such as `%C3%A9` and the `+` are decoded: `caf%C3%A9+con+leche` is shown as `café con leche`.
+- Repeated keys are listed separately.
+- The **path** is split into segments, and those that look like data are marked (`/orders/1042`, a UUID, a date, a token).
+- The parameters of the **fragment** (`#access_token=…`) are shown in their own section.
+- Values in **JSON**, **JWT**, **Base64** or **nested URL** (`redirect_uri`) format are detected and decoded.
 
 ## How to use it
 
-1. Paste a URL. The scheme is optional: `example.com/?a=1` works too.
-2. Use the search box to find a parameter among dozens.
-3. Edit any value or path segment: the **rebuilt URL** appears at the bottom, correctly encoded.
+1. Enter a URL. The scheme is optional: `example.com/?a=1` is also valid.
+2. Filter the parameters with the search box.
+3. Edit any value or path segment: the **rebuilt URL** is updated with the correct encoding.
 
 ## Anatomy of a URL
 

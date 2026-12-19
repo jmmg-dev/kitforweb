@@ -1,0 +1,9 @@
+<h1 class="title">Hello</h1>
+<p>
+  First paragraph
+  on two lines
+</p>
+<my-card id="1">Custom <b>element</b></my-card>
+<br>
+<p>Not closed
+<a href="/about">About</a>

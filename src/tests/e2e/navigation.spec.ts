@@ -68,7 +68,7 @@ test("the explorer collapses to a rail and filters by favorites", async ({ page 
   await rail.getByRole("button", { name: "Show only favorites" }).click();
   // The magnifier opens the search palette.
   await rail.getByRole("button", { name: "Search" }).click();
-  await expect(page.getByPlaceholder("Search a tool or paste anything…")).toBeVisible();
+  await expect(page.getByPlaceholder("Search a tool or paste content…")).toBeVisible();
   await page.keyboard.press("Escape");
   await rail.getByRole("button", { name: "Settings" }).click();
   await expect(page.getByRole("dialog").getByRole("radiogroup", { name: "Theme" })).toBeVisible();
@@ -89,7 +89,7 @@ test("explorer search filters tools", async ({ page }) => {
 test("Ctrl+K opens the palette and jumps to a tool", async ({ page }) => {
   await page.goto("/en");
   await page.keyboard.press("Control+k");
-  await page.getByPlaceholder("Search a tool or paste anything…").fill("mermaid");
+  await page.getByPlaceholder("Search a tool or paste content…").fill("mermaid");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/en\/mermaid-editor$/);
   // The visited tool shows up as a tab.
@@ -99,7 +99,7 @@ test("Ctrl+K opens the palette and jumps to a tool", async ({ page }) => {
 });
 
 const detector = (page: import("@playwright/test").Page) =>
-  page.getByRole("textbox", { name: /^Paste or drop the information/ });
+  page.getByRole("textbox", { name: /^Paste or drop content/ });
 
 test("the smart detector opens the right tool with the content, not via the URL", async ({ page }) => {
   await page.goto("/en");

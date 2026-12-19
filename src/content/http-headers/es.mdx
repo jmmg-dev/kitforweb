@@ -1,15 +1,15 @@
 export const faq = [
   {
     q: "¿Cómo copio las cabeceras de la respuesta?",
-    a: "En las DevTools, abre la pestaña Red, selecciona la petición y, en Encabezados → Encabezados de respuesta, activa Sin procesar y cópialos. Desde una terminal, curl -I https://example.com también los muestra.",
+    a: "En la pestaña Red de las DevTools, selecciona la petición y, en Encabezados → Encabezados de respuesta, activa Sin procesar y cópialos. Desde una terminal, curl -I https://example.com devuelve las mismas cabeceras.",
   },
   {
     q: "¿Qué cabeceras de seguridad importan más?",
-    a: "Content-Security-Policy contra XSS, Strict-Transport-Security para forzar HTTPS, X-Content-Type-Options: nosniff, la protección de frames con frame-ancestors en la CSP y una Referrer-Policy razonable.",
+    a: "Content-Security-Policy, que mitiga XSS; Strict-Transport-Security, que obliga a usar HTTPS; X-Content-Type-Options: nosniff, que evita la deducción del tipo MIME; la directiva frame-ancestors de la CSP, que impide el clickjacking; y Referrer-Policy, que limita la información enviada a otros sitios.",
   },
   {
     q: "¿Es peligroso Access-Control-Allow-Origin: *?",
-    a: "No para recursos públicos de solo lectura. Se convierte en un problema combinado con credenciales (los navegadores lo rechazan) o cuando se intenta esquivar esa restricción reflejando cualquier Origin.",
+    a: "No en recursos públicos de solo lectura. El riesgo aparece con las credenciales: el navegador rechaza la combinación con el comodín, y la solución incorrecta es devolver cualquier Origin recibido, lo que permite a cualquier sitio leer respuestas autenticadas.",
   },
 ];
 
@@ -17,10 +17,10 @@ export const faq = [
 
 Lee las cabeceras de una respuesta HTTP y:
 
-- **Explica cada cabecera** en lenguaje sencillo, agrupadas por categoría: caché, CORS, cookies, seguridad, contenido y conexión.
-- **Avisa de lo que falta o es arriesgado**: sin CSP, sin HSTS, cookies sin `Secure`, `HttpOnly` o `SameSite`, CORS con comodín y credenciales, versiones en `Server` o `X-Powered-By`, cabeceras obsoletas.
+- **Explica la función de cada cabecera**, agrupadas por categoría: caché, CORS, cookies, seguridad, contenido y conexión.
+- **Detecta configuraciones ausentes o de riesgo**: sin CSP, sin HSTS, cookies sin `Secure`, `HttpOnly` o `SameSite`, CORS con comodín y credenciales, versiones en `Server` o `X-Powered-By` y cabeceras obsoletas.
 
-## Una buena base
+## Configuración de referencia
 
 ```
 Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
@@ -31,4 +31,4 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 Set-Cookie: session=…; Secure; HttpOnly; SameSite=Lax
 ```
 
-Empieza tu Content-Security-Policy como `Content-Security-Policy-Report-Only` para ver qué bloquearía antes de aplicarla.
+Despliega primero la política como `Content-Security-Policy-Report-Only`: el navegador informa de las infracciones sin bloquear los recursos, lo que permite ajustarla antes de aplicarla.

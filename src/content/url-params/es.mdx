@@ -1,37 +1,37 @@
 export const faq = [
   {
     q: "¿Qué pasa con los parámetros repetidos como tag=a&tag=b?",
-    a: "Cada uno aparece en su propia fila, numerado, y se mantiene en el mismo orden al reconstruir la URL. Muchos frameworks los leen como un array.",
+    a: "Cada aparición ocupa su propia fila, numerada, y conserva su orden al reconstruir la URL. El estándar permite claves repetidas, pero no define su interpretación: muchos frameworks las leen como un array y otros solo conservan el primer o el último valor.",
   },
   {
     q: "¿Por qué hay parámetros después de la #?",
-    a: "El fragmento nunca se envía al servidor, así que el flujo implícito de OAuth y las aplicaciones de una sola página lo usan para pasar datos como access_token. La herramienta lo analiza como si fuera una query string.",
+    a: "El navegador nunca envía el fragmento al servidor. Por eso el flujo implícito de OAuth y algunas aplicaciones de una sola página lo usan para entregar datos al cliente, como un access_token. La herramienta lo analiza con las mismas reglas que la query string.",
   },
   {
     q: "¿Un + es un espacio?",
-    a: "En la query string, sí: el formato application/x-www-form-urlencoded lee el + como espacio, y así lo decodifican los navegadores y URLSearchParams.",
+    a: "En la query string, sí: el formato application/x-www-form-urlencoded interpreta el + como espacio, y así lo decodifica URLSearchParams. En la ruta, en cambio, el + es un carácter literal.",
   },
   {
     q: "¿Por qué /usuarios/42 no sale como un parámetro con nombre?",
-    a: "Porque la URL no le da nombre: que ese 42 es un id solo lo sabe el servidor, por su ruta (/usuarios/:id). La herramienta lista cada segmento de la ruta por posición y marca los que parecen datos —números, fechas, UUID, ObjectId de MongoDB, ULID, hashes en hex, JWT o Base64—, así que puedes leerlos y editarlos igual.",
+    a: "Porque la URL no contiene ese nombre: solo el servidor sabe, por la definición de su ruta (/usuarios/:id), que 42 es un identificador. La herramienta lista cada segmento por su posición y marca los que parecen datos: números, fechas, UUID, ObjectId de MongoDB, ULID, hashes en hexadecimal, JWT o Base64. Todos se pueden editar.",
   },
 ];
 
 ## ¿Qué hace?
 
-Desglosa una URL —por larga que sea— en una **tabla de parámetros decodificados**. Los enlaces de seguimiento, las redirecciones de OAuth y las URLs de búsqueda se vuelven legibles en un segundo:
+Analiza una URL y la descompone en una **tabla de parámetros decodificados**. Facilita la lectura de enlaces de seguimiento, redirecciones de OAuth y URLs de búsqueda:
 
-- `%C3%A9` y `+` se decodifican, así que `caf%C3%A9+con+leche` se lee `café con leche`.
-- Las claves repetidas aparecen una a una.
-- La **ruta** se desglosa en segmentos, y se marcan los que parecen datos (`/pedidos/1042`, un UUID, una fecha, un token).
-- Los parámetros del **fragmento** (`#access_token=…`) tienen su propia sección.
-- Los valores que son **JSON**, **JWT**, **Base64** o **URLs anidadas** (`redirect_uri`) se reconocen y se decodifican debajo del valor.
+- Las secuencias `%C3%A9` y el `+` se decodifican: `caf%C3%A9+con+leche` se muestra como `café con leche`.
+- Las claves repetidas se listan por separado.
+- La **ruta** se divide en segmentos y se marcan los que parecen datos (`/pedidos/1042`, un UUID, una fecha, un token).
+- Los parámetros del **fragmento** (`#access_token=…`) se muestran en su propia sección.
+- Los valores en formato **JSON**, **JWT**, **Base64** o **URL anidada** (`redirect_uri`) se detectan y se decodifican.
 
 ## Cómo se usa
 
-1. Pega una URL. El esquema es opcional: `example.com/?a=1` también funciona.
-2. Usa el buscador para encontrar un parámetro entre decenas.
-3. Edita cualquier valor o segmento de la ruta: la **URL reconstruida** aparece abajo, correctamente codificada.
+1. Introduce una URL. El esquema es opcional: `example.com/?a=1` también es válido.
+2. Filtra los parámetros con el buscador.
+3. Edita cualquier valor o segmento de la ruta: la **URL reconstruida** se actualiza con la codificación correcta.
 
 ## Anatomía de una URL
 

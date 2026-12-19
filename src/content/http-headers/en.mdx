@@ -1,15 +1,15 @@
 export const faq = [
   {
     q: "How do I copy the response headers?",
-    a: "In DevTools, open the Network tab, select the request and, in Headers → Response Headers, enable Raw and copy them. From a terminal, curl -I https://example.com prints them too.",
+    a: "In the Network tab of DevTools, select the request and, in Headers → Response Headers, enable Raw and copy them. From a terminal, curl -I https://example.com returns the same headers.",
   },
   {
     q: "Which security headers matter most?",
-    a: "Content-Security-Policy against XSS, Strict-Transport-Security to force HTTPS, X-Content-Type-Options: nosniff, frame protection with CSP frame-ancestors, and a sensible Referrer-Policy.",
+    a: "Content-Security-Policy, which mitigates XSS; Strict-Transport-Security, which enforces HTTPS; X-Content-Type-Options: nosniff, which prevents MIME type inference; the CSP frame-ancestors directive, which prevents clickjacking; and Referrer-Policy, which limits the information sent to other sites.",
   },
   {
     q: "Is Access-Control-Allow-Origin: * dangerous?",
-    a: "Not for public, read-only resources. It becomes a problem combined with credentials (browsers reject it) or when people try to work around that by reflecting any Origin.",
+    a: "Not for public, read-only resources. The risk comes with credentials: the browser rejects combining them with the wildcard, and the wrong solution is to return any Origin received, which lets any site read authenticated responses.",
   },
 ];
 
@@ -17,10 +17,10 @@ export const faq = [
 
 It reads the headers of an HTTP response and:
 
-- **Explains every header** in plain words, grouped by category: cache, CORS, cookies, security, content and connection.
-- **Flags what is missing or risky**: no CSP, no HSTS, cookies without `Secure`, `HttpOnly` or `SameSite`, CORS wildcards with credentials, version numbers in `Server` or `X-Powered-By`, obsolete headers.
+- **Explains what each header does**, grouped by category: cache, CORS, cookies, security, content and connection.
+- **Detects missing or risky settings**: no CSP, no HSTS, cookies without `Secure`, `HttpOnly` or `SameSite`, CORS wildcards with credentials, versions in `Server` or `X-Powered-By` and obsolete headers.
 
-## A good baseline
+## Reference configuration
 
 ```
 Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
@@ -31,4 +31,4 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 Set-Cookie: session=…; Secure; HttpOnly; SameSite=Lax
 ```
 
-Start your Content-Security-Policy as `Content-Security-Policy-Report-Only` to see what it would block before enforcing it.
+Deploy the policy first as `Content-Security-Policy-Report-Only`: the browser reports the violations without blocking the resources, which lets you adjust it before enforcing it.

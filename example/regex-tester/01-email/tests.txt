@@ -1,0 +1,9 @@
+ada@example.com
+grace.hopper+news@mail.example.co.uk
+user_name-1@sub-domain.example.org
+no-at-sign.example.com
+two@@example.com
+spaces in@example.com
+missing-domain@
+@missing-user.com
+no-tld@localhost

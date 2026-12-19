@@ -32,7 +32,7 @@ test.describe("3.1 JSON", () => {
     await openTool(page, "/es/json-a-typescript");
     // TypeScript pasted on the JSON side: a hint instead of a parse error.
     await typeInEditor(page, page.getByRole("textbox", { name: "input.json" }), "export interface User { id: number }");
-    await expect(page.getByText("Esto parece TypeScript, no JSON.")).toBeVisible();
+    await expect(page.getByText("El contenido parece TypeScript, no JSON.")).toBeVisible();
 
     await page.getByRole("button", { name: "Intercambiar" }).click();
     await loadExample(page);

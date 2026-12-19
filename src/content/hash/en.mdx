@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "How do I verify a downloaded file?",
-    a: "Press Hash a file, choose the file and paste the checksum published by the vendor into Expected hash. The tool tells you which algorithm it matches, or that it does not match any.",
+    a: "Press Hash a file, select it and enter the checksum published by the vendor in Expected hash. If a single bit of the file differs, the hash is completely different. The tool states which algorithm it matches, or that there is no match.",
   },
   {
     q: "Is MD5 still safe?",
-    a: "Not for security: collisions can be produced on purpose. MD5 and SHA-1 are still fine for detecting accidental corruption, but use SHA-256 or better for anything an attacker could tamper with.",
+    a: "For security purposes, no: it is feasible to generate two different inputs with the same hash (a collision), and the same applies to SHA-1. Both are still valid for detecting accidental corruption, but if an attacker can tamper with the data you must use SHA-256 or stronger.",
   },
   {
     q: "Can I hash passwords with SHA-256?",
-    a: "No. General-purpose hashes are fast, which makes brute-forcing easy. Store passwords with a slow, salted algorithm such as bcrypt, scrypt or Argon2.",
+    a: "No. General-purpose hashes are designed to be fast, which makes it possible to test billions of passwords per second on a GPU. Use a slow, salted derivation function such as bcrypt, scrypt or Argon2.",
   },
 ];
 
 ## What does it do?
 
-It calculates the **MD5, SHA-1, SHA-256, SHA-384 and SHA-512** hashes of a text or a file at the same time, each in hexadecimal and Base64. SHA hashes use the browser's Web Crypto API; MD5, which Web Crypto does not include, uses spark-md5. Files are read locally, so you can hash gigabyte ISO images without uploading anything.
+It calculates the **MD5, SHA-1, SHA-256, SHA-384 and SHA-512** hashes of a text or a file, in hexadecimal and Base64. A hash function turns an input of any size into a fixed-length value that acts as its fingerprint. SHA hashes are calculated with the Web Crypto API; MD5, which that API does not include, with spark-md5. The file is read into the memory of the browser and is not uploaded.
 
 ## How to use it
 
-1. Type or paste text, or press **Hash a file**.
-2. Each hash is shown in **Hex** and **Base64** at once, so you can compare a published checksum in either format by eye. SHA-256, SHA-384 and SHA-512 also show the **SRI** value for `integrity` attributes.
-3. Paste a published checksum in **Expected hash** to verify it.
+1. Enter text, or press **Hash a file**.
+2. Each hash is shown in **Hex** and **Base64**, the two usual representations of a checksum. SHA-256, SHA-384 and SHA-512 also include the **SRI** value for the `integrity` attribute.
+3. Enter a published checksum in **Expected hash** to verify it.
 
 ## Test vectors
 
@@ -38,4 +38,4 @@ It calculates the **MD5, SHA-1, SHA-256, SHA-384 and SHA-512** hashes of a text 
         crossorigin="anonymous"></script>
 ```
 
-The browser refuses to run the file if its SHA-384 does not match, protecting you from a compromised CDN.
+The browser calculates the SHA-384 of the file and blocks its execution if it does not match the declared one, which protects against tampering with a resource served by a CDN.

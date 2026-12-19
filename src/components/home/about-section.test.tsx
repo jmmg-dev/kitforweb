@@ -32,7 +32,7 @@ describe("AboutSection", () => {
     for (const name of ["LinkedIn", "GitHub", "jmmg.dev"]) expect(link(name)).toHaveAttribute("target", "_blank");
 
     expect(screen.getByText("Sin anuncios, sin cuentas, código abierto.").tagName).toBe("STRONG");
-    expect(section).toHaveTextContent("caja de herramientas para desarrolladores con alma de IDE");
+    expect(section).toHaveTextContent("entorno de trabajo para desarrolladores con la interfaz de un IDE");
     // No Ko-fi button or "spare time" paragraph in this section.
     expect(screen.queryByRole("link", { name: /ko-fi|café/i })).not.toBeInTheDocument();
     expect(section.querySelectorAll("p")).toHaveLength(4);

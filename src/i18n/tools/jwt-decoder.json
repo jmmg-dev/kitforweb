@@ -1,11 +1,11 @@
 {
   "en": {
     "name": "JWT Decoder",
-    "short": "Decode a JWT, check its expiry and verify its signature.",
+    "short": "Decode a JWT, check its validity period and verify its signature.",
     "title": "JWT Decoder & Verifier online (private)",
     "description": "Decode JSON Web Tokens online: header, payload and signature, with exp, iat and nbf as readable dates and an expiry warning. Verify HS, RS, ES and PS signatures. Runs 100% in your browser.",
     "h1": "JWT Decoder",
-    "lead": "Paste a token to see its header, payload and expiry. It is never stored or sent anywhere.",
+    "lead": "Inspect the header, the payload and the validity of a token, and verify its signature. The token is not stored or sent.",
     "token": "Encoded token",
     "decoded": "Decoded",
     "placeholder": "Paste a JWT (eyJ…), with or without “Bearer ”",
@@ -20,8 +20,8 @@
       "alg": "Algorithm not supported or unsafe (alg: none)"
     },
     "decodeError": {
-      "parts": "A JWT has 3 parts separated by dots (header.payload.signature).",
-      "jwe": "This is a JWE, an encrypted token (5 parts): its content can’t be read without the private key. This decoder reads signed tokens (JWS, 3 parts).",
+      "parts": "A signed JWT has 3 parts separated by dots: header.payload.signature.",
+      "jwe": "The token is a JWE (5 parts): its content is encrypted and can’t be read without the decryption key. This decoder reads signed tokens (JWS, 3 parts).",
       "header": "The header is not valid Base64URL-encoded JSON.",
       "payload": "The payload is not valid Base64URL."
     },
@@ -40,15 +40,15 @@
       "nbf": "not before",
       "exp": "expires"
     },
-    "milliseconds": "“{claim}” seems to be in milliseconds. JWTs use seconds, so servers read it as a date thousands of years away. It was probably meant to be {date}."
+    "milliseconds": "“{claim}” seems to be expressed in milliseconds. The JWT standard uses seconds, so a server would interpret it as a date thousands of years away. The intended value is probably {date}."
   },
   "es": {
     "name": "Decodificador JWT",
-    "short": "Decodifica un JWT, comprueba su caducidad y verifica la firma.",
+    "short": "Decodifica un JWT, comprueba su vigencia y verifica la firma.",
     "title": "Decodificar y verificar JWT online (privado)",
     "description": "Decodifica JSON Web Tokens online: cabecera, payload y firma, con exp, iat y nbf en fecha legible y aviso de caducidad. Verifica firmas HS, RS, ES y PS. 100% en tu navegador.",
     "h1": "Decodificador JWT",
-    "lead": "Pega un token para ver su cabecera, su payload y su caducidad. Nunca se guarda ni se envía.",
+    "lead": "Inspecciona la cabecera, el payload y la vigencia de un token, y verifica su firma. El token no se guarda ni se envía.",
     "token": "Token codificado",
     "decoded": "Decodificado",
     "placeholder": "Pega un JWT (eyJ…), con o sin “Bearer ”",
@@ -63,8 +63,8 @@
       "alg": "Algoritmo no soportado o inseguro (alg: none)"
     },
     "decodeError": {
-      "parts": "Un JWT tiene 3 partes separadas por puntos (cabecera.payload.firma).",
-      "jwe": "Es un JWE, un token cifrado (5 partes): su contenido no se puede leer sin la clave privada. Este decodificador lee tokens firmados (JWS, 3 partes).",
+      "parts": "Un JWT firmado consta de 3 partes separadas por puntos: cabecera.payload.firma.",
+      "jwe": "El token es un JWE (5 partes): su contenido está cifrado y no se puede leer sin la clave de descifrado. Este decodificador lee tokens firmados (JWS, 3 partes).",
       "header": "La cabecera no es un JSON válido codificado en Base64URL.",
       "payload": "El payload no es Base64URL válido."
     },
@@ -83,7 +83,7 @@
       "nbf": "válido desde",
       "exp": "caduca"
     },
-    "milliseconds": "«{claim}» parece estar en milisegundos. Los JWT usan segundos, así que los servidores lo leen como una fecha dentro de miles de años. Seguramente debía ser {date}."
+    "milliseconds": "«{claim}» parece estar expresado en milisegundos. El estándar JWT usa segundos, por lo que un servidor lo interpretaría como una fecha dentro de miles de años. El valor previsto probablemente sea {date}."
   },
   "fr": {
     "name": "Décodeur JWT",

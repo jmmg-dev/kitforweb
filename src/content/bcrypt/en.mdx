@@ -1,23 +1,23 @@
 export const faq = [
   {
     q: "Which cost should I choose?",
-    a: "The highest your servers can afford, usually so that one hash takes around 100–300 ms. Today that is often a cost of 10 to 12. Each step doubles the time, for you and for an attacker.",
+    a: "The highest your server can tolerate. As a reference, one hash should take between 100 and 300 ms, which usually corresponds to a cost of 10 to 12. The cost is an exponent: each unit doubles the number of rounds, both for you and for anyone attempting a brute-force attack.",
   },
   {
     q: "Why does the same password give a different hash every time?",
-    a: "Because bcrypt generates a random salt for each hash and stores it inside the hash itself. That is why you compare with bcrypt.compare instead of hashing again and comparing strings.",
+    a: "Because bcrypt generates a random salt on each run and stores it inside the hash itself. Two users with the same password therefore have different hashes, and precomputed tables are useless. To verify, use bcrypt.compare, which extracts the salt and repeats the calculation, instead of comparing strings.",
   },
   {
     q: "What do $2a$, $2b$ and $2y$ mean?",
-    a: "They are revisions of the format that fixed bugs in some implementations. They are compatible for normal passwords; $2b$ is the current one.",
+    a: "They identify the revision of the algorithm. They were introduced to tell hashes produced by faulty implementations from those produced by the fixed ones. They are compatible with each other for passwords of normal length; $2b$ is the current version.",
   },
 ];
 
 ## What does it do?
 
-It generates the **bcrypt** hash of a password with the cost factor you choose, and checks whether a password **matches** an existing bcrypt hash — for example, one copied from your users table while debugging a login.
+It generates the **bcrypt** hash of a password with the given cost factor and verifies whether a password **matches** an existing hash, for example one taken from the users table while debugging a login. bcrypt is a deliberately slow function, designed for storing passwords.
 
-bcrypt runs in your browser with bcryptjs. Passwords are not stored and never sent anywhere.
+The calculation runs in your browser with bcryptjs. Passwords are not stored or sent.
 
 ## Anatomy of a bcrypt hash
 
@@ -31,6 +31,6 @@ $2b$10$WDHsS2e05u6fibtdF4fGpOLaoZCbgsENgQwk5ytDhrADLa89sOyYa
  +---------------------------------------------- version
 ```
 
-## Limits
+## The 72-byte limit
 
-bcrypt only uses the **first 72 bytes** of a password. Longer passphrases, or text with many multi-byte characters, are silently truncated; the tool warns you when that happens.
+bcrypt only processes the **first 72 bytes** of the password. The limit is measured in bytes, not characters: in UTF-8 an accented letter takes 2 bytes and an emoji 4 or more. Most implementations truncate the excess without notice; this tool warns you.

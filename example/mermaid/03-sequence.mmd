@@ -1,0 +1,37 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant W as Web
+  participant A as API
+  participant D as Database
+  participant M as Mail
+
+  U->>W: Opens the checkout
+  W->>+A: POST /orders
+  A->>+D: BEGIN
+  loop Each product
+    A->>D: Check stock
+    D-->>A: Units left
+  end
+  alt Enough stock
+    A->>D: INSERT order
+    D-->>-A: OK
+    par In parallel
+      A-)M: Confirmation email
+    and
+      A-)A: Update metrics
+    end
+    A-->>-W: 201 Created
+    W-->>U: Order confirmed
+  else Out of stock
+    A-->>W: 409 Conflict
+    W--xU: Product not available
+  end
+  opt Newsletter accepted
+    W->>A: POST /newsletter
+  end
+  rect rgba(34, 211, 238, 0.15)
+    Note over U,W: The session stays open
+    Note right of M: Retries 3 times
+    Note left of U: Short note
+  end

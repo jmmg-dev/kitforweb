@@ -1,18 +1,18 @@
 {
   "en": {
     "name": "JSON Schema Validator",
-    "short": "Validate JSON against a JSON Schema and see exactly which field fails.",
+    "short": "Validate a JSON document against a JSON Schema and identify which field breaks each rule.",
     "title": "JSON Schema validator online (draft-07, 2020-12)",
     "description": "Validate a JSON document against a JSON Schema (draft-07, 2019-09 or 2020-12) and see exactly which field fails and why, underlined in the data. Generate a schema from an example JSON and export it to Zod or OpenAPI. Powered by Ajv, 100% in your browser.",
     "h1": "JSON Schema Validator",
-    "lead": "Paste a schema and some data: every error is listed by path and underlined in the data.",
+    "lead": "Validate a document against its schema: each error states the path, the broken rule and the affected value.",
     "schema": "Schema",
     "data": "Data",
     "result": "Validation",
     "generate": "Generate schema from data",
     "schemaPlaceholder": "Paste or drop a JSON Schema…",
     "dataPlaceholder": "Paste or drop the JSON to validate…",
-    "hint": "Paste a schema on top and the data below, or load the example.",
+    "hint": "Enter the schema on top and the data below, or load the example.",
     "valid": "The data is valid against the schema.",
     "invalid": "{count, plural, one {# error} other {# errors}}",
     "errors": {
@@ -75,7 +75,7 @@
       "openapi": "OpenAPI"
     },
     "openapiVersion": "OpenAPI version",
-    "exportHint": "Paste a schema on top to convert it.",
+    "exportHint": "Enter a schema on top to convert it.",
     "exportErrors": {
       "invalid-json": "The schema is not valid JSON.",
       "not-schema": "The schema must be a JSON object."
@@ -83,18 +83,18 @@
   },
   "es": {
     "name": "Validar JSON Schema",
-    "short": "Valida un JSON contra un JSON Schema y mira exactamente qué campo falla.",
+    "short": "Valida un documento JSON contra un JSON Schema e identifica qué campo incumple cada regla.",
     "title": "Validador de JSON Schema online (draft-07, 2020-12)",
     "description": "Valida un documento JSON contra un JSON Schema (draft-07, 2019-09 o 2020-12) y mira exactamente qué campo falla y por qué, subrayado en los datos. Genera un esquema a partir de un JSON de ejemplo y expórtalo a Zod u OpenAPI. Con Ajv, 100% en tu navegador.",
     "h1": "Validador de JSON Schema",
-    "lead": "Pega un esquema y unos datos: cada error aparece por ruta y subrayado en los datos.",
+    "lead": "Valida un documento contra su esquema: cada error indica la ruta, la regla incumplida y el valor afectado.",
     "schema": "Esquema",
     "data": "Datos",
     "result": "Validación",
     "generate": "Generar esquema a partir de los datos",
     "schemaPlaceholder": "Pega o arrastra un JSON Schema…",
     "dataPlaceholder": "Pega o arrastra el JSON a validar…",
-    "hint": "Pega un esquema arriba y los datos abajo, o carga el ejemplo.",
+    "hint": "Introduce el esquema arriba y los datos abajo, o carga el ejemplo.",
     "valid": "Los datos cumplen el esquema.",
     "invalid": "{count, plural, one {# error} other {# errores}}",
     "errors": {
@@ -157,7 +157,7 @@
       "openapi": "OpenAPI"
     },
     "openapiVersion": "Versión de OpenAPI",
-    "exportHint": "Pega un esquema arriba para convertirlo.",
+    "exportHint": "Introduce un esquema arriba para convertirlo.",
     "exportErrors": {
       "invalid-json": "El esquema no es un JSON válido.",
       "not-schema": "El esquema debe ser un objeto JSON."

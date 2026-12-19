@@ -19,7 +19,7 @@ describe("QR code", () => {
   it("encodes the example with its logo at the highest correction, and downloads it", async () => {
     const save = vi.spyOn(download, "downloadBlob").mockImplementation(() => {});
     const { user } = renderWithIntl(<Qr />);
-    expect(screen.getByText(/Escribe un texto o una URL/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce un texto o una URL/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     expect(await screen.findByRole("img", { name: "Código QR generado" })).toBeInTheDocument();
     await waitFor(() => expect(info()).toHaveTextContent("nivel H"));
@@ -45,7 +45,7 @@ describe("QR code", () => {
   it("builds WiFi and contact codes, hiding the WiFi password", async () => {
     const { user } = renderWithIntl(<Qr />);
     await user.click(screen.getByRole("radio", { name: "WiFi" }));
-    expect(screen.getByText(/Escribe un texto o una URL/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce un texto o una URL/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Nombre de la red (SSID)"), { target: { value: "Casa" } });
     fireEvent.change(screen.getByLabelText("Contraseña"), { target: { value: "secreto" } });
     await user.click(screen.getByRole("radio", { name: "WEP" }));
@@ -56,7 +56,7 @@ describe("QR code", () => {
     expect(payload).toHaveTextContent("H:true");
 
     await user.click(screen.getByRole("radio", { name: "Contacto" }));
-    expect(screen.getByText(/Escribe un texto o una URL/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce un texto o una URL/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Nombre"), { target: { value: "Ada" } });
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
     expect(screen.getByTestId("qr-payload")).toHaveTextContent("BEGIN:VCARD");
@@ -91,6 +91,6 @@ describe("QR code", () => {
     pickFile(new File(["<svg/>"], "logo.svg", { type: "image/svg+xml" }));
     expect(await screen.findByRole("button", { name: "Quitar logo" })).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Texto o URL"), { target: { value: "x".repeat(3000) } });
-    expect(screen.getByRole("alert")).toHaveTextContent("Demasiados datos para un código QR");
+    expect(screen.getByRole("alert")).toHaveTextContent("Los datos superan la capacidad de un código QR");
   });
 });

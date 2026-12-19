@@ -1,11 +1,11 @@
 {
   "en": {
     "name": "URL Parameters",
-    "short": "Break a URL into a decoded key/value table and rebuild it.",
+    "short": "Parse a URL, decode its parameters, edit them and rebuild it.",
     "title": "URL parser: decode query string parameters online",
     "description": "Break any URL into a decoded key/value table with search: repeated keys, # fragment parameters, nested redirect_uri URLs and JSON, Base64 or JWT values detected. Edit values and rebuild the URL. 100% in your browser.",
     "h1": "URL Parameters",
-    "lead": "Paste a URL, however long, to see every parameter decoded. Edit any value and copy the rebuilt URL.",
+    "lead": "Break a URL down into its components, with every parameter decoded. Edit any value and copy the rebuilt URL.",
     "placeholder": "https://example.com/path?utm_source=…&redirect_uri=…",
     "parameters": "Parameters",
     "invalid": "This does not look like a valid URL.",
@@ -29,11 +29,11 @@
   },
   "es": {
     "name": "Parámetros URL",
-    "short": "Desglosa una URL en una tabla clave/valor decodificada y reconstrúyela.",
+    "short": "Analiza una URL, decodifica sus parámetros y permite editarlos y reconstruirla.",
     "title": "Desglosar parámetros de una URL online",
     "description": "Desglosa cualquier URL en una tabla clave/valor decodificada con buscador: claves repetidas, parámetros del fragmento #, URLs anidadas (redirect_uri) y valores JSON, Base64 o JWT detectados. Edita valores y reconstruye la URL. 100% en tu navegador.",
     "h1": "Parámetros de una URL",
-    "lead": "Pega una URL, por larga que sea, para ver cada parámetro decodificado. Edita cualquier valor y copia la URL reconstruida.",
+    "lead": "Descompone una URL en sus componentes, con cada parámetro decodificado. Edita cualquier valor y copia la URL reconstruida.",
     "placeholder": "https://example.com/ruta?utm_source=…&redirect_uri=…",
     "parameters": "Parámetros",
     "invalid": "No parece una URL válida.",

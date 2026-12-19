@@ -1,28 +1,28 @@
 export const faq = [
   {
     q: "How long should the title and description be?",
-    a: "Google shows about 50–60 characters of the title and 150–160 of the description, depending on their pixel width. Put the important words first so a cut does not hide them.",
+    a: "Google shows around 50–60 characters of the title and 150–160 of the description. The real limit is the width in pixels, so it varies with the letters. Place the most relevant terms first so that truncation does not affect them.",
   },
   {
     q: "Why does my link show an old image on social networks?",
-    a: "LinkedIn, Facebook and WhatsApp cache link previews. Use their debugging tools (LinkedIn Post Inspector, Facebook Sharing Debugger) to refresh it, or change the image URL.",
+    a: "Because LinkedIn, Facebook and WhatsApp cache the preview of each URL. Force a refresh with their debugging tools (LinkedIn Post Inspector, Facebook Sharing Debugger) or change the URL of the image.",
   },
   {
     q: "What size should the Open Graph image be?",
-    a: "1200 × 630 pixels (1.91:1), under about 5 MB, in JPG or PNG. Keep important text away from the edges, because some apps crop it into a square.",
+    a: "1200 × 630 pixels (1.91:1 ratio), in JPG or PNG and under 5 MB. Keep relevant text away from the edges, because some applications crop it to a square.",
   },
 ];
 
 ## What does it do?
 
-You fill in the **title**, **description**, **URL** and **image** of a page and see, live, how it will look in:
+From the **title**, **description**, **URL** and **image** of a page, it generates its meta tags and shows in real time how it will be rendered in:
 
 - **Google** search results.
 - **LinkedIn** and Facebook link cards.
 - **X (Twitter)** cards.
 - **WhatsApp** link previews.
 
-The character counters warn you when the title or the description is too short or will be cut. Below the previews you get the tags ready to paste in the `head` of your page: `title`, `description`, `canonical`, **Open Graph** and **Twitter Card**.
+The character counters warn you if the title or the description is too short or will be truncated. Below the previews it generates the tags for the `head` of the page: `title`, `description`, `canonical`, **Open Graph** (the protocol social networks read) and **Twitter Card**.
 
 ## In Next.js
 
@@ -34,4 +34,4 @@ export const metadata = {
 };
 ```
 
-Next.js generates the same tags from the `metadata` object of each page.
+Next.js generates the same tags from the `metadata` object that each page exports.

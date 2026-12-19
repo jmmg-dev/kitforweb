@@ -1,11 +1,11 @@
 {
   "en": {
     "name": "UUID",
-    "short": "Generate UUID v4 and v7 in bulk, and validate or identify a UUID.",
+    "short": "Generate UUID v4 and v7 in bulk, and identify the version of any UUID.",
     "title": "UUID generator (v4 and v7) and validator",
     "description": "Generate random UUID v4 or time-ordered UUID v7, one or in bulk, with upper case, hyphens or braces. Paste any UUID to validate it and see its version, variant and creation time. 100% in your browser.",
     "h1": "UUID generator and validator",
-    "lead": "Generate UUIDs on the right; paste one on the left to find out its version and when it was created.",
+    "lead": "Generate UUIDs in the right panel, or enter one in the left panel to identify its version, variant and creation time.",
     "inspector": "Inspect a UUID",
     "generated": "Generated UUIDs",
     "version": "Version",
@@ -22,23 +22,23 @@
     "created": "Created",
     "about": "About",
     "versions": {
-      "1": "Time and MAC address based (legacy).",
+      "1": "Based on time and MAC address (legacy).",
       "3": "Name based, with MD5.",
-      "4": "Random: 122 random bits. The usual choice.",
+      "4": "Random: 122 random bits. The most widely used version.",
       "5": "Name based, with SHA-1.",
-      "6": "Like v1, reordered so it sorts by time.",
-      "7": "Unix time in milliseconds + random bits: sortable, ideal for database keys.",
+      "6": "Equivalent to v1, with the fields reordered so that alphabetical order is chronological.",
+      "7": "Unix time in milliseconds plus random bits: sortable, suited to database keys.",
       "8": "Custom, vendor-specific layout."
     },
     "invalid": "This is not a valid UUID."
   },
   "es": {
     "name": "UUID",
-    "short": "Genera UUID v4 y v7 en lote, y valida o identifica un UUID.",
+    "short": "Genera UUID v4 y v7 en lote, e identifica la versión de cualquier UUID.",
     "title": "Generador de UUID (v4 y v7) y validador",
     "description": "Genera UUID v4 aleatorios o UUID v7 ordenados por tiempo, uno o en lote, en mayúsculas, con o sin guiones o llaves. Pega cualquier UUID para validarlo y ver su versión, variante y fecha de creación. 100% en tu navegador.",
     "h1": "Generador y validador de UUID",
-    "lead": "Genera UUID a la derecha; pega uno a la izquierda para saber su versión y cuándo se creó.",
+    "lead": "Genera UUID en el panel derecho o introduce uno en el izquierdo para identificar su versión, variante y fecha de creación.",
     "inspector": "Inspeccionar un UUID",
     "generated": "UUID generados",
     "version": "Versión",
@@ -55,13 +55,13 @@
     "created": "Creado",
     "about": "Acerca de",
     "versions": {
-      "1": "Basado en tiempo y dirección MAC (antiguo).",
+      "1": "Basado en el tiempo y la dirección MAC (heredado).",
       "3": "Basado en un nombre, con MD5.",
-      "4": "Aleatorio: 122 bits al azar. La opción habitual.",
+      "4": "Aleatorio: 122 bits aleatorios. Es la versión más extendida.",
       "5": "Basado en un nombre, con SHA-1.",
-      "6": "Como v1, reordenado para que se ordene por tiempo.",
-      "7": "Tiempo Unix en milisegundos + bits aleatorios: ordenable, ideal para claves de base de datos.",
-      "8": "Formato personalizado, propio de cada proveedor."
+      "6": "Equivalente a v1, con los campos reordenados para que el orden alfabético sea cronológico.",
+      "7": "Tiempo Unix en milisegundos y bits aleatorios: ordenable, adecuado para claves de base de datos.",
+      "8": "Formato personalizado, definido por cada implementación."
     },
     "invalid": "No es un UUID válido."
   },

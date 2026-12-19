@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "¿Valida contra un XSD o DTD?",
-    a: "No. Comprueba que el XML está bien formado (etiquetas cerradas y bien anidadas, atributos entre comillas, una sola raíz, entidades válidas), que es el error más habitual. No se hace validación contra esquema.",
+    a: "No. Comprueba que el documento esté bien formado: etiquetas cerradas y correctamente anidadas, atributos entre comillas, un único elemento raíz y entidades válidas. La validez respecto a un esquema es una comprobación distinta, que exige además que los elementos y atributos cumplan las reglas de un XSD o una DTD.",
   },
   {
     q: "¿Se conservan los comentarios y el CDATA?",
-    a: "Al formatear, sí: se mantienen los comentarios, las secciones CDATA, la declaración XML y las instrucciones de procesamiento. Al minificar se quitan los comentarios y se mantiene el resto.",
+    a: "Al formatear, sí: se conservan los comentarios, las secciones CDATA, la declaración XML y las instrucciones de procesamiento. Al minificar se eliminan los comentarios y se mantiene el resto.",
   },
   {
     q: "¿Se envía mi XML a algún sitio?",
-    a: "No. El análisis y el formateo se hacen en tu navegador, así que los mensajes SOAP con credenciales o datos de clientes se quedan en tu equipo.",
+    a: "No. El análisis y el formateo se ejecutan en tu navegador, por lo que los mensajes SOAP con credenciales o datos de clientes no salen de tu equipo.",
   },
 ];
 
 ## ¿Qué hace?
 
-**Formatea XML** con una sangría coherente, **lo minifica** en una sola línea y **valida que esté bien formado**. Cuando el documento está roto, el error dice **qué falla y en qué línea y columna**: una etiqueta sin cerrar, un atributo sin comillas, un `&` suelto.
+**Formatea XML** con una indentación uniforme, **lo minifica** en una sola línea y **comprueba que esté bien formado**. Cada error indica **la causa, la línea y la columna**: una etiqueta sin cerrar, un atributo sin comillas o un `&` sin escapar.
 
 ## Usos típicos
 
-- Leer una petición o respuesta SOAP copiada de un log.
-- Revisar un SVG, un feed RSS, un sitemap o un `pom.xml` de Maven antes de desplegarlo.
-- Compactar XML para meterlo en una cadena o en un fixture de test.
+- Inspeccionar una petición o respuesta SOAP extraída de un log.
+- Comprobar un SVG, un feed RSS, un sitemap o un `pom.xml` de Maven antes de desplegarlo.
+- Compactar XML para incluirlo en una cadena o en un fixture de test.
 
 ## Ejemplo
 

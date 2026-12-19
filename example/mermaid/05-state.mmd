@@ -1,0 +1,27 @@
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> Review : submit
+  state decision <<choice>>
+  Review --> decision
+  decision --> Draft : changes requested
+  decision --> Published : approved
+
+  state Published {
+    [*] --> Visible
+    Visible --> Hidden : hide
+    Hidden --> Visible : show
+  }
+
+  state fork_state <<fork>>
+  Published --> fork_state
+  fork_state --> Indexing
+  fork_state --> Notifying
+  state join_state <<join>>
+  Indexing --> join_state
+  Notifying --> join_state
+  join_state --> Archived
+  Archived --> [*]
+
+  note right of Review
+    Two people must approve it
+  end note

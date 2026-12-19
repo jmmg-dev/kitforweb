@@ -1,26 +1,26 @@
 export const faq = [
   {
     q: "¿Se envía mi consulta a algún servidor?",
-    a: "No. El formateo se hace en tu navegador con la librería sql-formatter, así que las consultas con nombres de tablas o datos reales no salen de tu equipo.",
+    a: "No. El formateo se ejecuta en tu navegador con la librería sql-formatter, por lo que los nombres de tablas y los datos de la consulta no salen de tu equipo.",
   },
   {
     q: "¿Por qué importa el dialecto?",
-    a: "Cada base de datos tiene su sintaxis: identificadores con comillas invertidas en MySQL, corchetes en SQL Server, conversiones :: y parámetros $1 en PostgreSQL. Elegir el dialecto correcto evita partir los tokens donde no toca.",
+    a: "Porque cada motor amplía el estándar con su propia sintaxis: identificadores entre comillas invertidas en MySQL, entre corchetes en SQL Server, o conversiones :: y parámetros $1 en PostgreSQL. El analizador necesita conocer el dialecto para dividir la consulta en tokens correctamente.",
   },
   {
     q: "¿Cambia lo que hace la consulta?",
-    a: "No. Solo cambian los espacios y, si lo eliges, las mayúsculas de las palabras clave. Las cadenas, los identificadores y los comentarios se mantienen.",
+    a: "No. Solo se modifican el espacio en blanco y, si lo indicas, las mayúsculas de las palabras clave, que en SQL no son significativas. Las cadenas, los identificadores y los comentarios se conservan.",
   },
 ];
 
 ## ¿Qué hace?
 
-Coge una consulta SQL escrita en una línea (la que copias de un log, de un ORM o de un informe de consultas lentas) y **pone cada cláusula en su propia línea**, con una sangría coherente y las palabras clave en mayúsculas. También hace lo contrario: **compacta una consulta en una línea** para pegarla en código o en un fichero de configuración.
+Analiza una consulta SQL en una sola línea, como las que aparecen en un log, en la salida de un ORM o en un informe de consultas lentas, y **sitúa cada cláusula en su propia línea**, con indentación uniforme y palabras clave en mayúsculas. También realiza la operación inversa: **compacta la consulta en una línea** para incluirla en código o en un archivo de configuración.
 
 ## Opciones
 
 - **Dialecto**: PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, Oracle PL/SQL, BigQuery, Snowflake o SQL estándar.
-- **Palabras clave**: mayúsculas, minúsculas o como están.
+- **Palabras clave**: en mayúsculas, en minúsculas o sin cambios.
 - **Sangría**: 2 o 4 espacios.
 
 ## Ejemplo

@@ -11,7 +11,7 @@ const claims = (token: string) => JSON.parse(atob(token.split(".")[1].replace(/-
 describe("JWT generator", () => {
   it("signs the example with HS256 and opens it in the decoder", async () => {
     const { user } = renderWithIntl(<JwtGenerator />);
-    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     const token = await screen.findByTestId("jwt-token");
     await waitFor(() => expect(token.textContent).toMatch(/^eyJ[\w-]+\.\s*[\w-]+\.\s*[\w-]+$/));
@@ -45,11 +45,11 @@ describe("JWT generator", () => {
     expect(await screen.findByText("El payload debe ser un objeto JSON válido.")).toBeInTheDocument();
     setEditor("Payload (JSON)", '{"a": 1}');
     fireEvent.change(screen.getByLabelText("Secreto"), { target: { value: "" } });
-    expect(await screen.findByText("Escribe un secreto para firmar el token.")).toBeInTheDocument();
+    expect(await screen.findByText("Introduce un secreto para firmar el token.")).toBeInTheDocument();
 
     await choose(user, "Algoritmo", "ES256");
     fireEvent.change(screen.getByLabelText("Clave privada (PEM PKCS#8 o JWK)"), { target: { value: "nope" } });
-    expect(await screen.findByText("La clave no se puede usar con este algoritmo.")).toBeInTheDocument();
+    expect(await screen.findByText("La clave no es compatible con el algoritmo seleccionado.")).toBeInTheDocument();
   });
 
   it("generates a secret and a demo key pair", async () => {

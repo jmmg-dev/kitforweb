@@ -48,7 +48,7 @@ test.describe("3.4 Regex", () => {
   //   await openTool(page, "/es/constructor-regex");
   //   await loadExample(page);
   //   await expect(page.getByTestId("regex-output")).toHaveText("/^[\\w.+-]+@[\\w-]+\\.(?:com|es|org)$/");
-  //   await expect(page.getByTestId("regex-canvas")).toContainText("O bien");
+  //   await expect(page.getByTestId("regex-canvas")).toContainText("Alternancia");
   //   await expect(page.locator('[data-testid="regex-matches"] li[data-matched="true"]')).toHaveCount(2);
   //   await page.getByRole("radio", { name: "Zod" }).click();
   //   await expect(page.getByTestId("regex-export")).toContainText("z.string().regex(");
@@ -66,7 +66,16 @@ test.describe("3.4 Regex", () => {
     await page.getByRole("textbox", { name: "Test cases" }).click();
     await page.keyboard.press("ControlOrMeta+a");
     await page.keyboard.insertText("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!");
-    await expect(page.getByText(/took too long and was stopped/)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/exceeded the time limit/)).toBeVisible({ timeout: 15_000 });
+
+    // A literal between slashes is split into pattern and flags when leaving the field
+    const pattern = page.locator("#regex-pattern");
+    await pattern.fill("");
+    await pattern.pressSequentially("/a+/gi");
+    await expect(pattern).toHaveValue("/a+/gi");
+    await pattern.blur();
+    await expect(pattern).toHaveValue("a+");
+    await expect(page.locator("#regex-flags")).toHaveValue("gi");
   });
 
   // add-doc:off regex-library start

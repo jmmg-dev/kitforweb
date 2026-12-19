@@ -1,41 +1,41 @@
 export const faq = [
   {
     q: "How long should a password be?",
-    a: "With a password manager, 20 or more random characters. Around 80 bits of entropy is strong for online accounts, and 128 bits is plenty for secrets that could be attacked offline.",
+    a: "At least 20 random characters if you use a password manager. As a reference, 80 bits of entropy are adequate for online accounts, where the server limits the attempts; for secrets exposed to an offline attack, without that limit, 128 bits are recommended.",
   },
   {
-    q: "Is it really random?",
-    a: "Yes. Characters are chosen with crypto.getRandomValues using rejection sampling, so every character in the pool has exactly the same probability, and the result is shuffled with Fisher–Yates.",
+    q: "How is the randomness guaranteed?",
+    a: "It uses crypto.getRandomValues, the cryptographically secure generator of the browser. The selection applies rejection sampling: it discards the values that would make some characters more likely than others, so the distribution is uniform. The result is shuffled with the Fisher–Yates algorithm.",
   },
   {
     q: "What is the .env secret for?",
-    a: "For values such as SESSION_SECRET, JWT signing keys or webhook secrets. 32 random bytes (256 bits) in hex or Base64 is the usual size.",
+    a: "For values such as SESSION_SECRET, JWT signing keys or webhook secrets. The usual size is 32 random bytes (256 bits), in hexadecimal or Base64.",
   },
 ];
 
 ## What does it do?
 
-It generates **secure random passwords** and **secrets** directly in your browser. Nothing is stored or sent, not even to analytics.
+It generates **random passwords** and **secrets** in your browser. The values are not stored or sent, not even to analytics.
 
-- Choose the **length** (4 to 128) and the character sets: lower case, upper case, digits and symbols.
-- **Exclude ambiguous characters** such as `0`, `O`, `1`, `l` and `I` for passwords someone has to read or type.
-- See the **entropy** in bits and a strength rating.
-- Switch to **Secret for .env** to get a ready-to-paste `.env` line with a random secret in hex, Base64 or Base64URL.
+- Configure the **length** (4 to 128) and the character sets: lower case, upper case, digits and symbols.
+- **Exclude ambiguous characters**, such as `0`, `O`, `1`, `l` and `I`, in passwords that will be read or typed.
+- Check the **entropy** in bits and the strength rating.
+- Select **Secret for .env** to generate a `.env` line with a secret in hexadecimal, Base64 or Base64URL.
 
 ## Entropy
 
-Entropy measures how many guesses an attacker needs to find a password. It is counted in bits, and every bit **doubles** the possibilities:
+Entropy measures how unpredictable a password is and, therefore, the number of guesses needed to find it. It is expressed in bits, and each additional bit **doubles** the number of combinations:
 
-| Bits | Possibilities | Like guessing… |
+| Bits | Combinations | Like guessing… |
 | --- | --- | --- |
 | 1 | 2 | Heads or tails |
-| 10 | 1,024 | A number from 1 to about 1,000 |
+| 10 | 1,024 | A number between 1 and 1,000, approximately |
 | 20 | ~1 million | A 6-digit PIN |
 | 40 | ~1 trillion | |
-| 80 | ~10²⁴ | More than the stars in the observable universe |
-| 128 | ~3 × 10³⁸ | Out of reach for all the computing power on Earth |
+| 80 | ~10²⁴ | |
+| 128 | ~3 × 10³⁸ | Infeasible with current computing power |
 
-For a random password it is `length × log2(pool size)`, where the pool is how many different characters can appear in each position: 26 with lower-case letters only, 89 with lower and upper case, digits and symbols.
+For a random password it is calculated as `length × log2(pool size)`. The pool is the number of possible characters in each position: 26 with lower-case letters only, 89 with lower case, upper case, digits and symbols. The formula only holds if each character is chosen at random; a password made up by a person has far less entropy.
 
 | Password | Pool | Entropy |
 | --- | --- | --- |

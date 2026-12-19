@@ -1,31 +1,31 @@
 {
   "en": {
     "name": "JSON ↔ TypeScript",
-    "short": "Generate TypeScript types from a JSON sample, or a sample JSON from TypeScript types.",
+    "short": "Generate TypeScript types from a JSON sample, or a sample JSON from types.",
     "title": "JSON to TypeScript and TypeScript to JSON converter",
     "description": "Convert JSON to TypeScript interfaces or types online, and generate a sample JSON from your TypeScript interfaces. Detects optional fields, nulls and mixed arrays. 100% in your browser.",
     "h1": "JSON ↔ TypeScript",
-    "lead": "Paste a JSON sample to get TypeScript types, or paste your interfaces and swap to get a realistic sample JSON.",
+    "lead": "Infer the TypeScript types of a JSON sample or, in the opposite direction, generate a JSON that satisfies your interfaces.",
     "placeholder": "Paste or drop a JSON object or an array of objects…",
     "rootName": "Root type",
     "declaration": "Declaration",
     "placeholderTs": "Paste or drop TypeScript interfaces, types or enums…",
     "optional": "Optional fields",
-    "looksLikeTs": "This looks like TypeScript, not JSON. Press Swap to generate a sample JSON from these types."
+    "looksLikeTs": "The content looks like TypeScript, not JSON. Press Swap to generate a sample JSON from these types."
   },
   "es": {
     "name": "JSON ↔ TypeScript",
-    "short": "Genera tipos de TypeScript a partir de un JSON, o un JSON de ejemplo a partir de tus tipos.",
+    "short": "Genera tipos de TypeScript a partir de un JSON, o un JSON de ejemplo a partir de tipos.",
     "title": "Convertir JSON a TypeScript y TypeScript a JSON",
     "description": "Convierte JSON a interfaces o types de TypeScript online y genera un JSON de ejemplo a partir de tus interfaces. Detecta campos opcionales, nulos y arrays mixtos. 100% en tu navegador.",
     "h1": "JSON ↔ TypeScript",
-    "lead": "Pega un JSON de ejemplo para obtener tipos de TypeScript, o pega tus interfaces e intercambia para obtener un JSON de ejemplo realista.",
+    "lead": "Infiere los tipos de TypeScript de un JSON de ejemplo o, en sentido inverso, genera un JSON que cumpla tus interfaces.",
     "placeholder": "Pega o arrastra un objeto JSON o un array de objetos…",
     "rootName": "Tipo raíz",
     "declaration": "Declaración",
     "placeholderTs": "Pega o arrastra interfaces, types o enums de TypeScript…",
     "optional": "Campos opcionales",
-    "looksLikeTs": "Esto parece TypeScript, no JSON. Pulsa Intercambiar para generar un JSON de ejemplo a partir de estos tipos."
+    "looksLikeTs": "El contenido parece TypeScript, no JSON. Pulsa Intercambiar para generar un JSON de ejemplo a partir de estos tipos."
   },
   "fr": {
     "name": "JSON ↔ TypeScript",

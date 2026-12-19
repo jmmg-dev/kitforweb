@@ -1,19 +1,25 @@
 "use client";
 
-import { useRef, useState, type DragEvent, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { Upload } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { cn } from "cn";
 
+const InFileDrop = createContext(false);
+/** Whether there is a drop zone around: the editors bring their own when there is not. */
+export const useInFileDrop = () => useContext(InFileDrop);
+
 interface FileDropProps {
   onText: (text: string, file: File) => void;
   children: ReactNode;
   className?: string;
+  /** Takes no files, e.g. around a read-only editor. */
+  disabled?: boolean;
 }
 
 /** Drop zone around `children` that reads a file locally as text. */
-export function FileDrop({ onText, children, className }: FileDropProps) {
+export function FileDrop({ onText, children, className, disabled }: FileDropProps) {
   const [over, setOver] = useState(false);
 
   const read = async (file: File | undefined) => {
@@ -21,6 +27,7 @@ export function FileDrop({ onText, children, className }: FileDropProps) {
   };
 
   const onDrop = (e: DragEvent) => {
+    if (disabled) return;
     e.preventDefault();
     setOver(false);
     void read(e.dataTransfer.files[0]);
@@ -30,7 +37,7 @@ export function FileDrop({ onText, children, className }: FileDropProps) {
     <div
       className={cn("relative h-full", className)}
       onDragOver={(e) => {
-        if (e.dataTransfer.types.includes("Files")) {
+        if (!disabled && e.dataTransfer.types.includes("Files")) {
           e.preventDefault();
           setOver(true);
         }
@@ -38,7 +45,7 @@ export function FileDrop({ onText, children, className }: FileDropProps) {
       onDragLeave={() => setOver(false)}
       onDrop={onDrop}
     >
-      {children}
+      <InFileDrop value={true}>{children}</InFileDrop>
       {over && (
         <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center border-2 border-dashed border-primary bg-background/80">
           <Upload className="size-8 text-primary" aria-hidden />

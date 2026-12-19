@@ -101,9 +101,10 @@ export function EditorHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex h-7 shrink-0 items-center justify-between gap-2 bg-surface-1 ps-3 pe-1.5">
-      <span className="truncate font-mono text-[11px] text-muted-foreground">{label}</span>
-      <div className="flex items-center gap-1">
+    // Same as the panel headers of ToolShell: the label shrinks first, then the buttons wrap
+    <div className="flex min-h-7 shrink-0 items-center justify-between gap-2 bg-surface-1 ps-3 pe-1.5">
+      <span className="min-w-0 shrink-[999] truncate font-mono text-[11px] text-muted-foreground">{label}</span>
+      <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-1">
         {actions}
         {copy !== undefined && <CodeCopyButton text={copy} name={label} />}
       </div>

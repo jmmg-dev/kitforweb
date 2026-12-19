@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "¿Cómo verifico un archivo descargado?",
-    a: "Pulsa Calcular de un archivo, elige el archivo y pega el checksum que publica el fabricante en Hash esperado. La herramienta te dice con qué algoritmo coincide, o que no coincide con ninguno.",
+    a: "Pulsa Calcular de un archivo, selecciónalo e introduce en Hash esperado el checksum publicado por el proveedor. Si un solo bit del archivo difiere, el hash es completamente distinto. La herramienta indica con qué algoritmo coincide o que no hay coincidencia.",
   },
   {
     q: "¿MD5 sigue siendo seguro?",
-    a: "No para seguridad: se pueden fabricar colisiones a propósito. MD5 y SHA-1 siguen sirviendo para detectar corrupción accidental, pero usa SHA-256 o superior para todo lo que un atacante pueda manipular.",
+    a: "Para usos de seguridad, no: es viable generar dos entradas distintas con el mismo hash (una colisión), y lo mismo ocurre con SHA-1. Ambos siguen siendo válidos para detectar corrupción accidental, pero si un atacante puede manipular los datos debes usar SHA-256 o superior.",
   },
   {
     q: "¿Puedo guardar contraseñas con SHA-256?",
-    a: "No. Los hashes de propósito general son rápidos, lo que facilita la fuerza bruta. Guarda las contraseñas con un algoritmo lento y con sal, como bcrypt, scrypt o Argon2.",
+    a: "No. Los hashes de propósito general están diseñados para ser rápidos, lo que permite probar miles de millones de contraseñas por segundo con una GPU. Usa una función de derivación lenta y con sal, como bcrypt, scrypt o Argon2.",
   },
 ];
 
 ## ¿Qué hace?
 
-Calcula a la vez los hashes **MD5, SHA-1, SHA-256, SHA-384 y SHA-512** de un texto o un archivo, cada uno en hexadecimal y en Base64. Los SHA usan la API Web Crypto del navegador; MD5, que Web Crypto no incluye, usa spark-md5. Los archivos se leen en local, así que puedes calcular el hash de una ISO de varios gigas sin subir nada.
+Calcula los hashes **MD5, SHA-1, SHA-256, SHA-384 y SHA-512** de un texto o un archivo, en hexadecimal y en Base64. Una función hash convierte una entrada de cualquier tamaño en un valor de longitud fija que actúa como su huella digital. Los SHA se calculan con la API Web Crypto; MD5, que esa API no incluye, con spark-md5. El archivo se lee en la memoria del navegador y no se sube.
 
 ## Cómo se usa
 
-1. Escribe o pega un texto, o pulsa **Calcular de un archivo**.
-2. Cada hash se muestra a la vez en **Hex** y en **Base64**, así puedes comparar a ojo un checksum publicado en cualquiera de los dos formatos. SHA-256, SHA-384 y SHA-512 muestran además el valor **SRI** para atributos `integrity`.
-3. Pega un checksum publicado en **Hash esperado** para verificarlo.
+1. Introduce un texto o pulsa **Calcular de un archivo**.
+2. Cada hash se muestra en **Hex** y en **Base64**, las dos representaciones habituales de un checksum. SHA-256, SHA-384 y SHA-512 incluyen además el valor **SRI** para el atributo `integrity`.
+3. Introduce un checksum publicado en **Hash esperado** para verificarlo.
 
 ## Vectores de prueba
 
@@ -38,4 +38,4 @@ Calcula a la vez los hashes **MD5, SHA-1, SHA-256, SHA-384 y SHA-512** de un tex
         crossorigin="anonymous"></script>
 ```
 
-El navegador se niega a ejecutar el archivo si su SHA-384 no coincide, lo que te protege de un CDN comprometido.
+El navegador calcula el SHA-384 del archivo y bloquea su ejecución si no coincide con el declarado, lo que protege frente a la manipulación de un recurso servido por un CDN.

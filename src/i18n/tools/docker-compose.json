@@ -1,41 +1,41 @@
 {
   "en": {
     "name": "docker run → Compose",
-    "short": "Turn docker run commands into a docker-compose.yml.",
+    "short": "Convert docker run commands into a docker-compose.yml and back.",
     "title": "Convert docker run to docker-compose.yml online",
     "description": "Paste one or more docker run commands and get the equivalent docker-compose.yml: ports, environment, volumes, networks, restart policy, healthcheck, logging, limits and GPUs. Flags without a Compose equivalent are listed. 100% in your browser.",
     "h1": "docker run to Docker Compose",
-    "lead": "Paste the command from a README and get the service ready for your compose file.",
+    "lead": "Convert one or more docker run commands into services declared in a Compose file.",
     "placeholder": "Paste or drop docker run commands…\ndocker run -d -p 80:80 --name web nginx",
-    "ignored": "Flags without a Compose equivalent were skipped: {flags}",
+    "ignored": "Flags omitted because they have no Compose equivalent: {flags}",
     "errors": {
       "not-docker-run": "This is not a docker run command.",
       "no-image": "The command has no image.",
       "quotes": "There is an unclosed quote.",
       "yaml": "The YAML is not valid.",
-      "no-services": "There is no services section with at least one service."
+      "no-services": "The services section with at least one service is missing."
     },
     "placeholderCompose": "Paste or drop a docker-compose.yml…\nservices:\n  web:\n    image: nginx\n    ports: [\"80:80\"]",
-    "ignoredKeys": "Keys with no docker run equivalent were left out: {keys}"
+    "ignoredKeys": "Keys omitted because they have no docker run equivalent: {keys}"
   },
   "es": {
     "name": "docker run → Compose",
-    "short": "Convierte comandos docker run en un docker-compose.yml.",
+    "short": "Convierte comandos docker run en un docker-compose.yml y viceversa.",
     "title": "Convertir docker run a docker-compose.yml online",
     "description": "Pega uno o varios comandos docker run y obtén el docker-compose.yml equivalente: puertos, variables de entorno, volúmenes, redes, política de reinicio, healthcheck, logging, límites y GPUs. Los flags sin equivalente en Compose se indican. 100% en tu navegador.",
     "h1": "docker run a Docker Compose",
-    "lead": "Pega el comando de un README y obtén el servicio listo para tu fichero compose.",
+    "lead": "Convierte uno o varios comandos docker run en servicios declarados en un archivo de Compose.",
     "placeholder": "Pega o arrastra comandos docker run…\ndocker run -d -p 80:80 --name web nginx",
-    "ignored": "Se han omitido flags sin equivalente en Compose: {flags}",
+    "ignored": "Flags omitidos por no tener equivalente en Compose: {flags}",
     "errors": {
       "not-docker-run": "No es un comando docker run.",
       "no-image": "El comando no tiene imagen.",
       "quotes": "Hay unas comillas sin cerrar.",
       "yaml": "El YAML no es válido.",
-      "no-services": "No hay una sección services con al menos un servicio."
+      "no-services": "Falta la sección services con al menos un servicio."
     },
     "placeholderCompose": "Pega o arrastra un docker-compose.yml…\nservices:\n  web:\n    image: nginx\n    ports: [\"80:80\"]",
-    "ignoredKeys": "Se han omitido claves sin equivalente en docker run: {keys}"
+    "ignoredKeys": "Claves omitidas por no tener equivalente en docker run: {keys}"
   },
   "fr": {
     "name": "docker run → Compose",

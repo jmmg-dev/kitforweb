@@ -59,7 +59,7 @@ export default function SqlEr() {
   const schema = useMemo(() => parseSchema(debounced), [debounced]);
   const mermaidCode = useMemo(() => (schema.tables.length ? toMermaidEr(schema) : ""), [schema]);
   const { svg, error } = useMermaid(mermaidCode);
-  const { zoom, setZoom, ref: diagramRef } = useDiagramZoom();
+  const { zoom, setZoom, mode, setMode, ref: diagramRef } = useDiagramZoom();
   const mermaidHref = `${toolPath("mermaid", locale)}#${encodeShareState({ code: mermaidCode })}`;
 
   return (
@@ -91,7 +91,16 @@ export default function SqlEr() {
               <ZoomControls
                 zoom={zoom}
                 setZoom={setZoom}
-                labels={{ zoomOut: t("zoomOut"), zoomReset: t("zoomReset"), zoomIn: t("zoomIn"), fit: t("fit") }}
+                mode={mode}
+                setMode={setMode}
+                labels={{
+                  pan: t("pan"),
+                  select: t("select"),
+                  zoomOut: t("zoomOut"),
+                  zoomReset: t("zoomReset"),
+                  zoomIn: t("zoomIn"),
+                  fit: t("fit"),
+                }}
               />
             )}
             <Button

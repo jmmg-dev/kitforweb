@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "Should I use UUID v4 or v7?",
-    a: "Use v7 for database primary keys: it starts with a timestamp, so new rows are inserted in order and indexes stay compact. Use v4 when you do not want the creation time to be visible.",
+    a: "Use v7 for database primary keys: it starts with a timestamp, so new rows are inserted at the end of the B-tree index and fragmentation is avoided. Use v4 when the identifier must not reveal the creation time.",
   },
   {
     q: "Can two UUIDs collide?",
-    a: "In theory yes, in practice no: a v4 has 122 random bits. You would need to generate about 2.7 quintillion of them to have a 50% chance of a single duplicate.",
+    a: "It is possible in theory and negligible in practice. A v4 has 122 random bits: you would have to generate about 2.7 quintillion identifiers to reach a 50% probability of a single collision.",
   },
   {
     q: "Are the generated UUIDs secure?",
-    a: "They use crypto.getRandomValues, a cryptographically secure generator. Still, a UUID is an identifier, not a secret: do not use it as a password or an API key.",
+    a: "They are generated with crypto.getRandomValues, a cryptographically secure generator. Even so, a UUID is an identifier, not a secret: it usually appears in URLs and logs, so it must not be used as a password or an API key.",
   },
 ];
 
 ## What does it do?
 
-It **generates UUIDs** (universally unique identifiers) in version 4 (random) or version 7 (time-ordered), one at a time or up to 1,000 at once, and **inspects** any UUID you paste: it validates it and tells you its version, its variant and, for time-based versions (1, 6 and 7), when it was created.
+It **generates UUIDs** (128-bit universally unique identifiers) of version 4, random, or version 7, time-ordered, in batches of up to 1,000. It also **inspects** any UUID: it checks its validity and states the version, the variant and, for time-based versions (1, 6 and 7), the creation time.
 
 ## How to use it
 
-1. Choose **v4** or **v7** and how many you need. Toggle upper case, hyphens or braces to match your codebase.
-2. Copy the list, or press **Regenerate** for a new batch.
-3. Paste any UUID on the left to inspect it.
+1. Choose **v4** or **v7** and the quantity. Adjust upper case, hyphens and braces to the format of your project.
+2. Copy the list, or press **Regenerate** to generate another batch.
+3. Enter a UUID on the left to inspect it.
 
 ## Anatomy of a UUID v7
 

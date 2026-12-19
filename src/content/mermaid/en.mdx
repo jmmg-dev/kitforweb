@@ -1,32 +1,32 @@
 export const faq = [
   {
     q: "Is my diagram uploaded anywhere?",
-    a: "No. Mermaid renders the diagram in your browser. When you share a link, the diagram is compressed into the part of the URL after the #, which browsers never send to the server.",
+    a: "No. Mermaid renders the diagram in your browser. When you share a link, the code is compressed into the URL fragment (the part after the #), which the browser never sends to the server.",
   },
   {
     q: "Can I use these diagrams in GitHub?",
-    a: "Yes. GitHub, GitLab and many documentation tools render Mermaid natively. Put the code inside a fenced code block with the mermaid language in your README or pull request description.",
+    a: "Yes. GitHub, GitLab and many documentation tools render Mermaid natively. Include the code in a block with the mermaid language, in a README or in the description of a pull request.",
   },
   {
     q: "How do I export the diagram?",
-    a: "Use the SVG button for a vector file that stays sharp at any size, or PNG for a high-resolution image (rendered at 2x) to paste in slides or chats.",
+    a: "As SVG, a vector format that stays sharp at any scale, or as PNG, a bitmap image at double resolution, suited to presentations and messaging.",
   },
   {
     q: "Why does the preview show an error?",
-    a: "Mermaid syntax is strict about indentation, arrows and keywords. The error message tells you the line where parsing failed; the last valid diagram stays visible, faded, until you fix it.",
+    a: "Because the code contains a syntax error: Mermaid is strict about arrows, keywords and, in some diagrams, indentation. The message states the line where parsing failed. While you fix it, the last valid diagram stays visible, dimmed.",
   },
 ];
 
 ## What is Mermaid?
 
-[Mermaid](https://mermaid.js.org) is a text syntax for diagrams. Instead of dragging boxes around, you write `A --> B` and get a flowchart. Because diagrams are plain text, they live next to your code, can be reviewed in pull requests and never go out of date in a forgotten drawing file.
+[Mermaid](https://mermaid.js.org) is a text language for defining diagrams: you write `A --> B` and the engine calculates the position of the nodes and draws the connections. Because it is plain text, the diagram is stored next to the code, versioned with git and reviewed in pull requests.
 
 ## How to use this editor
 
-1. Write or paste Mermaid code on the left, or pick a **template**: flowchart, sequence, class, state, entity relationship, Gantt, pie or mind map.
-2. The diagram updates on the right as you type. Errors are shown above the preview.
-3. Zoom with the buttons or with **Ctrl + mouse wheel**.
-4. Export to **SVG** or **PNG**, or click **Share** to copy a link that contains the whole diagram.
+1. Write the Mermaid code on the left, or choose a **template**: flowchart, sequence, class, state, entity relationship, Gantt, pie, mind map, timeline, user journey, quadrants, bars and lines or Git branches.
+2. The diagram updates on the right as you type. Syntax errors appear above the preview.
+3. Zoom with the buttons or with **Ctrl + mouse wheel**, and drag the diagram to move around.
+4. Export to **SVG** or **PNG**, or click **Share** to generate a link that contains the whole diagram.
 
 ## Quick syntax reference
 
@@ -38,7 +38,7 @@ flowchart LR
   C -.->|no| E[(Database)]
 ```
 
-- `flowchart TD` goes top-down, `LR` goes left to right.
-- `-->` is an arrow, `-.->` a dotted arrow, `==>` a thick one, and `-->|text|` adds a label.
-- In sequence diagrams, `->>` is a request and `-->>` a response.
+- `flowchart TD` lays the nodes out from top to bottom; `flowchart LR`, from left to right.
+- `-->` is a solid arrow; `-.->`, a dotted one; `==>`, a thick one; and `-->|text|` adds a label.
+- In sequence diagrams, `->>` draws a solid line (request) and `-->>` a dashed one (response).
 - Lines starting with `%%` are comments.

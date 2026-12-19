@@ -1,30 +1,30 @@
 export const faq = [
   {
     q: "Do these QR codes expire?",
-    a: "No. The code contains your text, URL or WiFi data directly. Many online generators encode a short link to their own server instead, which can stop working or track every scan.",
+    a: "No. The code directly contains the text, the URL or the network details. Many online generators instead encode a short link to their own server (dynamic QR), which can stop working and allows every scan to be tracked.",
   },
   {
     q: "Can I add a logo without breaking the code?",
-    a: "Yes. With a logo the error correction is set to H, which tolerates about 30% of damaged modules, and the center modules are cleared so the logo covers no data it cannot recover. Test the result with your phone camera.",
+    a: "Yes. When you add a logo, error correction is set to level H, which can recover around 30% of the data, and the central modules covered by the logo are cleared. Check the result with a phone camera before publishing it.",
   },
   {
     q: "How does the WiFi QR work?",
-    a: "It uses the WIFI:T:WPA;S:name;P:password;; format that iOS and Android cameras understand: pointing the camera offers to join the network. The password is never stored by this page.",
+    a: "It encodes the string WIFI:T:WPA;S:name;P:password;;, a format that iOS and Android cameras recognise and that lets them offer the connection to the network. The password is included in plain text in the code: anyone who scans it can read it. This page does not store it.",
   },
 ];
 
 ## What does it do?
 
-It creates **QR codes** for:
+It generates **QR codes** with three types of content:
 
-- **Text or URLs**: links to your site, a menu, a form.
-- **WiFi**: guests join your network by scanning, without typing the password.
-- **Contacts** (vCard): name, phone, email, company and website, saved in one scan.
+- **Text or URL**: the content is encoded exactly as you enter it.
+- **WiFi**: lets people connect to a network by scanning the code, without typing the password.
+- **Contact** (vCard): name, phone, email, company and website, in the standard format of address books.
 
-Choose the **colors**, the **error correction** level, add a **logo** in the center and download it as **PNG** or **SVG** (vector, perfect for print).
+Configure the **colors**, the **error correction** level and a central **logo**, and download it as **PNG** or as **SVG**, a vector format suited to print.
 
 ## Tips
 
-- Keep a strong contrast: dark modules on a light background. Inverted colors fail in some readers.
-- Leave the quiet zone (the white margin): without it, scanning is less reliable.
-- Shorter content means a smaller, easier-to-scan code.
+- Keep a high contrast, with dark modules on a light background: some readers do not recognise inverted colors.
+- Keep the quiet zone, the empty margin around the code: readers use it to delimit it.
+- Reduce the content to the minimum: less data means fewer modules and easier reading.

@@ -1,42 +1,42 @@
 {
   "en": {
     "name": "cURL → fetch",
-    "short": "Convert a cURL command (Copy as cURL) to fetch, axios or Angular HttpClient.",
+    "short": "Convert a cURL command into fetch, axios or Angular HttpClient code.",
     "title": "Convert cURL to fetch, axios or Angular HttpClient",
     "description": "Paste the cURL command you copied from DevTools (“Copy as cURL”, bash or cmd) and get the equivalent JavaScript fetch, axios or Angular HttpClient code, with headers, JSON body, forms and basic auth. 100% in your browser.",
     "h1": "cURL to fetch converter",
-    "lead": "Right-click a request in DevTools → Copy → Copy as cURL, paste it here and get the code.",
+    "lead": "Copy a request from DevTools (right-click → Copy → Copy as cURL) and get the equivalent code.",
     "placeholder": "Paste or drop a cURL command…\ncurl 'https://api.example.com/…' -H '…' --data-raw '…'",
     "target": "Generate",
     "errors": {
       "not-curl": "The command must start with curl.",
       "no-url": "No URL found in the command.",
-      "quotes": "A quote is not closed: check the command was copied completely.",
-      "no-request": "There is no fetch, axios or HttpClient (http.get, http.post…) call in the code."
+      "quotes": "Unclosed quote: the command may be incomplete.",
+      "no-request": "The code contains no fetch, axios or HttpClient (http.get, http.post…) call."
     },
     "warnings": {
-      "insecure": "The command uses -k/--insecure: the browser always verifies TLS certificates, so this option has no equivalent.",
+      "insecure": "The command uses -k/--insecure, which disables TLS certificate verification. The browser does not allow disabling it, so the option has no equivalent.",
       "dynamic": "Some values are only known when the code runs ({values}): they are left as $'{…}' in the command. Replace them before running it."
     },
     "placeholderJs": "Paste or drop code with fetch(\"https://api.example.com/…\", …), axios.post(…) or http.get(…)"
   },
   "es": {
     "name": "cURL → fetch",
-    "short": "Convierte un comando cURL (Copiar como cURL) a fetch, axios o HttpClient de Angular.",
+    "short": "Convierte un comando cURL en código con fetch, axios o HttpClient de Angular.",
     "title": "Convertir cURL a fetch, axios o HttpClient de Angular",
     "description": "Pega el comando cURL que copiaste de las DevTools («Copiar como cURL», bash o cmd) y obtén el código equivalente con fetch, axios o HttpClient de Angular, con cabeceras, cuerpo JSON, formularios y autenticación básica. 100% en tu navegador.",
     "h1": "Conversor de cURL a fetch",
-    "lead": "Clic derecho en una petición de las DevTools → Copiar → Copiar como cURL, pégala aquí y obtén el código.",
+    "lead": "Copia una petición desde las DevTools (clic derecho → Copiar → Copiar como cURL) y obtén el código equivalente.",
     "placeholder": "Pega o arrastra un comando cURL…\ncurl 'https://api.example.com/…' -H '…' --data-raw '…'",
     "target": "Generar",
     "errors": {
       "not-curl": "El comando debe empezar por curl.",
-      "no-url": "No hay ninguna URL en el comando.",
-      "quotes": "Hay unas comillas sin cerrar: comprueba que copiaste el comando completo.",
-      "no-request": "No hay ninguna llamada a fetch, axios o HttpClient (http.get, http.post…) en el código."
+      "no-url": "El comando no contiene ninguna URL.",
+      "quotes": "Comillas sin cerrar: el comando puede estar incompleto.",
+      "no-request": "El código no contiene ninguna llamada a fetch, axios o HttpClient (http.get, http.post…)."
     },
     "warnings": {
-      "insecure": "El comando usa -k/--insecure: el navegador siempre verifica los certificados TLS, así que esta opción no tiene equivalente.",
+      "insecure": "El comando usa -k/--insecure, que desactiva la verificación de certificados TLS. El navegador no permite desactivarla, por lo que la opción no tiene equivalente.",
       "dynamic": "Algunos valores solo se conocen al ejecutar el código ({values}): quedan como $'{…}' en el comando. Cámbialos antes de ejecutarlo."
     },
     "placeholderJs": "Pega o arrastra código con fetch(\"https://api.example.com/…\", …), axios.post(…) o http.get(…)"

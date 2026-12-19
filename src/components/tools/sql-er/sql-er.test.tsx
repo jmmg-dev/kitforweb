@@ -15,7 +15,7 @@ describe("SQL → ER diagram", () => {
   it("draws the example, exports it and links to the Mermaid editor", async () => {
     const save = vi.spyOn(download, "downloadBlob").mockImplementation(() => {});
     const { user } = renderWithIntl(<SqlEr />);
-    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     expect(await screen.findByTestId("er-summary")).toHaveTextContent(/4 tablas/);
     expect(screen.getByTestId("er-svg")).toBeInTheDocument();
@@ -42,7 +42,9 @@ describe("SQL → ER diagram", () => {
   it("reports SQL without tables and Mermaid errors, and opens files", async () => {
     renderWithIntl(<SqlEr />);
     setEditor("SQL", "SELECT 1;");
-    expect(await screen.findByRole("alert")).toHaveTextContent("No hay ninguna sentencia CREATE TABLE.");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "La entrada no contiene ninguna sentencia CREATE TABLE.",
+    );
 
     mermaid.error = "Parse error";
     pickFile(new File(["CREATE TABLE a (id INT PRIMARY KEY);"], "a.sql"));

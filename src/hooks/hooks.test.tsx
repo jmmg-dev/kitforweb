@@ -240,6 +240,77 @@ describe("flattenErTables", () => {
   });
 });
 
+const NS = 'xmlns="http://www.w3.org/2000/svg"';
+const parse = (svg: string) => new DOMParser().parseFromString(svg, "image/svg+xml");
+
+describe("tidyStates", () => {
+  it("centers the text of short states and closes the double line of composite ones", async () => {
+    const { tidyStates } = await import("./use-mermaid");
+    const doc = parse(
+      tidyStates(
+        `<svg ${NS}><g class="node statediagram-state"><rect class="label-container"/>` +
+          '<g class="label" transform="translate(-12, -8)"><text>A</text></g></g>' +
+          '<g class="node statediagram-state"><circle/></g>' +
+          '<g class="statediagram-cluster"><g><rect class="outer" x="10" y="20" width="100" height="80"/></g>' +
+          '<g class="cluster-label" transform="translate(40, 18)"/><rect class="inner" x="10" y="41" width="100" height="55"/></g>' +
+          '<g class="statediagram-cluster"/></svg>',
+        "#123456",
+      ),
+    );
+    const label = doc.querySelector("g.label")!;
+    expect(label.getAttribute("transform")).toBe("translate(0, -8)");
+    expect(label.querySelector("text")!.getAttribute("style")).toBe("text-anchor:middle");
+    expect(doc.querySelector("rect.inner")).toBeNull();
+    // The body goes down to the bottom of the border (20 + 80), with rounded corners
+    const body = doc.querySelector("path.inner")!;
+    expect(body.getAttribute("d")).toContain("M10 41H110V95");
+    expect(body.nextElementSibling!.getAttribute("style")).toContain("stroke:#123456");
+    const [x, y] = doc
+      .querySelector(".cluster-label")!
+      .getAttribute("transform")!
+      .match(/-?[\d.]+/g)!
+      .map(Number);
+    expect(x).toBe(40);
+    expect(y).toBeCloseTo(20.1);
+  });
+
+  it("leaves other diagrams and broken SVG alone", async () => {
+    const { tidyStates } = await import("./use-mermaid");
+    expect(tidyStates(`<svg ${NS}/>`, "#000")).toBe(`<svg ${NS}/>`);
+    expect(tidyStates("<svg><g>", "#000")).toBe("<svg><g>");
+  });
+});
+
+describe("tidyPie", () => {
+  it("turns the percentages of thin slices along the slice, never upside down", async () => {
+    const { tidyPie } = await import("./use-mermaid");
+    const label = (at: string, text: string) => `<text class="slice" transform="${at}">${text}</text>`;
+    const doc = parse(
+      tidyPie(
+        `<svg ${NS}><circle class="pieCircle"/>` +
+          label("translate(50,50)", "40%") +
+          label("translate(0,-80)", "3%") +
+          label("translate(-80,0)", "1%") +
+          label("", "1%") +
+          "</svg>",
+      ),
+    );
+    const [wide, thin, left, unplaced] = [...doc.querySelectorAll("text")];
+    expect(wide.getAttribute("transform")).toBe("translate(50,50)");
+    expect(thin.getAttribute("transform")).toBe("translate(0,-80) rotate(-90.0)");
+    expect(thin.hasAttribute("style")).toBe(false);
+    expect(left.getAttribute("transform")).toBe("translate(-80,0) rotate(360.0)");
+    expect(left.getAttribute("style")).toContain("font-size:10px");
+    expect(unplaced.hasAttribute("dy")).toBe(false);
+  });
+
+  it("leaves other diagrams and broken SVG alone", async () => {
+    const { tidyPie } = await import("./use-mermaid");
+    expect(tidyPie("<svg/>")).toBe("<svg/>");
+    expect(tidyPie('<svg><g class="pieCircle">')).toBe('<svg><g class="pieCircle">');
+  });
+});
+
 describe("useMermaid with the site colours", () => {
   afterEach(() => vi.restoreAllMocks());
 

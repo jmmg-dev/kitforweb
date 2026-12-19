@@ -1,11 +1,11 @@
 {
   "en": {
     "name": "JSON Formatter",
-    "short": "Format, minify and validate JSON with every error marked.",
+    "short": "Format, minify and validate JSON, with every error located.",
     "title": "JSON Formatter & Validator online",
     "description": "Format, beautify, minify and validate JSON online. Every error is underlined at its exact line and column, with a collapsible tree view. 100% in your browser.",
     "h1": "JSON Formatter & Validator",
-    "lead": "Paste your JSON: it is validated and formatted as you type, with every error underlined.",
+    "lead": "Validate and format JSON in real time, with every syntax error underlined at its exact position.",
     "mode": "Mode",
     "format": "Format",
     "minify": "Minify",
@@ -26,11 +26,11 @@
   },
   "es": {
     "name": "Formatear JSON",
-    "short": "Formatea, minifica y valida JSON con todos los errores marcados.",
+    "short": "Formatea, minifica y valida JSON, con cada error localizado.",
     "title": "Formatear y validar JSON online",
     "description": "Formatea, embellece, minifica y valida JSON online. Cada error se subraya en su línea y columna exactas, con vista en árbol plegable. 100% en tu navegador.",
     "h1": "Formatear y validar JSON",
-    "lead": "Pega tu JSON: se valida y formatea mientras escribes, con todos los errores subrayados.",
+    "lead": "Valida y formatea JSON en tiempo real, con cada error de sintaxis subrayado en su posición exacta.",
     "mode": "Modo",
     "format": "Formatear",
     "minify": "Minificar",

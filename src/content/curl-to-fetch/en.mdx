@@ -1,29 +1,29 @@
 export const faq = [
   {
     q: "How do I copy a request as cURL?",
-    a: "Open DevTools, go to the Network tab, right-click the request and choose Copy → Copy as cURL. Both the bash and the cmd (Windows) versions are supported.",
+    a: "In the Network tab of DevTools, right-click the request and choose Copy → Copy as cURL. The bash and cmd (Windows) variants are supported; they differ in quoting and character escaping.",
   },
   {
     q: "Are cookies and tokens sent anywhere?",
-    a: "No. The command is parsed and converted in your browser; nothing is executed or uploaded. Still, remember that a copied request contains your session cookies and Authorization header.",
+    a: "No. The command is parsed and converted in your browser, without executing or uploading it. Bear in mind that a copied request includes your session cookies and the Authorization header: remove them before sharing the code.",
   },
   {
     q: "Why is there no Content-Type with -F forms?",
-    a: "Because FormData sets the multipart Content-Type itself, including the boundary. Setting it by hand would break the request.",
+    a: "Because the browser generates it when sending a FormData, with a boundary that delimits the parts of the body. If you set the header manually, that boundary is missing and the server cannot separate the fields.",
   },
   {
     q: "Can I convert fetch or axios code to cURL?",
-    a: "Yes. With Swap, the tool reads the call (with its variables, headers, FormData and JSON.stringify) and writes the cURL command. Values only known at run time, such as a token stored in a variable, are left as ${token} and listed in a warning.",
+    a: "Yes. With Swap, the tool parses the call, including its variables, headers, FormData and JSON.stringify, and generates the cURL command. Values only known at run time, such as a token stored in a variable, are kept as ${token} and reported in a warning.",
   },
 ];
 
 ## What does it do?
 
-It turns a **cURL command** into ready-to-use code for **fetch**, **axios** or **Angular HttpClient**: method, URL, headers, JSON or form bodies, multipart uploads and basic authentication.
+It converts a **cURL command** into code for **fetch**, **axios** or **Angular HttpClient**. It translates the method, the URL, the headers, JSON or form bodies, file uploads and basic authentication.
 
-It is the fastest way to reproduce in your frontend a request you saw in DevTools, Postman or an API's documentation.
+It lets you reproduce in your code a request observed in DevTools, in Postman or in the documentation of an API.
 
-It also works the other way round: press **Swap** and paste a `fetch`, `axios` or `HttpClient` call to get the cURL command to try it from the terminal.
+It also performs the inverse conversion: press **Swap** and enter a `fetch`, `axios` or `HttpClient` call to get the cURL command and run it in the terminal.
 
 ## Supported options
 
@@ -31,12 +31,12 @@ It also works the other way round: press **Swap** and paste a `fetch`, `axios` o
 | --- | --- |
 | `-X`, `--request` | HTTP method |
 | `-H`, `--header` | header |
-| `-d`, `--data`, `--data-raw`, `--data-binary` | request body |
+| `-d`, `--data`, `--data-raw`, `--data-binary` | request body; implies the POST method |
 | `--json` | JSON body with its Content-Type and Accept |
 | `-F`, `--form` | multipart form field or file |
 | `-u`, `--user` | basic authentication |
 | `-b`, `--cookie` | cookies |
-| `-G` | send the data as query string |
+| `-G` | sends the `-d` data in the query string |
 
 ## Example output
 

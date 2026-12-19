@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "Does it validate against an XSD or DTD?",
-    a: "No. It checks that the XML is well formed (tags closed and nested correctly, quoted attributes, a single root, valid entities), which is the error you hit most often. Schema validation is not performed.",
+    a: "No. It checks that the document is well formed: tags closed and correctly nested, quoted attributes, a single root element and valid entities. Validity against a schema is a different check, which also requires elements and attributes to follow the rules of an XSD or a DTD.",
   },
   {
     q: "Are comments and CDATA kept?",
-    a: "When formatting, yes: comments, CDATA sections, the XML declaration and processing instructions are all kept. Minifying removes the comments and keeps the rest.",
+    a: "When formatting, yes: comments, CDATA sections, the XML declaration and processing instructions are kept. Minifying removes the comments and keeps the rest.",
   },
   {
     q: "Is my XML sent anywhere?",
-    a: "No. Parsing and formatting run in your browser, so SOAP messages with credentials or customer data stay on your machine.",
+    a: "No. Parsing and formatting run in your browser, so SOAP messages with credentials or customer data never leave your device.",
   },
 ];
 
 ## What does it do?
 
-It **formats XML** with consistent indentation, **minifies it** to a single line and **validates that it is well formed**. When the document is broken, the error says **what is wrong and on which line and column**: a tag that is not closed, an attribute without quotes, a stray `&`.
+It **formats XML** with uniform indentation, **minifies it** into a single line and **checks that it is well formed**. Each error states **the cause, the line and the column**: an unclosed tag, an unquoted attribute or an unescaped `&`.
 
 ## Typical uses
 
-- Reading a SOAP request or response copied from a log.
-- Checking an SVG, RSS feed, sitemap or Maven `pom.xml` before deploying it.
-- Compacting XML to embed it in a string or a test fixture.
+- Inspecting a SOAP request or response extracted from a log.
+- Checking an SVG, an RSS feed, a sitemap or a Maven `pom.xml` before deploying it.
+- Compacting XML to include it in a string or a test fixture.
 
 ## Example
 

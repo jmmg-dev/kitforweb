@@ -1,28 +1,28 @@
 export const faq = [
   {
-    q: "How does it know what kind of fake data to generate?",
-    a: "It looks at each key and its example value. Keys like email, firstName, city, price or createdAt get matching realistic values; ISO dates, UUIDs and URLs in your sample are recognised by their format.",
+    q: "How is the data for each field chosen?",
+    a: "The name of each key and its example value are analysed. Keys such as email, firstName, city, price or createdAt are mapped to a specific generator; ISO dates, UUIDs and URLs are recognised by their format. The rest get a random value of the same type.",
   },
   {
     q: "Can I get the same data every time?",
-    a: "Yes. The seed makes the output reproducible: the same sample, count and seed always produce the same records, which is ideal for snapshot tests. Press Regenerate for a new random seed.",
+    a: "Yes. The generator is pseudorandom and starts from a seed: with the same sample, record count and seed, the sequence is identical, which makes the data usable in snapshot tests. Press Regenerate to change the seed.",
   },
   {
     q: "Is the data real?",
-    a: "No. Every value is randomly generated with Faker. Names, emails and addresses look real but do not belong to anyone.",
+    a: "No. Every value is generated with the Faker library. Names, emails and addresses are plausible, but they do not come from data about real people.",
   },
 ];
 
 ## What does it do?
 
-From **one example record** it generates **N fake but realistic records** with exactly the same structure: same keys, same nesting, same types. Perfect for seeding a database, building a UI before the API exists or writing tests.
+From **one example record** it generates **N synthetic records** with the same structure: the same keys, the same nesting and the same types. Use it to seed a database, develop the interface before the API is available or prepare test fixtures.
 
 ## How to use it
 
-1. Paste an example object (or an array; all its keys are merged into one template).
-2. Choose how many **records** you need (up to 1,000).
-3. Keep the **seed** to get the same data again, or press **Regenerate**.
-4. Copy the array or swap it into the input to refine it.
+1. Enter an example object, or an array; in that case the keys of all its elements are merged into a single template.
+2. Set the number of **records** (up to 1,000).
+3. Keep the **seed** to reproduce the same data, or press **Regenerate** to get different data.
+4. Copy the array, or press **Swap** to use it as the new sample.
 
 ## Recognised fields
 
@@ -37,4 +37,4 @@ From **one example record** it generates **N fake but realistic records** with e
 | `avatar`, `image`, URLs | image or website URLs |
 | booleans, other numbers and strings | random value of the same type |
 
-Arrays keep up to five items built from their first element, and `null` stays `null`.
+Arrays contain up to five items, generated from the first one. `null` values are kept.

@@ -1,28 +1,28 @@
 export const faq = [
   {
     q: "¿Por qué WebP?",
-    a: "WebP suele pesar un 25–35% menos que JPEG con la misma calidad, conserva la transparencia como PNG y lo admiten todos los navegadores actuales, así que es una opción segura para fotos y capturas.",
+    a: "Porque comprime mejor que los formatos anteriores: según los estudios de Google, una imagen WebP ocupa entre un 25 y un 34% menos que un JPEG de calidad equivalente. Admite además transparencia, como PNG, y es compatible con todos los navegadores actuales.",
   },
   {
     q: "¿Qué calidad debo usar?",
-    a: "Entre 70 y 85 es un buen rango para fotos: la diferencia apenas se ve y el fichero es mucho más pequeño. Para capturas con texto, prueba 85–95.",
+    a: "Entre 70 y 85 para fotografías: la pérdida apenas es perceptible y el tamaño se reduce de forma notable. En capturas con texto, usa entre 85 y 95, porque la compresión con pérdida genera artefactos en los bordes de alto contraste.",
   },
   {
     q: "¿Se suben mis imágenes?",
-    a: "No. La decodificación y la codificación se hacen en tu navegador con la API de canvas, así que las fotos privadas nunca salen de tu equipo.",
+    a: "No. La decodificación y la codificación se realizan en tu navegador con la API Canvas, por lo que las imágenes no salen de tu equipo.",
   },
 ];
 
 ## ¿Qué hace?
 
-Convierte imágenes JPEG, PNG y de otros formatos a **WebP**, con **calidad ajustable** y un **ancho máximo** opcional, y muestra el nuevo tamaño junto al original para que veas cuánto ahorras.
+Convierte imágenes JPEG, PNG y de otros formatos a **WebP**, con **calidad ajustable** y un **ancho máximo** opcional. Muestra el tamaño resultante junto al original para que evalúes la reducción.
 
-## Por qué importa
+## Impacto en el rendimiento
 
-Las imágenes suelen ser lo que más pesa en una página. Servir WebP en lugar de JPEG y PNG suele reducir su peso a la mitad, lo que mejora el Largest Contentful Paint y ahorra datos móviles.
+Las imágenes suelen representar la mayor parte del peso de una página. Reducirlo acorta el tiempo de descarga y, con él, el Largest Contentful Paint (LCP), la métrica que mide cuándo se muestra el elemento principal.
 
 ## Consejos
 
-- Redimensiona antes de comprimir: una foto de 4000px mostrada a 800px desperdicia la mayoría de sus bytes.
-- Para diagramas con líneas finas, sube la calidad a 90–100 para que los bordes queden nítidos.
-- La transparencia se conserva: los logos e iconos con fondo transparente siguen así.
+- Redimensiona antes de comprimir: una foto de 4000 px mostrada a 800 px descarga unas 25 veces más píxeles de los necesarios.
+- En diagramas con líneas finas, usa una calidad de 90–100 para conservar la nitidez de los bordes.
+- El canal alfa se conserva: los logos e iconos mantienen su fondo transparente.

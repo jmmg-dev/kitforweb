@@ -1,29 +1,29 @@
 export const faq = [
   {
     q: "¿Importa el orden de las claves?",
-    a: "No. Dos objetos con las mismas claves y valores son iguales aunque las claves aparezcan en otro orden, que es como está definido JSON.",
+    a: "No. La especificación de JSON (RFC 8259) define un objeto como una colección no ordenada de pares clave-valor, por lo que dos objetos con las mismas claves y valores son equivalentes aunque el orden sea distinto.",
   },
   {
     q: "¿Cómo se comparan los arrays?",
-    a: "Elemento a elemento, por índice: items[2] del original se compara con items[2] del modificado. Los elementos de más aparecen como añadidos o eliminados.",
+    a: "Por índice: items[2] del original se compara con items[2] del modificado, porque en un array el orden sí es significativo. Como consecuencia, insertar un elemento al principio desplaza los demás, que se comparan con un elemento distinto.",
   },
   {
     q: "¿Es distinto 1 que \"1\"?",
-    a: "Sí. Un cambio de tipo es un cambio de valor, así que un número que pasa a ser texto aparece como modificado.",
+    a: "Sí. La comparación tiene en cuenta el tipo: 1 es un número y \"1\" una cadena, así que el cambio se notifica como modificación.",
   },
 ];
 
 ## ¿Qué hace?
 
-Compara dos documentos JSON y enumera cada diferencia **por ruta**, como `user.address.city` o `features[2]`, indicando si el valor se ha **añadido**, **eliminado** o **modificado**, con el valor antiguo y el nuevo uno al lado del otro.
+Compara dos documentos JSON por su **estructura**, no por su texto, y enumera cada diferencia **por ruta**, como `user.address.city` o `features[2]`. Para cada una indica si el valor se ha **añadido**, **eliminado** o **modificado**, junto con el valor anterior y el nuevo.
 
-Es la forma más rápida de responder a "¿qué ha cambiado en esta respuesta de la API?" o "¿por qué esta configuración se comporta distinto en producción?".
+A diferencia de un diff de texto, ignora la indentación y el orden de las claves, que no alteran los datos. Es útil para detectar cambios en la respuesta de una API o discrepancias de configuración entre entornos.
 
 ## Cómo se usa
 
 1. Pega el JSON **original** en el editor de arriba y el **modificado** debajo.
-2. La lista de diferencias aparece al instante, con el recuento de añadidos, eliminados y modificados.
-3. Pulsa **Intercambiar** para invertir la comparación o **Copiar** para obtener las diferencias en JSON.
+2. La lista de diferencias se actualiza en tiempo real, con el recuento de valores añadidos, eliminados y modificados.
+3. Pulsa **Intercambiar** para invertir el sentido de la comparación o **Copiar** para obtener las diferencias en formato JSON.
 
 ## Cómo se escriben las rutas
 
@@ -32,6 +32,6 @@ Es la forma más rápida de responder a "¿qué ha cambiado en esta respuesta de
 | `version` | clave de primer nivel |
 | `user.address.city` | objeto anidado |
 | `features[2]` | tercer elemento de un array |
-| `headers["content-type"]` | clave con caracteres que necesitan comillas |
+| `headers["content-type"]` | clave que no es un identificador válido, por lo que se escribe entre comillas |
 
-Si alguno de los dos no es un JSON válido, la herramienta te dice cuál y dónde está el error.
+Si alguno de los documentos no es JSON válido, la herramienta indica cuál y en qué posición está el error.

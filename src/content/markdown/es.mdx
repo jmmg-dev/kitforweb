@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "¿La vista previa es igual que la de GitHub?",
-    a: "Muy parecida: usa GitHub Flavored Markdown (tablas, listas de tareas, tachado, enlaces automáticos) y el HTML se sanea con reglas similares, así que se eliminan scripts o manejadores de eventos. Los bloques de código Mermaid se dibujan como diagramas, igual que en GitHub.",
+    a: "Es muy similar, no idéntica. Aplica GitHub Flavored Markdown (tablas, listas de tareas, tachado, enlaces automáticos) y sanea el HTML con reglas parecidas, que eliminan scripts y manejadores de eventos. Los bloques de código mermaid se renderizan como diagramas, igual que en GitHub.",
   },
   {
     q: "¿Cómo añado un índice?",
-    a: "Pulsa Índice encima del editor: copia una lista anidada de enlaces a cada encabezado, con las mismas anclas que genera GitHub. Pégala bajo tu título.",
+    a: "Pulsa Insertar índice: la herramienta añade al documento una lista anidada con un enlace a cada encabezado. Usa el mismo formato de anclas que GitHub, por lo que los enlaces también funcionan al publicarlo allí.",
   },
   {
     q: "¿Qué contiene la exportación a HTML?",
-    a: "Un fichero .html independiente con el contenido renderizado, los diagramas Mermaid como SVG en línea y una pequeña hoja de estilos parecida a la de GitHub, listo para abrir, imprimir o adjuntar.",
+    a: "Un archivo .html autónomo con el contenido renderizado, los diagramas Mermaid como SVG incrustado y una hoja de estilos similar a la de GitHub. Para conservar el texto original, descarga el archivo .md.",
   },
 ];
 
 ## ¿Qué hace?
 
-Es un **editor de Markdown con vista previa en vivo** al estilo de GitHub. Escribe a la izquierda y mira el resultado a la derecha: encabezados, **tablas**, **listas de tareas**, **bloques de código con resaltado de sintaxis** y **diagramas Mermaid** dentro de bloques de código.
+Es un **editor de Markdown con vista previa en tiempo real** que interpreta GitHub Flavored Markdown, la variante de GitHub. Admite encabezados, **tablas**, **listas de tareas**, **bloques de código con resaltado de sintaxis** y **diagramas Mermaid**.
 
-Está pensado para escribir **README, descripciones de pull requests, changelogs y documentación** antes de publicarlos.
+Permite comprobar el resultado de un **README, una descripción de pull request, un changelog o una página de documentación** antes de publicarlos.
 
 ## Diagramas Mermaid
 
-Marca un bloque con el lenguaje `mermaid` y se dibuja como diagrama:
+Un bloque de código con el lenguaje `mermaid` se renderiza como diagrama:
 
 ````md
 ```mermaid
@@ -38,4 +38,4 @@ flowchart LR
 | `[enlace](https://…)` | un enlace |
 | `- [x] hecho` | una tarea marcada |
 | `> nota` | una cita |
-| tres comillas invertidas + lenguaje | código resaltado |
+| tres comillas invertidas + lenguaje | código con resaltado de sintaxis |

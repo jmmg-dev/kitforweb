@@ -1,11 +1,11 @@
 {
   "en": {
     "name": "Text Diff",
-    "short": "Compare two texts or code side by side, with changes highlighted by line and word.",
+    "short": "Compare two texts or code snippets, with the differences by line and by word.",
     "title": "Text and code diff online: compare side by side",
     "description": "Compare two texts or code snippets side by side or inline, with the differences highlighted by line and by word. Ignore whitespace or case, hide unchanged lines and copy the result as a unified patch. Large texts are compared in a background worker. 100% in your browser.",
     "h1": "Text Diff",
-    "lead": "Paste the original and the modified version to see exactly what changed.",
+    "lead": "Compare two versions of a text and identify the changes by line and by word.",
     "original": "Original",
     "modified": "Modified",
     "differences": "Differences",
@@ -28,11 +28,11 @@
   },
   "es": {
     "name": "Comparar textos",
-    "short": "Compara dos textos o fragmentos de código lado a lado, con los cambios resaltados por línea y palabra.",
+    "short": "Compara dos textos o fragmentos de código, con las diferencias por línea y por palabra.",
     "title": "Comparar textos y código online (diff lado a lado)",
     "description": "Compara dos textos o fragmentos de código lado a lado o en línea, con las diferencias resaltadas por línea y por palabra. Ignora espacios o mayúsculas, oculta las líneas sin cambios y copia el resultado como un parche unificado. Los textos grandes se comparan en un worker en segundo plano. 100% en tu navegador.",
     "h1": "Comparar textos (diff)",
-    "lead": "Pega el original y la versión modificada para ver exactamente qué ha cambiado.",
+    "lead": "Compara dos versiones de un texto e identifica los cambios por línea y por palabra.",
     "original": "Original",
     "modified": "Modificado",
     "differences": "Diferencias",

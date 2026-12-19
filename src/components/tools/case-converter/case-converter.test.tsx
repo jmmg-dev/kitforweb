@@ -6,7 +6,7 @@ import CaseConverter from "./case-converter";
 describe("Case Converter", () => {
   it("shows every style and marks the current one", async () => {
     const { user } = renderWithIntl(<CaseConverter />);
-    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     expect(await screen.findByTestId("case-camel")).toHaveTextContent("userFirstName");
     expect(screen.getByTestId("case-snake").closest("li")).toHaveTextContent("actual");

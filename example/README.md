@@ -500,3 +500,83 @@ ellos. Los resultados se han comprobado con la misma librería que usa la herram
 Prueba también la vista **En línea** (las líneas eliminadas y añadidas una debajo de otra)
 y **Copiar** en el panel de diferencias, que copia un parche unificado (`--- original`,
 `+++ modified`, bloques `@@`).
+
+## mermaid/
+
+Para **Editor Mermaid** (`/es/editor-mermaid`): arrastra el fichero al editor o pega su
+contenido. Míralos en claro y en oscuro: ningún texto debe perderse contra su fondo. Los
+resultados se han comprobado solo con el parser de Mermaid; el aspecto hay que mirarlo.
+
+| Fichero                   | Qué prueba                                                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 01-flowchart.mmd          | Formas, subgráficos, tipos de línea y colores propios (las cajas rojas los definen en el código)            |
+| 02-flowchart-large.mmd    | Diagrama muy ancho: zoom, arrastrar con la mano y seleccionar texto con el puntero normal                   |
+| 03-sequence.mmd           | Números, actor, activaciones, `loop`, `alt`, `par`, `opt`, zona con fondo y notas a los lados               |
+| 04-class.mmd              | Interfaces, clases abstractas, enumerados, todas las relaciones y una nota                                  |
+| 05-state.mmd              | Estado con subestados, decisión, bifurcación, unión y nota                                                  |
+| 06-er.mmd                 | 8 tablas con claves, comentarios, una relación consigo misma y otra discontinua                             |
+| 07-gantt.mmd              | Tareas hechas, activas, normales y críticas, un hito y fines de semana excluidos; eje como `09-11-2026`     |
+| 08-gantt-date-format.mmd  | Fechas escritas como `DD-MM-YYYY` (`dateFormat`) y eje como día/mes (`axisFormat`)                          |
+| 09-pie.mmd                | 12 porciones: desde la séptima se repiten los colores en un tono más suave                                  |
+| 10-mindmap.mmd            | 6 ramas con todas las formas de caja y hasta 3 niveles                                                      |
+| 11-text-and-accents.mmd   | Tildes, ñ, japonés, griego, emojis, comillas, saltos de línea y un texto muy largo                          |
+| other-types/*.mmd         | Ramas de Git, línea de tiempo, recorrido de usuario, cuadrantes, y barras y líneas                           |
+
+### errors/
+
+Al abrirlos con otro diagrama ya dibujado, debe salir el error sin perder el último
+diagrama bueno. Los mensajes son de Mermaid y salen en inglés.
+
+| Fichero              | Qué tiene                          | Mensaje esperado                     |
+| -------------------- | ---------------------------------- | ------------------------------------ |
+| unclosed-shape.mmd   | `B{Valid?` sin cerrar              | Parse error on line 3                |
+| incomplete-arrow.mmd | Flecha sin destino al final        | Parse error on line 5                |
+| unclosed-loop.mmd    | `loop` sin `end`                   | Parse error on line 6                |
+| unknown-type.mmd     | `flowchar` en vez de `flowchart`   | No diagram type detected…            |
+| pie-not-a-number.mmd | `ten` en lugar de un número        | Lexer error on line 3, column 11     |
+
+## regex-tester/
+
+Para **Probar regex** (`/es/probar-regex`). Cada carpeta trae dos ficheros: copia la línea
+de `pattern.txt` en el campo **Patrón** (si va entre barras, como `/…/gi`, la herramienta
+separa sola los flags) y arrastra `tests.txt` al editor. Si el patrón no va entre barras,
+vacía antes el campo **Flags**, porque conserva los del ejemplo anterior. Los resultados se
+han calculado con la misma función que usa la herramienta.
+
+### Modo «Cada línea»
+
+| Carpeta                | Qué prueba                                                        | Resultado esperado                                                                                   |
+| ---------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 01-email               | Correos válidos y mal escritos                                    | 3 de 9 coinciden (las tres primeras)                                                                 |
+| 02-date-named-groups   | Grupos con nombre: `year`, `month`, `day`                         | 3 de 8. `2026-02-31` coincide: la regex mira el formato, no si el día existe                         |
+| 03-phone               | Teléfonos españoles con prefijo y separadores opcionales          | 5 de 9 (las cinco primeras)                                                                          |
+| 04-password-lookahead  | Varias condiciones a la vez con `(?=…)`                           | 3 de 8 (las tres primeras)                                                                           |
+| 05-prices-lookbehind   | `(?<=…)` y `(?=…)`: importes sin incluir el símbolo               | 3 de 5, con 2 importes en cada una; `Room 101` no                                                    |
+| 06-access-log          | Registro de un servidor con 6 grupos con nombre                   | 3 de 5; la petición vacía `"-"` y la línea de error no                                               |
+| 07-hex-colors          | Colores de 3, 4, 6 y 8 cifras, sin distinguir mayúsculas          | 3 de 5, con 6 colores; `#abcde` (5 cifras) y `#ggg` no                                               |
+| 08-repeated-words      | Referencia a un grupo anterior (`\1`)                             | 3 de 5: `is is`, `The the`, `the the` y `bye bye`                                                    |
+| 09-greedy-vs-lazy      | Cuantificador perezoso `.*?`                                      | 3 de 5, con 5 textos entre comillas. Cambia `.*?` por `.*`: la primera línea da un solo resultado, `"one" and "two"` |
+| 12-unicode             | Palabras con mayúscula en cualquier alfabeto (`\p{Lu}`, flag `u`) | 3 de 5, con 8 palabras                                                                               |
+| 13-emoji               | `\p{Extended_Pictographic}`                                       | 3 de 4. `©` también cuenta como pictograma; las cifras, `#` y `*` no                                 |
+| 14-unicode-sets        | Resta de conjuntos (`--`, flag `v`): letras que no son `a-z`      | 2 de 3: `é`, `ñ`, `ß` y `Αθήνα`. Sin el apartado «Explicación», que no admite esta sintaxis          |
+| 15-no-global           | Sin el flag `g`                                                   | 2 de 3, con una sola coincidencia por línea (`1` y `42`). Con `g`: 5 números                         |
+| 16-sticky              | Flag `y`: cada coincidencia empieza donde acaba la anterior       | 2 de 3: `12-`, `34-`, `56` en la primera; `12`, `34` en la última, que se para en la `x`            |
+
+### Modo «Texto completo»
+
+| Carpeta              | Qué prueba                                             | Resultado esperado                                                                           |
+| -------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| 10-html-tags         | Etiquetas que ocupan varias líneas (`s`) y `\k<tag>`   | 4 coincidencias: `h1`, el primer `p`, `my-card` y `a`; `<br>` y el `<p>` sin cerrar no       |
+| 11-markdown-headings | `^` y `$` en cada línea (`m`)                          | 4 títulos; no valen siete `#`, `#No space` ni el `#` en mitad de una frase                   |
+
+### errors/
+
+| Carpeta                  | Qué tiene                        | Mensaje esperado                                                        |
+| ------------------------ | -------------------------------- | ----------------------------------------------------------------------- |
+| unclosed-group           | Falta un `)`                     | Invalid regular expression… Unterminated group                          |
+| nothing-to-repeat        | Empieza por `*`                  | Invalid regular expression… Nothing to repeat                           |
+| reversed-range           | `[z-a]`                          | Invalid regular expression… Range out of order in character class       |
+| incompatible-flags       | `u` y `v` a la vez               | Invalid flags supplied to RegExp constructor 'uv'                       |
+| catastrophic-backtracking | `(a+)+` con 40 letras `a` y un `!` | «La regex tardaba demasiado y se ha detenido…», sin bloquear la página |
+
+Los mensajes en inglés son los de Chrome; en otros navegadores cambian.

@@ -18,7 +18,7 @@ import { exportRegex, toHtmlPattern, toLiteral } from "./export";
 // import { libraryPatterns } from "./library";
 // add-doc:off regex-library end
 import { parseRegex } from "./parse";
-import { normalizeFlags, runRegexTest, segments } from "./tester";
+import { groupNames, normalizeFlags, runRegexTest, segments } from "./tester";
 
 const n = (node: Record<string, unknown>) => ({ id: Math.random().toString(36), ...node }) as RegexNode;
 
@@ -179,6 +179,16 @@ describe("tester", () => {
   it("finds all matches with g and survives empty matches", () => {
     const r = runRegexTest({ source: "a*", flags: "g", text: "baab", mode: "text" });
     expect(r.ok && r.lines[0].matches.map((m) => m.text)).toEqual(["", "aa", "", ""]);
+  });
+
+  it("reads the name of each capture group by position", () => {
+    expect(groupNames("(?<y>\\d)-(\\d)(?:a)(?=b)(?<=c)(?<!d)\\([(]([\\](](?<z>e))")).toEqual([
+      "y",
+      undefined,
+      undefined,
+      "z",
+    ]);
+    expect(groupNames("abc")).toEqual([]);
   });
 
   it("splits lines into highlighted segments", () => {

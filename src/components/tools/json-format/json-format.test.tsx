@@ -6,7 +6,7 @@ import JsonFormat from "./json-format";
 describe("JSON formatter", () => {
   it("formats, re-indents, sorts and minifies the example", async () => {
     const { user } = renderWithIntl(<JsonFormat />);
-    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("JSON válido"));
     expect(editorValue("JSON formateado")).toContain('\n  "name": "kitforweb"');

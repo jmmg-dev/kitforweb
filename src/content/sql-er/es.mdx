@@ -1,11 +1,11 @@
 export const faq = [
   {
-    q: "¿Qué SQL entiende?",
-    a: "Sentencias CREATE TABLE de dumps o migraciones de PostgreSQL, MySQL, SQLite y SQL Server: tipos de columna, PRIMARY KEY, REFERENCES en línea, restricciones FOREIGN KEY a nivel de tabla y ALTER TABLE … ADD FOREIGN KEY. El resto de sentencias se ignoran.",
+    q: "¿Qué sentencias SQL admite?",
+    a: "Las sentencias CREATE TABLE de volcados o migraciones de PostgreSQL, MySQL, SQLite y SQL Server: tipos de columna, PRIMARY KEY, REFERENCES en línea, restricciones FOREIGN KEY a nivel de tabla y ALTER TABLE … ADD FOREIGN KEY. Las demás sentencias se ignoran.",
   },
   {
-    q: "¿Cómo se decide la cardinalidad?",
-    a: "Una clave foránea dibuja una relación muchos a uno. Si la columna de la clave foránea también es única o clave primaria, se dibuja como uno a uno. Las claves foráneas que admiten NULL se dibujan como opcionales.",
+    q: "¿Cómo se determina la cardinalidad?",
+    a: "Se deduce de las restricciones del esquema. Una clave foránea representa una relación de muchos a uno; si su columna es además única o clave primaria, la relación es de uno a uno; y si admite NULL, la relación es opcional.",
   },
   {
     q: "¿Puedo editar el diagrama?",
@@ -15,12 +15,12 @@ export const faq = [
 
 ## ¿Qué hace?
 
-Lee tus sentencias **CREATE TABLE** y dibuja el **diagrama entidad-relación**: cada tabla con sus columnas y tipos, las claves primarias (PK) y foráneas (FK) marcadas, y líneas entre tablas por cada relación. Sirve para entender una base de datos heredada, documentar un esquema o revisar una migración.
+Analiza las sentencias **CREATE TABLE** y genera el **diagrama entidad-relación**: cada tabla con sus columnas y tipos, las claves primarias (PK) y foráneas (FK), y una línea por cada relación. Es útil para comprender una base de datos heredada, documentar un esquema o revisar una migración.
 
 ## Cómo se usa
 
-1. Pega un volcado del esquema (`pg_dump --schema-only`, `mysqldump --no-data`) o tus migraciones.
-2. El diagrama se actualiza mientras escribes.
+1. Introduce un volcado del esquema sin datos (`pg_dump --schema-only`, `mysqldump --no-data`) o tus migraciones.
+2. El diagrama se actualiza en tiempo real.
 3. Expórtalo como **SVG** o **PNG**, copia el código **Mermaid** o ábrelo en el editor de Mermaid.
 
 ## Ejemplo
@@ -38,4 +38,4 @@ CREATE TABLE books (
 );
 ```
 
-dibuja dos tablas unidas por una relación uno a muchos: un autor tiene muchos libros.
+genera dos tablas unidas por una relación de uno a muchos: un autor puede tener varios libros.

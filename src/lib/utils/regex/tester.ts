@@ -67,6 +67,26 @@ export function runRegexTest({ source, flags, text, mode, maxMatches = 1000 }: T
   return { ok: true, lines };
 }
 
+/**
+ * Name of each capture group, by position (undefined when it has none). Read from the pattern:
+ * the match only pairs names with their text, which two groups can share.
+ */
+export function groupNames(source: string): (string | undefined)[] {
+  const names: (string | undefined)[] = [];
+  let inClass = false;
+  for (let i = 0; i < source.length; i++) {
+    const c = source[i];
+    if (c === "\\") i++;
+    else if (c === "[") inClass = true;
+    else if (c === "]") inClass = false;
+    else if (c === "(" && !inClass) {
+      const name = /^\(\?<([^=!>][^>]*)>/.exec(source.slice(i))?.[1];
+      if (name || source[i + 1] !== "?") names.push(name);
+    }
+  }
+  return names;
+}
+
 /** Splits a line into plain and matched segments for highlighting. */
 export function segments(line: string, matches: MatchInfo[]): { text: string; match: boolean }[] {
   const out: { text: string; match: boolean }[] = [];

@@ -1,45 +1,45 @@
 export const faq = [
   {
     q: "Is it safe to paste a real JWT here?",
-    a: "Yes. Decoding and signature verification happen in your browser with the Web Crypto API. The token is never sent to a server or saved in the browser.",
+    a: "Yes. Decoding and verification run in your browser with the Web Crypto API. The token is not sent to any server or saved in the browser. Even so, a valid token is a credential: treat it like a password.",
   },
   {
     q: "Can anyone read the contents of a JWT?",
-    a: "Yes. A standard signed JWT (JWS) is only Base64URL-encoded, not encrypted. Anyone holding it can read the header and payload, so never put passwords or secrets inside a token.",
+    a: "Yes. A signed JWT (JWS) is Base64URL-encoded, not encrypted: the signature guarantees integrity, not confidentiality. Anyone who obtains the token can read the header and the payload, so it must not contain passwords or secrets.",
   },
   {
     q: "Why does the decoder say the token is expired?",
-    a: "Because the exp claim, a Unix timestamp in seconds, is earlier than your device's current time. The decoder shows exp, iat and nbf as readable dates in your language so you can see exactly when it expired.",
+    a: "Because the exp claim, a Unix timestamp in seconds, is earlier than the time of your device. The decoder shows exp, iat and nbf as readable dates so you can identify the exact moment. If the token should still be valid, check that the system clock is correct.",
   },
   {
     q: "Which signature algorithms can it verify?",
-    a: "HMAC (HS256, HS384, HS512) with a shared secret, and RSA, RSA-PSS and ECDSA (RS*, PS*, ES*) or EdDSA with a public key in PEM format, an X.509 certificate or a JWK.",
+    a: "The symmetric HMAC algorithms (HS256, HS384, HS512), with the shared secret, and the asymmetric RSA, RSA-PSS, ECDSA (RS*, PS*, ES*) and EdDSA, with the public key in PEM format, as an X.509 certificate or as a JWK.",
   },
 ];
 
 ## What is a JWT?
 
-A **JSON Web Token** is a compact string made of three Base64URL parts separated by dots: `header.payload.signature`. The header says which algorithm signed the token, the payload carries the *claims* (who the user is, when the token expires…) and the signature lets the server check that nobody tampered with it.
+A **JSON Web Token** is a compact string made of three Base64URL parts separated by dots: `header.payload.signature`. The header declares the signing algorithm; the payload contains the *claims*, that is, the statements about the user and the token itself, such as its expiry; and the signature lets the server check that the content has not been altered since it was issued.
 
 ## How to use this JWT decoder
 
-1. Paste the token on the left. A leading `Bearer ` is removed automatically, so you can copy the whole `Authorization` header from DevTools.
-2. The header, payload and signature appear on the right, with the **expiry status** at the top: valid, expired, or not valid yet.
-3. Time claims (`exp`, `iat`, `nbf`) are shown as dates in your language, with how long ago or how soon they happen.
-4. To **verify the signature**, paste the secret (HS256…) or the public key (RS256, ES256…) under the token.
+1. Enter the token on the left. The `Bearer ` prefix is removed automatically, so you can paste the whole value of the `Authorization` header.
+2. The header, the payload and the signature appear on the right, preceded by the **validity status**: valid, expired or not valid yet.
+3. Time claims (`exp`, `iat`, `nbf`) are shown as dates, with the elapsed or remaining time.
+4. To **verify the signature**, enter the secret (HS256…) or the public key (RS256, ES256…) under the token.
 
 ## Registered claims
 
 | Claim | Meaning |
 | --- | --- |
-| `iss` | Issuer: who created the token |
-| `sub` | Subject: usually the user ID |
-| `aud` | Audience: who the token is for |
-| `exp` | Expiration time (Unix seconds) |
-| `nbf` | Not before: the token is invalid until this time |
-| `iat` | Issued at |
-| `jti` | Unique token ID, useful to revoke it |
+| `iss` | Issuer: who issued the token |
+| `sub` | Subject: the subject of the token, usually the user ID |
+| `aud` | Audience: the recipient that must accept the token |
+| `exp` | Expiration time: the moment it expires, in Unix seconds |
+| `nbf` | Not before: the moment from which the token is valid |
+| `iat` | Issued at: the moment of issue |
+| `jti` | JWT ID: unique identifier, useful for revoking the token |
 
 ## Why decoding is not the same as verifying
 
-Anyone can decode a JWT, but only the right key can produce a valid signature. Your backend must **always verify** the signature and reject `alg: none` before trusting any claim. This tool refuses unsigned tokens when you ask it to verify them.
+Decoding only reverses the Base64URL encoding and requires no key; verifying proves that the token was signed by whoever holds the key. A backend must **always verify** the signature and reject `alg: none` before trusting any claim. This tool rejects unsigned tokens when verifying them.

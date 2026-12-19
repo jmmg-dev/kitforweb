@@ -36,7 +36,7 @@ test.describe("3.3 Security", () => {
     await openTool(page, "/es/generador-hash");
     const badge = page.getByText("Sensible: no se guarda en el navegador");
     await badge.focus();
-    await expect(page.getByRole("tooltip")).toContainText("Lo que escribes solo está en esta pestaña");
+    await expect(page.getByRole("tooltip")).toContainText("El contenido solo existe en la memoria de esta pestaña");
   });
 
   test("UUID generates in bulk and inspects a v7", async ({ page }) => {

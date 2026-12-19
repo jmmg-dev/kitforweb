@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "How are nested objects converted to columns?",
-    a: "They are flattened with dot notation: { \"address\": { \"city\": \"London\" } } becomes a column called address.city. Arrays use the index, like tags.0 and tags.1. Converting back to JSON rebuilds the original structure.",
+    a: "They are flattened with dot notation, because CSV is a tabular format and does not support nesting: { \"address\": { \"city\": \"London\" } } produces the column address.city. Arrays use the index, such as tags.0 and tags.1. The inverse conversion interprets that notation and rebuilds the original structure.",
   },
   {
-    q: "Excel opens my CSV in a single column. What do I do?",
-    a: "Excel uses the list separator of your region: in many European locales it is the semicolon. Choose the semicolon as delimiter before downloading.",
+    q: "Why does Excel open the CSV in a single column?",
+    a: "Excel parses the CSV with the list separator of the regional settings, which is the semicolon in many European locales. Select that delimiter before downloading the file.",
   },
   {
     q: "Are numbers and booleans kept when converting CSV to JSON?",
-    a: "Yes. Cells that look like numbers or true/false are typed automatically, and empty cells become null.",
+    a: "Yes. CSV does not store types, so they are inferred from the content: numeric and true/false cells are converted to their type, and empty ones to null. For that reason, a code with leading zeros, such as 00123, may be interpreted as a number.",
   },
 ];
 
 ## What does it do?
 
-It converts an **array of JSON objects to CSV** — ready to open in Excel, Google Sheets or Numbers — and **CSV back to JSON**. Rows with different keys are supported: the columns are the union of every key found.
+It converts an **array of JSON objects to CSV**, compatible with Excel, Google Sheets or Numbers, and **CSV to JSON**. Each object is a row and each key a column. If the objects do not share the same keys, the columns are the union of all of them and cells without a value are left empty.
 
 ## How to use it
 
-1. Paste a JSON array on the left to get the CSV on the right.
+1. Enter a JSON array on the left to get the CSV on the right.
 2. Pick the **delimiter**: comma, semicolon, tab or pipe.
-3. Press **Swap** to convert CSV to JSON. In this direction **Auto** detects the delimiter for you.
+3. Press **Swap** to convert CSV to JSON. In this direction, **Auto** detects the delimiter from the content.
 
 ## Example
 
@@ -34,4 +34,4 @@ id,address.city,tags.0,tags.1
 1,London,a,b
 ```
 
-Values containing the delimiter, quotes or line breaks are quoted automatically, following RFC 4180.
+Values containing the delimiter, quotes or line breaks are quoted following RFC 4180, so that they are not interpreted as cell boundaries.

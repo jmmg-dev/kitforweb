@@ -31,7 +31,7 @@ describe("SVG optimizer", () => {
     const save = vi.spyOn(download, "downloadBlob").mockImplementation(() => {});
     const open = vi.spyOn(previewTab, "openSvgInTab").mockImplementation(() => {});
     const { user } = renderWithIntl(<SvgOptimize />);
-    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     expect(await screen.findByTestId("svg-savings")).toHaveTextContent(/ahorro [\d.]+%/);
     expect(editorValue("Optimizado")).not.toContain("comment");
@@ -63,7 +63,7 @@ describe("SVG optimizer", () => {
   it("reports input that is not SVG and worker failures, and opens files", async () => {
     const { user } = renderWithIntl(<SvgOptimize />);
     setEditor("SVG", "<div/>");
-    expect(await screen.findByRole("alert")).toHaveTextContent("No es un SVG: no tiene elemento svg.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("El contenido no es un SVG: falta el elemento svg.");
     worker.fail = true;
     setEditor("SVG", "<svg/>");
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("svgo crashed"));
@@ -71,6 +71,6 @@ describe("SVG optimizer", () => {
     pickFile(new File([SVG], "dot.svg"));
     expect(await screen.findByTestId("svg-savings")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
-    expect(await screen.findByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(await screen.findByText(/Introduce contenido en el editor/)).toBeInTheDocument();
   });
 });

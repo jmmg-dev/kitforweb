@@ -1,23 +1,23 @@
 export const faq = [
   {
     q: "¿Cómo se representan los atributos XML en JSON?",
-    a: "Como claves con un prefijo, @_ por defecto: un elemento con id=\"7\" tiene una clave @_id. El prefijo se puede cambiar. El texto junto a atributos o elementos hijos va en #text.",
+    a: "Como claves con un prefijo configurable, @_ por defecto, que las distingue de los elementos hijos: id=\"7\" produce la clave @_id. Si un elemento tiene texto además de atributos o hijos, el texto se guarda en la clave #text.",
   },
   {
     q: "¿Qué pasa con los elementos repetidos?",
-    a: "Los elementos hermanos repetidos se convierten en un array. Un elemento único queda como objeto, así que si una lista puede tener un solo elemento, comprueba la forma que espera tu código.",
+    a: "Los elementos hermanos con el mismo nombre se agrupan en un array. Un elemento único no, porque el XML no indica si forma parte de una lista. Si una lista puede tener un solo elemento, tu código debe contemplar ambas formas.",
   },
   {
     q: "¿La conversión es reversible?",
-    a: "Sí, con el mismo prefijo el JSON obtenido vuelve a un XML equivalente, atributos incluidos. Pueden cambiar los espacios de formato y el orden de los atributos.",
+    a: "Sí. Con el mismo prefijo, el JSON resultante produce un XML equivalente, atributos incluidos. Pueden variar el espacio en blanco de formato y el orden de los atributos, que en XML no es significativo.",
   },
 ];
 
 ## ¿Qué hace?
 
-**Convierte XML a JSON** y **JSON a XML** conservando la información que los conversores simples pierden: atributos, texto mezclado con elementos hijos, secciones CDATA y comentarios. Opcionalmente, valores como `42` o `true` se tipan como números y booleanos.
+**Convierte XML a JSON** y **JSON a XML** conservando los elementos de XML que no tienen equivalente directo en JSON: atributos, texto combinado con elementos hijos, secciones CDATA y comentarios. Opcionalmente, convierte valores como `42` o `true` a número y booleano, ya que en XML todo el contenido es texto.
 
-Está pensado para **servicios SOAP, integraciones B2B, feeds RSS y APIs antiguas**, donde recibes XML pero tu código habla JSON.
+Está orientado a **servicios SOAP, integraciones B2B, feeds RSS y APIs heredadas**, en las que el intercambio se hace en XML y la aplicación trabaja con JSON.
 
 ## Ejemplo
 

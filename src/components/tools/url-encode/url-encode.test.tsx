@@ -6,7 +6,7 @@ import UrlEncode from "./url-encode";
 describe("URL encode", () => {
   it("encodes the example three ways and swaps to decoding", async () => {
     const { user } = renderWithIntl(<UrlEncode />);
-    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     await waitFor(() => expect(screen.getByTestId("encoded-component")).toHaveTextContent(/^https%3A%2F%2F/));
     expect(screen.getByTestId("encoded-uri")).toHaveTextContent("https://example.com/b%C3%BAsqueda?q=caf%C3%A9");

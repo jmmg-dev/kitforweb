@@ -25,7 +25,7 @@
     "addFavorite": "Añadir {name} a favoritos",
     "removeFavorite": "Quitar {name} de favoritos",
     "noResults": "Ninguna herramienta coincide con tu búsqueda.",
-    "noFavorites": "Aún no tienes favoritos. Pasa el ratón por una herramienta y pulsa la estrella para anclarla aquí.",
+    "noFavorites": "Aún no hay favoritos. Pasa el puntero por una herramienta y pulsa la estrella para fijarla aquí.",
     "collapse": "Contraer menú",
     "expand": "Expandir menú",
     "favoritesOnly": "Mostrar solo favoritos"
@@ -44,22 +44,22 @@
     "other": "Otros"
   },
   "jsonErrors": {
-    "InvalidSymbol": "Símbolo inesperado. Los textos van entre comillas dobles y las claves también.",
-    "InvalidNumberFormat": "Formato de número no válido (en JSON no hay ceros a la izquierda, hexadecimales, NaN ni Infinity).",
-    "PropertyNameExpected": "Se esperaba un nombre de propiedad entre comillas dobles (¿sobra una coma al final?).",
-    "ValueExpected": "Se esperaba un valor aquí (¿sobra una coma o falta un valor?).",
-    "ColonExpected": "Faltan los dos puntos (:) después del nombre de la propiedad.",
-    "CommaExpected": "Falta una coma entre estos elementos.",
+    "InvalidSymbol": "Símbolo inesperado. Las claves y las cadenas se delimitan con comillas dobles.",
+    "InvalidNumberFormat": "Formato de número no válido: JSON no admite ceros a la izquierda, hexadecimales, NaN ni Infinity.",
+    "PropertyNameExpected": "Se esperaba un nombre de propiedad entre comillas dobles (posible coma final).",
+    "ValueExpected": "Se esperaba un valor (posible coma final o valor ausente).",
+    "ColonExpected": "Faltan los dos puntos (:) entre el nombre de la propiedad y su valor.",
+    "CommaExpected": "Falta la coma que separa estos elementos.",
     "CloseBraceExpected": "Un objeto no está cerrado: falta una llave de cierre }.",
     "CloseBracketExpected": "Un array no está cerrado: falta un corchete de cierre ].",
-    "EndOfFileExpected": "Hay contenido de más después del final del JSON.",
-    "InvalidCommentToken": "En JSON no se permiten comentarios.",
-    "UnexpectedEndOfComment": "Un comentario no está cerrado.",
-    "UnexpectedEndOfString": "Un texto no está cerrado: faltan las comillas dobles de cierre.",
-    "UnexpectedEndOfNumber": "Un número termina de forma inesperada.",
-    "InvalidUnicode": "Escape unicode no válido (usa \\uXXXX con 4 dígitos hexadecimales).",
-    "InvalidEscapeCharacter": "Secuencia de escape no válida dentro de un texto.",
-    "InvalidCharacter": "Carácter no válido (los caracteres de control deben escaparse dentro de los textos)."
+    "EndOfFileExpected": "Contenido adicional después del valor raíz: un documento JSON contiene un único valor.",
+    "InvalidCommentToken": "La especificación de JSON no admite comentarios.",
+    "UnexpectedEndOfComment": "Comentario sin cerrar.",
+    "UnexpectedEndOfString": "Cadena sin cerrar: faltan las comillas dobles de cierre.",
+    "UnexpectedEndOfNumber": "Número incompleto.",
+    "InvalidUnicode": "Secuencia de escape Unicode no válida: usa \\uXXXX con 4 dígitos hexadecimales.",
+    "InvalidEscapeCharacter": "Secuencia de escape no válida dentro de una cadena.",
+    "InvalidCharacter": "Carácter no válido: los caracteres de control deben escaparse dentro de las cadenas."
   },
   "xmlErrors": {
     "spaceAfterOpen": "Una etiqueta no puede empezar con un espacio: escribe el nombre justo después del signo de apertura.",
@@ -93,11 +93,11 @@
     "linkCopied": "Enlace copiado",
     "actions": "Acciones",
     "sensitive": "Sensible: no se guarda en el navegador",
-    "sensitiveHint": "Lo que escribes solo está en esta pestaña: no se guarda en el navegador y desaparece al cerrarla. Nada se envía a ningún servidor.",
-    "emptyHint": "Pega o escribe algo a la izquierda, o carga el ejemplo.",
+    "sensitiveHint": "El contenido solo existe en la memoria de esta pestaña: no se guarda en el navegador, se pierde al cerrarla y no se envía a ningún servidor.",
+    "emptyHint": "Introduce contenido en el editor de la izquierda o carga el ejemplo.",
     "openFile": "Abrir archivo",
     "close": "Cerrar",
-    "shareHint": "El enlace guarda todo después de la # de la URL, que nunca se envía a ningún servidor.",
+    "shareHint": "El contenido viaja en el fragmento de la URL (la parte posterior a #), que el navegador nunca envía al servidor.",
     "working": "Procesando…",
     "position": "Lín {line}, Col {column}",
     "download": "Descargar",
@@ -109,7 +109,7 @@
   "status": {
     "local": "100% local · 0 bytes enviados",
     "localShort": "100% local",
-    "localHint": "Todo se procesa en tu navegador. Nada de lo que pegas se sube a ningún sitio: puedes comprobarlo en la pestaña Red de las DevTools.",
+    "localHint": "El procesamiento se ejecuta íntegramente en tu navegador y el contenido no se sube a ningún servidor. Puedes comprobarlo en la pestaña Red de las DevTools.",
     "detected": "Detectado: {kind}",
     "position": "Lín {line}, Col {column}",
     "chars": "{count} caracteres"
@@ -117,8 +117,8 @@
   "palette": {
     "open": "Comandos",
     "title": "Paleta de comandos",
-    "description": "Salta a cualquier herramienta o pega contenido para detectar qué es.",
-    "placeholder": "Busca una herramienta o pega lo que sea…",
+    "description": "Abre cualquier herramienta o pega contenido para detectar su formato.",
+    "placeholder": "Busca una herramienta o pega contenido…",
     "empty": "Sin resultados.",
     "detected": "Detectado",
     "openWith": "{kind} → abrir en {tool}",
@@ -133,7 +133,7 @@
     "light": "Claro",
     "language": "Idioma",
     "persist": "Recordar mi último contenido",
-    "persistHint": "Guarda el último contenido de cada herramienta en este navegador (localStorage). Las herramientas sensibles, como el decodificador JWT, nunca se guardan.",
+    "persistHint": "Guarda la última entrada de cada herramienta en el localStorage de este navegador. Las herramientas que manejan datos sensibles, como el decodificador JWT, quedan excluidas.",
     "clearData": "Borrar todos los datos locales",
     "cleared": "Datos locales borrados"
   },
@@ -189,39 +189,39 @@
     "qr-payload": "WiFi o contacto para un código QR"
   },
   "detector": {
-    "title": "Pega o arrastra la información. La web detecta automáticamente la herramienta adecuada.",
+    "title": "Pega o arrastra contenido. La web identifica su formato y abre la herramienta adecuada.",
     "placeholder": "Pega un JSON, un JWT, un diagrama Mermaid… o arrastra aquí un archivo (Ctrl+V funciona en cualquier parte de esta página)",
     "looksLike": "Parece {kind}:",
     "or": "o",
-    "nothing": "No hemos reconocido el contenido. Prueba con el listado de herramientas.",
+    "nothing": "No se ha reconocido el formato del contenido. Elige una herramienta en el listado.",
     "noToolYet": "Parece {kind}, pero todavía no hay herramienta para ello.",
     "opening": "Abriendo {tool} en {seconds} s…",
     "cancel": "Quedarme aquí",
     "image": "Es una imagen ({name}):",
-    "binary": "{name} no es texto ni una imagen que podamos abrir.",
+    "binary": "{name} no es un archivo de texto ni una imagen compatible.",
     "clearFile": "Quitar archivo",
-    "private": "100 % local: todo se procesa en tu navegador y nada viaja a ningún servidor."
+    "private": "100 % local: el contenido se procesa en tu navegador y no se envía a ningún servidor."
   },
   "home": {
     "title": "Un kit. Todas las herramientas. Cero subidas.",
-    "lead": "Formatea JSON, decodifica JWT, prueba expresiones regulares o dibuja diagramas. Todo se procesa en tu navegador: lo que pegas nunca se envía a un servidor y se queda en tu equipo.",
+    "lead": "Formatea JSON, decodifica JWT, prueba expresiones regulares o genera diagramas. Todo el procesamiento se ejecuta en tu navegador: lo que pegas no se envía a ningún servidor.",
     "point1Title": "Privada por diseño",
-    "point1Text": "Ningún servidor procesa lo que escribes. Se envían 0 bytes de lo que pegas.",
-    "point3Title": "Va al grano",
-    "point3Text": "Una herramienta, una página y resultados en vivo mientras escribes. Aprendes una, sabes usarlas todas.",
+    "point1Text": "No hay backend que procese tu entrada: la lógica se ejecuta en el cliente y se envían 0 bytes de lo que pegas.",
+    "point3Title": "Una interfaz común",
+    "point3Text": "Cada herramienta resuelve una tarea y comparte la misma interfaz que el resto: introduces la entrada y el resultado se actualiza en tiempo real.",
     "toolsTitle": "Todas las herramientas",
-    "toolsLead": "Cada entrada es una herramienta concreta con el nombre que buscarías.",
+    "toolsLead": "Cada herramienta resuelve una tarea concreta y lleva el nombre de la operación que realiza.",
     "ogSubtitle": "JSON, JWT, Regex, Mermaid y más · 100% en tu navegador"
   },
   "about": {
     "title": "Sobre el proyecto",
     "role": "Solution Architect",
-    "p1": "<b>kitforweb</b> es una caja de herramientas para desarrolladores con alma de IDE: formateadores, conversores, generadores y validadores en un único espacio de trabajo.",
-    "p2": "<b>100 % local</b>: todo se procesa en tu navegador y nada viaja a ningún servidor. <b>Sin anuncios, sin cuentas, código abierto.</b>"
+    "p1": "<b>kitforweb</b> es un entorno de trabajo para desarrolladores con la interfaz de un IDE: formateadores, conversores, generadores y validadores en un único espacio.",
+    "p2": "<b>100 % local</b>: todo el procesamiento se ejecuta en tu navegador y el contenido no se envía a ningún servidor. <b>Sin anuncios, sin cuentas, código abierto.</b>"
   },
   "notFound": {
     "title": "Página no encontrada",
-    "text": "La página que buscas no existe o se ha movido. Prueba con el explorador o pulsa Ctrl+K.",
+    "text": "La ruta solicitada no existe o ha cambiado. Busca la herramienta en el explorador o abre la paleta de comandos con Ctrl+K.",
     "back": "Volver al inicio"
   },
   "seo": {
@@ -238,28 +238,28 @@
       "word": "Carácter de palabra",
       "space": "Espacio",
       "any": "Cualquier carácter",
-      "literal": "Texto exacto",
-      "charset": "Uno de",
+      "literal": "Literal",
+      "charset": "Clase de caracteres",
       "group": "Grupo",
-      "alt": "O bien",
+      "alt": "Alternancia",
       "raw": "Código regex"
     },
     "explain": {
-      "start": "Inicio del texto (o de la línea con el flag m)",
-      "end": "Final del texto (o de la línea con el flag m)",
-      "boundary": "Un límite de palabra",
+      "start": "Inicio del texto (con el flag m, también de cada línea)",
+      "end": "Final del texto (con el flag m, también de cada línea)",
+      "boundary": "Límite de palabra: la posición entre un carácter de palabra y otro que no lo es",
       "digit": "Un dígito del 0 al 9",
-      "letter": "Una letra de la A a la Z, mayúscula o minúscula",
-      "word": "Una letra, un dígito o un guion bajo",
-      "space": "Un espacio, tabulador o salto de línea",
-      "any": "Cualquier carácter salvo un salto de línea",
-      "literal": "El texto exacto «{value}»",
-      "charset": "Un carácter de: {chars}",
-      "charsetNegated": "Cualquier carácter excepto: {chars}",
+      "letter": "Una letra de la A a la Z, mayúscula o minúscula, sin tildes ni ñ",
+      "word": "Un carácter de palabra: letra sin tilde, dígito o guion bajo",
+      "space": "Un carácter de espacio en blanco: espacio, tabulador o salto de línea",
+      "any": "Cualquier carácter excepto el salto de línea (con el flag s, también lo incluye)",
+      "literal": "El literal «{value}»",
+      "charset": "Un carácter de la clase: {chars}",
+      "charsetNegated": "Un carácter que no esté en la clase: {chars}",
       "groupCapture": "Grupo de captura",
       "groupNamed": "Grupo de captura llamado «{name}»",
-      "groupPlain": "Grupo (sin capturar)",
-      "alt": "Una de {count} opciones",
+      "groupPlain": "Grupo sin captura: agrupa, pero no guarda el texto",
+      "alt": "Alternancia: una de {count} opciones",
       "branch": "Opción {n}",
       "raw": "Construcción avanzada: {source}"
     },
@@ -270,10 +270,10 @@
       "exactly": "exactamente {min} veces",
       "atLeast": "{min} o más veces",
       "between": "de {min} a {max} veces",
-      "lazy": "lo menos posible"
+      "lazy": "perezoso: las mínimas repeticiones posibles"
     },
     "explanation": "Explicación",
-    "noExplanation": "Todavía no hay nada que explicar."
+    "noExplanation": "Introduce un patrón para ver su explicación."
   },
   "support": {
     "title": "Apoya mis proyectos",

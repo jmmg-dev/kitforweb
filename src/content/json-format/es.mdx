@@ -1,34 +1,34 @@
 export const faq = [
   {
     q: "¿Es seguro pegar aquí un JSON de producción?",
-    a: "Sí. El formateador se ejecuta entero en tu navegador con JavaScript. Nada de lo que pegas se sube, se registra ni se guarda en ningún servidor. Puedes comprobarlo en la pestaña Red de las DevTools de tu navegador.",
+    a: "Sí. El formateador se ejecuta íntegramente en tu navegador con JavaScript: el contenido no se sube, no se registra y no se almacena en ningún servidor. Puedes comprobarlo en la pestaña Red de las DevTools.",
   },
   {
-    q: "¿Por qué dice que mi JSON no es válido si funciona en JavaScript?",
-    a: "Los objetos literales de JavaScript son más permisivos que JSON. JSON exige comillas dobles en claves y textos, y no admite comentarios, comas finales, comillas simples, undefined, NaN ni Infinity.",
+    q: "¿Por qué mi JSON no es válido si funciona en JavaScript?",
+    a: "Porque la sintaxis de JSON es más estricta que la de los objetos literales de JavaScript. Exige comillas dobles en claves y cadenas, y no admite comentarios, comas finales, comillas simples, undefined, NaN ni Infinity.",
   },
   {
     q: "¿Muestra todos los errores o solo el primero?",
-    a: "Todos. El analizador sigue después del primer problema, subraya cada uno en su línea y columna exactas y los enumera en el panel de resultado. Pasa el ratón por un subrayado para leer el motivo.",
+    a: "Todos. El analizador es tolerante a errores: cuando encuentra uno, se recupera y continúa hasta el final del documento. Cada error se subraya en su línea y columna, y se enumera en el panel de resultado. Sitúa el puntero sobre un subrayado para leer la causa.",
   },
   {
     q: "¿Puedo formatear archivos JSON muy grandes?",
-    a: "Sí. Archivos de varios megas funcionan sin problema porque no hay que subir nada. La vista en árbol solo dibuja las ramas que despliegas, así que sigue siendo rápida con documentos grandes.",
+    a: "Sí, incluidos archivos de varios megabytes. Como el procesamiento es local, no hay tiempo de subida; el límite lo marca la memoria de tu equipo. La vista en árbol solo renderiza las ramas desplegadas, de modo que se mantiene fluida con documentos extensos.",
   },
 ];
 
 ## ¿Qué hace este formateador de JSON?
 
-Recibe cualquier texto JSON y te lo devuelve **validado, indentado y legible**, o **minificado** en una sola línea para ahorrar bytes. La validación ocurre mientras escribes: si algo falla, el punto exacto se subraya en el editor, igual que haría tu editor de código.
+Analiza un texto JSON y lo devuelve **validado e indentado**, o **minificado** en una sola línea para reducir su tamaño. La validación se ejecuta mientras escribes: cada error de sintaxis se subraya en su posición, como en un editor de código.
 
-A diferencia de la mayoría de formateadores online, muestra **todos** los errores a la vez —una coma que falta en la línea 3 y una llave sin cerrar en la línea 40—, así que puedes arreglarlo todo de una vez en lugar de ir error por error.
+El analizador no se detiene en el primer error: informa de **todos** a la vez —por ejemplo, una coma ausente en la línea 3 y una llave sin cerrar en la línea 40—, de modo que puedes corregirlos en una sola pasada.
 
 ## Cómo se usa
 
 1. Pega tu JSON a la izquierda, arrastra un archivo `.json` al editor o pulsa **Abrir archivo**.
-2. El resultado formateado aparece al instante a la derecha. Cambia entre **Formatear** y **Minificar**, elige 2 espacios, 4 espacios o tabuladores y, si quieres, **ordena las claves** alfabéticamente.
-3. Usa la vista **Árbol** para explorar datos muy anidados, plegando las ramas que no necesitas.
-4. Pulsa **Copiar**, o **Intercambiar** para llevar el resultado de vuelta a la entrada.
+2. El resultado aparece a la derecha. Elige entre **Formatear** y **Minificar**, la indentación (2 espacios, 4 espacios o tabuladores) y, opcionalmente, **ordena las claves** alfabéticamente, lo que facilita comparar dos documentos.
+3. Usa la vista **Árbol** para recorrer estructuras muy anidadas y contraer las ramas que no necesites.
+4. Pulsa **Copiar** para llevarte el resultado, o **Intercambiar** para usarlo como nueva entrada.
 
 ## Errores de JSON más comunes
 
@@ -42,4 +42,4 @@ A diferencia de la mayoría de formateadores online, muestra **todos** los error
 
 ## Formatear o minificar
 
-El JSON formateado es para personas: revisiones de código, depurar la respuesta de una API, leer un archivo de configuración. El JSON minificado es para máquinas: elimina todos los espacios y saltos de línea innecesarios, así que los payloads y los datos de prueba ocupan menos. Los dos contienen exactamente los mismos datos.
+El JSON formateado está pensado para su lectura: revisiones de código, depuración de respuestas de una API o archivos de configuración. El JSON minificado está pensado para su transmisión: elimina los espacios y saltos de línea que no aportan información y reduce el tamaño del payload. Ambos representan exactamente los mismos datos, porque en JSON el espacio en blanco fuera de las cadenas no es significativo.

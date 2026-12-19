@@ -1,29 +1,29 @@
 export const faq = [
   {
     q: "Can I use these tokens in production?",
-    a: "They are real, valid JWTs, but this tool is meant for testing: production tokens should be issued by your backend with keys that never leave your servers.",
+    a: "The tokens are valid JWTs, but the tool is intended for testing. In production, the token must be issued by the backend with a key that never leaves it: whoever holds the key can issue tokens on behalf of any user.",
   },
   {
     q: "Which key do I need for RS256 or ES256?",
-    a: "A private key in PKCS#8 PEM format (-----BEGIN PRIVATE KEY-----) or as a private JWK. Press Generate key pair to create one locally; the matching public key appears below the token so you can verify it.",
+    a: "A private key in PKCS#8 PEM format (-----BEGIN PRIVATE KEY-----) or as a JWK. Press Generate key pair to create one in your browser; the matching public key appears below the token so you can verify it.",
   },
   {
     q: "Are iat and exp added automatically?",
-    a: "Only if the payload does not already contain them. Disable iat or set exp to 0 to leave the payload exactly as you wrote it.",
+    a: "Only if the payload does not include them. Disable iat or set exp to 0 so that the payload is signed exactly as written.",
   },
 ];
 
 ## What does it do?
 
-It creates and **signs a JSON Web Token** from a payload you write. Choose the algorithm — HMAC (`HS256`, `HS384`, `HS512`), RSA (`RS*`, `PS*`), ECDSA (`ES*`) or `EdDSA` — paste a secret or a private key, and copy the token.
+It creates and **signs a JSON Web Token** from the given payload. It supports symmetric algorithms, HMAC (`HS256`, `HS384`, `HS512`), and asymmetric ones: RSA (`RS*`, `PS*`), ECDSA (`ES*`) and `EdDSA`.
 
-Signing uses the [jose](https://github.com/panva/jose) library and the browser's Web Crypto API. The payload, the key and the token never leave your device and are never saved.
+Signing is performed with the [jose](https://github.com/panva/jose) library and the Web Crypto API of the browser. The payload, the key and the token never leave your device and are not stored.
 
 ## How to use it
 
 1. Write the payload as a JSON object, or load the example.
-2. Pick the algorithm and type a secret, or press **Generate key pair** for asymmetric algorithms.
-3. Optionally add `iat`, an expiry in minutes (`exp`) and a key id (`kid`).
+2. Choose the algorithm and enter a secret or, for asymmetric ones, a private key. You can also press **Generate key pair**.
+3. Optionally, add `iat`, an expiry in minutes (`exp`) and a key identifier (`kid`), which tells the recipient which key to verify with.
 4. Copy the token or press **Open in JWT Decoder** to inspect it.
 
 ## HS256 or RS256?
@@ -31,7 +31,7 @@ Signing uses the [jose](https://github.com/panva/jose) library and the browser's
 | | HS256 | RS256 / ES256 |
 | --- | --- | --- |
 | Key | one shared secret | private key signs, public key verifies |
-| Who can verify | whoever knows the secret | anyone with the public key |
+| Who can verify | whoever knows the secret, who can also sign | anyone with the public key, which cannot sign |
 | Typical use | a single backend | identity providers, microservices, JWKS |
 
-Use a long random secret for HMAC: at least as many bytes as the hash size (32 bytes for HS256).
+The HMAC secret must be random and have at least as many bytes as the hash output (32 for HS256): a short one can be brute-forced from a single token.

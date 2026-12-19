@@ -42,7 +42,7 @@ test.describe("3.6 Web and HTTP", () => {
     await loadExample(page);
     const issues = page.getByTestId("header-issues");
     await expect(issues).toContainText("No Content-Security-Policy");
-    await expect(issues).toContainText("Cookie “session” lacks Secure");
+    await expect(issues).toContainText("Cookie “session” does not include Secure");
     await expect(issues).toContainText("nginx/1.25.3");
     await expect(page.getByTestId("header-list")).toContainText("Forces HTTPS for this domain");
   });

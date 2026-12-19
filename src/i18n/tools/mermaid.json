@@ -1,11 +1,11 @@
 {
   "en": {
     "name": "Mermaid Editor",
-    "short": "Live Mermaid editor with zoom, templates and SVG/PNG export.",
+    "short": "Edit Mermaid diagrams in real time, with zoom, templates and SVG/PNG export.",
     "title": "Mermaid Live Editor online",
-    "description": "Write Mermaid code and see the diagram live: flowcharts, sequence, class, state, ER, Gantt and more. Zoom, templates, SVG/PNG export and share links. 100% in your browser.",
+    "description": "Write Mermaid code and get the diagram in real time: flowchart, sequence, class, state, ER, Gantt and more. Zoom, templates, SVG/PNG export and share links. 100% in your browser.",
     "h1": "Mermaid Live Editor",
-    "lead": "Write Mermaid on the left and see the diagram update on the right.",
+    "lead": "Describe the diagram with Mermaid code on the left and check the result in real time on the right.",
     "preview": "Preview",
     "templates": "Templates",
     "template": {
@@ -16,22 +16,29 @@
       "er": "Entity relationship",
       "gantt": "Gantt",
       "pie": "Pie chart",
-      "mindmap": "Mind map"
+      "mindmap": "Mind map",
+      "timeline": "Timeline",
+      "journey": "User journey",
+      "quadrant": "Quadrant chart",
+      "xychart": "Bar and line chart",
+      "git": "Git graph"
     },
+    "pan": "Drag to move",
+    "select": "Normal pointer",
     "zoomOut": "Zoom out",
     "zoomReset": "Reset zoom",
     "zoomIn": "Zoom in",
     "fit": "Reset view",
     "code": "Mermaid code",
-    "placeholder": "flowchart LR\n  A --> B"
+    "placeholder": "Paste or drop Mermaid code…\nflowchart LR\n  A --> B"
   },
   "es": {
     "name": "Editor Mermaid",
-    "short": "Editor de Mermaid en vivo con zoom, plantillas y exportación SVG/PNG.",
+    "short": "Edita diagramas Mermaid en tiempo real, con zoom, plantillas y exportación SVG/PNG.",
     "title": "Editor de Mermaid online en vivo",
-    "description": "Escribe código Mermaid y ve el diagrama en vivo: diagramas de flujo, de secuencia, de clases, de estados, ER, Gantt y más. Zoom, plantillas, exportación SVG/PNG y enlaces para compartir. 100% en tu navegador.",
+    "description": "Escribe código Mermaid y obtén el diagrama en tiempo real: de flujo, de secuencia, de clases, de estados, ER, Gantt y más. Zoom, plantillas, exportación SVG/PNG y enlaces para compartir. 100% en tu navegador.",
     "h1": "Editor de Mermaid en vivo",
-    "lead": "Escribe Mermaid a la izquierda y mira cómo se actualiza el diagrama a la derecha.",
+    "lead": "Describe el diagrama con código Mermaid a la izquierda y comprueba el resultado en tiempo real a la derecha.",
     "preview": "Vista previa",
     "templates": "Plantillas",
     "template": {
@@ -42,14 +49,21 @@
       "er": "Entidad-relación",
       "gantt": "Gantt",
       "pie": "Gráfico circular",
-      "mindmap": "Mapa mental"
+      "mindmap": "Mapa mental",
+      "timeline": "Línea de tiempo",
+      "journey": "Recorrido de usuario",
+      "quadrant": "Cuadrantes",
+      "xychart": "Barras y líneas",
+      "git": "Ramas de Git"
     },
+    "pan": "Arrastrar para mover",
+    "select": "Puntero normal",
     "zoomOut": "Alejar",
     "zoomReset": "Restablecer zoom",
     "zoomIn": "Acercar",
     "fit": "Restablecer vista",
     "code": "Código Mermaid",
-    "placeholder": "flowchart LR\n  A --> B"
+    "placeholder": "Pega o arrastra código Mermaid…\nflowchart LR\n  A --> B"
   },
   "fr": {
     "name": "Éditeur Mermaid",
@@ -68,14 +82,21 @@
       "er": "Entité-relation",
       "gantt": "Gantt",
       "pie": "Camembert",
-      "mindmap": "Carte mentale"
+      "mindmap": "Carte mentale",
+      "timeline": "Chronologie",
+      "journey": "Parcours utilisateur",
+      "quadrant": "Quadrants",
+      "xychart": "Barres et lignes",
+      "git": "Branches Git"
     },
+    "pan": "Glisser pour déplacer",
+    "select": "Pointeur normal",
     "zoomOut": "Dézoomer",
     "zoomReset": "Réinitialiser le zoom",
     "zoomIn": "Zoomer",
     "fit": "Réinitialiser la vue",
     "code": "Code Mermaid",
-    "placeholder": "flowchart LR\n  A --> B"
+    "placeholder": "Collez ou déposez du code Mermaid…\nflowchart LR\n  A --> B"
   },
   "pt": {
     "name": "Editor Mermaid",
@@ -94,13 +115,20 @@
       "er": "Entidade-relacionamento",
       "gantt": "Gantt",
       "pie": "Gráfico de pizza",
-      "mindmap": "Mapa mental"
+      "mindmap": "Mapa mental",
+      "timeline": "Linha do tempo",
+      "journey": "Jornada do usuário",
+      "quadrant": "Quadrantes",
+      "xychart": "Barras e linhas",
+      "git": "Ramos do Git"
     },
+    "pan": "Arrastar para mover",
+    "select": "Ponteiro normal",
     "zoomOut": "Diminuir zoom",
     "zoomReset": "Redefinir zoom",
     "zoomIn": "Aumentar zoom",
     "fit": "Redefinir visualização",
     "code": "Código Mermaid",
-    "placeholder": "flowchart LR\n  A --> B"
+    "placeholder": "Cole ou arraste código Mermaid…\nflowchart LR\n  A --> B"
   }
 }

@@ -1,34 +1,34 @@
 export const faq = [
   {
     q: "Is it safe to paste production JSON here?",
-    a: "Yes. The formatter runs entirely in your browser with JavaScript. Nothing you paste is uploaded, logged or stored on any server. You can check it in the Network tab of your browser's DevTools.",
+    a: "Yes. The formatter runs entirely in your browser with JavaScript: the content is not uploaded, logged or stored on any server. You can check it in the Network tab of DevTools.",
   },
   {
-    q: "Why does it say my JSON is invalid when it works in JavaScript?",
-    a: "JavaScript object literals are more permissive than JSON. JSON requires double quotes around keys and strings, and does not allow comments, trailing commas, single quotes, undefined, NaN or Infinity.",
+    q: "Why is my JSON invalid when it works in JavaScript?",
+    a: "Because JSON syntax is stricter than that of JavaScript object literals. It requires double quotes around keys and strings, and does not allow comments, trailing commas, single quotes, undefined, NaN or Infinity.",
   },
   {
     q: "Does it show every error or only the first one?",
-    a: "Every error. The parser keeps going after the first problem, underlines each one at its exact line and column and lists them all in the result panel. Hover an underline to read the reason.",
+    a: "Every error. The parser is error-tolerant: when it finds one, it recovers and continues to the end of the document. Each error is underlined at its line and column and listed in the result panel. Hover an underline to read the cause.",
   },
   {
     q: "Can I format very large JSON files?",
-    a: "Yes. Files of several megabytes work fine because nothing has to be uploaded. The tree view only renders the branches you expand, so it stays fast with big documents.",
+    a: "Yes, including files of several megabytes. Processing is local, so there is no upload time; the limit is the memory of your device. The tree view only renders the expanded branches, so it stays responsive with large documents.",
   },
 ];
 
 ## What does this JSON formatter do?
 
-It takes any JSON text and gives it back **validated, indented and readable**, or **minified** into a single line to save bytes. Validation happens as you type: when something is wrong, the exact spot is underlined in the editor, the same way your code editor would do it.
+It parses a JSON text and returns it **validated and indented**, or **minified** into a single line to reduce its size. Validation runs as you type: each syntax error is underlined at its position, as in a code editor.
 
-Unlike most online formatters, it reports **all** the errors at once — a missing comma on line 3 and an unclosed brace on line 40 — so you can fix everything in one go instead of playing whack-a-mole.
+The parser does not stop at the first error: it reports **all** of them at once — for example, a missing comma on line 3 and an unclosed brace on line 40 — so you can fix them in a single pass.
 
 ## How to use it
 
 1. Paste your JSON on the left, drop a `.json` file onto the editor or click **Open file**.
-2. The formatted result appears on the right instantly. Switch between **Format** and **Minify**, choose 2 spaces, 4 spaces or tabs, and optionally **sort keys** alphabetically.
-3. Use the **Tree** view to explore deeply nested data, collapsing the branches you don't need.
-4. Click **Copy**, or **Swap** to send the result back to the input.
+2. The result appears on the right. Choose between **Format** and **Minify**, the indentation (2 spaces, 4 spaces or tabs) and, optionally, **sort keys** alphabetically, which makes two documents easier to compare.
+3. Use the **Tree** view to navigate deeply nested structures and collapse the branches you don't need.
+4. Click **Copy** to take the result, or **Swap** to use it as the new input.
 
 ## Common JSON errors
 
@@ -42,4 +42,4 @@ Unlike most online formatters, it reports **all** the errors at once — a missi
 
 ## Format vs. minify
 
-Formatted JSON is for humans: code reviews, debugging an API response, reading a config file. Minified JSON is for machines: it removes every unnecessary space and line break, which makes payloads and fixtures smaller. Both produce exactly the same data.
+Formatted JSON is meant to be read: code reviews, debugging API responses or configuration files. Minified JSON is meant to be transmitted: it removes the spaces and line breaks that carry no information and reduces the payload size. Both represent exactly the same data, because whitespace outside strings is not significant in JSON.

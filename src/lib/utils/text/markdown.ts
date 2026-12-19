@@ -66,6 +66,42 @@ export function tableOfContents(headings: Heading[]): string {
   return list.map((h) => `${"  ".repeat(h.depth - min)}- [${h.text}](#${h.slug})`).join("\n") + "\n";
 }
 
+const HEADING = /^#{1,6}\s+\S/;
+const TOC_LINE = /^\s*[-*+] \[.*\]\(#.*\)\s*$/;
+
+/**
+ * The document with a table of contents under its title (before the first heading when there is
+ * no title). One that is already there is updated in place instead of adding another.
+ */
+export function insertTableOfContents(md: string): string {
+  const headings = extractHeadings(md);
+  const toc = tableOfContents(headings).trimEnd();
+  if (!toc) return md;
+  const eol = md.includes("\r\n") ? "\r\n" : "\n";
+  const lines = md.split(/\r?\n/);
+  // Same lines with the code blocks blanked, so a "# comment" in one is not taken for a heading
+  const text = md
+    .replace(/\r\n/g, "\n")
+    .replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, (block) => block.replace(/[^\n]/g, ""))
+    .split("\n");
+  const first = text.findIndex((l) => HEADING.test(l));
+  const hasTitle = headings.length > 1 && headings[0].depth === 1;
+  const next = hasTitle ? text.findIndex((l, i) => i > first && HEADING.test(l)) : first;
+
+  const start = text.findIndex((l, i) => i < next && TOC_LINE.test(l));
+  if (start >= 0) {
+    let end = start;
+    while (end < next && TOC_LINE.test(text[end])) end++;
+    return [...lines.slice(0, start), ...toc.split("\n"), ...lines.slice(end)].join(eol);
+  }
+  const at = hasTitle ? first + 1 : first;
+  const before = lines.slice(0, at);
+  if (before.length && before[before.length - 1].trim()) before.push("");
+  const after = lines.slice(at);
+  while (after.length && !after[0].trim()) after.shift();
+  return [...before, ...toc.split("\n"), "", ...after].join(eol);
+}
+
 const DOCUMENT_CSS = `body{max-width:760px;margin:40px auto;padding:0 16px;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#1f2328}
 h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}
 code{background:#eff1f3;padding:.2em .4em;border-radius:6px;font-size:85%}

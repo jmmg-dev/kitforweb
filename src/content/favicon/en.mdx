@@ -1,21 +1,21 @@
 export const faq = [
   {
     q: "Do I still need favicon.ico?",
-    a: "Yes. Some browsers, RSS readers and tools request /favicon.ico directly without reading your HTML. The generated .ico contains 16, 32 and 48px versions; modern browsers prefer favicon.svg when it exists.",
+    a: "Yes. Some browsers, RSS readers and other tools request /favicon.ico directly, without parsing the HTML. The generated file contains 16, 32 and 48 px versions; modern browsers use favicon.svg when it is declared.",
   },
   {
     q: "What is a maskable icon?",
-    a: "Android crops PWA icons into circles, squircles or other shapes. A maskable icon has a solid background and keeps the logo inside the central safe zone, so nothing important is cut off.",
+    a: "An icon prepared for Android to crop with the shape defined by the device, such as a circle. It has an opaque background up to the edges and places the logo in the central safe zone, so cropping does not affect the drawing.",
   },
   {
     q: "Is my logo uploaded?",
-    a: "No. The icons are drawn on a canvas in your browser and the ZIP is built locally with JSZip.",
+    a: "No. The icons are rendered on a canvas in your browser and the ZIP is generated locally with JSZip.",
   },
 ];
 
 ## What does it do?
 
-From **one image** it generates the **complete set of icons** a modern website needs, plus the files that reference them:
+From **one image** it generates the **icons each platform requests**, plus the files that declare them:
 
 | File | Size | Used by |
 | --- | --- | --- |
@@ -26,9 +26,9 @@ From **one image** it generates the **complete set of icons** a modern website n
 | icon-maskable-512.png | 512 | Android adaptive icons |
 | site.webmanifest | — | PWA metadata |
 
-It also writes the **link tags** for your head, and lets you download everything as a **ZIP**.
+It also generates the **link tags** for the `head` of your page and lets you download the whole set as a **ZIP**.
 
 ## Tips
 
-- Start from an **SVG** or a square PNG of at least 512px.
-- Logos with thin details become unreadable at 16px: simplify the 16 and 32px versions if needed.
+- Use an **SVG** or a square PNG of at least 512 px: enlarging a smaller image produces blurry icons.
+- Fine details are lost at 16 px. If your logo has them, prepare a simplified version for the 16 and 32 px sizes.

@@ -33,7 +33,7 @@ describe("Password generator", () => {
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
 
     await user.click(screen.getByRole("switch", { name: "a–z" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("Elige al menos un tipo de carácter.");
+    expect(screen.getByRole("alert")).toHaveTextContent("Selecciona al menos un conjunto de caracteres.");
   });
 
   it("generates .env secrets in each format", async () => {

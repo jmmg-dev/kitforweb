@@ -1,13 +1,42 @@
 import { forceLinting } from "@codemirror/lint";
 import { EditorView } from "@codemirror/view";
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { statusStore } from "@/lib/status-store";
+import { dropFile } from "@/tests/render";
 import CodeEditorImpl from "./code-editor-impl";
+import { FileDrop } from "./file-drop";
 
 // The real CodeMirror editor (component tests use a textarea stand-in, see src/tests/next-mocks.tsx).
 const content = (label: string) => screen.getByRole("textbox", { name: label });
 const viewOf = (label: string) => EditorView.findFromDOM(content(label))!;
+
+describe("dropping files on the editor", () => {
+  it("replaces the text with a dropped file, ignoring binary ones", async () => {
+    const onChange = vi.fn();
+    const { container } = render(<CodeEditorImpl value="old" onChange={onChange} ariaLabel="Drop" />);
+    dropFile(content("Drop"), new File(["\u0000\u0001\u0002"], "a.bin"));
+    dropFile(content("Drop"), new File(["new text"], "a.txt"));
+    await waitFor(() => expect(onChange).toHaveBeenCalledWith("new text"));
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(within(container).getByTestId("code-editor")).toHaveTextContent("new text");
+  });
+
+  it("takes no files when read-only, and leaves them to a drop zone around it", async () => {
+    render(<CodeEditorImpl value="old" ariaLabel="Read" readOnly />);
+    dropFile(content("Read"), new File(["new"], "a.txt"));
+    const onText = vi.fn();
+    render(
+      <FileDrop onText={onText}>
+        <CodeEditorImpl value="old" ariaLabel="Inside" />
+      </FileDrop>,
+    );
+    dropFile(content("Inside"), new File(["new"], "a.txt"));
+    await waitFor(() => expect(onText).toHaveBeenCalledWith("new", expect.any(File)));
+    expect(viewOf("Read").state.doc.toString()).toBe("old");
+    expect(viewOf("Inside").state.doc.toString()).toBe("old");
+  });
+});
 
 describe("CodeEditor (CodeMirror)", () => {
   it("shows the value, reports edits and follows external changes", async () => {

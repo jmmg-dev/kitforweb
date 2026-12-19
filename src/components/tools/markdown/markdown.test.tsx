@@ -1,7 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import * as download from "@/lib/download";
-import { pickFile, renderWithIntl, setEditor, stubClipboard } from "@/tests/render";
+import { editorValue, pickFile, renderWithIntl, setEditor } from "@/tests/render";
 import MarkdownTool from "./markdown";
 
 const mermaid = vi.hoisted(() => ({ svg: "<svg data-testid='md-diagram'></svg>", error: null as string | null }));
@@ -11,9 +11,9 @@ describe("Markdown", () => {
   it("previews the example with tables, highlighted code and Mermaid, and exports it", async () => {
     const save = vi.spyOn(download, "downloadBlob").mockImplementation(() => {});
     const { user } = renderWithIntl(<MarkdownTool />);
-    const writeText = stubClipboard();
     expect(screen.getByText(/Escribe Markdown a la izquierda/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Índice" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Insertar índice" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "MD" })).toBeDisabled();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     const preview = await screen.findByTestId("md-preview");
     expect(screen.getByRole("heading", { level: 1, name: "kitforweb" })).toBeInTheDocument();
@@ -23,8 +23,14 @@ describe("Markdown", () => {
     expect(screen.getByTestId("md-diagram")).toBeInTheDocument();
     expect(screen.getByTestId("md-stats")).toHaveTextContent(/palabras · 1 min/);
 
-    await user.click(screen.getByRole("button", { name: "Índice" }));
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("- [Features](#features)"));
+    await user.click(screen.getByRole("button", { name: "Insertar índice" }));
+    expect(editorValue("Markdown")).toMatch(/^# kitforweb\n\n- \[Features\]\(#features\)\n/);
+    await user.click(screen.getByRole("button", { name: "MD" }));
+    expect(save).toHaveBeenCalledWith(
+      expect.stringContaining("- [Features](#features)"),
+      "kitforweb.md",
+      expect.stringContaining("text/markdown"),
+    );
     await user.click(screen.getByRole("button", { name: "HTML" }));
     expect(save).toHaveBeenCalledWith(expect.any(Blob), "kitforweb.html");
     await user.click(screen.getByRole("button", { name: "Limpiar" }));

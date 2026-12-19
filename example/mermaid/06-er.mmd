@@ -1,0 +1,53 @@
+erDiagram
+  CUSTOMER ||--o{ ORDER : places
+  CUSTOMER ||--o| PROFILE : has
+  CUSTOMER }o--o{ ADDRESS : "ships to"
+  ORDER ||--|{ ORDER_LINE : contains
+  PRODUCT ||--o{ ORDER_LINE : "appears in"
+  CATEGORY ||--o{ PRODUCT : groups
+  CATEGORY |o--o{ CATEGORY : "parent of"
+  ORDER ||..o| INVOICE : generates
+
+  CUSTOMER {
+    uuid id PK
+    string email UK "lowercase"
+    string full_name
+    timestamp created_at
+  }
+  PROFILE {
+    uuid customer_id PK, FK
+    string avatar_url
+    jsonb preferences
+  }
+  ADDRESS {
+    int id PK
+    string street
+    string postal_code
+  }
+  ORDER {
+    int id PK
+    uuid customer_id FK
+    decimal total
+    string status "pending, paid, sent"
+  }
+  ORDER_LINE {
+    int order_id PK, FK
+    int product_id PK, FK
+    int quantity
+  }
+  PRODUCT {
+    int id PK
+    int category_id FK
+    string sku UK
+    decimal price
+  }
+  CATEGORY {
+    int id PK
+    int parent_id FK
+    string name
+  }
+  INVOICE {
+    int id PK
+    int order_id FK
+    date issued_on
+  }

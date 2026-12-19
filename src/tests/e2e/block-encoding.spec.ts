@@ -22,11 +22,11 @@ test.describe("3.2 Encoding and tokens", () => {
     const payload = b64({ name: "Ada", exp: 4102444800000 });
     await typeInEditor(page, input, `${header}.${payload.slice(0, 12)}\n${payload.slice(12)}.sig`);
     await expect(page.getByText('"name": "Ada"')).toBeVisible();
-    await expect(page.getByRole("note")).toContainText("«exp» parece estar en milisegundos");
+    await expect(page.getByRole("note")).toContainText("«exp» parece estar expresado en milisegundos");
     await expect(page.getByRole("note")).toContainText("2100");
 
     await typeInEditor(page, input, `${b64({ alg: "RSA-OAEP", enc: "A256GCM" })}.a.b.c.d`);
-    await expect(page.getByRole("alert").filter({ hasText: "JWE" })).toContainText("Es un JWE, un token cifrado");
+    await expect(page.getByRole("alert").filter({ hasText: "JWE" })).toContainText("El token es un JWE");
   });
 
   test("URL parameters are decoded, including the fragment and nested URLs", async ({ page }) => {

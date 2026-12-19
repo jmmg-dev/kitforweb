@@ -1,34 +1,34 @@
 export const faq = [
   {
     q: "When should I use encodeURIComponent instead of encodeURI?",
-    a: "Use encodeURIComponent for a single piece that goes inside a URL, like a query value or a path segment. Use encodeURI only for a whole URL that already has the right structure.",
+    a: "Use encodeURIComponent for a fragment that is inserted into a URL, such as a query value or a path segment: it also encodes the delimiters, so they do not alter the structure. Use encodeURI only with a complete, already structured URL.",
   },
   {
     q: "Why is a space sometimes %20 and sometimes +?",
-    a: "%20 is the generic percent-encoding of a space. The + comes from HTML form encoding (application/x-www-form-urlencoded), which URLSearchParams also uses for query strings.",
+    a: "Because there are two conventions. %20 is the percent-encoding defined for any URL. The + comes from HTML form encoding (application/x-www-form-urlencoded), which URLSearchParams also applies, and it only stands for a space in the query string.",
   },
   {
     q: "What does \"URI malformed\" mean?",
-    a: "There is a % not followed by two hexadecimal digits, or the bytes do not form valid UTF-8. The tool tells you where the problem starts.",
+    a: "That the string contains a % not followed by two hexadecimal digits, or that the resulting bytes do not form a valid UTF-8 sequence. The tool states the position where the problem starts.",
   },
 ];
 
 ## What does it do?
 
-It **percent-encodes** text so it can travel safely inside a URL, and **decodes** it back. When encoding, it shows the three variants side by side so you can pick the right one:
+It applies or reverses **percent-encoding**, which replaces the characters not allowed or reserved in a URL with `%` and their hexadecimal value in UTF-8. When encoding, it shows the three variants so you can compare them:
 
-| Function | Keeps | Typical use |
+| Function | Characters it keeps | Typical use |
 | --- | --- | --- |
 | `encodeURIComponent` | letters, digits and `- _ . ! ~ * ' ( )` | a query value or path segment |
-| `encodeURI` | also `: / ? # & = ,` | a complete URL |
-| form encoding | like the first one, space becomes `+` | HTML forms, URLSearchParams |
+| `encodeURI` | also `; / ? : @ & = + $ , #` | a complete URL |
+| form encoding | letters, digits and `- _ . *`; the space becomes `+` | HTML forms, URLSearchParams |
 
 ## Example
 
-Building `?q=` with the user input `rock & roll` using `encodeURI` gives `?q=rock%20&%20roll`: the `&` starts a new parameter and the search breaks. With `encodeURIComponent` you get `rock%20%26%20roll`, which arrives intact.
+Suppose the user searches for `rock & roll` and you build the `?q=` parameter. With `encodeURI` you get `?q=rock%20&%20roll`: the `&` is left unencoded and the server interprets it as the start of another parameter. With `encodeURIComponent` you get `rock%20%26%20roll`, which the server decodes to the original value.
 
 ## How to use it
 
-1. Type the text to encode, or switch to **Decode** and paste the encoded text.
-2. When decoding form data, enable **+ is a space**.
-3. Press **Swap** to round-trip the result.
+1. Enter the text to encode, or switch to **Decode** and enter the encoded text.
+2. If the data comes from a form, enable **+ is a space**.
+3. Press **Swap** to perform the inverse operation with the result.

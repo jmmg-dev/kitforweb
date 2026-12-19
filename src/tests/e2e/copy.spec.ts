@@ -44,7 +44,7 @@ test("JSON Diff copies each side and the differences, but not an 'identical' sta
   await modified.click();
   await page.keyboard.press("ControlOrMeta+a");
   await page.keyboard.insertText(await clipboard(page));
-  await expect(page.getByText("Both documents are identical.")).toBeVisible();
+  await expect(page.getByText("The two documents are equivalent.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Copy Differences" })).toHaveCount(0);
 });
 

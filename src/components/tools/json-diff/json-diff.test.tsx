@@ -6,7 +6,7 @@ import JsonDiff from "./json-diff";
 describe("JSON diff", () => {
   it("lists what was added, removed and changed in the example", async () => {
     const { user } = renderWithIntl(<JsonDiff />);
-    expect(screen.getByText(/Pega un documento JSON en cada editor/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce un documento JSON en cada editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     const list = await screen.findByRole("list", { name: "Diferencias" });
     expect(screen.getByText("2 añadidos")).toBeInTheDocument();
@@ -26,7 +26,7 @@ describe("JSON diff", () => {
     renderWithIntl(<JsonDiff />);
     setEditor("Original", '{"a": 1}');
     setEditor("Modificado", '{ "a": 1 }');
-    expect(await screen.findByText("Los dos documentos son idénticos.")).toBeInTheDocument();
+    expect(await screen.findByText("Los dos documentos son equivalentes.")).toBeInTheDocument();
     setEditor("Modificado", JSON.stringify({ a: 1, long: "x".repeat(100) }));
     expect(await screen.findByText(/x…$/)).toBeInTheDocument();
   });

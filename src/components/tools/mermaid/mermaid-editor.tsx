@@ -2,8 +2,10 @@
 
 import { CircleAlert, Download, ImageDown } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { CodeEditor } from "@/components/shared/code-editor";
 import { useDiagramZoom, ZoomControls } from "@/components/shared/diagram-zoom";
+import { FileOpenButton } from "@/components/shared/file-drop";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -13,7 +15,7 @@ import { useToolInput } from "@/hooks/use-tool-input";
 import { useMermaid } from "@/hooks/use-mermaid";
 import { downloadBlob } from "@/lib/download";
 import { embedFont, svgToPng } from "@/lib/svg-export";
-import { mermaidTemplates, type MermaidTemplate } from "./templates";
+import { mermaidTemplates, templateOf, type MermaidTemplate } from "./templates";
 
 const isShared = (v: unknown): v is { code: string } =>
   typeof v === "object" && v !== null && typeof (v as { code?: unknown }).code === "string";
@@ -25,9 +27,13 @@ export default function MermaidEditor() {
   const [code, setCode] = useToolInput("mermaid", mermaidTemplates.flowchart, {
     initial: () => share.readInitial()?.code ?? null,
   });
+  // The last type of diagram in the editor: "Example" loads that one, also after clearing it
+  const current = templateOf(code);
+  const [example, setExample] = useState<MermaidTemplate>(current ?? "flowchart");
+  if (current && current !== example) setExample(current);
   const debounced = useDebounced(code, 300);
   const { svg, error } = useMermaid(debounced);
-  const { zoom, setZoom, ref: previewRef } = useDiagramZoom();
+  const { zoom, setZoom, mode, setMode, ref: previewRef } = useDiagramZoom();
 
   return (
     <ToolShell
@@ -35,14 +41,15 @@ export default function MermaidEditor() {
       inputLabel="diagram.mmd"
       outputLabel={t("preview")}
       defaultInputSize={40}
-      onExample={() => setCode(mermaidTemplates.flowchart)}
+      onExample={() => setCode(mermaidTemplates[example])}
       onClear={() => setCode("")}
       inputCopy={code}
+      inputActions={<FileOpenButton accept=".mmd,.mermaid,.txt,text/plain" onText={setCode} />}
       // The preview copies the rendered SVG; the code is copied from the editor.
       outputCopy={svg ?? ""}
       onShare={() => share.createLink({ code })}
       toolbar={
-        <Select onValueChange={(v) => setCode(mermaidTemplates[v as MermaidTemplate])}>
+        <Select value={current ?? ""} onValueChange={(v) => setCode(mermaidTemplates[v as MermaidTemplate])}>
           <SelectTrigger size="sm" className="h-7 w-auto gap-1 text-xs" aria-label={t("templates")}>
             <SelectValue placeholder={t("templates")} />
           </SelectTrigger>
@@ -60,7 +67,16 @@ export default function MermaidEditor() {
           <ZoomControls
             zoom={zoom}
             setZoom={setZoom}
-            labels={{ zoomOut: t("zoomOut"), zoomReset: t("zoomReset"), zoomIn: t("zoomIn"), fit: t("fit") }}
+            mode={mode}
+            setMode={setMode}
+            labels={{
+              pan: t("pan"),
+              select: t("select"),
+              zoomOut: t("zoomOut"),
+              zoomReset: t("zoomReset"),
+              zoomIn: t("zoomIn"),
+              fit: t("fit"),
+            }}
           />
           <Button
             type="button"
@@ -88,7 +104,7 @@ export default function MermaidEditor() {
       }
       input={<CodeEditor value={code} onChange={setCode} ariaLabel={t("code")} placeholder={t("placeholder")} />}
       output={
-        <div ref={previewRef} className="relative flex h-full min-h-0 flex-col">
+        <div className="relative flex h-full min-h-0 flex-col">
           {error && (
             <div
               role="alert"
@@ -101,7 +117,7 @@ export default function MermaidEditor() {
           {!svg && !error ? (
             <p className="p-4 text-sm text-muted-foreground">{tc("emptyHint")}</p>
           ) : (
-            <div className="min-h-0 flex-1 overflow-auto p-4" data-testid="mermaid-preview">
+            <div ref={previewRef} className="min-h-0 flex-1 overflow-auto p-4" data-testid="mermaid-preview">
               <div
                 className="origin-top-left transition-transform [&_svg]:h-auto [&_svg]:max-w-none"
                 style={{ transform: `scale(${zoom})`, opacity: error ? 0.4 : 1 }}

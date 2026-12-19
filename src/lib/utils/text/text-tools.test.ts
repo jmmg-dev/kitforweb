@@ -8,7 +8,14 @@ import { changeBlocks, collapse, computeDiff, unifiedPatch } from "./diff";
 // add-doc:off keyboard start
 // import { combo, keyLabel, locationName, shortcutCondition, shortcutSnippet, type KeyInfo } from "./keyboard";
 // add-doc:off keyboard end
-import { extractHeadings, htmlDocument, markdownStats, slugify, tableOfContents } from "./markdown";
+import {
+  extractHeadings,
+  htmlDocument,
+  insertTableOfContents,
+  markdownStats,
+  slugify,
+  tableOfContents,
+} from "./markdown";
 
 describe("case converter", () => {
   it("converts between identifier styles", () => {
@@ -332,6 +339,22 @@ describe("markdown helpers", () => {
       "- [Install](#install)\n- [Install](#install-1)\n  - [Usage & API](#usage--api)\n",
     );
     expect(tableOfContents([])).toBe("");
+  });
+
+  it("inserts the table of contents under the title and updates it in place", () => {
+    const out = insertTableOfContents("# T\nIntro\n\n```sh\n# not a heading\n```\n\n## A\n\n## B\n");
+    expect(out).toBe("# T\n\n- [A](#a)\n- [B](#b)\n\nIntro\n\n```sh\n# not a heading\n```\n\n## A\n\n## B\n");
+    expect(insertTableOfContents(out)).toBe(out);
+    expect(insertTableOfContents(out.replace("## B", "## C"))).toBe(
+      out.replace("- [B](#b)", "- [C](#c)").replace("## B", "## C"),
+    );
+  });
+
+  it("inserts it before the first heading without a title, and keeps CRLF", () => {
+    expect(insertTableOfContents("Intro\r\n## A\r\n## B")).toBe(
+      "Intro\r\n\r\n- [A](#a)\r\n- [B](#b)\r\n\r\n## A\r\n## B",
+    );
+    expect(insertTableOfContents("no headings")).toBe("no headings");
   });
 
   it("counts words outside code", () => {

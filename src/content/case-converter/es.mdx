@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "¿Cómo se tratan los acrónimos como HTTP o XML?",
-    a: "Se mantienen como una sola palabra: XMLHttpRequest pasa a xml_http_request y getHTTPResponseCode a get-http-response-code. Los números se quedan unidos a la palabra anterior.",
+    a: "Como una sola palabra: XMLHttpRequest produce xml_http_request y getHTTPResponseCode produce get-http-response-code. El límite se detecta en la última mayúscula antes de una minúscula. Los dígitos se mantienen unidos a la palabra anterior.",
   },
   {
     q: "¿Puedo convertir muchos nombres a la vez?",
-    a: "Sí. Pega un identificador por línea, por ejemplo las columnas de una tabla o las claves de la respuesta de una API, y cada estilo muestra la lista entera convertida.",
+    a: "Sí. Introduce un identificador por línea, por ejemplo las columnas de una tabla o las claves de una respuesta de API, y cada convención muestra la lista completa convertida.",
   },
   {
     q: "¿Qué estilo debo usar?",
-    a: "Depende del ecosistema: camelCase para variables de JavaScript y JSON de APIs en JS, PascalCase para clases y componentes de React, snake_case para Python y columnas SQL, kebab-case para URLs, clases CSS y nombres de fichero, y CONSTANT_CASE para constantes y variables de entorno.",
+    a: "El que establezca la convención de cada ecosistema: camelCase en variables de JavaScript y en APIs JSON de ese entorno, PascalCase en clases y componentes de React, snake_case en Python y columnas SQL, kebab-case en URLs, clases CSS y nombres de archivo, y CONSTANT_CASE en constantes y variables de entorno.",
   },
 ];
 
 ## ¿Qué hace?
 
-Convierte identificadores y texto entre las **convenciones de nombres** del código: `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, `CONSTANT_CASE`, `Title Case`, `Sentence case`, `dot.case`, `path/case` y `Train-Case`. Las palabras se detectan desde cualquier estilo, así que puedes pegar una mezcla.
+Convierte identificadores entre las **convenciones de nombres** habituales: `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, `CONSTANT_CASE`, `Title Case`, `Sentence case`, `dot.case`, `path/case` y `Train-Case`. Cada identificador se divide en palabras sea cual sea su formato de origen, por lo que la lista puede mezclar varios.
 
 ## Usos típicos
 
-- Pasar columnas de base de datos (`created_at`) a propiedades de TypeScript (`createdAt`).
-- Convertir el nombre de un componente en nombre de fichero (`UserProfileCard` → `user-profile-card`).
-- Crear nombres de variables de entorno (`apiBaseUrl` → `API_BASE_URL`).
+- Convertir columnas de base de datos (`created_at`) en propiedades de TypeScript (`createdAt`).
+- Derivar el nombre de archivo de un componente (`UserProfileCard` → `user-profile-card`).
+- Generar nombres de variables de entorno (`apiBaseUrl` → `API_BASE_URL`).
 
 ## Ejemplo
 

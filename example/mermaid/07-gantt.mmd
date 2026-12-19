@@ -1,0 +1,19 @@
+gantt
+  title Website launch
+  dateFormat YYYY-MM-DD
+  axisFormat %d-%m-%Y
+  tickInterval 1week
+  excludes weekends
+  section Design
+  Research              :done, d1, 2026-11-02, 5d
+  Wireframes            :done, d2, after d1, 5d
+  Final design          :active, d3, after d2, 8d
+  section Development
+  Frontend              :f1, after d2, 15d
+  API                   :crit, b1, after d2, 12d
+  Payments              :crit, active, b2, after b1, 6d
+  Data migration        :crit, done, b3, 2026-11-16, 3d
+  section Launch
+  Testing               :t1, after f1, 5d
+  Go-live               :milestone, m1, after t1, 0d
+  Support               :s1, after m1, 10d

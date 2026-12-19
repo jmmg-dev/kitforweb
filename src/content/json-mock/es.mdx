@@ -1,28 +1,28 @@
 export const faq = [
   {
-    q: "¿Cómo sabe qué tipo de dato falso generar?",
-    a: "Mira cada clave y su valor de ejemplo. Claves como email, firstName, city, price o createdAt reciben valores realistas acordes; las fechas ISO, los UUID y las URL del ejemplo se reconocen por su formato.",
+    q: "¿Cómo se decide qué dato generar en cada campo?",
+    a: "Se analizan el nombre de cada clave y su valor de ejemplo. Claves como email, firstName, city, price o createdAt se asocian a un generador específico; las fechas ISO, los UUID y las URL se reconocen por su formato. El resto recibe un valor aleatorio del mismo tipo.",
   },
   {
     q: "¿Puedo obtener los mismos datos siempre?",
-    a: "Sí. La semilla hace que el resultado sea reproducible: el mismo ejemplo, el mismo número de registros y la misma semilla generan siempre los mismos datos, ideal para tests de snapshot. Pulsa Regenerar para una semilla nueva.",
+    a: "Sí. El generador es pseudoaleatorio y parte de una semilla: con el mismo ejemplo, el mismo número de registros y la misma semilla, la secuencia es idéntica, lo que permite usar los datos en tests de snapshot. Pulsa Regenerar para cambiar la semilla.",
   },
   {
     q: "¿Los datos son reales?",
-    a: "No. Todos los valores se generan al azar con Faker. Los nombres, emails y direcciones parecen reales pero no pertenecen a nadie.",
+    a: "No. Todos los valores se generan con la librería Faker. Los nombres, emails y direcciones son verosímiles, pero no proceden de datos de personas reales.",
   },
 ];
 
 ## ¿Qué hace?
 
-A partir de **un registro de ejemplo** genera **N registros falsos pero realistas** con exactamente la misma estructura: mismas claves, mismo anidamiento, mismos tipos. Perfecto para poblar una base de datos, montar la interfaz antes de que exista la API o escribir tests.
+A partir de **un registro de ejemplo** genera **N registros sintéticos** con la misma estructura: las mismas claves, el mismo anidamiento y los mismos tipos. Sirve para poblar una base de datos, desarrollar la interfaz antes de que la API esté disponible o preparar fixtures de test.
 
 ## Cómo se usa
 
-1. Pega un objeto de ejemplo (o un array; todas sus claves se combinan en una plantilla).
-2. Elige cuántos **registros** necesitas (hasta 1.000).
-3. Mantén la **semilla** para obtener los mismos datos otra vez, o pulsa **Regenerar**.
-4. Copia el array o llévalo a la entrada con Intercambiar para afinarlo.
+1. Introduce un objeto de ejemplo o un array; en ese caso, las claves de todos sus elementos se combinan en una única plantilla.
+2. Indica el número de **registros** (hasta 1.000).
+3. Conserva la **semilla** para reproducir los mismos datos o pulsa **Regenerar** para obtener otros.
+4. Copia el array o pulsa **Intercambiar** para usarlo como nuevo ejemplo.
 
 ## Campos reconocidos
 
@@ -37,4 +37,4 @@ A partir de **un registro de ejemplo** genera **N registros falsos pero realista
 | `avatar`, `image`, URLs | URL de imagen o web |
 | booleanos, otros números y textos | valor aleatorio del mismo tipo |
 
-Los arrays tienen hasta cinco elementos creados a partir del primero, y `null` sigue siendo `null`.
+Los arrays contienen un máximo de cinco elementos, generados a partir del primero. Los valores `null` se conservan.

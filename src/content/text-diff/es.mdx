@@ -1,31 +1,31 @@
 export const faq = [
   {
     q: "¿Se suben mis textos para compararlos?",
-    a: "No. La comparación se ejecuta en un Web Worker dentro de tu navegador, así que incluso los ficheros largos se comparan sin bloquear la página y sin salir de tu equipo.",
+    a: "No. La comparación se ejecuta en un Web Worker de tu navegador, un hilo independiente del de la interfaz: los archivos extensos no bloquean la página y el contenido no sale de tu equipo.",
   },
   {
     q: "¿Qué significan los dos tonos de resaltado?",
-    a: "El fondo claro marca las líneas que han cambiado; el más intenso marca las palabras exactas que difieren dentro de esas líneas, para que un cambio de un carácter se vea enseguida.",
+    a: "El fondo tenue marca las líneas modificadas; el tono intenso, las palabras concretas que difieren dentro de ellas. Así se localiza un cambio de un solo carácter en una línea larga.",
   },
   {
     q: "¿Puedo obtener el resultado como parche?",
-    a: "Sí. La acción Copiar copia un diff unificado, el formato que imprime git diff, que puedes pegar en una revisión, en una incidencia o aplicar con git apply.",
+    a: "Sí. La acción Copiar genera un diff unificado, el formato de git diff, que se puede adjuntar a una revisión o aplicar con git apply.",
   },
 ];
 
 ## ¿Qué hace?
 
-**Compara dos textos** (código, configuración, contratos, SQL…) y muestra qué ha cambiado **línea a línea y palabra a palabra**, **lado a lado** o **en línea** como en una pull request.
+**Compara dos textos** (código, configuración, documentos, SQL…) y muestra las diferencias **por línea y por palabra**, en dos columnas (**lado a lado**) o en una sola (**en línea**), como en una pull request.
 
 ## Opciones
 
-- **Ignorar espacios**: la sangría o los espacios finales no cuentan como cambios.
-- **Ignorar mayúsculas**: `SELECT` y `select` son lo mismo.
-- **Solo cambios**: oculta las zonas largas sin cambios y deja tres líneas de contexto.
-- **Intercambiar**: cambia de lado el original y el modificado.
+- **Ignorar espacios**: no considera cambios la indentación ni los espacios al final de línea.
+- **Ignorar mayúsculas**: trata `SELECT` y `select` como iguales.
+- **Solo cambios**: oculta los bloques sin modificar y conserva tres líneas de contexto, como git diff.
+- **Intercambiar**: invierte el original y el modificado.
 
 ## Usos típicos
 
-- Comprobar qué ha cambiado de verdad un formateador o una refactorización.
-- Comparar dos versiones de un fichero de configuración entre entornos.
-- Revisar un texto antes y después de una edición cuando no hay control de versiones.
+- Verificar qué ha modificado un formateador o una refactorización.
+- Comparar un archivo de configuración entre dos entornos.
+- Revisar los cambios de un texto que no está bajo control de versiones.

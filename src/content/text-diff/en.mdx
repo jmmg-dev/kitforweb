@@ -1,31 +1,31 @@
 export const faq = [
   {
     q: "Are my texts uploaded to compare them?",
-    a: "No. The comparison runs in a Web Worker inside your browser, so even long files are compared without freezing the page and without leaving your device.",
+    a: "No. The comparison runs in a Web Worker in your browser, a thread separate from the interface: long files do not block the page and the content never leaves your device.",
   },
   {
     q: "What do the two colours of highlight mean?",
-    a: "The light background marks lines that changed; the stronger one marks the exact words that differ inside those lines, so a one-character change is easy to spot.",
+    a: "The faint background marks the modified lines; the strong tone marks the specific words that differ inside them. This makes it possible to locate a single-character change in a long line.",
   },
   {
     q: "Can I get the result as a patch?",
-    a: "Yes. The Copy action copies a unified diff, the format git diff prints, which you can paste into a review, an issue or apply with git apply.",
+    a: "Yes. The Copy action generates a unified diff, the git diff format, which can be attached to a review or applied with git apply.",
   },
 ];
 
 ## What does it do?
 
-It **compares two texts** (code, configuration, contracts, SQL…) and shows what changed **line by line and word by word**, either **side by side** or **inline** like a pull request.
+It **compares two texts** (code, configuration, documents, SQL…) and shows the differences **by line and by word**, in two columns (**side by side**) or in a single one (**inline**), as in a pull request.
 
 ## Options
 
-- **Ignore whitespace**: indentation or trailing spaces do not count as changes.
-- **Ignore case**: `SELECT` and `select` are the same.
-- **Only changes**: hides long unchanged regions and keeps three lines of context.
+- **Ignore whitespace**: does not treat indentation or trailing spaces as changes.
+- **Ignore case**: treats `SELECT` and `select` as equal.
+- **Only changes**: hides the unmodified blocks and keeps three lines of context, like git diff.
 - **Swap**: exchanges the original and the modified text.
 
 ## Typical uses
 
-- Check what a formatter or a refactor really changed.
-- Compare two versions of a config file between environments.
-- Review a text before and after an edit when there is no version control.
+- Verify what a formatter or a refactor has modified.
+- Compare a configuration file between two environments.
+- Review the changes of a text that is not under version control.

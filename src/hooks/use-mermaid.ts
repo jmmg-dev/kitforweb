@@ -36,11 +36,17 @@ function siteColors(): Record<string, string> | null {
   const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   if (!ctx) return null;
   const styles = getComputedStyle(document.documentElement);
-  const hex = (name: string) => {
-    ctx.clearRect(0, 0, 1, 1);
+  const paint = (name: string, alpha: number) => {
+    ctx.globalAlpha = alpha;
     ctx.fillStyle = "#000";
     ctx.fillStyle = styles.getPropertyValue(name).trim() || "#000";
     ctx.fillRect(0, 0, 1, 1);
+  };
+  /** A theme color; with `alpha`, a tint of it over the card color. */
+  const hex = (name: string, alpha = 1) => {
+    ctx.clearRect(0, 0, 1, 1);
+    if (alpha < 1) paint("--card", 1);
+    paint(name, alpha);
     const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
     return `#${[r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
   };
@@ -51,7 +57,34 @@ function siteColors(): Record<string, string> | null {
   const text = hex("--foreground");
   // The same border as the panel that holds the diagram
   const border = hex("--border");
+  // Pie slices, mindmap branches…: the chart colors as tints the text color reads on, and
+  // lighter ones when they run out. 12 is how many Mermaid uses.
+  const series = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--muted-foreground"];
+  const palette: Record<string, string> = {};
+  for (let i = 0; i < 12; i++) {
+    const name = series[i % series.length];
+    const tint = hex(name, i < series.length ? 0.4 : 0.2);
+    palette[`pie${i + 1}`] = tint;
+    palette[`cScale${i}`] = tint;
+    palette[`cScaleLabel${i}`] = text;
+    // The line under each mindmap node
+    palette[`cScaleInv${i}`] = hex(name, 0.7);
+    if (i < 8) {
+      // Git branches; the first one is also the center of a mindmap
+      palette[`git${i}`] = tint;
+      palette[`gitBranchLabel${i}`] = text;
+      // Sections and people of a user journey
+      palette[`fillType${i}`] = tint;
+      palette[`actor${i}`] = hex(name, i < series.length ? 1 : 0.6);
+    }
+  }
   return {
+    ...palette,
+    pieOpacity: "1",
+    pieSectionTextSize: "14px",
+    pieStrokeColor: background,
+    pieOuterStrokeColor: border,
+    pieOuterStrokeWidth: "1px",
     background,
     // Boxes: tables, flowchart nodes, actors…
     primaryColor: card,
@@ -69,12 +102,35 @@ function siteColors(): Record<string, string> | null {
     titleColor: text,
     // Connectors in the same colour as the table borders
     lineColor: border,
+    // Step numbers of sequence diagrams, over a circle in the text colour
+    sequenceNumberColor: background,
+    noteBkgColor: hex("--muted-foreground", 0.2),
+    noteBorderColor: hex("--muted-foreground", 0.5),
+    noteTextColor: text,
     edgeLabelBackground: surface2,
     // ER attribute rows, alternating like the explorer and the cards
     rowOdd: surface1,
     rowEven: card,
     attributeBackgroundColorOdd: surface1,
     attributeBackgroundColorEven: card,
+    // Gantt: tinted bars, so the same text color reads on all of them
+    taskBkgColor: hex("--muted-foreground", 0.2),
+    taskBorderColor: hex("--muted-foreground", 0.5),
+    doneTaskBkgColor: hex("--success", 0.25),
+    doneTaskBorderColor: hex("--success", 0.6),
+    activeTaskBkgColor: hex("--primary", 0.25),
+    activeTaskBorderColor: hex("--primary", 0.6),
+    critBkgColor: hex("--destructive", 0.25),
+    critBorderColor: hex("--destructive", 0.6),
+    taskTextClickableColor: hex("--accent-text"),
+    // Section bands (Mermaid draws them at 20% opacity), grid and marker lines
+    sectionBkgColor: border,
+    sectionBkgColor2: border,
+    altSectionBkgColor: hex("--muted-foreground", 0.5),
+    excludeBkgColor: surface1,
+    gridColor: border,
+    todayLineColor: hex("--destructive"),
+    vertLineColor: hex("--primary"),
   };
 }
 
@@ -104,7 +160,12 @@ export function flattenErTables(svg: string, stroke: string, radius: number, lab
   };
   // Inline style, not attributes: Mermaid's stylesheet (`.node rect { fill… }`) beats attributes.
   const line = { style: `fill:none;stroke:${stroke};stroke-width:0.5px` };
-  const tables = [...doc.querySelectorAll("g.node")].filter((n) => n.querySelector(":scope > g.outer-path"));
+  // Flowchart shapes have an outer path too, and a box over them would look like a second border:
+  // only what is drawn as a table counts (with rows or dividers).
+  const tables = [...doc.querySelectorAll("g.node")].filter(
+    (n) =>
+      n.querySelector(":scope > g.outer-path") && n.querySelector(':scope > [class*="row-rect"], :scope > g.divider'),
+  );
   if (!tables.length) return svg;
   // Thin lines only look even when they sit on the pixel grid: a whole-pixel width keeps the
   // diagram at scale 1 (Mermaid caps it with a fractional max-width), and every line is snapped.
@@ -178,6 +239,80 @@ export function flattenErTables(svg: string, stroke: string, radius: number, lab
 }
 
 /**
+ * Mermaid leaves three loose ends in state diagrams: the body of a state with states inside ends
+ * 4px above its border (a double line), the title of those states sits too high, and the text of
+ * a short state is not centered in its box.
+ */
+export function tidyStates(svg: string, stroke: string): string {
+  const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+  if (doc.querySelector("parsererror")) return svg;
+  const states = [...doc.querySelectorAll("g.node.statediagram-state")];
+  if (!states.length) return svg;
+  for (const state of states) {
+    const label = state.querySelector(":scope > rect.label-container ~ g.label");
+    const y = label?.getAttribute("transform")?.match(/translate\([^,\s]+[,\s]+([^)\s]+)/)?.[1];
+    if (!label || y === undefined) continue;
+    // The box is centered on 0, so the text only needs to be anchored there
+    label.setAttribute("transform", `translate(0, ${y})`);
+    label.querySelectorAll("text").forEach((t) => t.setAttribute("style", "text-anchor:middle"));
+  }
+  for (const group of doc.querySelectorAll("g.statediagram-cluster")) {
+    const outer = group.querySelector(":scope > g > rect.outer");
+    const inner = group.querySelector(":scope > rect.inner");
+    if (!outer || !inner) continue;
+    const [x, y, w, h] = ["x", "y", "width", "height"].map((a) => Number(outer.getAttribute(a)));
+    const bodyY = Number(inner.getAttribute("y"));
+    // The body reaches the bottom, with the border's rounded corners, and only fills
+    const r = 5;
+    const body = doc.createElementNS(SVG_NS, "path");
+    body.setAttribute("class", "inner");
+    body.setAttribute(
+      "d",
+      `M${x} ${bodyY}H${x + w}V${y + h - r}a${r} ${r} 0 0 1 -${r} ${r}H${x + r}a${r} ${r} 0 0 1 -${r} -${r}Z`,
+    );
+    body.setAttribute("style", "stroke:none");
+    inner.replaceWith(body);
+    // The line under the title, and the border again on top of the body
+    const line = doc.createElementNS(SVG_NS, "path");
+    line.setAttribute("d", `M${x} ${bodyY}H${x + w}`);
+    line.setAttribute("style", `fill:none;stroke:${stroke};stroke-width:1px`);
+    const border = outer.cloneNode() as Element;
+    border.setAttribute("style", "fill:none");
+    body.after(line, border);
+    // The baseline falls 16px below the label's origin and half a capital letter is 5.6px
+    const label = group.querySelector(":scope > g.cluster-label");
+    const labelX = label?.getAttribute("transform")?.match(/translate\(([^,\s)]+)/)?.[1];
+    if (labelX) label?.setAttribute("transform", `translate(${labelX}, ${(y + bodyY) / 2 + 5.6 - 16})`);
+  }
+  return new XMLSerializer().serializeToString(doc.documentElement);
+}
+
+/**
+ * The percentages of thin pie slices are wider than the slice and overlap the next ones: these
+ * are turned to read along the slice, where only their height has to fit.
+ */
+export function tidyPie(svg: string): string {
+  if (!svg.includes("pieCircle")) return svg;
+  const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+  if (doc.querySelector("parsererror")) return svg;
+  doc.querySelectorAll("text.slice").forEach((label) => {
+    const at = label.getAttribute("transform")?.match(/translate\(([^,\s]+)[,\s]+([^)\s]+)\)/);
+    if (!at) return;
+    const [x, y] = [Number(at[1]), Number(at[2])];
+    // Centered on its point, whichever way it is turned
+    label.setAttribute("dy", "0.35em");
+    const percent = parseFloat(label.textContent ?? "");
+    if (percent > 3) return;
+    // A 1% slice is 10px wide there: smaller digits, or they touch the next ones
+    if (percent < 2) label.setAttribute("style", "text-anchor:middle;font-size:10px");
+    // On the left half, turned the other way so it is never upside down
+    const angle = (Math.atan2(y, x) * 180) / Math.PI + (x < 0 ? 180 : 0);
+    label.setAttribute("transform", `translate(${x},${y}) rotate(${angle.toFixed(1)})`);
+  });
+  return new XMLSerializer().serializeToString(doc.documentElement);
+}
+
+/**
  * Renders Mermaid code to an SVG string in the site's colors, light or dark. Keeps the
  * last good SVG while the code has an error, so the preview does not flash.
  */
@@ -192,6 +327,14 @@ export function useMermaid(code: string): { svg: string; error: string | null } 
     (async () => {
       const mermaid = await loadMermaid();
       const colors = siteColors();
+      // The resolved font names, not var(): a downloaded SVG has no CSS variables and would
+      // drop the whole declaration (falling back to a serif font).
+      const fontFamily = [
+        getComputedStyle(document.documentElement).getPropertyValue("--font-geist-sans").trim(),
+        'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      ]
+        .filter(Boolean)
+        .join(", ");
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: "strict",
@@ -204,23 +347,29 @@ export function useMermaid(code: string): { svg: string; error: string | null } 
               themeVariables: {
                 darkMode: theme === "dark",
                 ...colors,
+                // Bars and lines of an XY chart, in order: amber second, as a line it stands out over the bars
+                xyChart: { plotColorPalette: [0, 3, 1, 2, 4, 5].map((i) => colors[`cScaleInv${i}`]).join(",") },
                 dropShadow: "",
                 useGradient: false,
                 strokeWidth: 1,
               },
+              // Sequence diagrams set their shadow as an SVG attribute, which `dropShadow` does not reach
+              // and Gantt charts fix the bar borders at 2px and the grid lines in the text color.
+              // Shapes drawn as paths (pills, flags…) get 1.3px borders instead of 1px
+              themeCSS: `[filter*="drop-shadow"] { filter: none; }
+                rect.task, .outer-path > path[fill="none"] { stroke-width: 1px; }
+                .grid .tick line { stroke: ${colors.gridColor}; }
+                .grid .tick text { stroke: none; }`,
             }
           : { theme: theme === "dark" ? ("dark" as const) : ("default" as const) }),
-        // The resolved font names, not var(): a downloaded SVG has no CSS variables and would
-        // drop the whole declaration (falling back to a serif font).
-        fontFamily: [
-          getComputedStyle(document.documentElement).getPropertyValue("--font-geist-sans").trim(),
-          'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-        ]
-          .filter(Boolean)
-          .join(", "),
+        fontFamily,
         // Plain SVG text (no foreignObject) so PNG export works everywhere.
         htmlLabels: false,
         flowchart: { htmlLabels: false },
+        // Percentages near the edge, where the slices are wider
+        pie: { textPosition: 0.85 },
+        // Trebuchet by default
+        journey: { titleFontFamily: fontFamily },
       });
       if (!code.trim()) {
         if (!cancelled) setState({ svg: "", error: null });
@@ -233,7 +382,12 @@ export function useMermaid(code: string): { svg: string; error: string | null } 
         const root = getComputedStyle(document.documentElement);
         const radius = (parseFloat(root.getPropertyValue("--radius")) || 0.5) * (parseFloat(root.fontSize) || 16);
         const svg = colors
-          ? flattenErTables(rendered.svg, colors.nodeBorder, radius, theme === "dark" ? colors.mainBkg : undefined)
+          ? flattenErTables(
+              tidyStates(tidyPie(rendered.svg), colors.nodeBorder),
+              colors.nodeBorder,
+              radius,
+              theme === "dark" ? colors.mainBkg : undefined,
+            )
           : rendered.svg;
         if (!cancelled) setState({ svg, error: null });
       } catch (e) {

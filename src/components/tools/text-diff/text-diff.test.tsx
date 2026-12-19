@@ -18,7 +18,7 @@ vi.mock("@/lib/workers", async () => {
 describe("Text diff", () => {
   it("compares the example side by side and inline", async () => {
     const { user } = renderWithIntl(<TextDiff />);
-    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     await waitFor(() =>
       expect(screen.getByTestId("diff-summary")).toHaveTextContent("0 añadidas0 eliminadas3 modificadas"),
@@ -57,7 +57,7 @@ describe("Text diff", () => {
     await user.click(screen.getByRole("switch", { name: "Ignorar espacios" }));
     expect(await screen.findByText("Los dos textos son idénticos.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
-    expect(await screen.findByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(await screen.findByText(/Introduce contenido en el editor/)).toBeInTheDocument();
   });
 
   it("jumps between changes with the arrows and the markers beside the scrollbar", async () => {

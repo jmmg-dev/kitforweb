@@ -10,7 +10,7 @@ describe("bcrypt", () => {
   it("verifies the example and tells a wrong password apart", async () => {
     const { user } = renderWithIntl(<BcryptTool />);
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
-    expect(await screen.findByText("La contraseña coincide con el hash", {}, SLOW)).toBeInTheDocument();
+    expect(await screen.findByText("La contraseña corresponde al hash", {}, SLOW)).toBeInTheDocument();
     expect(screen.getByText("$2b$")).toBeInTheDocument();
     expect(screen.getByText("WDHsS2e05u6fibtdF4fGpO")).toBeInTheDocument();
 
@@ -31,7 +31,9 @@ describe("bcrypt", () => {
     expect(await screen.findByTestId("bcrypt-hash", {}, SLOW)).toHaveTextContent(/^\$2[ab]\$04\$/);
 
     fireEvent.change(hashPassword(), { target: { value: "x".repeat(73) } });
-    expect(screen.getByText("bcrypt solo usa los primeros 72 bytes de la contraseña.")).toBeInTheDocument();
+    expect(
+      screen.getByText("bcrypt solo procesa los primeros 72 bytes de la contraseña; el resto se ignora."),
+    ).toBeInTheDocument();
     expect(await screen.findByText("La contraseña ocupa más de 72 bytes.", {}, SLOW)).toBeInTheDocument();
   }, 20000);
 });

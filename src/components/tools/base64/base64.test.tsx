@@ -19,7 +19,7 @@ describe("Base64", () => {
 
   it("encodes the example, as Base64URL and as a data URL", async () => {
     const { user } = renderWithIntl(<Base64 />);
-    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     await waitFor(() => expect(editorValue("Base64")).toBe(ENCODED));
     expect(screen.getByRole("status")).toHaveTextContent("28 B");
@@ -38,7 +38,7 @@ describe("Base64", () => {
     setEditor("Base64", ENCODED);
     await waitFor(() => expect(editorValue("Texto")).toBe("Hola, kitforweb 👋"));
     setEditor("Base64", "a");
-    expect(await screen.findByRole("alert")).toHaveTextContent("La longitud no es válida");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Longitud no válida");
 
     setEditor("Base64", "SGk=");
     await waitFor(() => expect(editorValue("Texto")).toBe("Hi"));

@@ -1,11 +1,11 @@
 {
   "en": {
     "name": "Meta tags",
-    "short": "Preview your page in Google, LinkedIn, X and WhatsApp and get the meta tags.",
+    "short": "Preview a page in Google, LinkedIn, X and WhatsApp and generate its meta tags.",
     "title": "Meta tags generator with Google and social previews",
     "description": "Fill in the title, description and image and see how your page will look in Google, LinkedIn, X (Twitter) and WhatsApp, with a warning when text will be cut. Generates the '<'meta'>', Open Graph and Twitter Card tags ready to paste.",
     "h1": "Meta tags and Open Graph generator",
-    "lead": "Write your title and description once and check how every platform will show them.",
+    "lead": "Define the title, the description and the image, and check how each platform renders them.",
     "page": "Page",
     "previews": "Previews",
     "code": "Tags to paste in '<'head'>'",
@@ -19,21 +19,21 @@
       "locale": "Locale (es_ES)",
       "type": "Type"
     },
-    "imageHint": "Previews load the image from its URL. Use an absolute HTTPS URL; 1200 × 630 px works everywhere.",
+    "imageHint": "Previews load the image from its URL. Use an absolute HTTPS URL; the recommended size is 1200 × 630 px.",
     "status": {
       "short": "a bit short",
       "long": "will be cut"
     },
     "placeholderTitle": "Your page title",
-    "placeholderDescription": "A short summary of the page that makes people want to click."
+    "placeholderDescription": "Summary of the content of the page, in one or two sentences."
   },
   "es": {
     "name": "Meta tags",
-    "short": "Previsualiza tu página en Google, LinkedIn, X y WhatsApp y obtén las meta etiquetas.",
+    "short": "Previsualiza una página en Google, LinkedIn, X y WhatsApp y genera sus metaetiquetas.",
     "title": "Generador de meta tags con vista previa de Google y redes",
     "description": "Rellena el título, la descripción y la imagen y mira cómo quedará tu página en Google, LinkedIn, X (Twitter) y WhatsApp, con aviso si el texto se va a cortar. Genera las etiquetas '<'meta'>', Open Graph y Twitter Card listas para pegar.",
     "h1": "Generador de meta tags y Open Graph",
-    "lead": "Escribe tu título y tu descripción una vez y comprueba cómo los mostrará cada plataforma.",
+    "lead": "Define el título, la descripción y la imagen, y comprueba cómo los representa cada plataforma.",
     "page": "Página",
     "previews": "Vistas previas",
     "code": "Etiquetas para pegar en '<'head'>'",
@@ -47,13 +47,13 @@
       "locale": "Idioma (es_ES)",
       "type": "Tipo"
     },
-    "imageHint": "Las vistas previas cargan la imagen desde su URL. Usa una URL HTTPS absoluta; 1200 × 630 px funciona en todas partes.",
+    "imageHint": "Las vistas previas cargan la imagen desde su URL. Usa una URL HTTPS absoluta; el tamaño recomendado es 1200 × 630 px.",
     "status": {
       "short": "algo corto",
       "long": "se cortará"
     },
     "placeholderTitle": "El título de tu página",
-    "placeholderDescription": "Un resumen breve de la página que invite a hacer clic."
+    "placeholderDescription": "Resumen del contenido de la página, en una o dos frases."
   },
   "fr": {
     "name": "Meta tags",

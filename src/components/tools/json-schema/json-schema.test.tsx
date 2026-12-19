@@ -8,7 +8,7 @@ const editor = (label: string) => screen.getByRole("textbox", { name: label });
 describe("JSON Schema", () => {
   it("validates the example and lists every error in Spanish", async () => {
     const { user } = renderWithIntl(<JsonSchemaTool />);
-    expect(screen.getByText(/Pega un esquema arriba/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce el esquema arriba/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     const errors = await screen.findByTestId("schema-errors");
     expect(screen.getByText(/\d+ errores/)).toBeInTheDocument();
@@ -56,7 +56,7 @@ describe("JSON Schema", () => {
   it("exports the schema to Zod and OpenAPI", async () => {
     const { user } = renderWithIntl(<JsonSchemaTool />);
     await user.click(screen.getByRole("radio", { name: "Zod" }));
-    expect(screen.getByText("Pega un esquema arriba para convertirlo.")).toBeInTheDocument();
+    expect(screen.getByText("Introduce un esquema arriba para convertirlo.")).toBeInTheDocument();
     pickFile(new File(['{"type": "object", "properties": {"id": {"type": "integer"}}}'], "s.json"), 0);
     await waitFor(() => expect(editorValue("schema.ts")).toContain("z.object"));
 

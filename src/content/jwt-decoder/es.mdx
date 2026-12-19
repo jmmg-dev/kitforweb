@@ -1,45 +1,45 @@
 export const faq = [
   {
     q: "¿Es seguro pegar aquí un JWT real?",
-    a: "Sí. La decodificación y la verificación de la firma se hacen en tu navegador con la API Web Crypto. El token nunca se envía a un servidor ni se guarda en el navegador.",
+    a: "Sí. La decodificación y la verificación se ejecutan en tu navegador con la API Web Crypto. El token no se envía a ningún servidor ni se guarda en el navegador. Aun así, un token vigente es una credencial: trátalo como una contraseña.",
   },
   {
     q: "¿Cualquiera puede leer el contenido de un JWT?",
-    a: "Sí. Un JWT firmado estándar (JWS) solo está codificado en Base64URL, no cifrado. Quien lo tenga puede leer la cabecera y el payload, así que nunca guardes contraseñas ni secretos dentro de un token.",
+    a: "Sí. Un JWT firmado (JWS) está codificado en Base64URL, no cifrado: la firma garantiza la integridad, no la confidencialidad. Cualquiera que obtenga el token puede leer la cabecera y el payload, por lo que no debe contener contraseñas ni secretos.",
   },
   {
     q: "¿Por qué dice que el token está caducado?",
-    a: "Porque el claim exp, un timestamp Unix en segundos, es anterior a la hora actual de tu dispositivo. El decodificador muestra exp, iat y nbf como fechas legibles en tu idioma para que veas exactamente cuándo caducó.",
+    a: "Porque el claim exp, un timestamp Unix en segundos, es anterior a la hora de tu dispositivo. El decodificador muestra exp, iat y nbf como fechas legibles para que identifiques el momento exacto. Si el token debería seguir vigente, comprueba que el reloj del sistema esté en hora.",
   },
   {
     q: "¿Qué algoritmos de firma puede verificar?",
-    a: "HMAC (HS256, HS384, HS512) con un secreto compartido, y RSA, RSA-PSS y ECDSA (RS*, PS*, ES*) o EdDSA con una clave pública en formato PEM, un certificado X.509 o un JWK.",
+    a: "Los simétricos HMAC (HS256, HS384, HS512), con el secreto compartido, y los asimétricos RSA, RSA-PSS, ECDSA (RS*, PS*, ES*) y EdDSA, con la clave pública en formato PEM, como certificado X.509 o como JWK.",
   },
 ];
 
 ## ¿Qué es un JWT?
 
-Un **JSON Web Token** es una cadena compacta formada por tres partes en Base64URL separadas por puntos: `cabecera.payload.firma`. La cabecera indica qué algoritmo firmó el token, el payload lleva los *claims* (quién es el usuario, cuándo caduca el token…) y la firma permite al servidor comprobar que nadie lo ha manipulado.
+Un **JSON Web Token** es una cadena compacta formada por tres partes en Base64URL separadas por puntos: `cabecera.payload.firma`. La cabecera declara el algoritmo de firma; el payload contiene los *claims*, es decir, las afirmaciones sobre el usuario y el propio token, como su caducidad; y la firma permite al servidor comprobar que el contenido no se ha alterado desde su emisión.
 
 ## Cómo usar este decodificador de JWT
 
-1. Pega el token a la izquierda. Si empieza por `Bearer ` se quita solo, así que puedes copiar la cabecera `Authorization` entera desde las DevTools.
-2. A la derecha verás la cabecera, el payload y la firma, con el **estado de caducidad** arriba: válido, caducado o aún no válido.
-3. Los claims de tiempo (`exp`, `iat`, `nbf`) se muestran como fechas en tu idioma, indicando hace cuánto o dentro de cuánto ocurren.
-4. Para **verificar la firma**, pega el secreto (HS256…) o la clave pública (RS256, ES256…) debajo del token.
+1. Introduce el token a la izquierda. El prefijo `Bearer ` se elimina automáticamente, por lo que puedes pegar el valor completo de la cabecera `Authorization`.
+2. A la derecha aparecen la cabecera, el payload y la firma, precedidos por el **estado de vigencia**: válido, caducado o aún no válido.
+3. Los claims temporales (`exp`, `iat`, `nbf`) se muestran como fechas, con el tiempo transcurrido o restante.
+4. Para **verificar la firma**, introduce debajo del token el secreto (HS256…) o la clave pública (RS256, ES256…).
 
 ## Claims registrados
 
 | Claim | Significado |
 | --- | --- |
-| `iss` | Emisor: quién creó el token |
-| `sub` | Sujeto: normalmente el ID del usuario |
-| `aud` | Audiencia: para quién es el token |
-| `exp` | Fecha de caducidad (segundos Unix) |
-| `nbf` | No antes de: el token no es válido hasta esa fecha |
-| `iat` | Fecha de emisión |
-| `jti` | ID único del token, útil para revocarlo |
+| `iss` | Issuer: emisor del token |
+| `sub` | Subject: sujeto del token, normalmente el ID del usuario |
+| `aud` | Audience: destinatario que debe aceptar el token |
+| `exp` | Expiration time: instante de caducidad, en segundos Unix |
+| `nbf` | Not before: instante a partir del cual el token es válido |
+| `iat` | Issued at: instante de emisión |
+| `jti` | JWT ID: identificador único, útil para revocar el token |
 
 ## Decodificar no es lo mismo que verificar
 
-Cualquiera puede decodificar un JWT, pero solo la clave correcta produce una firma válida. Tu backend debe **verificar siempre** la firma y rechazar `alg: none` antes de fiarse de ningún claim. Esta herramienta rechaza los tokens sin firma cuando le pides verificarlos.
+Decodificar solo revierte la codificación Base64URL y no requiere ninguna clave; verificar demuestra que el token lo firmó quien posee la clave. Un backend debe **verificar siempre** la firma y rechazar `alg: none` antes de confiar en cualquier claim. Esta herramienta rechaza los tokens sin firma al verificarlos.

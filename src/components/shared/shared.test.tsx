@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { dropFile, renderWithIntl, stubClipboard } from "@/tests/render";
 import { GithubIcon, LinkedinIcon } from "./brand-icons";
 import { CodeCopyButton, CopyButton } from "./copy-button";
+import { useDiagramZoom } from "./diagram-zoom";
 import { FileDrop, FileOpenButton } from "./file-drop";
 import { ImageDrop } from "./image-drop";
 import { InfoDialog } from "./info-dialog";
@@ -41,6 +42,54 @@ describe("FileDrop and FileOpenButton", () => {
     fireEvent.change(input, { target: { files: [] } });
     fireEvent.change(input, { target: { files: [new File(["picked"], "b.txt")] } });
     await waitFor(() => expect(onText).toHaveBeenLastCalledWith("picked", expect.any(File)));
+  });
+});
+
+describe("useDiagramZoom", () => {
+  function Viewer() {
+    const { mode, setMode, ref } = useDiagramZoom();
+    return (
+      <>
+        <div ref={ref} data-testid="viewer" />
+        <button onClick={() => setMode(mode === "pan" ? "select" : "pan")}>mode</button>
+      </>
+    );
+  }
+
+  it("scrolls by dragging with the mouse, only in pan mode", () => {
+    render(<Viewer />);
+    const el = screen.getByTestId("viewer");
+    Object.defineProperties(el, { clientWidth: { value: 200 }, clientHeight: { value: 100 } });
+    el.setPointerCapture = vi.fn();
+    const pointer = (type: string, x: number, y: number, { button = 0, pointerType = "mouse" } = {}) =>
+      fireEvent(
+        el,
+        Object.assign(new MouseEvent(type, { clientX: x, clientY: y, bubbles: true, button }), {
+          pointerType,
+          pointerId: 1,
+        }),
+      );
+    el.scrollLeft = 50;
+    el.scrollTop = 40;
+    pointer("pointermove", 10, 10);
+    pointer("pointerdown", 100, 50, { pointerType: "touch" });
+    pointer("pointerdown", 100, 50, { button: 2 });
+    // Over a scrollbar
+    pointer("pointerdown", 205, 50);
+    expect(el.style.cursor).toBe("grab");
+
+    pointer("pointerdown", 100, 50);
+    expect(el.style.cursor).toBe("grabbing");
+    pointer("pointermove", 80, 40);
+    expect([el.scrollLeft, el.scrollTop]).toEqual([70, 50]);
+    pointer("pointerup", 80, 40);
+    expect(el.style.cursor).toBe("grab");
+
+    fireEvent.click(screen.getByText("mode"));
+    expect(el.style.cursor).toBe("");
+    pointer("pointerdown", 100, 50);
+    pointer("pointermove", 0, 0);
+    expect([el.scrollLeft, el.scrollTop]).toEqual([70, 50]);
   });
 });
 
@@ -183,15 +232,17 @@ describe("RegexExplanation and RegexMatches", () => {
       />,
     );
     const list = screen.getByTestId("regex-explanation");
-    expect(list).toHaveTextContent("Cualquier carácter excepto: abc");
-    expect(list).toHaveTextContent("Grupo (sin capturar)");
+    expect(list).toHaveTextContent("Un carácter que no esté en la clase: abc");
+    expect(list).toHaveTextContent("Grupo sin captura: agrupa, pero no guarda el texto");
     expect(list).toHaveTextContent("Grupo de captura");
-    expect(list).toHaveTextContent("Construcción avanzada: (?=x) — una o más veces (lo menos posible)");
+    expect(list).toHaveTextContent(
+      "Construcción avanzada: (?=x) — una o más veces (perezoso: las mínimas repeticiones posibles)",
+    );
   });
 
   it("says when there is nothing to explain", () => {
     renderWithIntl(<RegexExplanation nodes={[]} />);
-    expect(screen.getByText("Todavía no hay nada que explicar.")).toBeInTheDocument();
+    expect(screen.getByText("Introduce un patrón para ver su explicación.")).toBeInTheDocument();
   });
 
   it("marks empty lines and groups that did not take part", () => {

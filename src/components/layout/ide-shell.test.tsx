@@ -38,7 +38,7 @@ describe("IDE shell", () => {
     expect(screen.getByRole("complementary", { name: "Favoritos" })).toBeInTheDocument();
     expect(layoutStore.getSnapshot().favoritesOnly).toBe(true);
     await user.click(screen.getByRole("button", { name: "Quitar Formatear JSON de favoritos" }));
-    expect(screen.getByText(/Aún no tienes favoritos/)).toBeInTheDocument();
+    expect(screen.getByText(/Aún no hay favoritos/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Mostrar solo favoritos" }));
     expect(explorer()).toBeInTheDocument();
   });
@@ -192,7 +192,7 @@ describe("IDE shell", () => {
     const { user } = renderShell();
     await user.click(screen.getByRole("button", { name: /Comandos/ }));
     const dialog = await screen.findByRole("dialog", { name: "Paleta de comandos" });
-    const input = within(dialog).getByPlaceholderText("Busca una herramienta o pega lo que sea…");
+    const input = within(dialog).getByPlaceholderText("Busca una herramienta o pega contenido…");
     await user.type(input, "uuid");
     await user.click(within(dialog).getByRole("option", { name: /Generador de UUID|UUID/ }));
     expect(navigation.router.push).toHaveBeenCalledWith(toolPath("uuid", "es"));

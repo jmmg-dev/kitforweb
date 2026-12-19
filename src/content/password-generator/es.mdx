@@ -1,41 +1,41 @@
 export const faq = [
   {
     q: "¿Qué longitud debe tener una contraseña?",
-    a: "Con un gestor de contraseñas, 20 caracteres aleatorios o más. Unos 80 bits de entropía son fuertes para cuentas online, y 128 bits son de sobra para secretos que podrían atacarse sin conexión.",
+    a: "Al menos 20 caracteres aleatorios si usas un gestor de contraseñas. Como referencia, 80 bits de entropía son adecuados para cuentas online, donde el servidor limita los intentos; para secretos expuestos a un ataque offline, sin ese límite, se recomiendan 128 bits.",
   },
   {
-    q: "¿Es realmente aleatoria?",
-    a: "Sí. Los caracteres se eligen con crypto.getRandomValues usando muestreo por rechazo, así que todos tienen exactamente la misma probabilidad, y el resultado se baraja con Fisher–Yates.",
+    q: "¿Cómo se garantiza la aleatoriedad?",
+    a: "Se usa crypto.getRandomValues, el generador criptográficamente seguro del navegador. La selección aplica muestreo por rechazo: descarta los valores que harían más probables unos caracteres que otros, de modo que la distribución es uniforme. El resultado se baraja con el algoritmo de Fisher–Yates.",
   },
   {
     q: "¿Para qué sirve el secreto para .env?",
-    a: "Para valores como SESSION_SECRET, claves de firma de JWT o secretos de webhooks. 32 bytes aleatorios (256 bits) en hex o Base64 es el tamaño habitual.",
+    a: "Para valores como SESSION_SECRET, claves de firma de JWT o secretos de webhooks. El tamaño habitual es de 32 bytes aleatorios (256 bits), en hexadecimal o Base64.",
   },
 ];
 
 ## ¿Qué hace?
 
-Genera **contraseñas aleatorias seguras** y **secretos** directamente en tu navegador. Nada se guarda ni se envía, ni siquiera a la analítica.
+Genera **contraseñas aleatorias** y **secretos** en tu navegador. Los valores no se guardan ni se envían, tampoco a la analítica.
 
-- Elige la **longitud** (de 4 a 128) y los tipos de carácter: minúsculas, mayúsculas, dígitos y símbolos.
-- **Excluye los caracteres ambiguos** como `0`, `O`, `1`, `l` e `I` para contraseñas que alguien tenga que leer o teclear.
-- Mira la **entropía** en bits y una valoración de su fortaleza.
-- Cambia a **Secreto para .env** para obtener una línea de `.env` lista para pegar con un secreto aleatorio en hex, Base64 o Base64URL.
+- Configura la **longitud** (de 4 a 128) y los conjuntos de caracteres: minúsculas, mayúsculas, dígitos y símbolos.
+- **Excluye los caracteres ambiguos**, como `0`, `O`, `1`, `l` e `I`, en contraseñas que se vayan a leer o teclear.
+- Consulta la **entropía** en bits y la valoración de su fortaleza.
+- Selecciona **Secreto para .env** para generar una línea de `.env` con un secreto en hexadecimal, Base64 o Base64URL.
 
 ## Entropía
 
-La entropía mide cuántos intentos necesita un atacante para adivinar una contraseña. Se cuenta en bits, y cada bit **duplica** las posibilidades:
+La entropía mide la imprevisibilidad de una contraseña y, por tanto, el número de intentos necesarios para adivinarla. Se expresa en bits, y cada bit adicional **duplica** el número de combinaciones:
 
-| Bits | Posibilidades | Equivale a acertar… |
+| Bits | Combinaciones | Equivale a acertar… |
 | --- | --- | --- |
 | 1 | 2 | Cara o cruz |
-| 10 | 1.024 | Un número del 1 al 1.000, más o menos |
+| 10 | 1.024 | Un número entre 1 y 1.000, aproximadamente |
 | 20 | ~1 millón | Un PIN de 6 dígitos |
 | 40 | ~1 billón | |
-| 80 | ~10²⁴ | Más que estrellas en el universo observable |
-| 128 | ~3 × 10³⁸ | Imposible con toda la potencia de cálculo del planeta |
+| 80 | ~10²⁴ | |
+| 128 | ~3 × 10³⁸ | Inviable con la capacidad de cálculo actual |
 
-En una contraseña aleatoria se calcula como `longitud × log2(tamaño del conjunto)`, donde el conjunto es el número de caracteres distintos que pueden salir en cada posición: 26 con solo minúsculas, 89 con minúsculas, mayúsculas, números y símbolos.
+En una contraseña aleatoria se calcula como `longitud × log2(tamaño del conjunto)`. El conjunto es el número de caracteres posibles en cada posición: 26 con solo minúsculas, 89 con minúsculas, mayúsculas, dígitos y símbolos. La fórmula solo es válida si cada carácter se elige al azar; una contraseña ideada por una persona tiene mucha menos entropía.
 
 | Contraseña | Conjunto | Entropía |
 | --- | --- | --- |

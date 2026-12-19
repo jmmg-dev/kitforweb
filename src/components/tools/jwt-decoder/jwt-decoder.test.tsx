@@ -11,7 +11,7 @@ const token = (payload: unknown, header: unknown = { alg: "HS256", typ: "JWT" },
 describe("JWT decoder", () => {
   it("decodes the example and verifies its signature", async () => {
     const { user } = renderWithIntl(<JwtDecoder />);
-    expect(screen.getByText(/Pega o escribe algo/)).toBeInTheDocument();
+    expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     expect(screen.getByText("HS256")).toBeInTheDocument();
     expect(screen.getByText("JWT")).toBeInTheDocument();
@@ -38,7 +38,7 @@ describe("JWT decoder", () => {
     expect(screen.getByText("Sin caducidad (exp)")).toBeInTheDocument();
     expect(screen.getByText("Token sin firmar")).toBeInTheDocument();
     setEditor("Token codificado", token({ iat: 1735689600000 }));
-    expect(screen.getByRole("note")).toHaveTextContent("«iat» parece estar en milisegundos");
+    expect(screen.getByRole("note")).toHaveTextContent("«iat» parece estar expresado en milisegundos");
   });
 
   it("asks for a public key for asymmetric tokens and reports bad keys", async () => {
@@ -53,7 +53,7 @@ describe("JWT decoder", () => {
     renderWithIntl(<JwtDecoder />);
     const cases: [string, RegExp][] = [
       ["abc", /3 partes separadas por puntos/],
-      ["a.b.c.d.e", /Es un JWE/],
+      ["a.b.c.d.e", /El token es un JWE/],
       ["!!.e30.x", /La cabecera no es un JSON válido/],
       [`${b64url({ alg: "HS256" })}.!!.x`, /El payload no es Base64URL válido/],
     ];

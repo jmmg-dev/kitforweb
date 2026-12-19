@@ -1,15 +1,15 @@
 export const faq = [
   {
     q: "¿Qué versiones de JSON Schema admite?",
-    a: "Draft-07, 2019-09 y 2020-12. La versión se elige con la palabra clave $schema; si no está, se usa draft-07. Se comprueban formatos como email, uri, date-time y uuid.",
+    a: "Draft-07, 2019-09 y 2020-12. La versión se determina con la palabra clave $schema; si no está presente, se aplica draft-07. También se comprueban los formatos, como email, uri, date-time y uuid.",
   },
   {
     q: "¿Cómo se genera un esquema a partir de los datos?",
-    a: "Los tipos se deducen del ejemplo: los objetos enumeran sus propiedades (todas como obligatorias), los arrays toman el esquema de sus elementos y las cadenas que parecen fechas, emails o URIs reciben un format. Revísalo y relaja lo que deba ser opcional.",
+    a: "Por inferencia de tipos a partir del ejemplo: los objetos declaran todas sus propiedades como obligatorias, los arrays adoptan el esquema de sus elementos y las cadenas con aspecto de fecha, email o URI reciben un format. Un ejemplo no permite saber qué es opcional, así que revisa la lista required antes de usar el esquema.",
   },
   {
     q: "¿Por qué se muestran todos los errores y no solo el primero?",
-    a: "La validación se ejecuta con allErrors activado, para que corrijas todo de una vez en lugar de ir error a error.",
+    a: "Porque la validación se ejecuta con la opción allErrors de Ajv. Por defecto, Ajv se detiene en el primer error; con esta opción evalúa todas las reglas y puedes corregirlas en una sola pasada.",
   },
   {
     q: "¿Qué genera la exportación a Zod?",
@@ -17,36 +17,36 @@ export const faq = [
   },
   {
     q: "¿Se pierde algo al convertir a Zod u OpenAPI?",
-    a: "Las palabras clave sin equivalente nunca se descartan en silencio: aparecen en un comentario al principio del resultado. En Zod es sobre todo if/then/else; en OpenAPI 3.0 también prefixItems, contains, propertyNames y dependentRequired, que esa versión no admite.",
+    a: "Las palabras clave sin equivalente no se descartan en silencio: se enumeran en un comentario al principio del resultado. En Zod es, sobre todo, if/then/else; en OpenAPI 3.0, también prefixItems, contains, propertyNames y dependentRequired, que esa versión no admite.",
   },
   {
     q: "¿Elijo OpenAPI 3.1 o 3.0?",
-    a: "3.1 si tus herramientas lo admiten: sus esquemas son JSON Schema 2020-12, así que el tuyo entra casi sin cambios. La 3.0 usa su propio dialecto, así que la exportación reescribe lo que cambia: los tipos con null pasan a nullable: true, const pasa a un enum de un valor, un exclusiveMinimum numérico pasa a minimum más exclusiveMinimum: true, y los esquemas true/false pasan a {} y { not: {} }.",
+    a: "La 3.1, si tus herramientas la admiten: sus esquemas son JSON Schema 2020-12 y la conversión es casi directa. La 3.0 usa un dialecto propio, por lo que la exportación adapta las diferencias: los tipos con null pasan a nullable: true, const pasa a un enum de un valor, un exclusiveMinimum numérico pasa a minimum más exclusiveMinimum: true, y los esquemas true/false pasan a {} y { not: {} }.",
   },
 ];
 
 ## ¿Qué hace?
 
-**Valida un documento JSON contra un JSON Schema** y te dice exactamente **qué campo falla y por qué**: cada error aparece con su ruta (por ejemplo `/user/email`), la regla que no se cumple y un mensaje legible, y el valor se subraya en el editor de datos.
+**Valida un documento JSON contra un JSON Schema**, es decir, contra la definición formal de su estructura, tipos y restricciones. Cada error incluye la ruta del campo (por ejemplo `/user/email`), la regla incumplida y una descripción, y el valor se subraya en el editor de datos.
 
-También funciona al revés: **genera un esquema a partir de un JSON de ejemplo**, una forma rápida de empezar a documentar el payload de una API o un fichero de configuración.
+También realiza la operación inversa: **infiere un esquema a partir de un JSON de ejemplo**, un punto de partida para documentar el payload de una API o un archivo de configuración.
 
-Y **exporta el esquema a Zod u OpenAPI**: las mismas reglas como código TypeScript para validar en tu aplicación, o como documento OpenAPI listo para `components/schemas`.
+Además, **exporta el esquema a Zod u OpenAPI**: las mismas reglas como código TypeScript, para validar en tiempo de ejecución, o como documento OpenAPI con los esquemas en `components/schemas`.
 
 ## Cómo se usa
 
 1. Pega el esquema arriba y los datos abajo.
-2. El resultado se actualiza mientras escribes; pasa el ratón por un valor subrayado para leer su error.
+2. El resultado se actualiza en tiempo real. Sitúa el puntero sobre un valor subrayado para leer su error.
 3. Para empezar desde los datos, pega un JSON de ejemplo abajo y pulsa **Generar esquema a partir de los datos**.
 4. Cambia la vista a **Zod** u **OpenAPI** para convertir el esquema (no hacen falta datos), elige OpenAPI **3.1** o **3.0** y pulsa **Copiar**.
 
 ## Zod y OpenAPI
 
 - **Zod**: código de Zod 4 con `import { z } from "zod"`, un `…Schema` por definición y su tipo con `z.infer`. Las propiedades obligatorias siguen siéndolo, el resto llevan `.optional()`, y `additionalProperties: false` pasa a `z.strictObject`.
-- **OpenAPI 3.1**: el esquema entra tal cual, porque la 3.1 habla JSON Schema 2020-12; los `$defs` pasan a `components/schemas` y cada `$ref` se reescribe para apuntar allí.
+- **OpenAPI 3.1**: el esquema se conserva casi sin cambios, porque la 3.1 adopta JSON Schema 2020-12. Los `$defs` se trasladan a `components/schemas` y cada `$ref` se reescribe para apuntar a su nueva ubicación.
 - **OpenAPI 3.0**: el mismo documento, traducido al dialecto de la 3.0 (`nullable`, `enum` en lugar de `const`, `exclusiveMinimum` booleano).
 
-Lo que no se puede convertir aparece en un comentario al principio del resultado, para que sepas qué revisar a mano.
+Las reglas que no se pueden convertir se enumeran en un comentario al principio del resultado, para que las revises manualmente.
 
 ## Ejemplo
 

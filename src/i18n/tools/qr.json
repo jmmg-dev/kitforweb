@@ -1,16 +1,24 @@
 {
   "en": {
     "name": "QR Code Generator",
-    "short": "Create QR codes for text, URLs, WiFi or contacts, with colors and a logo.",
+    "short": "Generate QR codes for text, URLs, WiFi or contacts, with colors and a logo.",
     "title": "QR code generator: URL, WiFi and contact, with logo (PNG/SVG)",
     "description": "Generate QR codes for any text or URL, to join a WiFi network or to save a contact (vCard). Choose colors, error correction and a center logo, and download as PNG or SVG. Free, without tracking redirects: the QR contains exactly your data.",
     "h1": "QR Code Generator",
-    "lead": "The code contains your data directly, not a redirect through someone else's server.",
+    "lead": "The code encodes your data directly, without going through a third-party redirect URL.",
     "content": "Content",
     "type": "Type",
-    "modes": { "text": "Text / URL", "contact": "Contact" },
+    "modes": {
+      "text": "Text / URL",
+      "contact": "Contact"
+    },
     "correction": "Error correction",
-    "levels": { "L": "L · 7%", "M": "M · 15%", "Q": "Q · 25%", "H": "H · 30%" },
+    "levels": {
+      "L": "L · 7%",
+      "M": "M · 15%",
+      "Q": "Q · 25%",
+      "H": "H · 30%"
+    },
     "textLabel": "Text or URL",
     "ssid": "Network name (SSID)",
     "password": "Password",
@@ -42,26 +50,34 @@
       "objects": "Objects",
       "symbols": "Symbols"
     },
-    "hint": "Type a text or URL, or fill in a WiFi network or a contact.",
+    "hint": "Enter a text or URL, or the details of a WiFi network or a contact.",
     "errors": {
       "empty": "There is nothing to encode.",
-      "too-long": "Too much data for a QR code: shorten it or lower the error correction."
+      "too-long": "The data exceeds the capacity of a QR code: shorten it or lower the error correction level."
     },
     "alt": "Generated QR code",
     "info": "Version {version} · {size}×{size} modules · level {level}"
   },
   "es": {
     "name": "Generador de códigos QR",
-    "short": "Crea códigos QR de texto, URL, WiFi o contacto, con colores y logo.",
+    "short": "Genera códigos QR de texto, URL, WiFi o contacto, con colores y logo.",
     "title": "Generador de códigos QR: URL, WiFi y contacto, con logo (PNG/SVG)",
     "description": "Genera códigos QR de cualquier texto o URL, para conectarse a una red WiFi o para guardar un contacto (vCard). Elige colores, nivel de corrección de errores y un logo en el centro, y descárgalo en PNG o SVG. Gratis y sin redirecciones de seguimiento: el QR contiene exactamente tus datos.",
     "h1": "Generador de códigos QR",
-    "lead": "El código contiene tus datos directamente, no una redirección a través del servidor de otro.",
+    "lead": "El código codifica directamente tus datos, sin pasar por una URL de redirección de terceros.",
     "content": "Contenido",
     "type": "Tipo",
-    "modes": { "text": "Texto / URL", "contact": "Contacto" },
+    "modes": {
+      "text": "Texto / URL",
+      "contact": "Contacto"
+    },
     "correction": "Corrección de errores",
-    "levels": { "L": "L · 7%", "M": "M · 15%", "Q": "Q · 25%", "H": "H · 30%" },
+    "levels": {
+      "L": "L · 7%",
+      "M": "M · 15%",
+      "Q": "Q · 25%",
+      "H": "H · 30%"
+    },
     "textLabel": "Texto o URL",
     "ssid": "Nombre de la red (SSID)",
     "password": "Contraseña",
@@ -93,10 +109,10 @@
       "objects": "Objetos",
       "symbols": "Símbolos"
     },
-    "hint": "Escribe un texto o una URL, o rellena una red WiFi o un contacto.",
+    "hint": "Introduce un texto o una URL, o los datos de una red WiFi o un contacto.",
     "errors": {
       "empty": "No hay nada que codificar.",
-      "too-long": "Demasiados datos para un código QR: acórtalos o baja la corrección de errores."
+      "too-long": "Los datos superan la capacidad de un código QR: acórtalos o reduce el nivel de corrección de errores."
     },
     "alt": "Código QR generado",
     "info": "Versión {version} · {size}×{size} módulos · nivel {level}"

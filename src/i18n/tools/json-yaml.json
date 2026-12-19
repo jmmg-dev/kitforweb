@@ -1,22 +1,22 @@
 {
   "en": {
     "name": "JSON ↔ YAML",
-    "short": "Convert JSON to YAML and back, with YAML indentation errors marked.",
+    "short": "Convert JSON to YAML and back, with syntax errors located.",
     "title": "JSON to YAML converter (and YAML to JSON)",
     "description": "Convert JSON to YAML and YAML to JSON online, for GitHub Actions, docker-compose, Kubernetes or OpenAPI. YAML indentation errors are shown with their line. 100% in your browser.",
     "h1": "JSON ↔ YAML converter",
-    "lead": "Convert in both directions: use Swap to go from YAML back to JSON.",
+    "lead": "Two-way conversion: press Swap to go from YAML to JSON.",
     "placeholder": "Paste or drop JSON (or YAML after pressing Swap)…",
     "indent": "Indentation",
     "spaces": "{n} spaces"
   },
   "es": {
     "name": "JSON ↔ YAML",
-    "short": "Convierte JSON a YAML y al revés, marcando errores de indentación.",
+    "short": "Convierte JSON a YAML y viceversa, con los errores de sintaxis localizados.",
     "title": "Convertir JSON a YAML (y YAML a JSON)",
     "description": "Convierte JSON a YAML y YAML a JSON online, para GitHub Actions, docker-compose, Kubernetes u OpenAPI. Los errores de indentación del YAML se muestran con su línea. 100% en tu navegador.",
     "h1": "Conversor JSON ↔ YAML",
-    "lead": "Convierte en los dos sentidos: pulsa Intercambiar para pasar de YAML a JSON.",
+    "lead": "Conversión bidireccional: pulsa Intercambiar para pasar de YAML a JSON.",
     "placeholder": "Pega o arrastra un JSON (o YAML después de pulsar Intercambiar)…",
     "indent": "Sangría",
     "spaces": "{n} espacios"

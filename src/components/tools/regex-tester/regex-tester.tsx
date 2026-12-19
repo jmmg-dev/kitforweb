@@ -15,7 +15,7 @@ import { useShareHash } from "@/hooks/use-share-hash";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { toLiteral } from "@/lib/utils/regex/export";
 import { parseRegex } from "@/lib/utils/regex/parse";
-import { normalizeFlags } from "@/lib/utils/regex/tester";
+import { groupNames, normalizeFlags } from "@/lib/utils/regex/tester";
 
 interface Shared {
   source: string;
@@ -48,14 +48,27 @@ export default function RegexTester() {
   const share = useShareHash("regex-tester", isShared);
   const shared = useMemo(() => share.readInitial(), [share]);
   const [pattern, setPattern] = useToolInput("regex-tester", "", { initial: () => shared?.source ?? null });
-  const [flags, setFlags] = useState(() => shared?.flags ?? splitLiteral(pattern)?.flags ?? "");
+  const [flags, setFlags] = useToolInput("regex-tester", "", {
+    field: "flags",
+    initial: () => splitLiteral(pattern)?.flags ?? shared?.flags ?? null,
+  });
   const [text, setText] = useToolInput("regex-tester", "", { field: "tests", initial: () => shared?.text ?? null });
   const [mode, setMode] = useState<"lines" | "text">("lines");
 
-  // A literal (from the detector or pasted) is split into pattern + flags.
+  // While a pattern is typed it is left as written, so one containing slashes can be completed.
+  const [typing, setTyping] = useState(false);
+
+  // A literal (from the detector, pasted or typed) is split into pattern + flags.
   const literal = splitLiteral(pattern);
   const source = literal ? literal.source : pattern;
   const effectiveFlags = literal ? normalizeFlags(literal.flags + flags) : flags;
+
+  /** Moves the delimiters and flags of a literal out of the pattern field. */
+  const commitLiteral = (value: string, nextFlags: string) => {
+    setPattern(splitLiteral(value)?.source ?? value);
+    setFlags(nextFlags);
+    setTyping(false);
+  };
 
   const { result, pending } = useRegexTest(source, effectiveFlags, text, mode);
   const parsed = useMemo(() => (source ? parseRegex(source, effectiveFlags) : null), [source, effectiveFlags]);
@@ -73,6 +86,7 @@ export default function RegexTester() {
       }}
       onClear={() => {
         setPattern("");
+        setFlags("");
         setText("");
       }}
       inputCopy={source ? toLiteral(source, effectiveFlags) : ""}
@@ -101,8 +115,19 @@ export default function RegexTester() {
                 <span className="ps-2 text-muted-foreground">/</span>
                 <Input
                   id="regex-pattern"
-                  value={pattern}
-                  onChange={(e) => setPattern(e.target.value)}
+                  value={typing ? pattern : source}
+                  onChange={(e) => {
+                    const { value } = e.target;
+                    const pasted = (e.nativeEvent as InputEvent).inputType === "insertFromPaste";
+                    const pastedLiteral = pasted ? splitLiteral(value) : null;
+                    if (pastedLiteral) {
+                      commitLiteral(value, normalizeFlags(pastedLiteral.flags));
+                    } else {
+                      setPattern(value);
+                      setTyping(true);
+                    }
+                  }}
+                  onBlur={() => commitLiteral(pattern, effectiveFlags)}
                   placeholder="^\d+$"
                   className="border-0 bg-transparent font-mono shadow-none focus-visible:ring-0 dark:bg-transparent"
                   spellCheck={false}
@@ -117,8 +142,8 @@ export default function RegexTester() {
               </Label>
               <Input
                 id="regex-flags"
-                value={flags}
-                onChange={(e) => setFlags(normalizeFlags(e.target.value))}
+                value={effectiveFlags}
+                onChange={(e) => commitLiteral(pattern, normalizeFlags(e.target.value))}
                 placeholder="gim"
                 className="font-mono"
                 spellCheck={false}
@@ -144,7 +169,7 @@ export default function RegexTester() {
               {pending && <LoaderCircle className="size-3.5 animate-spin" aria-hidden />}
               {result?.ok && t("summary", { passed, total: result.lines.length })}
             </p>
-            {result?.ok && <RegexMatches lines={result.lines} label={t("results")} />}
+            {result?.ok && <RegexMatches lines={result.lines} label={t("results")} names={groupNames(source)} />}
             {parsed?.ok && (
               <section>
                 <h3 className="px-3 pt-3 text-xs font-semibold text-muted-foreground">{t("explanation")}</h3>

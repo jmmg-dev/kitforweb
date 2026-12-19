@@ -1,29 +1,29 @@
 export const faq = [
   {
     q: "Does key order matter?",
-    a: "No. Two objects with the same keys and values are equal even if the keys appear in a different order, which is how JSON is defined.",
+    a: "No. The JSON specification (RFC 8259) defines an object as an unordered collection of key-value pairs, so two objects with the same keys and values are equivalent even if the order differs.",
   },
   {
     q: "How are arrays compared?",
-    a: "Element by element, by index: items[2] in the original is compared with items[2] in the modified document. Extra elements are reported as added or removed.",
+    a: "By index: items[2] in the original is compared with items[2] in the modified document, because order is significant in an array. As a consequence, inserting an element at the beginning shifts the rest, which are then compared with a different element.",
   },
   {
     q: "Is 1 different from \"1\"?",
-    a: "Yes. A change of type is a change of value, so a number that became a string is reported as changed.",
+    a: "Yes. The comparison takes the type into account: 1 is a number and \"1\" a string, so the change is reported as a modification.",
   },
 ];
 
 ## What does it do?
 
-It compares two JSON documents and lists every difference **by path**, such as `user.address.city` or `features[2]`, telling you whether the value was **added**, **removed** or **changed** — with the old and new value side by side.
+It compares two JSON documents by their **structure**, not their text, and lists every difference **by path**, such as `user.address.city` or `features[2]`. For each one it states whether the value was **added**, **removed** or **changed**, together with the old and the new value.
 
-It is the quickest way to answer "what changed in this API response?" or "why does this config behave differently in production?".
+Unlike a text diff, it ignores indentation and key order, which do not alter the data. It is useful for detecting changes in an API response or configuration discrepancies between environments.
 
 ## How to use it
 
 1. Paste the **original** JSON in the top editor and the **modified** one below.
-2. The list of differences appears instantly, with a count of additions, removals and changes.
-3. Press **Swap** to reverse the comparison, or **Copy** to get the differences as JSON.
+2. The list of differences updates in real time, with a count of added, removed and changed values.
+3. Press **Swap** to reverse the direction of the comparison, or **Copy** to get the differences as JSON.
 
 ## How paths are written
 
@@ -32,6 +32,6 @@ It is the quickest way to answer "what changed in this API response?" or "why do
 | `version` | top-level key |
 | `user.address.city` | nested object |
 | `features[2]` | third element of an array |
-| `headers["content-type"]` | key with characters that need quotes |
+| `headers["content-type"]` | key that is not a valid identifier, so it is written in quotes |
 
-If either side is not valid JSON, the tool tells you which one and where the error is.
+If either document is not valid JSON, the tool states which one and the position of the error.

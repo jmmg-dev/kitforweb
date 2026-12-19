@@ -34,7 +34,7 @@ describe("Favicon", () => {
   it("generates the icons, tags and manifest from the example SVG and zips them", async () => {
     const save = vi.spyOn(download, "downloadBlob").mockImplementation(() => {});
     const { user } = renderWithIntl(<Favicon />);
-    expect(screen.getByText(/Elige o suelta una imagen/)).toBeInTheDocument();
+    expect(screen.getByText(/Elige o arrastra una imagen/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     expect(await screen.findByTestId("favicon-icons")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "apple-touch-icon.png" })).toBeInTheDocument();
@@ -66,8 +66,8 @@ describe("Favicon", () => {
 
     canvas.fail = true;
     pickFile(new File(["bad"], "bad.png", { type: "image/png" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("No se ha podido leer esta imagen.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("No se ha podido decodificar la imagen.");
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
-    expect(screen.getByText(/Elige o suelta una imagen/)).toBeInTheDocument();
+    expect(screen.getByText(/Elige o arrastra una imagen/)).toBeInTheDocument();
   });
 });

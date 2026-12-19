@@ -1,23 +1,23 @@
 export const faq = [
   {
     q: "¿Qué coste elijo?",
-    a: "El más alto que tus servidores puedan permitirse, normalmente para que un hash tarde unos 100–300 ms. Hoy suele ser un coste de 10 a 12. Cada punto duplica el tiempo, para ti y para un atacante.",
+    a: "El más alto que tolere tu servidor. Como referencia, un hash debería tardar entre 100 y 300 ms, lo que suele corresponder a un coste de 10 a 12. El coste es un exponente: cada unidad duplica el número de rondas, tanto para ti como para quien intente un ataque por fuerza bruta.",
   },
   {
     q: "¿Por qué la misma contraseña da un hash distinto cada vez?",
-    a: "Porque bcrypt genera una sal aleatoria para cada hash y la guarda dentro del propio hash. Por eso se compara con bcrypt.compare en lugar de volver a calcular el hash y comparar textos.",
+    a: "Porque bcrypt genera una sal aleatoria en cada ejecución y la almacena dentro del propio hash. Así, dos usuarios con la misma contraseña tienen hashes distintos y las tablas precalculadas no sirven. Para verificar, usa bcrypt.compare, que extrae la sal y repite el cálculo, en lugar de comparar cadenas.",
   },
   {
     q: "¿Qué significan $2a$, $2b$ y $2y$?",
-    a: "Son revisiones del formato que corrigieron fallos de algunas implementaciones. Son compatibles para contraseñas normales; $2b$ es la actual.",
+    a: "Identifican la revisión del algoritmo. Se introdujeron para distinguir los hashes generados por implementaciones con errores de los generados por las corregidas. Son compatibles entre sí para contraseñas de longitud normal; $2b$ es la versión actual.",
   },
 ];
 
 ## ¿Qué hace?
 
-Genera el hash **bcrypt** de una contraseña con el factor de coste que elijas, y comprueba si una contraseña **coincide** con un hash bcrypt existente —por ejemplo, uno copiado de tu tabla de usuarios mientras depuras un login.
+Genera el hash **bcrypt** de una contraseña con el factor de coste indicado y verifica si una contraseña **corresponde** a un hash existente, por ejemplo, uno extraído de la tabla de usuarios al depurar un inicio de sesión. bcrypt es una función deliberadamente lenta, diseñada para almacenar contraseñas.
 
-bcrypt se ejecuta en tu navegador con bcryptjs. Las contraseñas no se guardan y nunca se envían a ningún sitio.
+El cálculo se ejecuta en tu navegador con bcryptjs. Las contraseñas no se guardan ni se envían.
 
 ## Anatomía de un hash bcrypt
 
@@ -31,6 +31,6 @@ $2b$10$WDHsS2e05u6fibtdF4fGpOLaoZCbgsENgQwk5ytDhrADLa89sOyYa
  +---------------------------------------------- versión
 ```
 
-## Límites
+## Límite de 72 bytes
 
-bcrypt solo usa los **primeros 72 bytes** de la contraseña. Las frases más largas, o los textos con muchos caracteres multibyte, se truncan sin avisar; la herramienta te avisa cuando ocurre.
+bcrypt solo procesa los **primeros 72 bytes** de la contraseña. El límite se mide en bytes, no en caracteres: en UTF-8, una letra con tilde ocupa 2 bytes y un emoji, 4 o más. La mayoría de las implementaciones truncan el exceso sin notificarlo; esta herramienta lo advierte.

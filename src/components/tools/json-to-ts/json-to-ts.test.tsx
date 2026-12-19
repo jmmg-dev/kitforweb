@@ -23,7 +23,7 @@ describe("JSON → TypeScript", () => {
   it("points TypeScript pasted on the JSON side to the other direction", async () => {
     renderWithIntl(<JsonToTs />);
     setEditor("input.json", "interface A { id: number }");
-    expect(await screen.findByRole("alert")).toHaveTextContent("Esto parece TypeScript");
+    expect(await screen.findByRole("alert")).toHaveTextContent("El contenido parece TypeScript");
   });
 
   it("generates sample JSON from types, with or without optional fields", async () => {

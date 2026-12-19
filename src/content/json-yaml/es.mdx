@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "¿YAML es un superconjunto de JSON?",
-    a: "En la práctica sí: un JSON válido es YAML 1.2 válido. Por eso pasar de JSON a YAML nunca pierde información, mientras que al volver a JSON se resuelven funciones propias de YAML como los comentarios o los anchors.",
+    a: "En la práctica, sí: la versión 1.2 se diseñó para que los documentos JSON fueran también YAML válido. Por eso la conversión de JSON a YAML no pierde información. En sentido contrario, los anchors y alias se expanden a su valor y los comentarios se descartan, porque JSON no tiene equivalente.",
   },
   {
     q: "¿Por qué mi YAML falla con un error de indentación?",
-    a: "YAML usa la indentación para expresar el anidamiento y no admite tabuladores. Las claves de un mismo objeto deben estar alineadas exactamente. El mensaje de error indica la línea y la columna en la que se perdió el analizador.",
+    a: "YAML expresa el anidamiento mediante la indentación y no admite tabuladores para ello. Las claves de un mismo objeto deben empezar en la misma columna. El mensaje de error indica la línea y la columna donde el analizador detectó la inconsistencia, que puede ser posterior a su causa.",
   },
   {
     q: "¿Qué pasa con varios documentos YAML separados por ---?",
-    a: "Se convierten en un array JSON con un elemento por documento, muy útil para manifiestos de Kubernetes.",
+    a: "Se convierten en un array JSON con un elemento por documento. Es el caso habitual de los manifiestos de Kubernetes, que agrupan varios recursos en un archivo.",
   },
 ];
 
 ## ¿Qué hace?
 
-Convierte **JSON a YAML** y **YAML a JSON**. YAML es el formato de GitHub Actions, GitLab CI, docker-compose, Kubernetes, Ansible y muchas especificaciones OpenAPI, mientras que JSON es el que hablan tu código y tus APIs.
+Convierte **JSON a YAML** y **YAML a JSON**. Ambos representan las mismas estructuras de datos: YAML prioriza la lectura y la edición manual, y por eso se usa en GitHub Actions, GitLab CI, Docker Compose, Kubernetes o Ansible; JSON es el formato habitual de intercambio entre aplicaciones y APIs.
 
 ## Cómo se usa
 
-1. Pega JSON a la izquierda: la versión YAML aparece a la derecha.
-2. Pulsa **Intercambiar** para pasar a YAML → JSON (el resultado actual pasa a la entrada).
-3. Elige 2 o 4 espacios de sangría.
+1. Introduce el JSON a la izquierda: el YAML equivalente aparece a la derecha.
+2. Pulsa **Intercambiar** para cambiar el sentido a YAML → JSON; el resultado actual pasa a ser la entrada.
+3. Elige una indentación de 2 o 4 espacios.
 
 ## Ejemplo
 
@@ -37,8 +37,8 @@ equivale a
 { "on": { "push": { "branches": ["main"] } } }
 ```
 
-## Trampas habituales de YAML
+## Errores habituales en YAML
 
-- No se pueden usar **tabuladores** para indentar: usa espacios.
-- `on`, `yes` o `no` pueden leerse como booleanos en analizadores antiguos de YAML 1.1; ponlos entre comillas si tienes dudas.
-- Los textos con `:` seguido de espacio, o que empiezan por `*`, `&` o `!`, necesitan comillas.
+- **Tabuladores en la indentación**: la especificación los prohíbe; usa espacios.
+- **Booleanos implícitos**: los analizadores de YAML 1.1 interpretan `on`, `yes` y `no` como booleanos. Escríbelos entre comillas si deben ser cadenas.
+- **Caracteres reservados**: las cadenas que contienen `:` seguido de un espacio, o que empiezan por `*`, `&` o `!`, requieren comillas.

@@ -1,11 +1,11 @@
 {
   "en": {
     "name": "Base64",
-    "short": "Encode and decode Base64 and Base64URL, text and files.",
+    "short": "Encode and decode text and files in Base64 and Base64URL.",
     "title": "Base64 encode and decode online (text and files)",
     "description": "Encode and decode Base64 and Base64URL online, from text or files, with UTF-8 support, data URLs and image preview. Decoded binary files can be downloaded. 100% in your browser.",
     "h1": "Base64 encoder and decoder",
-    "lead": "Encode text or a file to Base64, or decode Base64 back to text, an image or a file.",
+    "lead": "Encode text or files to Base64, or decode a Base64 string to text, an image or a binary file.",
     "plain": "Text",
     "mode": "Mode",
     "encode": "Encode",
@@ -14,19 +14,19 @@
     "placeholderEncode": "Type or paste text to encode…",
     "placeholderDecode": "Paste Base64, Base64URL or a data: URL…",
     "errors": {
-      "alphabet": "It contains characters that are not valid in Base64.",
-      "length": "The length is not valid: some characters may be missing."
+      "alphabet": "The input contains characters outside the Base64 alphabet.",
+      "length": "Invalid length: the string may be truncated."
     },
     "binary": "Binary data",
     "preview": "Decoded image"
   },
   "es": {
     "name": "Base64",
-    "short": "Codifica y decodifica Base64 y Base64URL, de texto y archivos.",
+    "short": "Codifica y decodifica texto y archivos en Base64 y Base64URL.",
     "title": "Codificar y decodificar Base64 online (texto y archivos)",
     "description": "Codifica y decodifica Base64 y Base64URL online, de texto o archivos, con soporte UTF-8, data URLs y vista previa de imágenes. Los archivos binarios decodificados se pueden descargar. 100% en tu navegador.",
     "h1": "Codificar y decodificar Base64",
-    "lead": "Codifica un texto o un archivo en Base64, o decodifica Base64 a texto, imagen o archivo.",
+    "lead": "Codifica texto o archivos en Base64, o decodifica una cadena Base64 a texto, imagen o archivo binario.",
     "plain": "Texto",
     "mode": "Modo",
     "encode": "Codificar",
@@ -35,8 +35,8 @@
     "placeholderEncode": "Escribe o pega el texto a codificar…",
     "placeholderDecode": "Pega Base64, Base64URL o una data: URL…",
     "errors": {
-      "alphabet": "Contiene caracteres que no son válidos en Base64.",
-      "length": "La longitud no es válida: puede que falten caracteres."
+      "alphabet": "La entrada contiene caracteres ajenos al alfabeto de Base64.",
+      "length": "Longitud no válida: la cadena puede estar truncada."
     },
     "binary": "Datos binarios",
     "preview": "Imagen decodificada"

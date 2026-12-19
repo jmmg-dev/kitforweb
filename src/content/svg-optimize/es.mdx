@@ -1,29 +1,29 @@
 export const faq = [
   {
     q: "¿El SVG optimizado se verá igual?",
-    a: "Sí, siempre que la precisión sea suficiente para su tamaño. Dos decimales sobran para iconos; usa tres o más para ilustraciones grandes con detalle fino. Compara las vistas previas antes y después para asegurarte.",
+    a: "Sí, siempre que la precisión sea suficiente para su escala, porque el redondeo de coordenadas es la única opción con pérdida apreciable. Dos decimales bastan para iconos; en ilustraciones grandes con detalle fino usa tres o más. Compara las vistas previas para confirmarlo.",
   },
   {
     q: "¿Por qué conservar el viewBox?",
-    a: "Sin viewBox el SVG no se puede redimensionar con CSS: cambiar width o height lo recorta en lugar de escalarlo. Quítalo solo si sabes que el SVG siempre se usa a su tamaño original.",
+    a: "Porque define el sistema de coordenadas del dibujo. Sin viewBox, cambiar width o height con CSS recorta el SVG en lugar de escalarlo. Elimínalo solo si el gráfico se usa siempre en su tamaño original.",
   },
   {
     q: "¿Se sube mi fichero?",
-    a: "No. SVGO se ejecuta en un Web Worker en tu navegador, así que los logos e ilustraciones sin publicar se quedan en tu equipo.",
+    a: "No. SVGO se ejecuta en un Web Worker de tu navegador, por lo que los logos e ilustraciones sin publicar no salen de tu equipo.",
   },
 ];
 
 ## ¿Qué hace?
 
-Optimiza ficheros SVG con **SVGO**, el mismo motor que usan la mayoría de herramientas de build. Las aplicaciones de diseño exportan muchas cosas que el navegador no necesita: metadatos del editor, comentarios, grupos vacíos, atributos por defecto, coordenadas con seis decimales. Quitarlas suele dejar el fichero **entre un 50 y un 80% más pequeño**.
+Optimiza archivos SVG con **SVGO**, la librería que usan muchas herramientas de build. Las aplicaciones de diseño exportan información que el navegador no necesita para el renderizado: metadatos del editor, comentarios, grupos vacíos, atributos con su valor por defecto o coordenadas con seis decimales. Eliminarla reduce el tamaño sin cambiar el dibujo.
 
 ## Opciones
 
-- **Precisión**: decimales que se conservan en las coordenadas.
-- **Multipass**: repite la optimización hasta que no se pueda quitar nada más.
-- **Indentar**: salida legible en lugar de una sola línea.
-- **viewBox** y **title**: se conservan por defecto, porque importan para redimensionar y para la accesibilidad.
+- **Precisión**: número de decimales que se conservan en las coordenadas. Menos decimales reducen más el tamaño, a costa de exactitud.
+- **Multipass**: repite la optimización hasta que una pasada no aporta ninguna reducción.
+- **Indentar**: genera una salida legible en lugar de una sola línea.
+- **viewBox** y **title**: se conservan por defecto; el primero permite escalar el gráfico y el segundo es su texto accesible.
 
-## Ahorro típico
+## Cuándo se nota
 
-Un icono exportado de Inkscape con metadatos y grupos anidados puede pasar de unos 2 KB a 300 bytes, algo que se nota cuando una página incluye decenas de iconos en línea.
+La reducción depende del programa de origen: cuantos más metadatos y grupos anidados exporte, mayor será. Resulta especialmente relevante en los iconos incrustados en el HTML, porque su peso se suma al de cada página y no se almacena en caché por separado.

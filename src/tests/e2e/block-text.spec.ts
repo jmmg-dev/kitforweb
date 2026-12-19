@@ -11,6 +11,9 @@ test.describe("3.9 Text and code", () => {
     await expect(preview.locator('input[type="checkbox"]')).toHaveCount(3);
     await expect(preview.locator("pre code.hljs .hljs-keyword").first()).toBeVisible();
     await expect(page.getByTestId("md-mermaid").locator("svg")).toBeVisible({ timeout: 15_000 });
+    // The table of contents goes into the document, under the title
+    await page.getByRole("button", { name: "Insert TOC" }).click();
+    await expect(preview.getByRole("link", { name: "Features" })).toHaveAttribute("href", "#features");
   });
 
   // add-doc:off html-to-jsx start

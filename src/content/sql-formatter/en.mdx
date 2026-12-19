@@ -1,26 +1,26 @@
 export const faq = [
   {
     q: "Is my query sent to a server?",
-    a: "No. Formatting happens in your browser with the sql-formatter library, so queries with real table names or data never leave your machine.",
+    a: "No. Formatting runs in your browser with the sql-formatter library, so the table names and the data in the query never leave your device.",
   },
   {
     q: "Why does the dialect matter?",
-    a: "Each database has its own syntax: backtick identifiers in MySQL, square brackets in SQL Server, :: casts and $1 parameters in PostgreSQL. Choosing the right dialect avoids splitting tokens the wrong way.",
+    a: "Because each engine extends the standard with its own syntax: backtick identifiers in MySQL, square brackets in SQL Server, or :: casts and $1 parameters in PostgreSQL. The parser needs to know the dialect to split the query into tokens correctly.",
   },
   {
     q: "Does it change what the query does?",
-    a: "No. Only whitespace and, if you choose so, the case of keywords change. Strings, identifiers and comments are kept as they are.",
+    a: "No. Only whitespace and, if you choose so, the case of keywords are modified, and neither is significant in SQL. Strings, identifiers and comments are kept.",
   },
 ];
 
 ## What does it do?
 
-It takes a SQL query written on one line (the kind you copy from a log, an ORM or a slow-query report) and **puts every clause on its own line**, with consistent indentation and keywords in upper case. It can also do the opposite: **compact a query into one line** to paste it into code or a config file.
+It parses a SQL query written on a single line, such as the ones found in a log, in the output of an ORM or in a slow-query report, and **places each clause on its own line**, with uniform indentation and upper-case keywords. It also performs the inverse operation: it **compacts the query into one line** to include it in code or in a configuration file.
 
 ## Options
 
 - **Dialect**: PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, Oracle PL/SQL, BigQuery, Snowflake or standard SQL.
-- **Keywords**: upper case, lower case or as written.
+- **Keywords**: upper case, lower case or unchanged.
 - **Indentation**: 2 or 4 spaces.
 
 ## Example

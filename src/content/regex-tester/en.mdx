@@ -1,35 +1,38 @@
 export const faq = [
   {
     q: "Which regex engine is used?",
-    a: "Your browser's JavaScript engine, so the results are exactly what you will get in JavaScript, TypeScript and Node.js, including named groups, lookbehind and the d, s, u and v flags.",
+    a: "The JavaScript (ECMAScript) regular expression engine of your browser, including named groups, lookbehind and the d, s, u and v flags. It is the same syntax TypeScript and Node.js use, although support for the most recent features depends on the version of each engine.",
   },
   {
-    q: "What happens if my regex freezes?",
-    a: "Tests run in a Web Worker that is stopped after 1.5 seconds. If that happens, the pattern probably has catastrophic backtracking, for example nested quantifiers like (a+)+ or (.*)*.",
+    q: "What happens if the regex never finishes?",
+    a: "Tests run in a Web Worker that is stopped after 1.5 seconds, so the page is never blocked. The usual cause is catastrophic backtracking: nested quantifiers such as (a+)+ or (.*)* can split the same string in many ways and, when there is no match, the engine tries them all. The number of combinations grows exponentially with the length.",
   },
   {
-    q: "Each line or whole text?",
-    a: "Each line treats every line as a separate test case, ideal for checking validation patterns. Whole text runs the regex over all the text at once, ideal with the g and m flags to find matches inside a document.",
+    q: "What is the difference between “Each line” and “Whole text”?",
+    a: "Each line evaluates the regex separately on every line: it is the right mode for validation patterns, such as the one for an email. Whole text runs it over all the content at once: it is the right mode for searching inside a document, usually with the g and m flags.",
   },
 ];
 
 ## What does it do?
 
-It runs a regular expression against a **list of test cases** and shows, for each one, whether it **matches** (green) or **not** (red), with the matched part highlighted and every **capture group**, numbered or named, listed underneath. Below, the regex is **explained part by part** in plain language.
+It evaluates a regular expression against a **list of test cases** and shows, for each one, whether there is a **match** (green) or not (red), the matching fragment and the content of the **capture groups**, numbered or named. Below, it **breaks the pattern down** and explains what each component does.
 
 ## How to use it
 
-1. Type the pattern without slashes, or paste a literal like `/^\d+$/i`: the flags are picked up automatically.
-2. Add the **flags** you need: `g` global, `i` ignore case, `m` multiline, `s` dot matches newlines, `u` Unicode.
-3. Write one test case per line, mixing strings that should and should not match.
-4. Press **Share** to send the pattern and the test cases in a link.
+1. Type the pattern without delimiters, or paste a whole literal such as `/^\d+$/i`: the tool separates the pattern from the flags.
+2. Set the **flags**, which change how the pattern is interpreted. They are concatenated into a single string, for example `gi`.
+3. Write one test case per line. Include both strings that must match and strings that must be rejected: that is how you detect patterns that are too permissive.
+4. Press **Share** to generate a link with the pattern and the test cases.
 
-## Common flags
+## Flags
+
+A flag is a single-character modifier that changes the behaviour of the engine. Flags are **concatenated without separators** and their order is irrelevant: `gim` is equivalent to `mig` and enables global, case-insensitive and multiline matching. Each flag can appear only once, and `u` and `v` are mutually exclusive. With the field empty the default behaviour applies: the first match, case-sensitive.
 
 | Flag | Effect |
 | --- | --- |
-| `g` | find every match, not only the first |
-| `i` | ignore upper and lower case |
-| `m` | `^` and `$` match at every line |
-| `s` | `.` also matches line breaks |
-| `u` | full Unicode: emoji and `\p{…}` classes |
+| `g` | global: returns every match, not only the first |
+| `i` | ignores the difference between upper and lower case |
+| `m` | multiline: `^` and `$` anchor to the start and end of each line |
+| `s` | dotAll: `.` also includes line breaks |
+| `u` | Unicode: treats each code point as one character and enables `\p{…}` |
+| `v` | extends `u` with operations between character classes, such as `[\p{L}--[a-z]]` |

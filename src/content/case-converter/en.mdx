@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "How are acronyms like HTTP or XML handled?",
-    a: "They are kept as one word: XMLHttpRequest becomes xml_http_request and getHTTPResponseCode becomes get-http-response-code. Numbers stay attached to the word before them.",
+    a: "As a single word: XMLHttpRequest produces xml_http_request and getHTTPResponseCode produces get-http-response-code. The boundary is detected at the last capital before a lower-case letter. Digits stay attached to the preceding word.",
   },
   {
     q: "Can I convert many names at once?",
-    a: "Yes. Paste one identifier per line, for example the columns of a table or the keys of an API response, and every style shows the whole list converted.",
+    a: "Yes. Enter one identifier per line, for example the columns of a table or the keys of an API response, and each convention shows the complete converted list.",
   },
   {
     q: "Which style should I use?",
-    a: "It depends on the ecosystem: camelCase for JavaScript variables and JSON from JS APIs, PascalCase for classes and React components, snake_case for Python and SQL columns, kebab-case for URLs, CSS classes and file names, and CONSTANT_CASE for constants and environment variables.",
+    a: "The one set by the convention of each ecosystem: camelCase for JavaScript variables and JSON APIs in that environment, PascalCase for classes and React components, snake_case for Python and SQL columns, kebab-case for URLs, CSS classes and file names, and CONSTANT_CASE for constants and environment variables.",
   },
 ];
 
 ## What does it do?
 
-It converts identifiers and text between the **naming conventions** used in code: `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, `CONSTANT_CASE`, `Title Case`, `Sentence case`, `dot.case`, `path/case` and `Train-Case`. Words are detected from any style, so you can paste a mix.
+It converts identifiers between the usual **naming conventions**: `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, `CONSTANT_CASE`, `Title Case`, `Sentence case`, `dot.case`, `path/case` and `Train-Case`. Each identifier is split into words whatever its source format, so the list can mix several.
 
 ## Typical uses
 
-- Map database columns (`created_at`) to TypeScript properties (`createdAt`).
-- Turn a component name into a file name (`UserProfileCard` → `user-profile-card`).
-- Build environment variable names (`apiBaseUrl` → `API_BASE_URL`).
+- Convert database columns (`created_at`) into TypeScript properties (`createdAt`).
+- Derive the file name of a component (`UserProfileCard` → `user-profile-card`).
+- Generate environment variable names (`apiBaseUrl` → `API_BASE_URL`).
 
 ## Example
 

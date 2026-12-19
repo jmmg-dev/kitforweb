@@ -1,21 +1,21 @@
 export const faq = [
   {
     q: "¿401 o 403?",
-    a: "401 Unauthorized significa que la petición no está autenticada (sin token o con uno no válido): iniciar sesión puede arreglarlo. 403 Forbidden significa que el usuario está autenticado pero no tiene permiso: volver a iniciar sesión no servirá.",
+    a: "401 Unauthorized indica que la petición no está autenticada: falta el token o no es válido, y autenticarse puede resolverlo. 403 Forbidden indica que el usuario está autenticado, pero no autorizado: volver a autenticarse no cambia el resultado.",
   },
   {
     q: "¿400 o 422 para errores de validación?",
-    a: "Usa 400 cuando la petición no se puede interpretar (JSON mal formado, tipos incorrectos) y 422 cuando está bien formada pero incumple reglas de negocio. Muchas APIs usan 400 para ambos casos; lo importante es ser coherente.",
+    a: "Usa 400 cuando la petición no se pueda interpretar (JSON mal formado, tipos incorrectos) y 422 cuando esté bien formada, pero incumpla una regla de negocio. Muchas APIs usan 400 en ambos casos; lo importante es aplicar un criterio uniforme.",
   },
   {
     q: "¿301 o 308?",
-    a: "Los dos son permanentes. El 308 garantiza que se mantienen el método y el cuerpo, así que un POST sigue siendo POST. Para páginas web el 301 está bien; en APIs mejor el 308 (y el 307 para redirecciones temporales).",
+    a: "Ambos indican una redirección permanente. La diferencia es que 308 garantiza que se conservan el método y el cuerpo, mientras que con 301 el navegador puede convertir un POST en GET. En páginas web, 301 es suficiente; en APIs es preferible 308, y 307 para redirecciones temporales.",
   },
 ];
 
 ## ¿Qué hace?
 
-Es una **chuleta buscable de todos los códigos de estado HTTP** con una explicación breve y práctica de qué significa cada uno y **cuándo debería devolverlo tu API**. Busca por número (`404`), por nombre (`unauthorized`) o por palabra clave, y filtra por clase.
+Es una **referencia de todos los códigos de estado HTTP**, con el significado de cada uno y **los casos en los que debería devolverlo una API**. Busca por número (`404`), por nombre (`unauthorized`) o por palabra clave, y filtra por clase.
 
 ## Las cinco clases
 
@@ -27,10 +27,10 @@ Es una **chuleta buscable de todos los códigos de estado HTTP** con una explica
 | 4xx | Error del cliente | 400, 401, 403, 404, 429 |
 | 5xx | Error del servidor | 500, 502, 503, 504 |
 
-## Códigos que toda API debería usar bien
+## Códigos esenciales en una API
 
 - **201** con una cabecera `Location` tras crear un recurso.
-- **204** tras un borrado sin nada que devolver.
-- **409** para conflictos como duplicados.
-- **429** con `Retry-After` al limitar peticiones.
+- **204** tras un borrado que no devuelve contenido.
+- **409** en caso de conflicto, como un registro duplicado.
+- **429** con `Retry-After` al aplicar un límite de peticiones.
 - **503** con `Retry-After` durante un mantenimiento.

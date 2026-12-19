@@ -1,29 +1,29 @@
 export const faq = [
   {
     q: "¿Cómo copio una petición como cURL?",
-    a: "Abre las DevTools, ve a la pestaña Red, haz clic derecho en la petición y elige Copiar → Copiar como cURL. Se admiten la versión bash y la de cmd (Windows).",
+    a: "En la pestaña Red de las DevTools, haz clic derecho en la petición y elige Copiar → Copiar como cURL. Se admiten las variantes bash y cmd (Windows), que difieren en el entrecomillado y el escape de caracteres.",
   },
   {
     q: "¿Se envían las cookies o los tokens a algún sitio?",
-    a: "No. El comando se analiza y se convierte en tu navegador; no se ejecuta ni se sube nada. Aun así, recuerda que una petición copiada contiene tus cookies de sesión y la cabecera Authorization.",
+    a: "No. El comando se analiza y se convierte en tu navegador, sin ejecutarlo ni subirlo. Ten en cuenta que una petición copiada incluye tus cookies de sesión y la cabecera Authorization: elimínalas antes de compartir el código.",
   },
   {
     q: "¿Por qué no hay Content-Type con los formularios -F?",
-    a: "Porque FormData pone por sí mismo el Content-Type multipart, con el boundary incluido. Ponerlo a mano rompería la petición.",
+    a: "Porque el navegador lo genera al enviar un FormData, con un boundary que delimita las partes del cuerpo. Si defines la cabecera manualmente, falta ese boundary y el servidor no puede separar los campos.",
   },
   {
     q: "¿Puedo convertir código fetch o axios a cURL?",
-    a: "Sí. Con Intercambiar, la herramienta lee la llamada (con sus variables, cabeceras, FormData y JSON.stringify) y escribe el comando cURL. Los valores que solo se conocen al ejecutar, como un token guardado en una variable, se dejan como ${token} y se avisa de ellos.",
+    a: "Sí. Con Intercambiar, la herramienta analiza la llamada, incluidas sus variables, cabeceras, FormData y JSON.stringify, y genera el comando cURL. Los valores que solo se conocen en tiempo de ejecución, como un token guardado en una variable, se conservan como ${token} y se notifican en un aviso.",
   },
 ];
 
 ## ¿Qué hace?
 
-Convierte un **comando cURL** en código listo para usar con **fetch**, **axios** o **HttpClient de Angular**: método, URL, cabeceras, cuerpos JSON o de formulario, subida de archivos y autenticación básica.
+Convierte un **comando cURL** en código para **fetch**, **axios** o **HttpClient de Angular**. Traduce el método, la URL, las cabeceras, los cuerpos JSON o de formulario, la subida de archivos y la autenticación básica.
 
-Es la forma más rápida de reproducir en tu frontend una petición que viste en las DevTools, en Postman o en la documentación de una API.
+Permite reproducir en tu código una petición observada en las DevTools, en Postman o en la documentación de una API.
 
-También funciona al revés: pulsa **Intercambiar** y pega una llamada a `fetch`, `axios` o `HttpClient` para obtener el comando cURL con el que probarla en la terminal.
+También realiza la conversión inversa: pulsa **Intercambiar** e introduce una llamada a `fetch`, `axios` o `HttpClient` para obtener el comando cURL y ejecutarlo en la terminal.
 
 ## Opciones admitidas
 
@@ -31,12 +31,12 @@ También funciona al revés: pulsa **Intercambiar** y pega una llamada a `fetch`
 | --- | --- |
 | `-X`, `--request` | método HTTP |
 | `-H`, `--header` | cabecera |
-| `-d`, `--data`, `--data-raw`, `--data-binary` | cuerpo de la petición |
+| `-d`, `--data`, `--data-raw`, `--data-binary` | cuerpo de la petición; implica el método POST |
 | `--json` | cuerpo JSON con su Content-Type y Accept |
 | `-F`, `--form` | campo o archivo de un formulario multipart |
 | `-u`, `--user` | autenticación básica |
 | `-b`, `--cookie` | cookies |
-| `-G` | enviar los datos como query string |
+| `-G` | envía los datos de `-d` en la query string |
 
 ## Ejemplo de resultado
 

@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "Is YAML a superset of JSON?",
-    a: "Practically yes: valid JSON is valid YAML 1.2. That is why converting JSON to YAML never loses information, while YAML features such as comments and anchors are resolved when going back to JSON.",
+    a: "In practice, yes: version 1.2 was designed so that JSON documents are also valid YAML. That is why converting JSON to YAML loses no information. In the opposite direction, anchors and aliases are expanded to their value and comments are discarded, because JSON has no equivalent.",
   },
   {
     q: "Why does my YAML fail with an indentation error?",
-    a: "YAML uses indentation to express nesting and does not allow tabs. Keys of the same object must be aligned exactly. The error message shows the line and column where the parser got lost.",
+    a: "YAML expresses nesting through indentation and does not allow tabs for it. The keys of the same object must start at the same column. The error message states the line and column where the parser detected the inconsistency, which may come after its cause.",
   },
   {
     q: "What happens with several YAML documents separated by ---?",
-    a: "They are converted into a JSON array with one element per document, which is handy for Kubernetes manifests.",
+    a: "They are converted into a JSON array with one element per document. This is the usual case of Kubernetes manifests, which group several resources in one file.",
   },
 ];
 
 ## What does it do?
 
-It converts **JSON to YAML** and **YAML to JSON**. YAML is the format of GitHub Actions, GitLab CI, docker-compose, Kubernetes, Ansible and many OpenAPI specs, while JSON is what your code and APIs speak.
+It converts **JSON to YAML** and **YAML to JSON**. Both represent the same data structures: YAML prioritises reading and manual editing, which is why GitHub Actions, GitLab CI, Docker Compose, Kubernetes and Ansible use it; JSON is the usual exchange format between applications and APIs.
 
 ## How to use it
 
-1. Paste JSON on the left: the YAML version appears on the right.
-2. Press **Swap** to switch to YAML → JSON (the current result moves to the input).
-3. Choose 2 or 4 spaces of indentation.
+1. Enter the JSON on the left: the equivalent YAML appears on the right.
+2. Press **Swap** to change the direction to YAML → JSON; the current result becomes the input.
+3. Choose an indentation of 2 or 4 spaces.
 
 ## Example
 
@@ -37,8 +37,8 @@ is the same as
 { "on": { "push": { "branches": ["main"] } } }
 ```
 
-## Common YAML pitfalls
+## Common YAML errors
 
-- **Tabs** are not allowed for indentation: use spaces.
-- `on`, `yes` or `no` may be read as booleans by old YAML 1.1 parsers; quote them if in doubt.
-- Strings with `:` followed by a space, or starting with `*`, `&` or `!`, need quotes.
+- **Tabs in the indentation**: the specification forbids them; use spaces.
+- **Implicit booleans**: YAML 1.1 parsers interpret `on`, `yes` and `no` as booleans. Quote them if they must be strings.
+- **Reserved characters**: strings that contain `:` followed by a space, or that start with `*`, `&` or `!`, require quotes.

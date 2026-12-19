@@ -1,11 +1,11 @@
 {
   "en": {
     "name": "XML Formatter",
-    "short": "Format, minify and validate XML, with the error located.",
+    "short": "Format, minify and validate XML, with every error located.",
     "title": "XML formatter and validator online",
     "description": "Format (pretty-print), minify and validate XML online. Errors are reported with their line and column. Comments, CDATA sections and processing instructions are kept. Works with SOAP, SVG, RSS, WSDL and any XML. 100% in your browser.",
     "h1": "XML Formatter and Validator",
-    "lead": "Paste an XML document on one line and get it indented, or find where it is broken.",
+    "lead": "Indent an XML document and check that it is well formed, with the exact position of each error.",
     "placeholder": "Paste or drop XML…",
     "mode": "Mode",
     "format": "Format",
@@ -15,11 +15,11 @@
   },
   "es": {
     "name": "Formatear XML",
-    "short": "Formatea, minifica y valida XML, marcando dónde está el error.",
+    "short": "Formatea, minifica y valida XML, con cada error localizado.",
     "title": "Formatear y validar XML online",
     "description": "Formatea, minifica y valida XML online. Los errores se indican con su línea y columna. Se conservan los comentarios, las secciones CDATA y las instrucciones de procesamiento. Funciona con SOAP, SVG, RSS, WSDL y cualquier XML. 100% en tu navegador.",
     "h1": "Formatear y validar XML",
-    "lead": "Pega un documento XML en una línea y obtenlo indentado, o encuentra dónde está roto.",
+    "lead": "Indenta un documento XML y comprueba que esté bien formado, con la posición exacta de cada error.",
     "placeholder": "Pega o arrastra un XML…",
     "mode": "Modo",
     "format": "Formatear",

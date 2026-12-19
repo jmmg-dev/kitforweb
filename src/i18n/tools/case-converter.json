@@ -1,23 +1,23 @@
 {
   "en": {
     "name": "Case Converter",
-    "short": "Convert identifiers between camelCase, snake_case, kebab-case, PascalCase and more.",
+    "short": "Convert identifiers between camelCase, snake_case, kebab-case, PascalCase and other conventions.",
     "title": "camelCase, snake_case and kebab-case converter online",
     "description": "Convert text or lists of identifiers between camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, dot.case and more, line by line. Acronyms such as HTTP or XML are split correctly. 100% in your browser.",
     "h1": "Case Converter",
-    "lead": "Paste one identifier per line and copy it in the style your language or API expects.",
+    "lead": "Enter one identifier per line and get its equivalent in each naming convention.",
     "input": "Identifiers",
     "output": "Styles",
     "placeholder": "user_first_name\ngetUserName\n…",
     "current": "current"
   },
   "es": {
-    "name": "Conversor de mayúsculas",
-    "short": "Convierte identificadores entre camelCase, snake_case, kebab-case, PascalCase y más.",
+    "name": "Conversor de case",
+    "short": "Convierte identificadores entre camelCase, snake_case, kebab-case, PascalCase y otras convenciones.",
     "title": "Conversor de camelCase, snake_case y kebab-case online",
     "description": "Convierte texto o listas de identificadores entre camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, dot.case y más, línea a línea. Los acrónimos como HTTP o XML se separan correctamente. 100% en tu navegador.",
     "h1": "Conversor camelCase, snake_case y kebab-case",
-    "lead": "Pega un identificador por línea y cópialo en el estilo que espera tu lenguaje o tu API.",
+    "lead": "Introduce un identificador por línea y obtén su equivalente en cada convención de nombres.",
     "input": "Identificadores",
     "output": "Estilos",
     "placeholder": "user_first_name\ngetUserName\n…",

@@ -31,6 +31,6 @@ describe("cURL ↔ fetch", () => {
     setEditor("request.js", "fetch(`https://a.dev/${id}`)");
     expect(await screen.findByTestId("converter-warnings")).toHaveTextContent("(id)");
     setEditor("request.js", "console.log(1)");
-    expect(await screen.findByRole("alert")).toHaveTextContent("No hay ninguna llamada a fetch");
+    expect(await screen.findByRole("alert")).toHaveTextContent("El código no contiene ninguna llamada a fetch");
   });
 });

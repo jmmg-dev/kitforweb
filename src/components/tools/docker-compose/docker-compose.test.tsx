@@ -26,6 +26,6 @@ describe("docker run ↔ Compose", () => {
     setEditor("docker-compose.yml", "services:\n  a:\n    image: a\n    secrets: [x]\n");
     expect(await screen.findByTestId("converter-warnings")).toHaveTextContent("secrets");
     setEditor("docker-compose.yml", "version: '3'");
-    expect(await screen.findByRole("alert")).toHaveTextContent("No hay una sección services");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Falta la sección services");
   });
 });

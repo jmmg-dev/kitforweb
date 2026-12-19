@@ -6,7 +6,7 @@ import { renderWithIntl } from "@/tests/render";
 import { AUTO_OPEN_MS, SmartDetector } from "./smart-detector";
 
 const JWT = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln";
-const TITLE = "Pega o arrastra la información. La web detecta automáticamente la herramienta adecuada.";
+const TITLE = "Pega o arrastra contenido. La web identifica su formato y abre la herramienta adecuada.";
 const area = () => screen.getByRole("textbox", { name: TITLE });
 const status = () => screen.getByRole("status");
 /** The tool choices (the only buttons with a pressed state). */
@@ -46,7 +46,7 @@ describe("Smart detector", () => {
     fireEvent.change(area(), { target: { value: "*/5 * * * *" } });
     expect(status()).toHaveTextContent("pero todavía no hay herramienta para ello");
     fireEvent.change(area(), { target: { value: "hello world" } });
-    expect(status()).toHaveTextContent("No hemos reconocido el contenido.");
+    expect(status()).toHaveTextContent("No se ha reconocido el formato del contenido.");
   });
 
   it("counts down and opens the selected tool after the delay", () => {
@@ -125,7 +125,7 @@ describe("Smart detector", () => {
   it("says a binary file cannot be opened, and reads text files as text", async () => {
     renderWithIntl(<SmartDetector />);
     drop(new File([new Uint8Array([37, 80, 68, 70, 0, 1, 2])], "doc.pdf", { type: "application/pdf" }));
-    expect(await screen.findByText("doc.pdf no es texto ni una imagen que podamos abrir.")).toBeInTheDocument();
+    expect(await screen.findByText("doc.pdf no es un archivo de texto ni una imagen compatible.")).toBeInTheDocument();
     expect(choices()).toHaveLength(0);
 
     drop(new File(['{"a":1}'], "data.json", { type: "application/json" }));

@@ -1,34 +1,34 @@
 export const faq = [
   {
     q: "¿Mi diagrama se sube a algún sitio?",
-    a: "No. Mermaid dibuja el diagrama en tu navegador. Cuando compartes un enlace, el diagrama se comprime en la parte de la URL que va después de la #, que los navegadores nunca envían al servidor.",
+    a: "No. Mermaid renderiza el diagrama en tu navegador. Al compartir un enlace, el código se comprime en el fragmento de la URL (la parte posterior a #), que el navegador nunca envía al servidor.",
   },
   {
     q: "¿Puedo usar estos diagramas en GitHub?",
-    a: "Sí. GitHub, GitLab y muchas herramientas de documentación muestran Mermaid de forma nativa. Pon el código dentro de un bloque de código con el lenguaje mermaid en tu README o en la descripción de la pull request.",
+    a: "Sí. GitHub, GitLab y muchas herramientas de documentación renderizan Mermaid de forma nativa. Incluye el código en un bloque con el lenguaje mermaid, en un README o en la descripción de una pull request.",
   },
   {
     q: "¿Cómo exporto el diagrama?",
-    a: "Usa el botón SVG para un archivo vectorial que se ve nítido a cualquier tamaño, o PNG para una imagen de alta resolución (a 2x) que pegar en presentaciones o chats.",
+    a: "En SVG, un formato vectorial que conserva la nitidez a cualquier escala, o en PNG, una imagen de mapa de bits con el doble de resolución, adecuada para presentaciones y mensajería.",
   },
   {
     q: "¿Por qué la vista previa muestra un error?",
-    a: "La sintaxis de Mermaid es estricta con la indentación, las flechas y las palabras clave. El mensaje indica la línea en la que falló el análisis; el último diagrama válido se queda visible, atenuado, hasta que lo arregles.",
+    a: "Porque el código contiene un error de sintaxis: Mermaid es estricto con las flechas, las palabras clave y, en algunos diagramas, la indentación. El mensaje indica la línea en la que falló el análisis. Mientras lo corriges, se mantiene atenuado el último diagrama válido.",
   },
 ];
 
 ## ¿Qué es Mermaid?
 
-[Mermaid](https://mermaid.js.org) es una sintaxis de texto para diagramas. En lugar de arrastrar cajas, escribes `A --> B` y obtienes un diagrama de flujo. Como los diagramas son texto plano, viven junto a tu código, se pueden revisar en las pull requests y nunca se quedan desactualizados en un archivo de dibujo olvidado.
+[Mermaid](https://mermaid.js.org) es un lenguaje de texto para definir diagramas: escribes `A --> B` y el motor calcula la posición de los nodos y dibuja las conexiones. Al ser texto plano, el diagrama se guarda junto al código, se versiona con git y se revisa en las pull requests.
 
 ## Cómo usar este editor
 
-1. Escribe o pega código Mermaid a la izquierda, o elige una **plantilla**: diagrama de flujo, de secuencia, de clases, de estados, entidad-relación, Gantt, gráfico circular o mapa mental.
-2. El diagrama se actualiza a la derecha mientras escribes. Los errores aparecen encima de la vista previa.
-3. Haz zoom con los botones o con **Ctrl + rueda del ratón**.
-4. Exporta a **SVG** o **PNG**, o pulsa **Compartir** para copiar un enlace que contiene el diagrama completo.
+1. Escribe el código Mermaid a la izquierda o elige una **plantilla**: diagrama de flujo, de secuencia, de clases, de estados, entidad-relación, Gantt, gráfico circular, mapa mental, línea de tiempo, recorrido de usuario, cuadrantes, barras y líneas o ramas de Git.
+2. El diagrama se actualiza a la derecha mientras escribes. Los errores de sintaxis aparecen encima de la vista previa.
+3. Amplía con los botones o con **Ctrl + rueda del ratón** y arrastra el diagrama para desplazarte.
+4. Exporta a **SVG** o **PNG**, o pulsa **Compartir** para generar un enlace que contiene el diagrama completo.
 
-## Chuleta rápida de sintaxis
+## Referencia rápida de sintaxis
 
 ```mermaid
 flowchart LR
@@ -38,7 +38,7 @@ flowchart LR
   C -.->|no| E[(Base de datos)]
 ```
 
-- `flowchart TD` va de arriba abajo; `LR`, de izquierda a derecha.
-- `-->` es una flecha, `-.->` una flecha punteada, `==>` una gruesa, y `-->|texto|` añade una etiqueta.
-- En los diagramas de secuencia, `->>` es una petición y `-->>` una respuesta.
+- `flowchart TD` dispone los nodos de arriba abajo; `flowchart LR`, de izquierda a derecha.
+- `-->` es una flecha continua; `-.->`, discontinua; `==>`, gruesa; y `-->|texto|` añade una etiqueta.
+- En los diagramas de secuencia, `->>` dibuja una línea continua (petición) y `-->>` una discontinua (respuesta).
 - Las líneas que empiezan por `%%` son comentarios.

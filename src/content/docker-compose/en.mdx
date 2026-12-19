@@ -1,33 +1,33 @@
 export const faq = [
   {
     q: "Which flags are converted?",
-    a: "The ones with a Compose equivalent: --name, -p, -e, --env-file, -v, --mount, --network, --restart, -w, -u, --entrypoint, -h, labels, --add-host, DNS, capabilities, devices, tmpfs, memory and CPU limits, healthcheck, logging, ulimits, sysctls, --gpus and more. Flags like -d or --rm have no meaning in a compose file and are skipped.",
+    a: "The ones with a Compose equivalent: --name, -p, -e, --env-file, -v, --mount, --network, --restart, -w, -u, --entrypoint, -h, labels, --add-host, DNS, capabilities, devices, tmpfs, memory and CPU limits, healthcheck, logging, ulimits, sysctls and --gpus, among others. Those that only affect how the command runs, such as -d or --rm, are omitted.",
   },
   {
     q: "Can I convert several containers at once?",
-    a: "Yes. Paste one docker run per line (or joined with &&) and each one becomes a service. Named volumes and custom networks are declared at the top level.",
+    a: "Yes. Enter one docker run per line, or several joined with &&, and each one generates a service. Named volumes and custom networks are declared at the top level of the file, as Compose requires.",
   },
   {
     q: "Why are networks marked as external?",
-    a: "A docker run with --network uses a network that already exists. Marking it external keeps that behaviour; remove external: true if you want Compose to create it.",
+    a: "Because docker run with --network connects to a network that already exists, and external: true tells Compose not to create or remove it. Remove that key if you want Compose to manage the network.",
   },
   {
     q: "Can I turn a docker-compose.yml into docker run commands?",
-    a: "Yes, with Swap. Each service becomes a docker run, preceded by docker network create for its networks and docker build for services that only have build. Keys with no equivalent, such as depends_on, are listed in the warnings.",
+    a: "Yes, with Swap. Each service generates a docker run, preceded by docker network create for its networks and by docker build if the service only defines build. Keys with no equivalent, such as depends_on, are listed in the warnings.",
   },
 ];
 
 ## What does it do?
 
-It converts **docker run** commands, the ones you find in READMEs and blog posts, into the equivalent **docker-compose.yml**. Each command becomes a service, with its ports, environment variables, volumes, networks, restart policy and the rest of its options mapped to Compose keys.
+It converts **docker run** commands into the equivalent **docker-compose.yml**. The command is imperative and has to be repeated on every run; the Compose file is declarative and can be versioned. Each command generates a service, with its ports, environment variables, volumes, networks, restart policy and other options.
 
-It also works the other way round: press **Swap** and paste a `docker-compose.yml` to get the equivalent `docker run` commands, in `depends_on` order and on a shared network so services still reach each other by name.
+It also performs the inverse conversion: press **Swap** and enter a `docker-compose.yml` to get the equivalent `docker run` commands. They are generated in `depends_on` order and on a shared network, so that services are still resolved by name.
 
 ## How to use it
 
-1. Paste one or more `docker run` commands. Line continuations with `\` are fine.
+1. Enter one or more `docker run` commands. Line continuations with `\` are supported.
 2. Copy or download the YAML and run `docker compose up -d`.
-3. Check the warning list: flags with no Compose equivalent are listed so nothing is lost silently.
+3. Review the warnings, which list the flags with no Compose equivalent.
 
 ## Example
 
@@ -49,4 +49,4 @@ services:
       - ./site:/usr/share/nginx/html:ro
 ```
 
-Ports are always quoted: unquoted, YAML 1.1 reads values such as `22:22` as base-60 numbers.
+Ports are quoted because YAML 1.1 interprets values such as `22:22` as base-60 numbers.

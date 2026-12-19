@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "¿Cómo se convierten los objetos anidados en columnas?",
-    a: "Se aplanan con notación de punto: { \"address\": { \"city\": \"Madrid\" } } se convierte en una columna llamada address.city. Los arrays usan el índice, como tags.0 y tags.1. Al volver a JSON se reconstruye la estructura original.",
+    a: "Se aplanan con notación de punto, porque CSV es un formato tabular y no admite anidamiento: { \"address\": { \"city\": \"Madrid\" } } produce la columna address.city. Los arrays usan el índice, como tags.0 y tags.1. La conversión inversa interpreta esa notación y reconstruye la estructura original.",
   },
   {
-    q: "Excel abre mi CSV en una sola columna. ¿Qué hago?",
-    a: "Excel usa el separador de listas de tu configuración regional: en España es el punto y coma. Elige el punto y coma como separador antes de descargar.",
+    q: "¿Por qué Excel abre el CSV en una sola columna?",
+    a: "Excel interpreta el CSV con el separador de listas de la configuración regional, que en España es el punto y coma. Selecciona ese separador antes de descargar el archivo.",
   },
   {
     q: "¿Se mantienen los números y booleanos al pasar de CSV a JSON?",
-    a: "Sí. Las celdas que parecen números o true/false se tipan automáticamente, y las celdas vacías pasan a ser null.",
+    a: "Sí. CSV no almacena tipos, así que se infieren del contenido: las celdas numéricas y true/false se convierten a su tipo, y las vacías a null. Por eso, un código con ceros a la izquierda, como 00123, puede interpretarse como número.",
   },
 ];
 
 ## ¿Qué hace?
 
-Convierte un **array de objetos JSON a CSV** —listo para abrir en Excel, Google Sheets o Numbers— y **CSV de vuelta a JSON**. Admite filas con claves distintas: las columnas son la unión de todas las claves encontradas.
+Convierte un **array de objetos JSON a CSV**, compatible con Excel, Google Sheets o Numbers, y **CSV a JSON**. Cada objeto es una fila y cada clave, una columna. Si los objetos no tienen las mismas claves, las columnas son la unión de todas y las celdas sin valor quedan vacías.
 
 ## Cómo se usa
 
-1. Pega un array JSON a la izquierda para obtener el CSV a la derecha.
+1. Introduce un array JSON a la izquierda para obtener el CSV a la derecha.
 2. Elige el **separador**: coma, punto y coma, tabulador o barra vertical.
-3. Pulsa **Intercambiar** para convertir CSV a JSON. En este sentido, **Automático** detecta el separador por ti.
+3. Pulsa **Intercambiar** para convertir CSV a JSON. En este sentido, **Automático** detecta el separador a partir del contenido.
 
 ## Ejemplo
 
@@ -34,4 +34,4 @@ id,address.city,tags.0,tags.1
 1,Madrid,a,b
 ```
 
-Los valores que contienen el separador, comillas o saltos de línea se entrecomillan automáticamente, siguiendo el RFC 4180.
+Los valores que contienen el separador, comillas o saltos de línea se entrecomillan conforme al RFC 4180, para que no se interpreten como límites de celda.

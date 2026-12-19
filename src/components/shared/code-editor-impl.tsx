@@ -29,6 +29,7 @@ import { statusStore } from "@/lib/status-store";
 import { detectKind } from "@/lib/utils/detect/detectors";
 import { utf8Length } from "@/lib/utils/format/bytes";
 import type { CodeEditorProps, EditorDiagnostic } from "./code-editor";
+import { FileDrop, useInFileDrop } from "./file-drop";
 
 const readOnlyExtensions = (readOnly: boolean) => [
   EditorState.readOnly.of(readOnly),
@@ -122,6 +123,11 @@ async function languageExtension(language: Language): Promise<Extension> {
   }
 }
 
+/** CodeMirror inserts dropped files at the pointer; the FileDrop around the editor takes them instead. */
+const ignoreFileDrop = EditorView.domEventHandlers({
+  drop: (event) => Boolean(event.dataTransfer?.files.length),
+});
+
 function toCmDiagnostics(list: EditorDiagnostic[] | undefined, docLength: number): Diagnostic[] {
   return (list ?? []).map((d) => {
     const from = Math.min(Math.max(0, d.from), docLength);
@@ -141,6 +147,7 @@ export default function CodeEditorImpl({
   lineWrapping = false,
   reportStatus = true,
 }: CodeEditorProps) {
+  const inFileDrop = useInFileDrop();
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const onChangeRef = useRef(onChange);
@@ -201,6 +208,7 @@ export default function CodeEditorImpl({
           indentWithTab,
         ]),
         theme,
+        ignoreFileDrop,
         placeholder ? placeholderExt(placeholder) : [],
         // tabindex keeps every editor in the tab order: a read-only one is not contenteditable, and
         // assistive tech (and axe) only count an explicit tabindex as a way to reach scrolled content.
@@ -264,5 +272,25 @@ export default function CodeEditorImpl({
     v.dispatch(setDiagnostics(v.state, toCmDiagnostics(diagnostics, v.state.doc.length)));
   }, [diagnostics, value]);
 
-  return <div ref={host} className="h-full min-h-0 overflow-hidden" data-testid="code-editor" />;
+  /** A dropped file replaces the whole text. */
+  const replaceText = (text: string) => {
+    const v = view.current;
+    // Binary files are ignored, like CodeMirror does
+    if (!v || /[\x00-\x08\x0e-\x1f]{2}/.test(text)) return;
+    v.dispatch({
+      changes: { from: 0, to: v.state.doc.length, insert: text },
+      selection: { anchor: 0 },
+      scrollIntoView: true,
+      userEvent: "input.drop",
+    });
+    v.focus();
+  };
+
+  const editor = <div ref={host} className="h-full min-h-0 overflow-hidden" data-testid="code-editor" />;
+  if (inFileDrop) return editor;
+  return (
+    <FileDrop onText={replaceText} disabled={readOnly} className="min-h-0">
+      {editor}
+    </FileDrop>
+  );
 }

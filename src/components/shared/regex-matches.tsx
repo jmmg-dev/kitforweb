@@ -9,10 +9,13 @@ import { cn } from "cn";
 export function RegexMatches({
   lines,
   showGroups = true,
+  names = [],
   label,
 }: {
   lines: LineResult[];
   showGroups?: boolean;
+  /** Name of each capture group, by position; the ones without a name show their number. */
+  names?: (string | undefined)[];
   label: string;
 }) {
   return (
@@ -45,15 +48,12 @@ export function RegexMatches({
           </div>
           {showGroups && l.matches.some((m) => m.groups.length > 0) && (
             <dl className="ms-6 mt-1 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-xs text-muted-foreground">
-              {l.matches[0].groups.map((g, k) => {
-                const name = Object.entries(l.matches[0].named ?? {}).find(([, v]) => v === g)?.[0];
-                return (
-                  <div key={k} className="flex gap-1">
-                    <dt>{name ?? `$${k + 1}`}</dt>
-                    <dd className="text-foreground">{g === undefined ? "—" : JSON.stringify(g)}</dd>
-                  </div>
-                );
-              })}
+              {l.matches[0].groups.map((g, k) => (
+                <div key={k} className="flex gap-1">
+                  <dt>{names[k] ?? `$${k + 1}`}</dt>
+                  <dd className="text-foreground">{g === undefined ? "—" : JSON.stringify(g)}</dd>
+                </div>
+              ))}
             </dl>
           )}
         </li>

@@ -1,29 +1,29 @@
 export const faq = [
   {
     q: "Will the optimized SVG look the same?",
-    a: "Yes, as long as the precision is high enough for its size. Two decimals are plenty for icons; use three or more for large illustrations with fine detail. Compare the before and after previews to be sure.",
+    a: "Yes, as long as the precision is sufficient for its scale, because rounding coordinates is the only option with a noticeable loss. Two decimals are enough for icons; for large illustrations with fine detail use three or more. Compare the previews to confirm it.",
   },
   {
     q: "Why keep the viewBox?",
-    a: "Without a viewBox the SVG cannot be resized with CSS: setting width or height crops it instead of scaling it. Only remove it if you know the SVG is always used at its original size.",
+    a: "Because it defines the coordinate system of the drawing. Without a viewBox, changing width or height with CSS crops the SVG instead of scaling it. Remove it only if the graphic is always used at its original size.",
   },
   {
     q: "Is my file uploaded?",
-    a: "No. SVGO runs in a Web Worker in your browser, so unpublished logos and illustrations stay on your device.",
+    a: "No. SVGO runs in a Web Worker in your browser, so unpublished logos and illustrations never leave your device.",
   },
 ];
 
 ## What does it do?
 
-It optimizes SVG files with **SVGO**, the same engine used by most build tools. Design apps export a lot of things browsers do not need: editor metadata, comments, empty groups, default attributes, coordinates with six decimals. Removing them often makes the file **50–80% smaller**.
+It optimizes SVG files with **SVGO**, the library used by many build tools. Design applications export information the browser does not need for rendering: editor metadata, comments, empty groups, attributes with their default value or coordinates with six decimals. Removing it reduces the size without changing the drawing.
 
 ## Options
 
-- **Precision**: decimals kept in coordinates.
-- **Multipass**: repeats the optimization until nothing else can be removed.
-- **Indent**: readable output instead of a single line.
-- **viewBox** and **title**: kept by default, since they matter for resizing and accessibility.
+- **Precision**: number of decimals kept in the coordinates. Fewer decimals reduce the size further, at the cost of accuracy.
+- **Multipass**: repeats the optimization until a pass yields no further reduction.
+- **Indent**: generates readable output instead of a single line.
+- **viewBox** and **title**: kept by default; the first allows scaling the graphic and the second is its accessible text.
 
-## Typical savings
+## When it matters
 
-An icon exported from Inkscape with metadata and nested groups can go from about 2 KB to 300 bytes, which adds up when a page inlines dozens of icons.
+The reduction depends on the source program: the more metadata and nested groups it exports, the larger it is. It is especially relevant for icons inlined in the HTML, because their weight is added to every page and is not cached separately.

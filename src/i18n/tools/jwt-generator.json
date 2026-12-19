@@ -1,11 +1,11 @@
 {
   "en": {
     "name": "JWT Generator",
-    "short": "Create and sign test JWTs with HS256, RS256, ES256 and more.",
+    "short": "Create and sign test JWTs with HS256, RS256, ES256 and other algorithms.",
     "title": "JWT Generator: create and sign test tokens online",
     "description": "Create and sign JSON Web Tokens online: choose the algorithm (HS256, RS256, PS256, ES256, EdDSA…), write the payload and the key, and get the token. Generates demo keys locally. 100% in your browser.",
     "h1": "JWT Generator",
-    "lead": "Write a payload, pick an algorithm and a key, and get a signed token. Nothing is stored or sent.",
+    "lead": "Define the payload, the algorithm and the key, and get the signed token. No data is stored or sent.",
     "payload": "Payload (JSON)",
     "token": "Signed token",
     "placeholder": "'{' \"sub\": \"123\", \"role\": \"admin\" '}'",
@@ -17,20 +17,20 @@
     "generateKeys": "Generate key pair",
     "errors": {
       "payload": "The payload must be a valid JSON object.",
-      "key": "The key could not be used with this algorithm.",
-      "secret": "Write a secret to sign the token."
+      "key": "The key is not compatible with the selected algorithm.",
+      "secret": "Enter a secret to sign the token."
     },
     "openDecoder": "Open in JWT Decoder",
     "publicKey": "Public key",
-    "publicKeyHint": "Use this public key to verify the token. The pair was generated in your browser and is only kept in this tab."
+    "publicKeyHint": "Public key to verify the token. The pair was generated in your browser and only exists in this tab."
   },
   "es": {
     "name": "Generador JWT",
-    "short": "Crea y firma JWT de prueba con HS256, RS256, ES256 y más.",
+    "short": "Crea y firma JWT de prueba con HS256, RS256, ES256 y otros algoritmos.",
     "title": "Generador de JWT: crear y firmar tokens de prueba online",
     "description": "Crea y firma JSON Web Tokens online: elige el algoritmo (HS256, RS256, PS256, ES256, EdDSA…), escribe el payload y la clave, y obtén el token. Genera claves de prueba en local. 100% en tu navegador.",
     "h1": "Generador de JWT",
-    "lead": "Escribe un payload, elige un algoritmo y una clave, y obtén un token firmado. Nada se guarda ni se envía.",
+    "lead": "Define el payload, el algoritmo y la clave, y obtén el token firmado. Ningún dato se guarda ni se envía.",
     "payload": "Payload (JSON)",
     "token": "Token firmado",
     "placeholder": "'{' \"sub\": \"123\", \"role\": \"admin\" '}'",
@@ -42,12 +42,12 @@
     "generateKeys": "Generar par de claves",
     "errors": {
       "payload": "El payload debe ser un objeto JSON válido.",
-      "key": "La clave no se puede usar con este algoritmo.",
-      "secret": "Escribe un secreto para firmar el token."
+      "key": "La clave no es compatible con el algoritmo seleccionado.",
+      "secret": "Introduce un secreto para firmar el token."
     },
     "openDecoder": "Abrir en el decodificador JWT",
     "publicKey": "Clave pública",
-    "publicKeyHint": "Usa esta clave pública para verificar el token. El par se ha generado en tu navegador y solo existe en esta pestaña."
+    "publicKeyHint": "Clave pública para verificar el token. El par se ha generado en tu navegador y solo existe en esta pestaña."
   },
   "fr": {
     "name": "Générateur JWT",

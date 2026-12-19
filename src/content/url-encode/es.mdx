@@ -1,34 +1,34 @@
 export const faq = [
   {
     q: "¿Cuándo uso encodeURIComponent en vez de encodeURI?",
-    a: "Usa encodeURIComponent para una pieza que va dentro de una URL, como el valor de un parámetro o un segmento de ruta. Usa encodeURI solo para una URL completa que ya tiene la estructura correcta.",
+    a: "Usa encodeURIComponent para un fragmento que se inserta en una URL, como el valor de un parámetro o un segmento de ruta: codifica también los delimitadores, de modo que no alteren la estructura. Usa encodeURI solo con una URL completa y ya estructurada.",
   },
   {
     q: "¿Por qué un espacio a veces es %20 y a veces +?",
-    a: "%20 es la codificación genérica del espacio. El + viene de la codificación de formularios HTML (application/x-www-form-urlencoded), que también usa URLSearchParams en las query strings.",
+    a: "Porque existen dos convenciones. %20 es el percent-encoding definido para cualquier URL. El + procede de la codificación de formularios HTML (application/x-www-form-urlencoded), que también aplica URLSearchParams, y solo equivale a un espacio en la query string.",
   },
   {
     q: "¿Qué significa \"URI malformed\"?",
-    a: "Hay un % que no va seguido de dos dígitos hexadecimales, o los bytes no forman UTF-8 válido. La herramienta te dice dónde empieza el problema.",
+    a: "Que la cadena contiene un % no seguido de dos dígitos hexadecimales, o que los bytes resultantes no forman una secuencia UTF-8 válida. La herramienta indica la posición en la que empieza el problema.",
   },
 ];
 
 ## ¿Qué hace?
 
-**Codifica con porcentajes** un texto para que viaje sin problemas dentro de una URL, y lo **decodifica**. Al codificar muestra las tres variantes una al lado de otra para que elijas la correcta:
+Aplica o revierte el **percent-encoding**, que sustituye los caracteres no permitidos o reservados de una URL por `%` y su valor hexadecimal en UTF-8. Al codificar, muestra las tres variantes para que puedas compararlas:
 
-| Función | Respeta | Uso típico |
+| Función | Caracteres que conserva | Uso típico |
 | --- | --- | --- |
 | `encodeURIComponent` | letras, dígitos y `- _ . ! ~ * ' ( )` | el valor de un parámetro o un segmento de ruta |
-| `encodeURI` | además `: / ? # & = ,` | una URL completa |
-| codificación de formulario | como la primera, el espacio pasa a `+` | formularios HTML, URLSearchParams |
+| `encodeURI` | además `; / ? : @ & = + $ , #` | una URL completa |
+| codificación de formulario | letras, dígitos y `- _ . *`; el espacio pasa a `+` | formularios HTML, URLSearchParams |
 
 ## Ejemplo
 
-Si construyes `?q=` con lo que escribe el usuario, `rock & roll`, usando `encodeURI` obtienes `?q=rock%20&%20roll`: el `&` empieza un parámetro nuevo y la búsqueda se rompe. Con `encodeURIComponent` sale `rock%20%26%20roll`, que llega intacto.
+Supón que el usuario busca `rock & roll` y construyes el parámetro `?q=`. Con `encodeURI` obtienes `?q=rock%20&%20roll`: el `&` queda sin codificar y el servidor lo interpreta como el inicio de otro parámetro. Con `encodeURIComponent` obtienes `rock%20%26%20roll`, que el servidor decodifica al valor original.
 
 ## Cómo se usa
 
-1. Escribe el texto a codificar, o cambia a **Decodificar** y pega el texto codificado.
-2. Si decodificas datos de un formulario, activa **+ es un espacio**.
-3. Pulsa **Intercambiar** para hacer el camino de vuelta.
+1. Introduce el texto que quieres codificar, o cambia a **Decodificar** e introduce el texto codificado.
+2. Si los datos proceden de un formulario, activa **+ es un espacio**.
+3. Pulsa **Intercambiar** para realizar la operación inversa con el resultado.

@@ -15,7 +15,7 @@ test.describe("JSON formatter", () => {
     await page.keyboard.press("ControlOrMeta+a");
     await page.keyboard.insertText('{"a": 1 "b": 2,}');
     await expect(page.getByText(/2 errors found/)).toBeVisible();
-    await expect(page.getByText("A comma is missing between these elements.")).toBeVisible();
+    await expect(page.getByText("The comma that separates these elements is missing.")).toBeVisible();
     await expect(page.locator(".cm-lintRange-error").first()).toBeVisible();
   });
 

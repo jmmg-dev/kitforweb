@@ -1,0 +1,8 @@
+Secret#123
+aB3$aB3$
+Contraseña1!
+short1!
+nouppercase1!
+NOLOWERCASE1!
+NoDigits!!
+NoSymbols123

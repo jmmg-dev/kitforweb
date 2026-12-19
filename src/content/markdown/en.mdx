@@ -1,27 +1,27 @@
 export const faq = [
   {
     q: "Is the preview the same as GitHub's?",
-    a: "Very close: it uses GitHub Flavored Markdown (tables, task lists, strikethrough, autolinks) and the HTML is sanitized with similar rules, so raw scripts or event handlers are removed. Mermaid code blocks are drawn as diagrams, as GitHub does.",
+    a: "It is very similar, not identical. It applies GitHub Flavored Markdown (tables, task lists, strikethrough, autolinks) and sanitizes the HTML with comparable rules, which remove scripts and event handlers. Code blocks with the mermaid language are rendered as diagrams, as in GitHub.",
   },
   {
     q: "How do I add a table of contents?",
-    a: "Press TOC above the editor: it copies a nested list of links to every heading, with the same anchors GitHub generates. Paste it under your title.",
+    a: "Press Insert TOC: the tool adds a nested list to the document, with a link to each heading. It uses the same anchor format as GitHub, so the links also work when you publish it there.",
   },
   {
     q: "What does the HTML export contain?",
-    a: "A standalone .html file with the rendered content, Mermaid diagrams as inline SVG and a small GitHub-like stylesheet, ready to open, print or attach.",
+    a: "A standalone .html file with the rendered content, the Mermaid diagrams as inline SVG and a stylesheet similar to that of GitHub. To keep the source text, download the .md file.",
   },
 ];
 
 ## What does it do?
 
-It is a **Markdown editor with a live preview** in GitHub style. Write on the left and see the result on the right: headings, **tables**, **task lists**, **code blocks with syntax highlighting** and **Mermaid diagrams** embedded in fenced blocks.
+It is a **Markdown editor with a real-time preview** that interprets GitHub Flavored Markdown, the GitHub variant. It supports headings, **tables**, **task lists**, **code blocks with syntax highlighting** and **Mermaid diagrams**.
 
-It is made for writing **READMEs, pull request descriptions, changelogs and docs** before publishing them.
+It lets you check the result of a **README, a pull request description, a changelog or a documentation page** before publishing it.
 
 ## Mermaid diagrams
 
-Fence a block with the `mermaid` language and it is drawn as a diagram:
+A code block with the `mermaid` language is rendered as a diagram:
 
 ````md
 ```mermaid
@@ -38,4 +38,4 @@ flowchart LR
 | `[link](https://…)` | a link |
 | `- [x] done` | a checked task |
 | `> note` | a quote |
-| three backticks + language | highlighted code |
+| three backticks + language | code with syntax highlighting |
