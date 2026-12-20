@@ -128,7 +128,7 @@
     "linkDamaged": "O link está incompleto ou danificado e o conteúdo não pode ser lido. Copie-o novamente por inteiro."
   },
   "status": {
-    "local": "100% local · 0 bytes enviados",
+    "local": "100% local",
     "localShort": "100%",
     "localHint": "A privacidade das suas informações é 100% segura: tudo é executado na sua máquina. Você pode verificar isso na aba Rede do DevTools.",
     "detected": "Detectado: {kind}",
@@ -210,34 +210,34 @@
     "qr-payload": "WiFi ou contato para um QR code"
   },
   "detector": {
-    "title": "Cole ou arraste a informação. O site detecta automaticamente a ferramenta certa.",
+    "title": "Cole ou arraste conteúdo. O site identifica o formato e abre a ferramenta adequada.",
     "placeholder": "Cole um JSON, um JWT, um diagrama Mermaid… ou arraste um arquivo para cá",
     "looksLike": "Parece {kind}:",
     "or": "ou",
-    "nothing": "Não reconhecemos o conteúdo. Tente a lista de ferramentas abaixo.",
+    "nothing": "O formato do conteúdo não foi reconhecido. Escolha uma ferramenta na lista.",
     "noToolYet": "Parece {kind}, mas ainda não há ferramenta para isso.",
     "opening": "Abrindo {tool} em {seconds} s…",
     "cancel": "Ficar aqui",
     "image": "É uma imagem ({name}):",
-    "binary": "{name} não é texto nem uma imagem que possamos abrir.",
+    "binary": "{name} não é um arquivo de texto nem uma imagem compatível.",
     "clearFile": "Remover arquivo",
     "private": "A privacidade das suas informações é 100% segura: tudo é executado na sua máquina."
   },
   "home": {
     "title": "O kit de ferramentas definitivo para desenvolvedores.",
     "lead": "Formate, valide, converta e gere código, dados e imagens no seu navegador.",
-    "point1Title": "Privado por design",
+    "point1Title": "Privacidade",
     "point1Text": "A privacidade das suas informações é 100% segura: tudo é executado na sua máquina.",
-    "point3Title": "Direto ao ponto",
-    "point3Text": "Uma ferramenta, uma página, resultados ao vivo enquanto você digita. Aprendeu uma, sabe usar todas.",
+    "point3Title": "Uma interface comum",
+    "point3Text": "Cada ferramenta resolve uma tarefa e compartilha a mesma interface das demais: você insere a entrada e o resultado é atualizado em tempo real.",
     "toolsTitle": "Todas as ferramentas",
-    "toolsLead": "Cada item é uma ferramenta concreta, com o nome que você buscaria.",
+    "toolsLead": "Cada ferramenta resolve uma tarefa específica e leva o nome da operação que realiza.",
     "ogSubtitle": "JSON, JWT, Regex, Mermaid e mais · 100% no seu navegador"
   },
   "about": {
     "title": "Sobre o projeto",
     "role": "Solution Architect",
-    "p1": "<b>kitforweb</b> é uma caixa de ferramentas para desenvolvedores com alma de IDE: formatadores, conversores, geradores e validadores em um único espaço de trabalho.",
+    "p1": "<b>kitforweb</b> é um ambiente de trabalho para desenvolvedores com a interface de um IDE: formatadores, conversores, geradores e validadores em um único espaço.",
     "p2": "A privacidade das suas informações é 100% segura: tudo é executado na sua máquina. <b>Sem anúncios, sem contas, código aberto.</b>"
   },
   "notFound": {

@@ -23,6 +23,7 @@ export async function HomeFooter() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/jmmg-dev-light-bg.svg"
+              loading="lazy"
               alt=""
               width={96}
               height={18}
@@ -31,6 +32,7 @@ export async function HomeFooter() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/jmmg-dev-dark-bg.svg"
+              loading="lazy"
               alt=""
               width={96}
               height={18}

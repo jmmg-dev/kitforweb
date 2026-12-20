@@ -128,7 +128,7 @@
     "linkDamaged": "Le lien est incomplet ou endommagé et son contenu est illisible. Copiez-le à nouveau en entier."
   },
   "status": {
-    "local": "100 % local · 0 octet envoyé",
+    "local": "100 % local",
     "localShort": "100 %",
     "localHint": "La confidentialité de vos informations est 100 % assurée : tout s'exécute sur votre machine. Vous pouvez le vérifier dans l'onglet Réseau des DevTools.",
     "detected": "Détecté : {kind}",
@@ -210,34 +210,34 @@
     "qr-payload": "WiFi ou contact pour un QR code"
   },
   "detector": {
-    "title": "Collez ou déposez l'information. Le site détecte automatiquement l'outil adapté.",
+    "title": "Collez ou déposez du contenu. Le site identifie son format et ouvre l'outil adapté.",
     "placeholder": "Collez un JSON, un JWT, un diagramme Mermaid… ou déposez un fichier ici",
     "looksLike": "On dirait {kind} :",
     "or": "ou",
-    "nothing": "Contenu non reconnu. Essayez la liste des outils ci-dessous.",
+    "nothing": "Le format du contenu n'a pas été reconnu. Choisissez un outil dans la liste.",
     "noToolYet": "On dirait {kind}, mais il n'y a pas encore d'outil pour cela.",
     "opening": "Ouverture de {tool} dans {seconds} s…",
     "cancel": "Rester ici",
     "image": "C'est une image ({name}) :",
-    "binary": "{name} n'est ni du texte ni une image que nous pouvons ouvrir.",
+    "binary": "{name} n'est ni un fichier texte ni une image compatible.",
     "clearFile": "Retirer le fichier",
     "private": "La confidentialité de vos informations est 100 % assurée : tout s'exécute sur votre machine."
   },
   "home": {
     "title": "La boîte à outils ultime des développeurs.",
     "lead": "Formatez, validez, convertissez et générez du code, des données et des images dans votre navigateur.",
-    "point1Title": "Privé par conception",
+    "point1Title": "Confidentialité",
     "point1Text": "La confidentialité de vos informations est 100 % assurée : tout s'exécute sur votre machine.",
-    "point3Title": "Droit au but",
-    "point3Text": "Un outil, une page, des résultats en direct pendant la saisie. Qui en connaît un les connaît tous.",
+    "point3Title": "Une interface commune",
+    "point3Text": "Chaque outil résout une tâche et partage la même interface que les autres : vous saisissez l'entrée et le résultat se met à jour en temps réel.",
     "toolsTitle": "Tous les outils",
-    "toolsLead": "Chaque entrée est un outil concret, avec le nom que vous chercheriez.",
+    "toolsLead": "Chaque outil résout une tâche précise et porte le nom de l'opération qu'il effectue.",
     "ogSubtitle": "JSON, JWT, Regex, Mermaid et plus · 100 % dans votre navigateur"
   },
   "about": {
     "title": "À propos du projet",
     "role": "Solution Architect",
-    "p1": "<b>kitforweb</b> est une boîte à outils pour les développeurs avec l'âme d'un IDE : formateurs, convertisseurs, générateurs et validateurs dans un seul espace de travail.",
+    "p1": "<b>kitforweb</b> est un environnement de travail pour les développeurs avec l'interface d'un IDE : formateurs, convertisseurs, générateurs et validateurs dans un seul espace.",
     "p2": "La confidentialité de vos informations est 100 % assurée : tout s'exécute sur votre machine. <b>Sans publicité, sans compte, open source.</b>"
   },
   "notFound": {

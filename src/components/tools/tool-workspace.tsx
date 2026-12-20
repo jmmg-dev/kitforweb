@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState, type ComponentType } from "react";
 import { TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { toolLoaders } from "@/config/tool-loaders";
 import { tools, type ToolId } from "@/config/tools";
 import { toolLink, type ToolLinkStatus } from "@/lib/tool-link";
 import { isToolLinkHash } from "@/lib/utils/share/tool-link";
@@ -15,7 +16,7 @@ function ToolSkeleton() {
 // One lazily-loaded, client-only component per tool. Nothing is downloaded
 // until a tool is actually rendered.
 const components = Object.fromEntries(
-  tools.map((tool) => [tool.id, dynamic(tool.load, { ssr: false, loading: ToolSkeleton })]),
+  tools.map((tool) => [tool.id, dynamic(toolLoaders[tool.id], { ssr: false, loading: ToolSkeleton })]),
 ) as Record<ToolId, ComponentType>;
 
 /**

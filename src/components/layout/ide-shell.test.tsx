@@ -43,7 +43,8 @@ describe("IDE shell", () => {
     expect(explorer()).toBeInTheDocument();
   });
 
-  it("collapses to a rail and expands again", async () => {
+  // A long chain of clicks: under the full suite with coverage it can go past the 5 s default.
+  it("collapses to a rail and expands again", { timeout: 15_000 }, async () => {
     at(homePath("es"));
     const { user } = renderShell();
     expect(within(explorer()).queryByRole("link", { name: "Sobre el proyecto" })).not.toBeInTheDocument();
@@ -128,7 +129,7 @@ describe("IDE shell", () => {
 
   it("shows the editor status, switches theme and language from the status bar", async () => {
     const { user } = renderShell();
-    expect(screen.getByText("100% local · 0 bytes enviados")).toBeInTheDocument();
+    expect(screen.getByText("100% local")).toBeInTheDocument();
     // Short label for phones, swapped by CSS.
     expect(screen.getByText("100%")).toBeInTheDocument();
     // The link to the source code closes the bar.

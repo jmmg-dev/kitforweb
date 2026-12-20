@@ -128,7 +128,7 @@
     "linkDamaged": "The link is incomplete or damaged and its content cannot be read. Copy the whole link again."
   },
   "status": {
-    "local": "100% local · 0 bytes sent",
+    "local": "100% local",
     "localShort": "100%",
     "localHint": "The privacy of your information is 100% secure: everything runs on your machine. You can check it in the Network tab of DevTools.",
     "detected": "Detected: {kind}",
@@ -226,7 +226,7 @@
   "home": {
     "title": "The definitive toolkit for developers.",
     "lead": "Format, validate, convert and generate code, data and images in your browser.",
-    "point1Title": "Private by design",
+    "point1Title": "Privacy",
     "point1Text": "The privacy of your information is 100% secure: everything runs on your machine.",
     "point3Title": "One common interface",
     "point3Text": "Each tool solves one task and shares the same interface as the rest: you enter the input and the result updates in real time.",

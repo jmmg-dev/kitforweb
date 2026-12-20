@@ -192,7 +192,7 @@ Marca la columna **Decisión** con ✅ (entra) o ❌ (fuera).
 - **Barra de actividad** (izquierda, solo iconos): inicio, buscador, favoritos, recientes, ajustes.
 - **Panel explorador**: el menú de herramientas con **buscador fijo arriba** que filtra al escribir, favoritos y recientes anclados al principio, y separadores finos sin título entre bloques.
 - **Pestañas** arriba para tener varias herramientas abiertas.
-- **Barra de estado** abajo: "100% local · 0 bytes enviados", tipo de dato detectado, línea/columna, caracteres y bytes.
+- **Barra de estado** abajo: "100% local", tipo de dato detectado, línea/columna, caracteres y bytes.
 - **Command palette** (Ctrl+K) para saltar a cualquier herramienta.
 
 ### Estética
@@ -280,12 +280,11 @@ src/
 
 1. `lib/utils` **nunca importa React** ni nada del DOM salvo APIs estándar (Web Crypto, `TextEncoder`…). Todo testeable con Vitest.
 2. **Una herramienta nunca importa de otra.** Lo común sube a `components/shared` o `lib/utils`.
-3. **Añadir una herramienta** = crear `components/tools/<id>/`, sus utilidades, su contenido MDX y una entrada en `config/tools.ts`. El layout, el menú, el sitemap, el buscador y el detector la recogen solos.
+3. **Añadir una herramienta** = crear `components/tools/<id>/`, sus utilidades, su contenido MDX, su carga diferida en `config/tool-loaders.ts` y una entrada en `config/tools.ts`. El layout, el menú, el sitemap, el buscador y el detector la recogen solos.
 
 ### Registro de herramientas (verificado con `tsc --strict`)
 
 ```ts
-import type { ComponentType } from "react";
 import type { LucideIcon } from "lucide-react";
 
 export const locales = ["en", "es", "fr", "pt"] as const;
@@ -301,7 +300,6 @@ export interface ToolDefinition {
   keywords: string[]; // buscador y Ctrl+K
   sensitive: boolean; // sin persistencia ni enlace compartido
   shareable: boolean; // contenido en el hash de la URL
-  load: () => Promise<{ default: ComponentType }>;
 }
 
 export interface Detection {

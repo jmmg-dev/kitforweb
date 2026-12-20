@@ -41,5 +41,4 @@ jobs:
           path: playwright-report/
           retention-days: 14
       - name: Lighthouse CI
-        if: github.event_name == 'pull_request'
         run: npm run lhci

@@ -128,7 +128,7 @@
     "linkDamaged": "El enlace está incompleto o dañado y su contenido no se puede leer. Cópialo de nuevo entero."
   },
   "status": {
-    "local": "100% local · 0 bytes enviados",
+    "local": "100% local",
     "localShort": "100%",
     "localHint": "La privacidad de tu información es 100% segura: todo se ejecuta en tu máquina. Puedes comprobarlo en la pestaña Red de las DevTools.",
     "detected": "Detectado: {kind}",
@@ -226,7 +226,7 @@
   "home": {
     "title": "El kit de herramientas definitivo para desarrolladores.",
     "lead": "Formatea, valida, convierte y genera código, datos e imágenes en tu navegador.",
-    "point1Title": "Privada por diseño",
+    "point1Title": "Privacidad",
     "point1Text": "La privacidad de tu información es 100% segura: todo se ejecuta en tu máquina.",
     "point3Title": "Una interfaz común",
     "point3Text": "Cada herramienta resuelve una tarea y comparte la misma interfaz que el resto: introduces la entrada y el resultado se actualiza en tiempo real.",

@@ -16,6 +16,9 @@ esta skill deja el código, los tests y el SEO de acuerdo con él.
   seguir compilando. El array `tools` es el registro: comentar la entrada de una
   herramienta la quita de rutas (404), sitemap, `llms.txt`, imágenes OG y
   Twitter, menú, Home, `Ctrl+K`, detector y mensajes enviados al navegador.
+- `src/config/tool-loaders.ts` tiene el `import()` de **todas** las herramientas,
+  publicadas o no, y tampoco se toca. Solo lo importa código de cliente: si lo
+  alcanza un archivo de servidor, cada página descarga el código de todas.
 - El código de una herramienta desactivada (componente, utilidades, MDX,
   traducciones) **se queda tal cual**: no se borra ni se comenta.
 - El servidor MCP (`/mcp`) ofrece las herramientas del registro: activar o

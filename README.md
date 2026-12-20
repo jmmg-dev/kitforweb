@@ -25,6 +25,8 @@ npm run dev          # http://localhost:3000 → redirects to /en, /es, /fr or /
 
 ## Structure
 
+For a walkthrough of how the code fits together (routes, layouts, how a tool page is built), read the app flow guide: [English](./doc-app/app-flow.en.md) · [Español](./doc-app/app-flow.es.md).
+
 ```
 src/
 ├── app/[locale]/            IDE layout, Home, [slug] (tools), about, OG images
@@ -34,6 +36,7 @@ src/
 ├── components/tools/<id>/   one folder per tool
 ├── config/site.ts           name, domain, links, Ko-fi (the only place they are defined)
 ├── config/tools.ts          tool registry
+├── config/tool-loaders.ts   lazy import of each tool (client code only)
 ├── content/<id>/<locale>.mdx  SEO content (exports `faq` for the FAQPage JSON-LD)
 ├── i18n/                    routing, request and en/es/fr/pt messages
 ├── lib/utils/               pure functions, no React
@@ -44,7 +47,7 @@ src/
 
 1. `src/components/tools/<id>/` with a default-exported client component that uses `ToolShell`.
 2. Its pure logic in `src/lib/utils/<domain>/` with `*.test.ts` tests.
-3. An entry in `src/config/tools.ts` (id, group, icon, per-locale slugs, keywords, `sensitive`, `shareable`, `detects`, `load`).
+3. An entry in `src/config/tools.ts` (id, group, icon, per-locale slugs, keywords, `sensitive`, `shareable`, `detects`) and its component in `src/config/tool-loaders.ts`.
 4. Strings in `src/i18n/messages/*.json` → `tools.<id>` (the i18n test warns about any missing key).
 5. SEO content in `src/content/<id>/{en,es,fr,pt}.mdx`.
 

@@ -1,4 +1,3 @@
-import type { ComponentType } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   // add-doc:icon Ampersand,
@@ -188,12 +187,11 @@ export interface ToolDefinition {
   shareable: boolean; // a link can open it with content in the URL hash
   detects: DataKind[]; // smart-detector data kinds that open this tool
   messages?: string[]; // shared message namespaces it needs on the client (e.g. "regex")
-  load: () => Promise<{ default: ComponentType }>;
 }
 
 /**
  * Tool registry. Adding a tool = its component folder, its utils, its MDX
- * content and one entry here; menu, routes, sitemap, search and detector pick
+ * content, its loader in tool-loaders.ts and one entry here; menu, routes, sitemap, search and detector pick
  * it up automatically. Order inside the array is the menu order.
  */
 export const tools: readonly ToolDefinition[] = [
@@ -206,7 +204,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["json"],
-    load: () => import("@/components/tools/json-format/json-format"),
   },
   {
     id: "json-diff",
@@ -217,7 +214,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: [],
-    load: () => import("@/components/tools/json-diff/json-diff"),
   },
   {
     id: "json-schema",
@@ -233,7 +229,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["json-schema"],
-    load: () => import("@/components/tools/json-schema/json-schema"),
   },
   {
     id: "json-mock",
@@ -250,7 +245,6 @@ export const tools: readonly ToolDefinition[] = [
     shareable: false,
     detects: [],
     messages: ["inputErrors"],
-    load: () => import("@/components/tools/json-mock/json-mock"),
   },
   {
     id: "json-to-ts",
@@ -267,7 +261,6 @@ export const tools: readonly ToolDefinition[] = [
     shareable: false,
     detects: [],
     messages: ["inputErrors"],
-    load: () => import("@/components/tools/json-to-ts/json-to-ts"),
   },
   {
     id: "json-csv",
@@ -279,7 +272,6 @@ export const tools: readonly ToolDefinition[] = [
     shareable: false,
     detects: ["csv"],
     messages: ["inputErrors"],
-    load: () => import("@/components/tools/json-csv/json-csv"),
   },
   // add-doc:off env-json start
   // {
@@ -291,7 +283,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: true,
   //   shareable: false,
   //   detects: ["env"],
-  //   load: () => import("@/components/tools/env-json/env-json"),
   // },
   // add-doc:off env-json end
   {
@@ -303,7 +294,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["yaml"],
-    load: () => import("@/components/tools/json-yaml/json-yaml"),
   },
   {
     id: "xml-format",
@@ -315,7 +305,6 @@ export const tools: readonly ToolDefinition[] = [
     shareable: false,
     detects: ["xml"],
     messages: ["xmlErrors"],
-    load: () => import("@/components/tools/xml-format/xml-format"),
   },
   {
     id: "xml-json",
@@ -327,7 +316,6 @@ export const tools: readonly ToolDefinition[] = [
     shareable: false,
     detects: [],
     messages: ["xmlErrors", "inputErrors"],
-    load: () => import("@/components/tools/xml-json/xml-json"),
   },
   {
     id: "jwt-decoder",
@@ -338,7 +326,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: true,
     shareable: false,
     detects: ["jwt"],
-    load: () => import("@/components/tools/jwt-decoder/jwt-decoder"),
   },
   {
     id: "jwt-generator",
@@ -349,7 +336,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: true,
     shareable: false,
     detects: [],
-    load: () => import("@/components/tools/jwt-generator/jwt-generator"),
   },
   {
     id: "base64",
@@ -365,7 +351,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["base64"],
-    load: () => import("@/components/tools/base64/base64"),
   },
   {
     id: "hash",
@@ -376,7 +361,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: true,
     shareable: false,
     detects: ["hex-digest"],
-    load: () => import("@/components/tools/hash/hash"),
   },
   // add-doc:off hmac start
   // {
@@ -388,7 +372,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: true,
   //   shareable: false,
   //   detects: [],
-  //   load: () => import("@/components/tools/hmac/hmac"),
   // },
   // add-doc:off hmac end
   {
@@ -400,7 +383,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: true,
     shareable: false,
     detects: ["bcrypt"],
-    load: () => import("@/components/tools/bcrypt/bcrypt"),
   },
   {
     id: "password-generator",
@@ -416,7 +398,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: true,
     shareable: false,
     detects: [],
-    load: () => import("@/components/tools/password-generator/password-generator"),
   },
   {
     id: "uuid",
@@ -427,7 +408,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["uuid"],
-    load: () => import("@/components/tools/uuid/uuid"),
   },
   // add-doc:off keypair start
   // {
@@ -444,7 +424,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: true,
   //   shareable: false,
   //   detects: ["pem-key", "jwk"],
-  //   load: () => import("@/components/tools/keypair/keypair"),
   // },
   // add-doc:off keypair end
   // add-doc:off x509 start
@@ -462,7 +441,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: true,
   //   shareable: false,
   //   detects: ["pem"],
-  //   load: () => import("@/components/tools/x509/x509"),
   // },
   // add-doc:off x509 end
   {
@@ -475,7 +453,6 @@ export const tools: readonly ToolDefinition[] = [
     shareable: false,
     detects: ["url-encoded"],
     messages: ["inputErrors"],
-    load: () => import("@/components/tools/url-encode/url-encode"),
   },
   {
     id: "url-params",
@@ -486,7 +463,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["url"],
-    load: () => import("@/components/tools/url-params/url-params"),
   },
   {
     id: "curl-to-fetch",
@@ -497,7 +473,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["curl"],
-    load: () => import("@/components/tools/curl-to-fetch/curl-to-fetch"),
   },
   {
     id: "http-status",
@@ -508,7 +483,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["http-status"],
-    load: () => import("@/components/tools/http-status/http-status"),
   },
   {
     id: "http-headers",
@@ -524,7 +498,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["http-headers"],
-    load: () => import("@/components/tools/http-headers/http-headers"),
   },
   // add-doc:off user-agent start
   // {
@@ -536,7 +509,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["user-agent"],
-  //   load: () => import("@/components/tools/user-agent/user-agent"),
   // },
   // add-doc:off user-agent end
   {
@@ -553,7 +525,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: [],
-    load: () => import("@/components/tools/meta-tags/meta-tags"),
   },
   // add-doc:off openapi-viewer start
   // {
@@ -565,7 +536,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["openapi"],
-  //   load: () => import("@/components/tools/openapi-viewer/openapi-viewer"),
   // },
   // add-doc:off openapi-viewer end
   {
@@ -577,7 +547,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["svg"],
-    load: () => import("@/components/tools/svg-optimize/svg-optimize"),
   },
   {
     id: "favicon",
@@ -588,7 +557,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: [],
-    load: () => import("@/components/tools/favicon/favicon"),
   },
   {
     id: "webp",
@@ -599,7 +567,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: [],
-    load: () => import("@/components/tools/webp/webp"),
   },
   {
     id: "qr",
@@ -610,7 +577,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["qr-payload"],
-    load: () => import("@/components/tools/qr/qr"),
   },
   {
     id: "markdown",
@@ -621,7 +587,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["markdown"],
-    load: () => import("@/components/tools/markdown/markdown"),
   },
   {
     id: "mermaid",
@@ -632,7 +597,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: true,
     detects: ["mermaid"],
-    load: () => import("@/components/tools/mermaid/mermaid-editor"),
   },
   {
     id: "sql-formatter",
@@ -643,7 +607,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["sql"],
-    load: () => import("@/components/tools/sql-formatter/sql-formatter"),
   },
   {
     id: "sql-er",
@@ -659,7 +622,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["sql-ddl"],
-    load: () => import("@/components/tools/sql-er/sql-er"),
   },
   // add-doc:off html-entities start
   // {
@@ -671,7 +633,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["html-entities"],
-  //   load: () => import("@/components/tools/html-entities/html-entities"),
   // },
   // add-doc:off html-entities end
   // add-doc:off unicode start
@@ -684,7 +645,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["invisible-chars"],
-  //   load: () => import("@/components/tools/unicode/unicode"),
   // },
   // add-doc:off unicode end
   // add-doc:off punycode start
@@ -702,7 +662,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["idn"],
-  //   load: () => import("@/components/tools/punycode/punycode"),
   // },
   // add-doc:off punycode end
   // add-doc:off number-base start
@@ -720,7 +679,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["radix"],
-  //   load: () => import("@/components/tools/number-base/number-base"),
   // },
   // add-doc:off number-base end
   // add-doc:off gzip start
@@ -738,7 +696,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["gzip"],
-  //   load: () => import("@/components/tools/gzip/gzip"),
   // },
   // add-doc:off gzip end
   // add-doc:off timestamp start
@@ -756,7 +713,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["timestamp", "iso-date"],
-  //   load: () => import("@/components/tools/timestamp/timestamp"),
   // },
   // add-doc:off timestamp end
   // add-doc:off timezones start
@@ -769,7 +725,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["timezone"],
-  //   load: () => import("@/components/tools/timezones/timezones"),
   // },
   // add-doc:off timezones end
   // add-doc:off date-diff start
@@ -787,7 +742,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: [],
-  //   load: () => import("@/components/tools/date-diff/date-diff"),
   // },
   // add-doc:off date-diff end
   // add-doc:off cron start
@@ -800,7 +754,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["cron"],
-  //   load: () => import("@/components/tools/cron/cron"),
   // },
   // add-doc:off cron end
   // add-doc:off cidr start
@@ -813,7 +766,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["cidr"],
-  //   load: () => import("@/components/tools/cidr/cidr"),
   // },
   // add-doc:off cidr end
   // add-doc:off chmod start
@@ -831,7 +783,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["chmod"],
-  //   load: () => import("@/components/tools/chmod/chmod"),
   // },
   // add-doc:off chmod end
   // add-doc:off semver start
@@ -844,7 +795,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["semver"],
-  //   load: () => import("@/components/tools/semver/semver"),
   // },
   // add-doc:off semver end
   // add-doc:off html-to-jsx start
@@ -857,7 +807,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["html"],
-  //   load: () => import("@/components/tools/html-to-jsx/html-to-jsx"),
   // },
   // add-doc:off html-to-jsx end
   // add-doc:off svg-to-react start
@@ -870,7 +819,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: [],
-  //   load: () => import("@/components/tools/svg-to-react/svg-to-react"),
   // },
   // add-doc:off svg-to-react end
   // add-doc:off playground start
@@ -888,7 +836,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: true,
   //   detects: [],
-  //   load: () => import("@/components/tools/playground/playground"),
   // },
   // add-doc:off playground end
   // add-doc:off keyboard start
@@ -901,7 +848,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: [],
-  //   load: () => import("@/components/tools/keyboard/keyboard"),
   // },
   // add-doc:off keyboard end
   // add-doc:off css-clamp start
@@ -919,7 +865,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: true,
   //   detects: [],
-  //   load: () => import("@/components/tools/css-clamp/css-clamp"),
   // },
   // add-doc:off css-clamp end
   // add-doc:off type-scale start
@@ -937,7 +882,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: true,
   //   detects: [],
-  //   load: () => import("@/components/tools/type-scale/type-scale"),
   // },
   // add-doc:off type-scale end
   // add-doc:off px-rem start
@@ -950,7 +894,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["css-length"],
-  //   load: () => import("@/components/tools/px-rem/px-rem"),
   // },
   // add-doc:off px-rem end
   // add-doc:off box-shadow start
@@ -968,7 +911,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: true,
   //   detects: ["box-shadow"],
-  //   load: () => import("@/components/tools/box-shadow/box-shadow"),
   // },
   // add-doc:off box-shadow end
   // add-doc:off cubic-bezier start
@@ -986,7 +928,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: true,
   //   detects: ["cubic-bezier"],
-  //   load: () => import("@/components/tools/cubic-bezier/cubic-bezier"),
   // },
   // add-doc:off cubic-bezier end
   // add-doc:off color-converter start
@@ -999,7 +940,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: ["color"],
-  //   load: () => import("@/components/tools/color-converter/color-converter"),
   // },
   // add-doc:off color-converter end
   // add-doc:off color-scale start
@@ -1017,7 +957,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: [],
-  //   load: () => import("@/components/tools/color-scale/color-scale"),
   // },
   // add-doc:off color-scale end
   // add-doc:off contrast start
@@ -1030,7 +969,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: false,
   //   detects: [],
-  //   load: () => import("@/components/tools/contrast/contrast"),
   // },
   // add-doc:off contrast end
   // add-doc:off gradient start
@@ -1048,7 +986,6 @@ export const tools: readonly ToolDefinition[] = [
   //   sensitive: false,
   //   shareable: true,
   //   detects: ["gradient"],
-  //   load: () => import("@/components/tools/gradient/gradient"),
   // },
   // add-doc:off gradient end
   {
@@ -1060,7 +997,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: [],
-    load: () => import("@/components/tools/text-diff/text-diff"),
   },
   {
     id: "regex-tester",
@@ -1072,7 +1008,6 @@ export const tools: readonly ToolDefinition[] = [
     shareable: true,
     detects: ["regex"],
     messages: ["regex"],
-    load: () => import("@/components/tools/regex-tester/regex-tester"),
   },
   {
     id: "docker-compose",
@@ -1088,7 +1023,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["docker-run", "docker-compose"],
-    load: () => import("@/components/tools/docker-compose/docker-compose"),
   },
   // add-doc:off regex-builder start
   // {
@@ -1101,7 +1035,6 @@ export const tools: readonly ToolDefinition[] = [
   //   shareable: true,
   //   detects: [],
   //   messages: ["regex"],
-  //   load: () => import("@/components/tools/regex-builder/regex-builder"),
   // },
   // add-doc:off regex-builder end
   // add-doc:off regex-library start
@@ -1126,7 +1059,6 @@ export const tools: readonly ToolDefinition[] = [
   //   shareable: false,
   //   detects: [],
   //   messages: ["regex"],
-  //   load: () => import("@/components/tools/regex-library/regex-library"),
   // },
   // add-doc:off regex-library end
   {
@@ -1143,7 +1075,6 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["identifier"],
-    load: () => import("@/components/tools/case-converter/case-converter"),
   },
 ];
 
