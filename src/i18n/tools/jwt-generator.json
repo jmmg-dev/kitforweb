@@ -2,6 +2,7 @@
   "en": {
     "name": "JWT Generator",
     "short": "Create and sign test JWTs with HS256, RS256, ES256 and other algorithms.",
+    "keywords": "payload, claims, expiry",
     "title": "JWT Generator: create and sign test tokens online",
     "description": "Create and sign JSON Web Tokens online: choose the algorithm (HS256, RS256, PS256, ES256, EdDSA…), write the payload and the key, and get the token. Generates demo keys locally. 100% in your browser.",
     "h1": "JWT Generator",
@@ -27,6 +28,7 @@
   "es": {
     "name": "Generador JWT",
     "short": "Crea y firma JWT de prueba con HS256, RS256, ES256 y otros algoritmos.",
+    "keywords": "generar, crear, firmar, firma, clave, caducidad, token de prueba, autenticación",
     "title": "Generador de JWT: crear y firmar tokens de prueba online",
     "description": "Crea y firma JSON Web Tokens online: elige el algoritmo (HS256, RS256, PS256, ES256, EdDSA…), escribe el payload y la clave, y obtén el token. Genera claves de prueba en local. 100% en tu navegador.",
     "h1": "Generador de JWT",
@@ -52,17 +54,53 @@
   "fr": {
     "name": "Générateur JWT",
     "short": "Créez et signez des JWT de test avec HS256, RS256, ES256 et plus.",
+    "keywords": "générer, créer, signer, signature, clé, expiration, jeton de test, authentification",
     "title": "Générateur de JWT : créer et signer des tokens de test",
     "description": "Créez et signez des JSON Web Tokens en ligne : choisissez l'algorithme, écrivez le payload et la clé, et obtenez le token. 100 % dans votre navigateur.",
     "h1": "Générateur de JWT",
-    "lead": "Écrivez un payload, choisissez un algorithme et une clé, et obtenez un token signé."
+    "lead": "Écrivez un payload, choisissez un algorithme et une clé, et obtenez un token signé.",
+    "payload": "Payload (JSON)",
+    "token": "Jeton signé",
+    "placeholder": "'{' \"sub\": \"123\", \"role\": \"admin\" '}'",
+    "algorithm": "Algorithme",
+    "expMinutes": "exp (min)",
+    "secret": "Secret",
+    "privateKey": "Clé privée (PEM PKCS#8 ou JWK)",
+    "generateSecret": "Générer un secret",
+    "generateKeys": "Générer une paire de clés",
+    "errors": {
+      "payload": "Le payload doit être un objet JSON valide.",
+      "key": "La clé n'est pas compatible avec l'algorithme sélectionné.",
+      "secret": "Saisissez un secret pour signer le jeton."
+    },
+    "openDecoder": "Ouvrir dans le décodeur JWT",
+    "publicKey": "Clé publique",
+    "publicKeyHint": "Clé publique pour vérifier le jeton. La paire a été générée dans votre navigateur et n'existe que dans cet onglet."
   },
   "pt": {
     "name": "Gerador JWT",
     "short": "Crie e assine JWT de teste com HS256, RS256, ES256 e mais.",
+    "keywords": "gerar, criar, assinar, assinatura, chave, expiração, token de teste, autenticação",
     "title": "Gerador de JWT: criar e assinar tokens de teste online",
     "description": "Crie e assine JSON Web Tokens online: escolha o algoritmo, escreva o payload e a chave, e obtenha o token. 100% no seu navegador.",
     "h1": "Gerador de JWT",
-    "lead": "Escreva um payload, escolha um algoritmo e uma chave, e obtenha um token assinado."
+    "lead": "Escreva um payload, escolha um algoritmo e uma chave, e obtenha um token assinado.",
+    "payload": "Payload (JSON)",
+    "token": "Token assinado",
+    "placeholder": "'{' \"sub\": \"123\", \"role\": \"admin\" '}'",
+    "algorithm": "Algoritmo",
+    "expMinutes": "exp (min)",
+    "secret": "Segredo",
+    "privateKey": "Chave privada (PEM PKCS#8 ou JWK)",
+    "generateSecret": "Gerar segredo",
+    "generateKeys": "Gerar par de chaves",
+    "errors": {
+      "payload": "O payload deve ser um objeto JSON válido.",
+      "key": "A chave não é compatível com o algoritmo selecionado.",
+      "secret": "Insira um segredo para assinar o token."
+    },
+    "openDecoder": "Abrir no decodificador JWT",
+    "publicKey": "Chave pública",
+    "publicKeyHint": "Chave pública para verificar o token. O par foi gerado no seu navegador e só existe nesta aba."
   }
 }

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { describeNode } from "@/lib/utils/regex/describe";
 import { explain } from "@/lib/utils/regex/explain";
 import { exportRegex, toLiteral, type ExportTarget } from "@/lib/utils/regex/export";
 import { libraryPatterns } from "@/lib/utils/regex/library";
@@ -34,7 +35,8 @@ export const sqlFormatter = defineTool({
       return converted(result, { lang: "sql", link, context });
     }
     const open = unclosedComment(sql);
-    if (open) return { valid: false, lines: [context.error({ ...open, error: "Comment never closed" })], link };
+    if (open)
+      return { valid: false, lines: [context.error({ ...open, error: context.page("unclosedComment") })], link };
     return { valid: true, code: [{ lang: "sql", text: minifySql(sql) }], link };
   },
 });
@@ -43,13 +45,13 @@ export const sqlEr = defineTool({
   description:
     "Turn the CREATE TABLE statements of a SQL schema into an entity-relationship diagram: tables, keys and relations, as Mermaid code and as a picture on the page.",
   input: { sql: text("The CREATE TABLE and ALTER TABLE statements.") },
-  run({ sql }) {
+  run({ sql }, { page }) {
     const link = { main: sql, view: "diagram" };
     const schema = parseSchema(sql);
-    if (!schema.tables.length) return { valid: false, lines: ["No CREATE TABLE statement found."], link };
+    if (!schema.tables.length) return { valid: false, lines: [page("noTables")], link };
     return {
       valid: true,
-      lines: [`${schema.tables.length} tables, ${schema.relations.length} relations`],
+      lines: [page("summary", { tables: schema.tables.length, relations: schema.relations.length })],
       code: [{ lang: "mermaid", text: toMermaidEr(schema) }],
       link,
     };
@@ -64,12 +66,12 @@ export const textDiff = defineTool({
     ignore_whitespace: flag("Ignore changes in spaces."),
     ignore_case: flag("Ignore upper and lower case."),
   },
-  run({ left, right, ignore_whitespace: ignoreWhitespace = false, ignore_case: ignoreCase = false }) {
+  run({ left, right, ignore_whitespace: ignoreWhitespace = false, ignore_case: ignoreCase = false }, { t, page }) {
     const link = { main: left, right, ignoreWhitespace, ignoreCase };
     const { added, removed, identical } = computeDiff({ left, right, ignoreWhitespace, ignoreCase });
-    if (identical) return { lines: ["There are no differences."], link };
+    if (identical) return { lines: [page("identical")], link };
     return {
-      lines: [`${added} lines added, ${removed} removed`],
+      lines: [t("lineChanges", { added, removed })],
       code: [{ lang: "diff", text: unifiedPatch(left, right) }],
       link,
     };
@@ -88,15 +90,20 @@ export const regexTester = defineTool({
       .optional()
       .describe('"lines" (default) tests every line on its own; "text", the whole text at once.'),
   },
-  run({ pattern: source, flags: f = "", tests, mode = "lines" }) {
+  run({ pattern: source, flags: f = "", tests, mode = "lines" }, { page, shared }) {
     const link = { main: source, flags: f, tests, mode };
     const r = runRegexTest({ source, flags: f, text: tests, mode, maxMatches: MAX_MATCHES });
     if (!r.ok) return { valid: false, lines: [r.error], link };
     const parsed = parseRegex(source, f);
+    const regex = shared("regex");
     const parts = parsed.ok
-      ? explain(parsed.nodes)
-          .filter((i) => i.source)
-          .map((i) => `${"  ".repeat(i.depth)}${i.source}  ${i.node.type}`)
+      ? explain(parsed.nodes).map((i) => {
+          const part =
+            i.branch === undefined
+              ? `${i.source}  ${describeNode(i.node, regex)}`
+              : regex("explain.branch", { n: i.branch + 1 });
+          return `${"  ".repeat(i.depth)}${part}`;
+        })
       : [];
     return {
       valid: true,
@@ -111,7 +118,7 @@ export const regexTester = defineTool({
             })
             .join("\n"),
         },
-        ...(parts.length ? [{ lang: "text", title: "Parts", text: parts.join("\n") }] : []),
+        ...(parts.length ? [{ lang: "text", title: page("explanation"), text: parts.join("\n") }] : []),
       ],
       link,
     };
@@ -139,10 +146,13 @@ export const regexLibrary = defineTool({
     id: z.enum(libraryPatterns.map((p) => p.id) as [string, ...string[]]).describe("The format."),
     target: z.enum(EXPORTS).optional().describe("Language of the exported code (default js)."),
   },
-  run({ id, target = "js" }) {
+  run({ id, target = "js" }, { t }) {
     const pattern = libraryPatterns.find((p) => p.id === id) ?? libraryPatterns[0];
     return {
-      lines: [`Matches: ${pattern.valid.join(", ")}`, `Does not match: ${pattern.invalid.join(", ")}`],
+      lines: [
+        t("matches", { list: pattern.valid.join(", ") }),
+        t("doesNotMatch", { list: pattern.invalid.join(", ") }),
+      ],
       code: [{ lang: "text", text: exportRegex(pattern.source, pattern.flags, target) }],
       link: { selectedId: pattern.id, target },
     };
@@ -155,10 +165,10 @@ export const caseConverter = defineTool({
     text: text("One name or sentence, or several, one per line."),
     style: z.enum(caseStyles).optional().describe("Only this style. Leave it out to get all of them."),
   },
-  run({ text: main, style }) {
+  run({ text: main, style }, { t }) {
     const detected = detectCase(main.trim());
     return {
-      lines: detected ? [`The input is in ${CASE_LABELS[detected]}.`] : [],
+      lines: detected ? [t("inputStyle", { style: CASE_LABELS[detected] })] : [],
       code: (style ? [style] : caseStyles).map((s) => ({
         lang: "text",
         title: CASE_LABELS[s],

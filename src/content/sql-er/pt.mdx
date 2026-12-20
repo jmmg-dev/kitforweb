@@ -1,0 +1,41 @@
+export const faq = [
+  {
+    q: "Quais instruções SQL são aceitas?",
+    a: "As instruções CREATE TABLE de dumps ou migrações do PostgreSQL, MySQL, SQLite e SQL Server: tipos das colunas, PRIMARY KEY, REFERENCES em linha, restrições FOREIGN KEY no nível da tabela e ALTER TABLE … ADD FOREIGN KEY. As demais instruções são ignoradas.",
+  },
+  {
+    q: "Como a cardinalidade é determinada?",
+    a: "Ela é inferida das restrições do esquema. Uma chave estrangeira representa uma relação de muitos para um; se a sua coluna também for única ou chave primária, a relação é de um para um; e, se admitir NULL, a relação é opcional.",
+  },
+  {
+    q: "Posso editar o diagrama?",
+    a: "Sim. Mude para a visualização Mermaid para copiar o código erDiagram, ou abra-o no editor Mermaid para modificá-lo e exportá-lo.",
+  },
+];
+
+## O que ele faz?
+
+Analisa as instruções **CREATE TABLE** e gera o **diagrama entidade-relacionamento**: cada tabela com suas colunas e tipos, as chaves primárias (PK) e estrangeiras (FK), e uma linha por relação. É útil para entender um banco de dados herdado, documentar um esquema ou revisar uma migração.
+
+## Como usar
+
+1. Insira um dump do esquema sem dados (`pg_dump --schema-only`, `mysqldump --no-data`) ou suas migrações.
+2. O diagrama é atualizado em tempo real.
+3. Exporte-o como **SVG** ou **PNG**, copie o código **Mermaid**, ou abra-o no editor Mermaid.
+
+## Exemplo
+
+```sql
+CREATE TABLE authors (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL
+);
+
+CREATE TABLE books (
+  id SERIAL PRIMARY KEY,
+  author_id INT NOT NULL REFERENCES authors(id),
+  title TEXT NOT NULL
+);
+```
+
+gera duas tabelas unidas por uma relação de um para muitos: um autor pode ter vários livros.

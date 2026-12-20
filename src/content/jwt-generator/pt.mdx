@@ -1,0 +1,37 @@
+export const faq = [
+  {
+    q: "Posso usar estes tokens em produção?",
+    a: "Os tokens são JWTs válidos, mas a ferramenta é destinada a testes. Em produção, o token deve ser emitido pelo backend com uma chave que nunca saia dele: quem tem a chave pode emitir tokens em nome de qualquer usuário.",
+  },
+  {
+    q: "De que chave preciso para RS256 ou ES256?",
+    a: "De uma chave privada em formato PEM PKCS#8 (-----BEGIN PRIVATE KEY-----) ou como JWK. Clique em Gerar par de chaves para criar uma no seu navegador; a chave pública correspondente aparece abaixo do token para que você possa verificá-lo.",
+  },
+  {
+    q: "iat e exp são adicionados automaticamente?",
+    a: "Somente se o payload não os incluir. Desative iat ou defina exp como 0 para que o payload seja assinado exatamente como foi escrito.",
+  },
+];
+
+## O que ele faz?
+
+Cria e **assina um JSON Web Token** a partir do payload indicado. Aceita algoritmos simétricos, HMAC (`HS256`, `HS384`, `HS512`), e assimétricos: RSA (`RS*`, `PS*`), ECDSA (`ES*`) e `EdDSA`.
+
+A assinatura é feita com a biblioteca [jose](https://github.com/panva/jose) e a Web Crypto API do navegador. O payload, a chave e o token nunca saem do seu dispositivo e não são armazenados.
+
+## Como usar
+
+1. Escreva o payload como um objeto JSON, ou carregue o exemplo.
+2. Escolha o algoritmo e insira um segredo ou, nos assimétricos, uma chave privada. Você também pode clicar em **Gerar par de chaves**.
+3. Opcionalmente, adicione `iat`, uma expiração em minutos (`exp`) e um identificador de chave (`kid`), que informa ao destinatário com qual chave verificar.
+4. Copie o token ou clique em **Abrir no decodificador JWT** para inspecioná-lo.
+
+## HS256 ou RS256?
+
+| | HS256 | RS256 / ES256 |
+| --- | --- | --- |
+| Chave | um segredo compartilhado | a chave privada assina, a pública verifica |
+| Quem pode verificar | quem conhece o segredo, que também pode assinar | qualquer pessoa com a chave pública, que não pode assinar |
+| Uso comum | um único backend | provedores de identidade, microsserviços, JWKS |
+
+O segredo HMAC deve ser aleatório e ter pelo menos tantos bytes quanto a saída do hash (32 para HS256): um segredo curto pode ser descoberto por força bruta a partir de um único token.

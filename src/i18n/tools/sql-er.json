@@ -2,6 +2,7 @@
   "en": {
     "name": "SQL → ER diagram",
     "short": "Generate the entity-relationship diagram from CREATE TABLE statements.",
+    "keywords": "tables, relations, foreign key",
     "title": "SQL to ER diagram: generate an ERD from CREATE TABLE",
     "description": "Paste CREATE TABLE statements and get the entity-relationship diagram with tables, columns, primary and foreign keys and relations, drawn with Mermaid. Export it to SVG or PNG, or open it in the Mermaid editor.",
     "h1": "SQL to ER diagram",
@@ -22,6 +23,7 @@
   "es": {
     "name": "SQL → Diagrama ER",
     "short": "Genera el diagrama entidad-relación a partir de sentencias CREATE TABLE.",
+    "keywords": "diagrama, entidad relación, tablas, base de datos, esquema, claves foráneas, relaciones",
     "title": "SQL a diagrama ER: generar el diagrama entidad-relación",
     "description": "Pega sentencias CREATE TABLE y obtén el diagrama entidad-relación con tablas, columnas, claves primarias y foráneas y relaciones, dibujado con Mermaid. Expórtalo a SVG o PNG, o ábrelo en el editor de Mermaid.",
     "h1": "SQL a diagrama entidad-relación",
@@ -42,17 +44,43 @@
   "fr": {
     "name": "SQL → Diagramme ER",
     "short": "Dessinez le diagramme entité-relation de vos instructions CREATE TABLE.",
+    "keywords": "diagramme, entité association, entité relation, tables, base de données, schéma, clés étrangères, relations",
     "title": "SQL vers diagramme ER : générer un diagramme entité-relation",
     "description": "Collez des instructions CREATE TABLE et obtenez le diagramme entité-relation avec tables, clés et relations, dessiné avec Mermaid. Export SVG ou PNG.",
     "h1": "SQL vers diagramme entité-relation",
-    "lead": "Collez votre schéma et voyez les relations entre les tables."
+    "lead": "Collez votre schéma et voyez les relations entre les tables.",
+    "placeholder": "Collez ou déposez des instructions CREATE TABLE…\nCREATE TABLE users (\n  id SERIAL PRIMARY KEY,\n  …\n);",
+    "diagram": "Diagramme",
+    "view": "Vue",
+    "openMermaid": "Ouvrir dans l'éditeur Mermaid",
+    "pan": "Glisser pour déplacer",
+    "select": "Pointeur normal",
+    "zoomOut": "Zoom arrière",
+    "zoomReset": "Réinitialiser le zoom",
+    "zoomIn": "Zoom avant",
+    "fit": "Réinitialiser la vue",
+    "noTables": "L'entrée ne contient aucune instruction CREATE TABLE.",
+    "summary": "{tables, plural, one {# table} other {# tables}} · {relations, plural, one {# relation} other {# relations}}"
   },
   "pt": {
     "name": "SQL → Diagrama ER",
     "short": "Desenhe o diagrama entidade-relacionamento das suas instruções CREATE TABLE.",
+    "keywords": "diagrama, entidade relacionamento, tabelas, banco de dados, esquema, chaves estrangeiras, relações",
     "title": "SQL para diagrama ER: gerar diagrama entidade-relacionamento",
     "description": "Cole instruções CREATE TABLE e obtenha o diagrama entidade-relacionamento com tabelas, chaves e relações, desenhado com Mermaid. Exporte para SVG ou PNG.",
     "h1": "SQL para diagrama entidade-relacionamento",
-    "lead": "Cole seu esquema e veja como as tabelas se relacionam."
+    "lead": "Cole seu esquema e veja como as tabelas se relacionam.",
+    "placeholder": "Cole ou arraste instruções CREATE TABLE…\nCREATE TABLE users (\n  id SERIAL PRIMARY KEY,\n  …\n);",
+    "diagram": "Diagrama",
+    "view": "Visualização",
+    "openMermaid": "Abrir no editor Mermaid",
+    "pan": "Arrastar para mover",
+    "select": "Ponteiro normal",
+    "zoomOut": "Diminuir zoom",
+    "zoomReset": "Redefinir zoom",
+    "zoomIn": "Aumentar zoom",
+    "fit": "Redefinir visualização",
+    "noTables": "A entrada não contém instruções CREATE TABLE.",
+    "summary": "{tables, plural, one {# tabela} other {# tabelas}} · {relations, plural, one {# relação} other {# relações}}"
   }
 }

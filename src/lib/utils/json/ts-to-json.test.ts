@@ -107,7 +107,7 @@ describe("TypeScript → JSON", () => {
   it("warns about types it does not know and leaves them null", () => {
     const { value, warnings } = json("interface A { owner: Person }");
     expect(value).toEqual({ owner: null });
-    expect(warnings).toEqual(['Unknown type "Person": left as null.']);
+    expect(warnings).toMatchObject([{ text: 'Unknown type "Person": left as null.' }]);
   });
 
   it("reports syntax errors with their position", () => {
@@ -249,7 +249,7 @@ describe("TypeScript → JSON: sample values", () => {
       o: {},
       missing: null,
     });
-    expect(warnings).toEqual(['Unknown type "Ghost": left as null.']);
+    expect(warnings).toMatchObject([{ text: 'Unknown type "Ghost": left as null.' }]);
   });
 
   it("resolves literal keys through generics and aliases", () => {

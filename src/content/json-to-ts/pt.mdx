@@ -1,0 +1,71 @@
+export const faq = [
+  {
+    q: "Como se determina quais campos são opcionais?",
+    a: "Os elementos de um array são comparados: se uma chave falta em pelo menos um objeto, a propriedade é declarada opcional (campo?: tipo). Um único objeto não oferece informação suficiente para inferir isso, portanto insira vários exemplos representativos.",
+  },
+  {
+    q: "O que acontece com valores null e arrays mistos?",
+    a: "Um campo que é sempre null recebe o tipo null; se for null apenas em alguns elementos, recebe uma união com null. Um array com números e strings recebe o tipo Array<number | string>.",
+  },
+  {
+    q: "Interface ou type: qual devo usar?",
+    a: "Os dois descrevem a forma de um objeto. As interfaces permitem herança (extends) e fusão de declarações, o que convém a APIs públicas extensíveis; os aliases de tipo também podem expressar uniões, interseções e tipos mapeados. Se você não precisa de nada disso, siga a convenção do seu projeto.",
+  },
+  {
+    q: "É possível gerar JSON a partir de tipos TypeScript?",
+    a: "Sim. Clique em Inverter e insira suas interfaces, types ou enums: a ferramenta constrói um JSON que os cumpre, com valores plausíveis conforme o nome de cada propriedade. Ela aceita uniões, arrays, genéricos, Record, Partial, Pick e Omit, e o resultado é determinístico: os mesmos tipos geram o mesmo JSON.",
+  },
+];
+
+## O que ele faz?
+
+Analisa um **exemplo de JSON** — a resposta de uma API, uma fixture, um arquivo de configuração — e infere as **interfaces TypeScript** que o descrevem. Cada objeto aninhado gera sua própria interface com nome, de modo que os tipos podem ser reutilizados separadamente.
+
+A inferência é feita pelo [quicktype](https://quicktype.io) em um Web Worker, uma thread separada da interface: a página continua responsiva com exemplos grandes e os dados nunca saem do seu navegador.
+
+## Como usar
+
+1. Insira um objeto JSON ou, de preferência, um **array com vários exemplos** da mesma entidade.
+2. Dê um nome ao **tipo raiz** (`User`, `Order`…). Os tipos aninhados recebem o nome da sua chave.
+3. Escolha entre `interface` e `type`, e ative `readonly` se os dados não forem modificados depois de criados.
+4. Copie o resultado para o seu projeto.
+
+## Exemplo
+
+```json
+[{ "id": 1, "email": "ada@example.com" }, { "id": 2 }]
+```
+
+se torna
+
+```ts
+export interface User {
+  id: number;
+  email?: string;
+}
+```
+
+## De TypeScript para JSON
+
+Clique em **Inverter** para realizar a operação inversa: insira **interfaces, aliases de tipo ou enums** e obtenha um **JSON de exemplo** que os cumpre, válido como fixture, resposta simulada de uma API ou corpo de uma requisição.
+
+```ts
+interface User {
+  id: number;
+  email: string;
+  roles: ("admin" | "editor")[];
+}
+```
+
+se torna
+
+```json
+{ "id": 1, "email": "ada@example.com", "roles": ["admin"] }
+```
+
+O campo **Tipo raiz** define o tipo inicial. Se estiver vazio ou não existir, é usado o tipo do qual nenhum outro depende. Desative **Campos opcionais** para omitir as propriedades `campo?:`.
+
+## Dicas
+
+- A inferência só conhece o que aparece no exemplo: inclua um caso de cada variante que a API possa devolver.
+- Os tipos de TypeScript desaparecem na compilação. Para validar em tempo de execução, gere um JSON Schema a partir dos seus dados com o [validador de JSON Schema](/pt/validar-json-schema) e exporte-o para Zod.

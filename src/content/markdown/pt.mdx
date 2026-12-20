@@ -1,0 +1,41 @@
+export const faq = [
+  {
+    q: "A pré-visualização é igual à do GitHub?",
+    a: "É muito parecida, mas não idêntica. Aplica GitHub Flavored Markdown (tabelas, listas de tarefas, texto riscado, links automáticos) e sanitiza o HTML com regras comparáveis, que removem scripts e manipuladores de eventos. Os blocos de código com a linguagem mermaid são renderizados como diagramas, como no GitHub.",
+  },
+  {
+    q: "Como adiciono um sumário?",
+    a: "Clique em Inserir sumário: a ferramenta adiciona ao documento uma lista aninhada, com um link para cada título. Ela usa o mesmo formato de âncoras do GitHub, portanto os links também funcionam quando você o publica lá.",
+  },
+  {
+    q: "O que a exportação para HTML contém?",
+    a: "Um arquivo .html independente com o conteúdo renderizado, os diagramas Mermaid como SVG incorporado e uma folha de estilo parecida com a do GitHub. Para guardar o texto de origem, baixe o arquivo .md.",
+  },
+];
+
+## O que ele faz?
+
+É um **editor de Markdown com pré-visualização em tempo real** que interpreta GitHub Flavored Markdown, a variante do GitHub. Aceita títulos, **tabelas**, **listas de tarefas**, **blocos de código com realce de sintaxe** e **diagramas Mermaid**.
+
+Permite verificar o resultado de um **README, da descrição de uma pull request, de um changelog ou de uma página de documentação** antes de publicá-lo.
+
+## Diagramas Mermaid
+
+Um bloco de código com a linguagem `mermaid` é renderizado como diagrama:
+
+````md
+```mermaid
+flowchart LR
+  A[Commit] --> B[CI] --> C[Deploy]
+```
+````
+
+## Referência rápida
+
+| Markdown | Resultado |
+| --- | --- |
+| `**negrito**` | **negrito** |
+| `[link](https://…)` | um link |
+| `- [x] feito` | uma tarefa marcada |
+| `> nota` | uma citação |
+| três crases + linguagem | código com realce de sintaxe |

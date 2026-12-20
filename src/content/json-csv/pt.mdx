@@ -1,0 +1,37 @@
+export const faq = [
+  {
+    q: "Como os objetos aninhados são convertidos em colunas?",
+    a: "Eles são achatados com a notação de pontos, porque o CSV é um formato tabular e não permite aninhamento: { \"address\": { \"city\": \"London\" } } gera a coluna address.city. Os arrays usam o índice, como tags.0 e tags.1. A conversão inversa interpreta essa notação e reconstrói a estrutura original.",
+  },
+  {
+    q: "Por que o Excel abre o CSV em uma única coluna?",
+    a: "O Excel lê o CSV com o separador de lista das configurações regionais, que é o ponto e vírgula no Brasil e em muitos países europeus. Selecione esse delimitador antes de baixar o arquivo.",
+  },
+  {
+    q: "Os números e os booleanos são mantidos ao converter CSV para JSON?",
+    a: "Sim. O CSV não armazena tipos, portanto eles são inferidos do conteúdo: as células numéricas e true/false são convertidas para o seu tipo, e as vazias para null. Por isso, um código com zeros à esquerda, como 00123, pode ser interpretado como número.",
+  },
+];
+
+## O que ele faz?
+
+Converte um **array de objetos JSON para CSV**, compatível com Excel, Google Sheets ou Numbers, e **CSV para JSON**. Cada objeto é uma linha e cada chave, uma coluna. Se os objetos não tiverem as mesmas chaves, as colunas são a união de todas elas e as células sem valor ficam vazias.
+
+## Como usar
+
+1. Insira um array JSON à esquerda para obter o CSV à direita.
+2. Escolha o **delimitador**: vírgula, ponto e vírgula, tabulação ou barra vertical.
+3. Clique em **Inverter** para converter CSV para JSON. Nesse sentido, **Auto** detecta o delimitador a partir do conteúdo.
+
+## Exemplo
+
+```json
+[{ "id": 1, "address": { "city": "London" }, "tags": ["a", "b"] }]
+```
+
+```csv
+id,address.city,tags.0,tags.1
+1,London,a,b
+```
+
+Os valores que contêm o delimitador, aspas ou quebras de linha são colocados entre aspas conforme a RFC 4180, para que não sejam interpretados como limites de célula.

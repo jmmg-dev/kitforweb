@@ -22,7 +22,7 @@ export const cssClamp = defineTool({
     property: z.string().max(60).optional().describe("CSS property (default font-size)."),
     ...viewports,
   },
-  run({ min_size: minSize, max_size: maxSize, property = "font-size", ...v }) {
+  run({ min_size: minSize, max_size: maxSize, property = "font-size", ...v }, { page }) {
     const input = {
       minSize,
       maxSize,
@@ -32,7 +32,7 @@ export const cssClamp = defineTool({
     };
     const link = { state: { property, ...input } };
     const r = buildClamp(input);
-    if (!r.ok) return { valid: false, lines: ["The minimum viewport must be smaller than the maximum."], link };
+    if (!r.ok) return { valid: false, lines: [page(`errors.${r.error}`)], link };
     return { valid: true, code: [{ lang: "css", text: `${property}: ${r.result.css};` }], link };
   },
 });
@@ -47,7 +47,7 @@ export const typeScale = defineTool({
     ...viewports,
     format: z.enum(["css", "tailwind4", "tailwind3"]).optional().describe("Default: css."),
   },
-  run({ format = "css", ...a }) {
+  run({ format = "css", ...a }, { page }) {
     const input = {
       minBase: a.min_base ?? 16,
       maxBase: a.max_base ?? 18,
@@ -61,7 +61,7 @@ export const typeScale = defineTool({
     };
     const link = { input, format };
     const r = buildTypeScale(input);
-    if (!r.ok) return { valid: false, lines: [`The ${r.error} is not valid.`], link };
+    if (!r.ok) return { valid: false, lines: [page(`errors.${r.error}`)], link };
     return { valid: true, code: [{ lang: "css", text: exportTypeScale(r.steps, format) }], link };
   },
 });
@@ -76,10 +76,10 @@ export const pxRem = defineTool({
     to: unit.optional().describe("Default: rem."),
     base: z.number().min(1).max(100).optional().describe("Root font size in px (default 16)."),
   },
-  run({ css, from = "px", to = "rem", base = 16 }) {
+  run({ css, from = "px", to = "rem", base = 16 }, { t }) {
     const { output, count } = convertCss(css, from, to, { base });
     return {
-      lines: [`${count} values converted`],
+      lines: [t("converted", { count })],
       code: [{ lang: "css", text: output }],
       link: { main: css, from, to, base },
     };
@@ -91,9 +91,9 @@ const cssValue = (description: string, example: string, normalize: (css: string)
   defineTool({
     description,
     input: { css: z.string().min(1).max(5000).describe(`The CSS value, such as ${example}.`) },
-    run({ css }) {
+    run({ css }, { t }) {
       const value = normalize(css);
-      if (value === null) return { valid: false, lines: ["It is not a valid value."], link: {} };
+      if (value === null) return { valid: false, lines: [t("notCssValue")], link: {} };
       return { valid: true, code: [{ lang: "css", text: value }], link: { main: css } };
     },
   });
@@ -128,9 +128,9 @@ export const gradient = cssValue(
 export const colorConverter = defineTool({
   description: "Convert a color to hex, RGB, HSL and OKLCH, with its name or the closest one.",
   input: { color },
-  run({ color: main }) {
+  run({ color: main }, { page }) {
     const r = convertColor(main);
-    if (!r.ok) return { valid: false, lines: ["It is not a CSS color."], link: { main } };
+    if (!r.ok) return { valid: false, lines: [page("invalid")], link: { main } };
     return { valid: true, code: [{ lang: "json", text: JSON.stringify(r.formats, null, 2) }], link: { main } };
   },
 });
@@ -143,10 +143,10 @@ export const colorScale = defineTool({
     format: z.enum(["css", "tailwind4", "tailwind3", "scss"]).optional().describe("Default: tailwind4."),
     space: z.enum(["oklch", "hex"]).optional().describe("Format of the colors (default oklch)."),
   },
-  run({ color: main, name = "brand", format = "tailwind4", space = "oklch" }) {
+  run({ color: main, name = "brand", format = "tailwind4", space = "oklch" }, { page }) {
     const link = { main, name, format, space };
     const parsed = parseColor(main);
-    if (!parsed) return { valid: false, lines: ["It is not a CSS color."], link };
+    if (!parsed) return { valid: false, lines: [page("invalid")], link };
     const output = exportScale(name, buildScale(parsed), format, space);
     return { valid: true, code: [{ lang: format === "scss" ? "scss" : "css", text: output }], link };
   },
@@ -155,18 +155,20 @@ export const colorScale = defineTool({
 export const contrast = defineTool({
   description: "Check the contrast between a text color and its background against WCAG AA and AAA.",
   input: { foreground: color, background: color },
-  run({ foreground: main, background: bg }) {
+  run({ foreground: main, background: bg }, { t, page }) {
     const link = { main, bg };
     const a = parseColor(main);
     const b = parseColor(bg);
-    if (!a || !b) return { valid: false, lines: [`${a ? "background" : "foreground"} is not a CSS color.`], link };
+    if (!a || !b) return { valid: false, lines: [`${a ? "background" : "foreground"}: ${t("notCssValue")}`], link };
     const { ratio, normal, large } = contrastReport(a, b);
-    const pass = (ok: boolean) => (ok ? "pass" : "fail");
+    const pass = (ok: boolean) => t(ok ? "pass" : "fail");
     return {
       lines: [
-        `Ratio ${ratio.toFixed(2)}:1`,
-        `Normal text: AA ${pass(normal.AA)}, AAA ${pass(normal.AAA)}`,
-        `Large text: AA ${pass(large.AA)}, AAA ${pass(large.AAA)}`,
+        t("contrastRatio", { ratio: ratio.toFixed(2) }),
+        `${page("normalAA")}: ${pass(normal.AA)}`,
+        `${page("normalAAA")}: ${pass(normal.AAA)}`,
+        `${page("largeAA")}: ${pass(large.AA)}`,
+        `${page("largeAAA")}: ${pass(large.AAA)}`,
       ],
       link,
     };

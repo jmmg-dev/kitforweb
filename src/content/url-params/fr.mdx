@@ -1,0 +1,43 @@
+export const faq = [
+  {
+    q: "Que se passe-t-il avec les paramètres répétés comme tag=a&tag=b ?",
+    a: "Chaque occurrence a sa propre ligne numérotée et conserve son ordre lorsque l'URL est reconstruite. Le standard autorise les clés répétées mais ne définit pas leur interprétation : de nombreux frameworks les lisent comme un tableau, d'autres ne gardent que la première ou la dernière valeur.",
+  },
+  {
+    q: "Pourquoi y a-t-il des paramètres après le # ?",
+    a: "Le navigateur n'envoie jamais le fragment au serveur. C'est pourquoi le flux implicite d'OAuth et certaines applications monopages l'utilisent pour transmettre des données au client, comme un access_token. L'outil l'analyse avec les mêmes règles que la chaîne de requête.",
+  },
+  {
+    q: "Un + est-il une espace ?",
+    a: "Dans la chaîne de requête, oui : le format application/x-www-form-urlencoded interprète + comme une espace, et URLSearchParams le décode ainsi. Dans le chemin, en revanche, + est un caractère littéral.",
+  },
+  {
+    q: "Pourquoi /users/42 n'apparaît-il pas comme un paramètre avec un nom ?",
+    a: "Parce que l'URL ne contient pas ce nom : seul le serveur sait, d'après la définition de sa route (/users/:id), que 42 est un identifiant. L'outil énumère chaque segment selon sa position et signale ceux qui ressemblent à des données : nombres, dates, UUID, ObjectId de MongoDB, ULID, empreintes hexadécimales, JWT ou Base64. Tous sont modifiables.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il analyse une URL et la décompose en un **tableau de paramètres décodés**. Il facilite la lecture des liens de suivi, des redirections OAuth et des URL de recherche :
+
+- Les séquences comme `%C3%A9` et le `+` sont décodés : `caf%C3%A9+con+leche` s'affiche `café con leche`.
+- Les clés répétées sont énumérées séparément.
+- Le **chemin** est divisé en segments, et ceux qui ressemblent à des données sont signalés (`/orders/1042`, un UUID, une date, un token).
+- Les paramètres du **fragment** (`#access_token=…`) ont leur propre section.
+- Les valeurs au format **JSON**, **JWT**, **Base64** ou **URL imbriquée** (`redirect_uri`) sont détectées et décodées.
+
+## Comment l'utiliser
+
+1. Saisissez une URL. Le schéma est facultatif : `example.com/?a=1` est également valide.
+2. Filtrez les paramètres avec le champ de recherche.
+3. Modifiez n'importe quelle valeur ou segment du chemin : l'**URL reconstruite** se met à jour avec l'encodage correct.
+
+## Anatomie d'une URL
+
+```
+https://shop.example.com/search?q=coffee&page=2#reviews
+\___/   \______________/\_____/\______________/\______/
+  |            |           |          |           |
+schéma       hôte       chemin     requête     fragment
+```

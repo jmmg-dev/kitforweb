@@ -2,6 +2,7 @@
   "en": {
     "name": "Case Converter",
     "short": "Convert identifiers between camelCase, snake_case, kebab-case, PascalCase and other conventions.",
+    "keywords": "upper case, lower case, variable names, naming",
     "title": "camelCase, snake_case and kebab-case converter online",
     "description": "Convert text or lists of identifiers between camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, dot.case and more, line by line. Acronyms such as HTTP or XML are split correctly. 100% in your browser.",
     "h1": "Case Converter",
@@ -14,6 +15,7 @@
   "es": {
     "name": "Conversor de case",
     "short": "Convierte identificadores entre camelCase, snake_case, kebab-case, PascalCase y otras convenciones.",
+    "keywords": "convertir, mayúsculas, minúsculas, identificadores, nombres de variables, nomenclatura",
     "title": "Conversor de camelCase, snake_case y kebab-case online",
     "description": "Convierte texto o listas de identificadores entre camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, dot.case y más, línea a línea. Los acrónimos como HTTP o XML se separan correctamente. 100% en tu navegador.",
     "h1": "Conversor camelCase, snake_case y kebab-case",
@@ -26,17 +28,27 @@
   "fr": {
     "name": "Convertisseur de casse",
     "short": "Convertissez des identifiants entre camelCase, snake_case, kebab-case et plus.",
+    "keywords": "convertir, majuscules, minuscules, identifiants, noms de variables, nommage",
     "title": "Convertisseur camelCase, snake_case et kebab-case en ligne",
     "description": "Convertissez des identifiants entre camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE et plus, ligne par ligne. 100 % dans votre navigateur.",
     "h1": "Convertisseur de casse",
-    "lead": "Collez un identifiant par ligne."
+    "lead": "Collez un identifiant par ligne.",
+    "input": "Identifiants",
+    "output": "Styles",
+    "placeholder": "user_first_name\ngetUserName\n…",
+    "current": "actuel"
   },
   "pt": {
     "name": "Conversor de caixa",
     "short": "Converta identificadores entre camelCase, snake_case, kebab-case e mais.",
+    "keywords": "converter, maiúsculas, minúsculas, identificadores, nomes de variáveis, nomenclatura",
     "title": "Conversor de camelCase, snake_case e kebab-case online",
     "description": "Converta identificadores entre camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE e mais, linha por linha. 100% no seu navegador.",
     "h1": "Conversor de caixa",
-    "lead": "Cole um identificador por linha."
+    "lead": "Cole um identificador por linha.",
+    "input": "Identificadores",
+    "output": "Estilos",
+    "placeholder": "user_first_name\ngetUserName\n…",
+    "current": "atual"
   }
 }

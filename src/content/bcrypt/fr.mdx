@@ -1,0 +1,36 @@
+export const faq = [
+  {
+    q: "Quel coût choisir ?",
+    a: "Le plus élevé que votre serveur puisse supporter. À titre de référence, un hachage devrait prendre entre 100 et 300 ms, ce qui correspond généralement à un coût de 10 à 12. Le coût est un exposant : chaque unité double le nombre d'itérations, pour vous comme pour quiconque tente une attaque par force brute.",
+  },
+  {
+    q: "Pourquoi le même mot de passe donne-t-il une empreinte différente à chaque fois ?",
+    a: "Parce que bcrypt génère un sel aléatoire à chaque exécution et le stocke dans l'empreinte elle-même. Deux utilisateurs ayant le même mot de passe ont donc des empreintes différentes, et les tables précalculées sont inutiles. Pour vérifier, utilisez bcrypt.compare, qui extrait le sel et refait le calcul, au lieu de comparer des chaînes.",
+  },
+  {
+    q: "Que signifient $2a$, $2b$ et $2y$ ?",
+    a: "Ils identifient la révision de l'algorithme. Ils ont été introduits pour distinguer les empreintes produites par des implémentations défectueuses de celles des versions corrigées. Ils sont compatibles entre eux pour des mots de passe de longueur normale ; $2b$ est la version actuelle.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il génère l'empreinte **bcrypt** d'un mot de passe avec le facteur de coût indiqué et vérifie si un mot de passe **correspond** à une empreinte existante, par exemple celle de la table des utilisateurs lors du débogage d'une connexion. bcrypt est une fonction volontairement lente, conçue pour le stockage des mots de passe.
+
+Le calcul s'exécute dans votre navigateur avec bcryptjs. Les mots de passe ne sont ni stockés ni envoyés.
+
+## Anatomie d'une empreinte bcrypt
+
+```
+$2b$10$WDHsS2e05u6fibtdF4fGpOLaoZCbgsENgQwk5ytDhrADLa89sOyYa
+ \/ \/ \____________________/\_____________________________/
+ |  |            |                          |
+ |  |            |                          +--- empreinte (31 caractères)
+ |  |            +------------------------------ sel (22 caractères)
+ |  +------------------------------------------- coût : 2^10 = 1024 itérations
+ +---------------------------------------------- version
+```
+
+## La limite de 72 octets
+
+bcrypt ne traite que les **72 premiers octets** du mot de passe. La limite se mesure en octets, pas en caractères : en UTF-8, une lettre accentuée occupe 2 octets et un emoji 4 ou plus. La plupart des implémentations tronquent l'excédent sans avertissement ; cet outil vous prévient.

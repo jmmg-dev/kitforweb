@@ -1,0 +1,30 @@
+export const faq = [
+  {
+    q: "Estes códigos QR expiram?",
+    a: "Não. O código contém diretamente o texto, a URL ou os dados da rede. Já muitos geradores online codificam um link curto para o próprio servidor (QR dinâmico), que pode deixar de funcionar e permite rastrear cada leitura.",
+  },
+  {
+    q: "Posso adicionar um logo sem inutilizar o código?",
+    a: "Sim. Quando você adiciona um logo, a correção de erros passa para o nível H, que pode recuperar cerca de 30% dos dados, e os módulos centrais cobertos pelo logo são apagados. Verifique o resultado com a câmera de um celular antes de publicá-lo.",
+  },
+  {
+    q: "Como funciona o QR de Wi-Fi?",
+    a: "Ele codifica a string WIFI:T:WPA;S:nome;P:senha;;, um formato que as câmeras do iOS e do Android reconhecem e que lhes permite oferecer a conexão à rede. A senha vai em texto simples no código: quem o escanear pode lê-la. Esta página não a armazena.",
+  },
+];
+
+## O que ele faz?
+
+Gera **códigos QR** com três tipos de conteúdo:
+
+- **Texto ou URL**: o conteúdo é codificado exatamente como você o insere.
+- **Wi-Fi**: permite conectar-se a uma rede escaneando o código, sem digitar a senha.
+- **Contato** (vCard): nome, telefone, e-mail, empresa e site, no formato padrão das agendas.
+
+Configure as **cores**, o nível de **correção de erros** e um **logo** central, e baixe-o como **PNG** ou como **SVG**, um formato vetorial adequado para impressão.
+
+## Dicas
+
+- Mantenha um contraste alto, com módulos escuros sobre fundo claro: alguns leitores não reconhecem cores invertidas.
+- Mantenha a zona de silêncio, a margem vazia ao redor do código: os leitores a usam para delimitá-lo.
+- Reduza o conteúdo ao mínimo: menos dados significam menos módulos e uma leitura mais fácil.

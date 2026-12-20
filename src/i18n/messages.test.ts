@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { toolGroups, toolIds } from "@/config/tools";
+import { toolGroups, toolIds, tools } from "@/config/tools";
 import { dataKinds } from "@/lib/utils/detect/detectors";
 import { clientMessages, deepMerge, toolMessages, withToolMessages } from "./messages";
 import en from "./messages/en.json";
@@ -81,6 +81,16 @@ describe.each(toolIds)("tool messages: %s", (id) => {
   });
 });
 
+describe.each(tools.map((tool) => tool.id))("published tool: %s", (id) => {
+  const file = toolMessageFiles[id] as Record<string, object>;
+
+  // The fallback to English is only for the tools that are not published yet.
+  it.each(["es", "fr", "pt"])("%s is complete, search words included", (locale) => {
+    expect(keys(file[locale]).sort()).toEqual(keys(file.en).sort());
+    expect(keys(file[locale])).toContain("keywords");
+  });
+});
+
 describe("message helpers", () => {
   it("deep merges", () => {
     expect(deepMerge({ a: "1", b: { c: "2", d: "3" } }, { b: { c: "x" } })).toEqual({ a: "1", b: { c: "x", d: "3" } });
@@ -89,7 +99,7 @@ describe("message helpers", () => {
   it("sends the client only the current tool in full", () => {
     const all = withToolMessages(en, "en");
     const client = clientMessages(all, "jwt-decoder") as Record<string, Record<string, Record<string, unknown>>>;
-    expect(Object.keys(client.tools["json-format"])).toEqual(["name", "short"]);
+    expect(Object.keys(client.tools["json-format"])).toEqual(["name", "short", "keywords"]);
     expect(client.tools["jwt-decoder"].placeholder).toBeDefined();
     expect(client.about).toBeUndefined();
   });

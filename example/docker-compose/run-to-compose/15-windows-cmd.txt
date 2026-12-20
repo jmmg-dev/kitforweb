@@ -1,4 +1,0 @@
-docker run -d ^
-  --name adminer ^
-  -p 8080:8080 ^
-  adminer

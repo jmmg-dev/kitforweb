@@ -2,6 +2,7 @@
   "en": {
     "name": "JSON ↔ CSV",
     "short": "Convert a JSON array to CSV and back, flattening nested objects.",
+    "keywords": "columns, rows, delimiter, comma",
     "title": "JSON to CSV converter (and CSV to JSON)",
     "description": "Convert an array of JSON objects to CSV to open in Excel, and CSV back to JSON. Nested objects are flattened with dot notation (address.city) and rebuilt on the way back. Choose the delimiter. 100% in your browser.",
     "h1": "JSON ↔ CSV converter",
@@ -17,6 +18,7 @@
   "es": {
     "name": "JSON ↔ CSV",
     "short": "Convierte un array JSON a CSV y viceversa, con aplanado de objetos anidados.",
+    "keywords": "convertir, hoja de cálculo, tabla, columnas, filas, separador, delimitador, comas, punto y coma, aplanar",
     "title": "Convertir JSON a CSV (y CSV a JSON)",
     "description": "Convierte un array de objetos JSON a CSV para abrirlo en Excel, y CSV a JSON. Los objetos anidados se aplanan con notación de punto (address.city) y se reconstruyen al volver. Elige el separador. 100% en tu navegador.",
     "h1": "Conversor JSON ↔ CSV",
@@ -32,17 +34,33 @@
   "fr": {
     "name": "JSON ↔ CSV",
     "short": "Convertissez un tableau JSON en CSV pour Excel, et inversement.",
+    "keywords": "convertir, feuille de calcul, tableur, tableau, colonnes, lignes, séparateur, délimiteur, virgules, point-virgule, aplatir",
     "title": "Convertisseur JSON vers CSV (et CSV vers JSON)",
     "description": "Convertissez un tableau d'objets JSON en CSV pour Excel, et du CSV en JSON. Les objets imbriqués sont aplatis (address.city) puis reconstruits. 100 % dans votre navigateur.",
     "h1": "Convertisseur JSON ↔ CSV",
-    "lead": "Les objets imbriqués deviennent des colonnes comme address.city."
+    "lead": "Les objets imbriqués deviennent des colonnes comme address.city.",
+    "placeholder": "Collez ou déposez un tableau JSON (ou un CSV après avoir appuyé sur Inverser)…",
+    "delimiter": "Séparateur",
+    "auto": "Auto",
+    "comma": "Virgule ,",
+    "semicolon": "Point-virgule ;",
+    "tab": "Tabulation",
+    "pipe": "Barre |"
   },
   "pt": {
     "name": "JSON ↔ CSV",
     "short": "Converta um array JSON em CSV para o Excel, e vice-versa.",
+    "keywords": "converter, planilha, tabela, colunas, linhas, separador, delimitador, vírgulas, ponto e vírgula, achatar",
     "title": "Conversor de JSON para CSV (e CSV para JSON)",
     "description": "Converta um array de objetos JSON em CSV para abrir no Excel, e CSV em JSON. Objetos aninhados viram colunas (address.city) e são reconstruídos na volta. 100% no seu navegador.",
     "h1": "Conversor JSON ↔ CSV",
-    "lead": "Objetos aninhados viram colunas como address.city."
+    "lead": "Objetos aninhados viram colunas como address.city.",
+    "placeholder": "Cole ou arraste um array JSON (ou um CSV depois de clicar em Inverter)…",
+    "delimiter": "Delimitador",
+    "auto": "Auto",
+    "comma": "Vírgula ,",
+    "semicolon": "Ponto e vírgula ;",
+    "tab": "Tabulação",
+    "pipe": "Barra |"
   }
 }

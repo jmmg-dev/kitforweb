@@ -1,0 +1,37 @@
+export const faq = [
+  {
+    q: "Que comprimento devem ter o título e a descrição?",
+    a: "O Google mostra cerca de 50 a 60 caracteres do título e de 150 a 160 da descrição. O limite real é a largura em pixels, portanto varia conforme as letras. Coloque os termos mais relevantes no início para que o corte não os afete.",
+  },
+  {
+    q: "Por que meu link mostra uma imagem antiga nas redes sociais?",
+    a: "Porque LinkedIn, Facebook e WhatsApp guardam em cache a pré-visualização de cada URL. Force uma atualização com as ferramentas de depuração deles (LinkedIn Post Inspector, Facebook Sharing Debugger) ou mude a URL da imagem.",
+  },
+  {
+    q: "Que tamanho deve ter a imagem do Open Graph?",
+    a: "1200 × 630 pixels (proporção 1,91:1), em JPG ou PNG e com menos de 5 MB. Mantenha o texto importante longe das bordas, porque alguns aplicativos a recortam em formato quadrado.",
+  },
+];
+
+## O que ele faz?
+
+A partir do **título**, da **descrição**, da **URL** e da **imagem** de uma página, gera suas meta tags e mostra em tempo real como ela aparecerá em:
+
+- Resultados de busca do **Google**.
+- Cartões de link do **LinkedIn** e do Facebook.
+- Cartões do **X (Twitter)**.
+- Pré-visualizações de link do **WhatsApp**.
+
+Os contadores de caracteres avisam se o título ou a descrição é curto demais ou será cortado. Abaixo das pré-visualizações, a ferramenta gera as tags para o `head` da página: `title`, `description`, `canonical`, **Open Graph** (o protocolo que as redes sociais leem) e **Twitter Card**.
+
+## No Next.js
+
+```ts
+export const metadata = {
+  title: "Minha página",
+  description: "Do que trata a página.",
+  openGraph: { images: ["https://example.com/og.png"] },
+};
+```
+
+O Next.js gera as mesmas tags a partir do objeto `metadata` que cada página exporta.

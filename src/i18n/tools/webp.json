@@ -2,6 +2,7 @@
   "en": {
     "name": "WebP Converter",
     "short": "Convert images to WebP with adjustable quality and compare the resulting size.",
+    "keywords": "jpg, photo, optimize, quality",
     "title": "Convert images to WebP online, without uploading",
     "description": "Convert JPEG, PNG and other images to WebP with adjustable quality and optional resizing. Compare size and look before downloading. Images are processed in your browser and never uploaded.",
     "h1": "WebP Converter",
@@ -21,6 +22,7 @@
   "es": {
     "name": "Convertir a WebP",
     "short": "Convierte imágenes a WebP con calidad ajustable y compara el tamaño resultante.",
+    "keywords": "convertir, comprimir, imagen, foto, optimizar, redimensionar, calidad, tamaño, jpg",
     "title": "Convertir imágenes a WebP online, sin subirlas",
     "description": "Convierte JPEG, PNG y otras imágenes a WebP con calidad ajustable y redimensionado opcional. Compara tamaño y aspecto antes de descargar. Las imágenes se procesan en tu navegador y nunca se suben.",
     "h1": "Conversor a WebP",
@@ -40,17 +42,41 @@
   "fr": {
     "name": "Convertir en WebP",
     "short": "Convertissez des images en WebP.",
+    "keywords": "convertir, compresser, image, photo, optimiser, redimensionner, qualité, taille, jpg",
     "title": "Convertir des images en WebP en ligne",
     "description": "Convertissez des images en WebP avec qualité réglable. Traitement dans votre navigateur, sans envoi.",
     "h1": "Convertisseur WebP",
-    "lead": "Déposez une image et choisissez la qualité."
+    "lead": "Déposez une image et choisissez la qualité.",
+    "original": "Original",
+    "converted": "Converti",
+    "choose": "Choisir une image",
+    "chooseHint": "JPEG, PNG, WebP, GIF ou SVG.",
+    "quality": "Qualité",
+    "maxWidth": "Largeur max. (0 = originale)",
+    "hint": "Choisissez ou déposez une image pour la convertir.",
+    "encoding": "Encodage…",
+    "unreadable": "Cette image n'a pas pu être lue.",
+    "saved": "{percent} % économisés",
+    "openInTab": "Ouvrir « {label} » dans un nouvel onglet"
   },
   "pt": {
     "name": "Converter para WebP",
     "short": "Converta imagens para WebP.",
+    "keywords": "converter, comprimir, imagem, foto, otimizar, redimensionar, qualidade, tamanho, jpg",
     "title": "Converter imagens para WebP online",
     "description": "Converta imagens para WebP com qualidade ajustável. Processamento no seu navegador, sem envio.",
     "h1": "Conversor WebP",
-    "lead": "Solte uma imagem e escolha a qualidade."
+    "lead": "Solte uma imagem e escolha a qualidade.",
+    "original": "Original",
+    "converted": "Convertida",
+    "choose": "Escolher uma imagem",
+    "chooseHint": "JPEG, PNG, WebP, GIF ou SVG.",
+    "quality": "Qualidade",
+    "maxWidth": "Largura máx. (0 = original)",
+    "hint": "Escolha ou arraste uma imagem para convertê-la.",
+    "encoding": "Codificando…",
+    "unreadable": "Não foi possível ler esta imagem.",
+    "saved": "{percent}% economizado",
+    "openInTab": "Abrir “{label}” em uma nova aba"
   }
 }

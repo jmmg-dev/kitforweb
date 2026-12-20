@@ -1,0 +1,44 @@
+export const faq = [
+  {
+    q: "O YAML é um superconjunto do JSON?",
+    a: "Na prática, sim: a versão 1.2 foi projetada para que os documentos JSON também sejam YAML válido. Por isso, converter JSON para YAML não perde informação. No sentido contrário, as âncoras e os aliases são substituídos pelo seu valor e os comentários são descartados, porque o JSON não tem equivalente.",
+  },
+  {
+    q: "Por que meu YAML falha com um erro de indentação?",
+    a: "O YAML expressa o aninhamento por meio da indentação e não permite tabulações para isso. As chaves de um mesmo objeto devem começar na mesma coluna. A mensagem de erro indica a linha e a coluna em que o analisador detectou a inconsistência, que podem ficar depois da causa.",
+  },
+  {
+    q: "O que acontece com vários documentos YAML separados por ---?",
+    a: "Eles são convertidos em um array JSON com um elemento por documento. É o caso habitual dos manifestos do Kubernetes, que agrupam vários recursos em um arquivo.",
+  },
+];
+
+## O que ele faz?
+
+Converte **JSON para YAML** e **YAML para JSON**. Os dois representam as mesmas estruturas de dados: o YAML prioriza a leitura e a edição manual, por isso é usado pelo GitHub Actions, GitLab CI, Docker Compose, Kubernetes e Ansible; o JSON é o formato de troca habitual entre aplicações e APIs.
+
+## Como usar
+
+1. Insira o JSON à esquerda: o YAML equivalente aparece à direita.
+2. Clique em **Inverter** para mudar o sentido para YAML → JSON; o resultado atual passa a ser a entrada.
+3. Escolha uma indentação de 2 ou 4 espaços.
+
+## Exemplo
+
+```yaml
+on:
+  push:
+    branches: [main]
+```
+
+equivale a
+
+```json
+{ "on": { "push": { "branches": ["main"] } } }
+```
+
+## Erros comuns em YAML
+
+- **Tabulações na indentação**: a especificação as proíbe; use espaços.
+- **Booleanos implícitos**: os analisadores de YAML 1.1 interpretam `on`, `yes` e `no` como booleanos. Coloque-os entre aspas se precisarem ser strings.
+- **Caracteres reservados**: as strings que contêm `:` seguido de um espaço, ou que começam com `*`, `&` ou `!`, exigem aspas.

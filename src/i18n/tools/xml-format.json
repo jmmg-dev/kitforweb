@@ -2,6 +2,7 @@
   "en": {
     "name": "XML Formatter",
     "short": "Format, minify and validate XML, with every error located.",
+    "keywords": "indent, check, syntax",
     "title": "XML formatter and validator online",
     "description": "Format (pretty-print), minify and validate XML online. Errors are reported with their line and column. Comments, CDATA sections and processing instructions are kept. Works with SOAP, SVG, RSS, WSDL and any XML. 100% in your browser.",
     "h1": "XML Formatter and Validator",
@@ -16,6 +17,7 @@
   "es": {
     "name": "Formatear XML",
     "short": "Formatea, minifica y valida XML, con cada error localizado.",
+    "keywords": "formatear, validar, embellecer, minificar, compactar, sangría, etiquetas, sintaxis, errores",
     "title": "Formatear y validar XML online",
     "description": "Formatea, minifica y valida XML online. Los errores se indican con su línea y columna. Se conservan los comentarios, las secciones CDATA y las instrucciones de procesamiento. Funciona con SOAP, SVG, RSS, WSDL y cualquier XML. 100% en tu navegador.",
     "h1": "Formatear y validar XML",
@@ -30,17 +32,31 @@
   "fr": {
     "name": "Formater XML",
     "short": "Formatez, minifiez et validez du XML, avec l'erreur localisée.",
+    "keywords": "formater, valider, embellir, minifier, compacter, indentation, balises, syntaxe, erreurs",
     "title": "Formateur et validateur XML en ligne",
     "description": "Formatez, minifiez et validez du XML. Les erreurs sont indiquées avec leur ligne et colonne. Commentaires et CDATA conservés. 100 % dans votre navigateur.",
     "h1": "Formater et valider XML",
-    "lead": "Collez un XML et obtenez-le indenté."
+    "lead": "Collez un XML et obtenez-le indenté.",
+    "placeholder": "Collez ou déposez un XML…",
+    "mode": "Mode",
+    "format": "Formater",
+    "minify": "Minifier",
+    "indent": "Indentation",
+    "spaces": "{n} espaces"
   },
   "pt": {
     "name": "Formatar XML",
     "short": "Formate, minifique e valide XML, com o erro localizado.",
+    "keywords": "formatar, validar, embelezar, minificar, compactar, indentação, tags, sintaxe, erros",
     "title": "Formatador e validador de XML online",
     "description": "Formate, minifique e valide XML. Os erros aparecem com linha e coluna. Comentários e CDATA são mantidos. 100% no seu navegador.",
     "h1": "Formatar e validar XML",
-    "lead": "Cole um XML e obtenha-o indentado."
+    "lead": "Cole um XML e obtenha-o indentado.",
+    "placeholder": "Cole ou arraste um XML…",
+    "mode": "Modo",
+    "format": "Formatar",
+    "minify": "Minificar",
+    "indent": "Indentação",
+    "spaces": "{n} espaços"
   }
 }

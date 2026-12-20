@@ -249,6 +249,7 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: [],
+    messages: ["inputErrors"],
     load: () => import("@/components/tools/json-mock/json-mock"),
   },
   {
@@ -265,6 +266,7 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: [],
+    messages: ["inputErrors"],
     load: () => import("@/components/tools/json-to-ts/json-to-ts"),
   },
   {
@@ -276,6 +278,7 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["csv"],
+    messages: ["inputErrors"],
     load: () => import("@/components/tools/json-csv/json-csv"),
   },
   // add-doc:off env-json start
@@ -323,7 +326,7 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: [],
-    messages: ["xmlErrors"],
+    messages: ["xmlErrors", "inputErrors"],
     load: () => import("@/components/tools/xml-json/xml-json"),
   },
   {
@@ -471,6 +474,7 @@ export const tools: readonly ToolDefinition[] = [
     sensitive: false,
     shareable: false,
     detects: ["url-encoded"],
+    messages: ["inputErrors"],
     load: () => import("@/components/tools/url-encode/url-encode"),
   },
   {

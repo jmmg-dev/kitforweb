@@ -1,0 +1,40 @@
+export const faq = [
+  {
+    q: "Comment les données de chaque champ sont-elles choisies ?",
+    a: "Le nom de chaque clé et sa valeur d'exemple sont analysés. Les clés comme email, firstName, city, price ou createdAt sont associées à un générateur spécifique ; les dates ISO, les UUID et les URL sont reconnus à leur format. Les autres reçoivent une valeur aléatoire du même type.",
+  },
+  {
+    q: "Peut-on obtenir les mêmes données à chaque fois ?",
+    a: "Oui. Le générateur est pseudo-aléatoire et part d'une graine : avec le même exemple, le même nombre d'enregistrements et la même graine, la séquence est identique, ce qui rend les données utilisables dans des tests de snapshot. Cliquez sur Régénérer pour changer la graine.",
+  },
+  {
+    q: "Les données sont-elles réelles ?",
+    a: "Non. Toutes les valeurs sont générées avec la bibliothèque Faker. Les noms, adresses e-mail et adresses postales sont plausibles, mais ne proviennent pas de données sur des personnes réelles.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+À partir d'**un enregistrement d'exemple**, il génère **N enregistrements fictifs** de même structure : les mêmes clés, la même imbrication et les mêmes types. Utilisez-le pour alimenter une base de données, développer l'interface avant que l'API soit disponible ou préparer des fixtures de test.
+
+## Comment l'utiliser
+
+1. Saisissez un objet d'exemple, ou un tableau ; dans ce cas, les clés de tous ses éléments sont réunies dans un seul modèle.
+2. Définissez le nombre d'**enregistrements** (jusqu'à 1 000).
+3. Conservez la **graine** pour reproduire les mêmes données, ou cliquez sur **Régénérer** pour en obtenir d'autres.
+4. Copiez le tableau, ou cliquez sur **Inverser** pour l'utiliser comme nouvel exemple.
+
+## Champs reconnus
+
+| Nom ou valeur du champ | Valeur générée |
+| --- | --- |
+| `id` | 1, 2, 3… |
+| `email`, `mail` | adresse e-mail réaliste |
+| `firstName`, `lastName`, `name` | noms de personnes |
+| `createdAt`, dates ISO | date aléatoire des 3 dernières années |
+| `price`, `amount`, `total` | prix avec le même nombre de décimales |
+| `city`, `country`, `zip`, `address` | données de localisation |
+| `avatar`, `image`, URL | URL d'images ou de sites web |
+| booléens, autres nombres et chaînes | valeur aléatoire du même type |
+
+Les tableaux contiennent jusqu'à cinq éléments, générés à partir du premier. Les valeurs `null` sont conservées.

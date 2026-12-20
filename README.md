@@ -46,7 +46,7 @@ src/
 2. Its pure logic in `src/lib/utils/<domain>/` with `*.test.ts` tests.
 3. An entry in `src/config/tools.ts` (id, group, icon, per-locale slugs, keywords, `sensitive`, `shareable`, `detects`, `load`).
 4. Strings in `src/i18n/messages/*.json` → `tools.<id>` (the i18n test warns about any missing key).
-5. SEO content in `src/content/<id>/en.mdx` and `es.mdx`.
+5. SEO content in `src/content/<id>/{en,es,fr,pt}.mdx`.
 
 The menu, routes, sitemap, llms.txt, search, Ctrl+K and the detector pick it up automatically.
 

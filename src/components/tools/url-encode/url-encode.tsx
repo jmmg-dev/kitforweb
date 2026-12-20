@@ -11,6 +11,7 @@ import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { useToolOption } from "@/hooks/use-tool-option";
 import { handoff } from "@/lib/handoff";
+import { translated } from "@/lib/utils/convert/result";
 import { urlDecode, urlEncodeAll, type UrlEncodings } from "@/lib/utils/encoding/url-encode";
 
 type Mode = "encode" | "decode";
@@ -20,6 +21,7 @@ const EXAMPLE = "https://example.com/búsqueda?q=café con leche & tostadas&page
 export default function UrlEncode() {
   const t = useTranslations("tools.url-encode");
   const tc = useTranslations("common");
+  const ti = useTranslations("inputErrors");
   const [input, setInput] = useToolInput("url-encode", "");
   // Remembered with the input. URL-encoded text from the smart detector opens decoding it.
   const [savedMode, setMode] = useToolInput("url-encode", "encode", {
@@ -108,7 +110,7 @@ export default function UrlEncode() {
                 {tc("position", { line: 1, column: decoded.column })}
               </span>
             )}
-            {decoded.error}
+            {translated({ ...decoded, text: decoded.error }, [ti])}
           </p>
         ) : decoded?.ok ? (
           <div className="h-full" data-testid="converter-output">

@@ -2,6 +2,7 @@
   "en": {
     "name": "cURL → fetch",
     "short": "Convert a cURL command into fetch, axios or Angular HttpClient code.",
+    "keywords": "javascript, api, headers",
     "title": "Convert cURL to fetch, axios or Angular HttpClient",
     "description": "Paste the cURL command you copied from DevTools (“Copy as cURL”, bash or cmd) and get the equivalent JavaScript fetch, axios or Angular HttpClient code, with headers, JSON body, forms and basic auth. 100% in your browser.",
     "h1": "cURL to fetch converter",
@@ -23,6 +24,7 @@
   "es": {
     "name": "cURL → fetch",
     "short": "Convierte un comando cURL en código con fetch, axios o HttpClient de Angular.",
+    "keywords": "convertir, petición, solicitud, cabeceras, código, copiar como curl",
     "title": "Convertir cURL a fetch, axios o HttpClient de Angular",
     "description": "Pega el comando cURL que copiaste de las DevTools («Copiar como cURL», bash o cmd) y obtén el código equivalente con fetch, axios o HttpClient de Angular, con cabeceras, cuerpo JSON, formularios y autenticación básica. 100% en tu navegador.",
     "h1": "Conversor de cURL a fetch",
@@ -44,17 +46,45 @@
   "fr": {
     "name": "cURL → fetch",
     "short": "Convertissez une commande cURL en fetch, axios ou HttpClient d'Angular.",
+    "keywords": "convertir, requête, en-têtes, code, copier comme curl",
     "title": "Convertir cURL en fetch, axios ou HttpClient d'Angular",
     "description": "Collez la commande cURL copiée depuis les DevTools et obtenez le code fetch, axios ou HttpClient d'Angular équivalent. 100 % dans votre navigateur.",
     "h1": "Convertisseur cURL vers fetch",
-    "lead": "Copiez une requête « en tant que cURL » et obtenez le code."
+    "lead": "Copiez une requête « en tant que cURL » et obtenez le code.",
+    "placeholder": "Collez ou déposez une commande cURL…\ncurl 'https://api.example.com/…' -H '…' --data-raw '…'",
+    "target": "Générer",
+    "errors": {
+      "not-curl": "La commande doit commencer par curl.",
+      "no-url": "Aucune URL trouvée dans la commande.",
+      "quotes": "Guillemet non fermé : la commande est peut-être incomplète.",
+      "no-request": "Le code ne contient aucun appel à fetch, axios ou HttpClient (http.get, http.post…)."
+    },
+    "warnings": {
+      "insecure": "La commande utilise -k/--insecure, qui désactive la vérification du certificat TLS. Le navigateur ne permet pas de la désactiver : l'option n'a donc pas d'équivalent.",
+      "dynamic": "Certaines valeurs ne sont connues qu'à l'exécution du code ({values}) : elles restent sous la forme $'{…}' dans la commande. Remplacez-les avant de l'exécuter."
+    },
+    "placeholderJs": "Collez ou déposez du code avec fetch(\"https://api.example.com/…\", …), axios.post(…) ou http.get(…)"
   },
   "pt": {
     "name": "cURL → fetch",
     "short": "Converta um comando cURL em fetch, axios ou HttpClient do Angular.",
+    "keywords": "converter, requisição, solicitação, cabeçalhos, código, copiar como curl",
     "title": "Converter cURL em fetch, axios ou HttpClient do Angular",
     "description": "Cole o comando cURL copiado das DevTools e obtenha o código equivalente com fetch, axios ou HttpClient do Angular. 100% no seu navegador.",
     "h1": "Conversor de cURL para fetch",
-    "lead": "Copie uma requisição como cURL e obtenha o código."
+    "lead": "Copie uma requisição como cURL e obtenha o código.",
+    "placeholder": "Cole ou arraste um comando cURL…\ncurl 'https://api.example.com/…' -H '…' --data-raw '…'",
+    "target": "Gerar",
+    "errors": {
+      "not-curl": "O comando deve começar com curl.",
+      "no-url": "Nenhuma URL encontrada no comando.",
+      "quotes": "Aspas não fechadas: o comando pode estar incompleto.",
+      "no-request": "O código não contém nenhuma chamada a fetch, axios ou HttpClient (http.get, http.post…)."
+    },
+    "warnings": {
+      "insecure": "O comando usa -k/--insecure, que desativa a verificação do certificado TLS. O navegador não permite desativá-la, portanto a opção não tem equivalente.",
+      "dynamic": "Alguns valores só são conhecidos quando o código é executado ({values}): ficam como $'{…}' no comando. Substitua-os antes de executá-lo."
+    },
+    "placeholderJs": "Cole ou arraste código com fetch(\"https://api.example.com/…\", …), axios.post(…) ou http.get(…)"
   }
 }

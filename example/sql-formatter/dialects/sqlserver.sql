@@ -1,1 +1,0 @@
-select top 10 [o].[Id], [c].[Name], isnull([o].[Discount], 0) as [Discount] from [dbo].[Orders] as [o] with (nolock) inner join [dbo].[Customers] as [c] on [c].[Id] = [o].[CustomerId] where [o].[CreatedAt] >= dateadd(day, -7, getdate()) order by [o].[CreatedAt] desc;

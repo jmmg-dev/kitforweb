@@ -2,6 +2,7 @@
   "en": {
     "name": "Hash",
     "short": "Calculate the MD5, SHA-1, SHA-256, SHA-384 and SHA-512 of a text or file.",
+    "keywords": "verify, file hash, compare",
     "title": "Hash generator: MD5, SHA-1, SHA-256, SHA-512 online",
     "description": "Calculate the MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hash of a text or a file at once, in hex or Base64, and compare it with an expected checksum to verify a download. 100% in your browser.",
     "h1": "Hash generator",
@@ -18,6 +19,7 @@
   "es": {
     "name": "Hash",
     "short": "Calcula MD5, SHA-1, SHA-256, SHA-384 y SHA-512 de un texto o archivo.",
+    "keywords": "calcular, huella, resumen, suma de verificación, integridad, archivo, fichero, comprobar descarga",
     "title": "Generador de hash: MD5, SHA-1, SHA-256, SHA-512 online",
     "description": "Calcula el hash MD5, SHA-1, SHA-256, SHA-384 y SHA-512 de un texto o un archivo a la vez, en hex o Base64, y compáralo con un checksum esperado para verificar una descarga. 100% en tu navegador.",
     "h1": "Generador de hash",
@@ -34,17 +36,35 @@
   "fr": {
     "name": "Hash",
     "short": "MD5, SHA-1, SHA-256, SHA-384 et SHA-512 d'un texte ou fichier en une fois.",
+    "keywords": "calculer, empreinte, condensat, somme de contrôle, intégrité, fichier, vérifier un téléchargement",
     "title": "Générateur de hash : MD5, SHA-1, SHA-256, SHA-512 en ligne",
     "description": "Calculez les hash MD5, SHA-1, SHA-256, SHA-384 et SHA-512 d'un texte ou d'un fichier et comparez-les à une somme de contrôle. 100 % dans votre navigateur.",
     "h1": "Générateur de hash",
-    "lead": "Tous les hash courants d'un texte ou d'un fichier en une fois."
+    "lead": "Tous les hash courants d'un texte ou d'un fichier en une fois.",
+    "input": "Texte",
+    "hashes": "Empreintes",
+    "hashFile": "Calculer l'empreinte d'un fichier",
+    "placeholder": "Saisissez un texte ou choisissez un fichier avec le bouton ci-dessus…",
+    "expected": "Empreinte attendue (facultatif)",
+    "matches": "Correspond à l'empreinte {algorithm}",
+    "noMatch": "Ne correspond à aucune des empreintes",
+    "weak": "Vulnérable aux collisions : convient comme somme de contrôle, pas pour la sécurité."
   },
   "pt": {
     "name": "Hash",
     "short": "MD5, SHA-1, SHA-256, SHA-384 e SHA-512 de um texto ou arquivo de uma vez.",
+    "keywords": "calcular, resumo, soma de verificação, integridade, arquivo, verificar download",
     "title": "Gerador de hash: MD5, SHA-1, SHA-256, SHA-512 online",
     "description": "Calcule os hashes MD5, SHA-1, SHA-256, SHA-384 e SHA-512 de um texto ou arquivo e compare com um checksum esperado. 100% no seu navegador.",
     "h1": "Gerador de hash",
-    "lead": "Todos os hashes comuns de um texto ou arquivo de uma vez."
+    "lead": "Todos os hashes comuns de um texto ou arquivo de uma vez.",
+    "input": "Texto",
+    "hashes": "Hashes",
+    "hashFile": "Calcular o hash de um arquivo",
+    "placeholder": "Insira um texto ou escolha um arquivo com o botão acima…",
+    "expected": "Hash esperado (opcional)",
+    "matches": "Coincide com o hash {algorithm}",
+    "noMatch": "Não coincide com nenhum dos hashes",
+    "weak": "Vulnerável a colisões: válido como checksum, não para fins de segurança."
   }
 }

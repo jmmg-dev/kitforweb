@@ -1,0 +1,34 @@
+export const faq = [
+  {
+    q: "Comment copier les en-têtes de réponse ?",
+    a: "Dans l'onglet Réseau des DevTools, sélectionnez la requête puis, dans En-têtes → En-têtes de réponse, activez l'affichage brut et copiez-les. Depuis un terminal, curl -I https://example.com renvoie les mêmes en-têtes.",
+  },
+  {
+    q: "Quels sont les en-têtes de sécurité les plus importants ?",
+    a: "Content-Security-Policy, qui atténue les XSS ; Strict-Transport-Security, qui impose HTTPS ; X-Content-Type-Options: nosniff, qui empêche la déduction du type MIME ; la directive frame-ancestors de la CSP, qui empêche le clickjacking ; et Referrer-Policy, qui limite les informations envoyées à d'autres sites.",
+  },
+  {
+    q: "Access-Control-Allow-Origin: * est-il dangereux ?",
+    a: "Pas pour des ressources publiques en lecture seule. Le risque vient des credentials : le navigateur refuse de les combiner avec le caractère générique, et la mauvaise solution consiste à renvoyer n'importe quel Origin reçu, ce qui permet à tout site de lire des réponses authentifiées.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il lit les en-têtes d'une réponse HTTP et :
+
+- **Explique le rôle de chaque en-tête**, regroupé par catégorie : cache, CORS, cookies, sécurité, contenu et connexion.
+- **Détecte les réglages absents ou risqués** : pas de CSP, pas de HSTS, cookies sans `Secure`, `HttpOnly` ou `SameSite`, caractères génériques CORS avec credentials, versions dans `Server` ou `X-Powered-By` et en-têtes obsolètes.
+
+## Configuration de référence
+
+```
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Set-Cookie: session=…; Secure; HttpOnly; SameSite=Lax
+```
+
+Déployez d'abord la politique sous la forme `Content-Security-Policy-Report-Only` : le navigateur signale les violations sans bloquer les ressources, ce qui permet de l'ajuster avant de l'appliquer.

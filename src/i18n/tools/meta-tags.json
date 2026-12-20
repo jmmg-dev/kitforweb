@@ -2,6 +2,7 @@
   "en": {
     "name": "Meta tags",
     "short": "Preview a page in Google, LinkedIn, X and WhatsApp and generate its meta tags.",
+    "keywords": "title, description, share, google",
     "title": "Meta tags generator with Google and social previews",
     "description": "Fill in the title, description and image and see how your page will look in Google, LinkedIn, X (Twitter) and WhatsApp, with a warning when text will be cut. Generates the '<'meta'>', Open Graph and Twitter Card tags ready to paste.",
     "h1": "Meta tags and Open Graph generator",
@@ -30,6 +31,7 @@
   "es": {
     "name": "Meta tags",
     "short": "Previsualiza una página en Google, LinkedIn, X y WhatsApp y genera sus metaetiquetas.",
+    "keywords": "metaetiquetas, etiquetas, título, descripción, vista previa, redes sociales, compartir, posicionamiento, buscadores",
     "title": "Generador de meta tags con vista previa de Google y redes",
     "description": "Rellena el título, la descripción y la imagen y mira cómo quedará tu página en Google, LinkedIn, X (Twitter) y WhatsApp, con aviso si el texto se va a cortar. Genera las etiquetas '<'meta'>', Open Graph y Twitter Card listas para pegar.",
     "h1": "Generador de meta tags y Open Graph",
@@ -58,17 +60,59 @@
   "fr": {
     "name": "Meta tags",
     "short": "Prévisualisez votre page dans Google, LinkedIn, X et WhatsApp et obtenez les balises.",
+    "keywords": "balises meta, métadonnées, titre, description, aperçu, réseaux sociaux, partager, référencement, moteurs de recherche",
     "title": "Générateur de meta tags avec aperçus Google et réseaux sociaux",
     "description": "Saisissez le titre, la description et l'image et voyez votre page dans Google, LinkedIn, X et WhatsApp. Génère les balises meta, Open Graph et Twitter Card.",
     "h1": "Générateur de meta tags et Open Graph",
-    "lead": "Écrivez votre titre et votre description et vérifiez chaque aperçu."
+    "lead": "Écrivez votre titre et votre description et vérifiez chaque aperçu.",
+    "page": "Page",
+    "previews": "Aperçus",
+    "code": "Balises à coller dans '<'head'>'",
+    "fields": {
+      "title": "Titre",
+      "description": "Description",
+      "url": "URL de la page",
+      "image": "URL de l'image (1200 × 630)",
+      "siteName": "Nom du site",
+      "twitter": "Compte X / Twitter",
+      "locale": "Langue (es_ES)",
+      "type": "Type"
+    },
+    "imageHint": "Les aperçus chargent l'image depuis son URL. Utilisez une URL HTTPS absolue ; la taille recommandée est de 1200 × 630 px.",
+    "status": {
+      "short": "un peu court",
+      "long": "sera coupé"
+    },
+    "placeholderTitle": "Titre de votre page",
+    "placeholderDescription": "Résumé du contenu de la page, en une ou deux phrases."
   },
   "pt": {
     "name": "Meta tags",
     "short": "Veja sua página no Google, LinkedIn, X e WhatsApp e obtenha as meta tags.",
+    "keywords": "metatags, etiquetas, título, descrição, pré-visualização, redes sociais, compartilhar, buscadores",
     "title": "Gerador de meta tags com prévia do Google e redes sociais",
     "description": "Preencha título, descrição e imagem e veja como sua página aparecerá no Google, LinkedIn, X e WhatsApp. Gera as tags meta, Open Graph e Twitter Card.",
     "h1": "Gerador de meta tags e Open Graph",
-    "lead": "Escreva o título e a descrição e confira cada prévia."
+    "lead": "Escreva o título e a descrição e confira cada prévia.",
+    "page": "Página",
+    "previews": "Pré-visualizações",
+    "code": "Tags para colar em '<'head'>'",
+    "fields": {
+      "title": "Título",
+      "description": "Descrição",
+      "url": "URL da página",
+      "image": "URL da imagem (1200 × 630)",
+      "siteName": "Nome do site",
+      "twitter": "Conta do X / Twitter",
+      "locale": "Idioma (es_ES)",
+      "type": "Tipo"
+    },
+    "imageHint": "As pré-visualizações carregam a imagem a partir da URL. Use uma URL HTTPS absoluta; o tamanho recomendado é 1200 × 630 px.",
+    "status": {
+      "short": "um pouco curto",
+      "long": "será cortado"
+    },
+    "placeholderTitle": "Título da sua página",
+    "placeholderDescription": "Resumo do conteúdo da página, em uma ou duas frases."
   }
 }

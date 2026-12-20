@@ -50,8 +50,8 @@ const SHELL_NAMESPACES = [
 ];
 
 /**
- * Subset sent to the browser: the shell, every tool's name and summary (menu,
- * search, Ctrl+K) and, on a tool page, all the strings of that tool only plus
+ * Subset sent to the browser: the shell, every tool's name, summary and
+ * search words (menu, search, Ctrl+K) and, on a tool page, all the strings of that tool only plus
  * any shared namespace it declares in the registry.
  */
 export function clientMessages(all: AbstractIntlMessages, toolId?: ToolId, extra: string[] = []): AbstractIntlMessages {
@@ -59,7 +59,10 @@ export function clientMessages(all: AbstractIntlMessages, toolId?: ToolId, extra
   const out: AbstractIntlMessages = {};
   for (const ns of [...SHELL_NAMESPACES, ...extra]) if (all[ns]) out[ns] = all[ns];
   out.tools = Object.fromEntries(
-    Object.entries(tools).map(([id, m]) => [id, id === toolId ? m : { name: m.name, short: m.short }]),
+    Object.entries(tools).map(([id, m]) => [
+      id,
+      id === toolId ? m : { name: m.name, short: m.short, ...(m.keywords ? { keywords: m.keywords } : {}) },
+    ]),
   );
   return out;
 }

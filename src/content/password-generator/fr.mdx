@@ -1,0 +1,44 @@
+export const faq = [
+  {
+    q: "Quelle longueur doit avoir un mot de passe ?",
+    a: "Au moins 20 caractères aléatoires si vous utilisez un gestionnaire de mots de passe. À titre de référence, 80 bits d'entropie conviennent aux comptes en ligne, où le serveur limite les tentatives ; pour les secrets exposés à une attaque hors ligne, sans cette limite, 128 bits sont recommandés.",
+  },
+  {
+    q: "Comment le caractère aléatoire est-il garanti ?",
+    a: "L'outil utilise crypto.getRandomValues, le générateur cryptographiquement sûr du navigateur. La sélection applique un échantillonnage par rejet : elle écarte les valeurs qui rendraient certains caractères plus probables que d'autres, afin que la distribution soit uniforme. Le résultat est mélangé avec l'algorithme de Fisher-Yates.",
+  },
+  {
+    q: "À quoi sert le secret pour .env ?",
+    a: "Aux valeurs comme SESSION_SECRET, aux clés de signature de JWT ou aux secrets de webhook. La taille habituelle est de 32 octets aléatoires (256 bits), en hexadécimal ou en Base64.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il génère des **mots de passe aléatoires** et des **secrets** dans votre navigateur. Les valeurs ne sont ni stockées ni envoyées, pas même à des outils d'analyse.
+
+- Configurez la **longueur** (de 4 à 128) et les jeux de caractères : minuscules, majuscules, chiffres et symboles.
+- **Excluez les caractères ambigus**, comme `0`, `O`, `1`, `l` et `I`, dans les mots de passe qui seront lus ou saisis à la main.
+- Consultez l'**entropie** en bits et l'évaluation de la robustesse.
+- Sélectionnez **Secret pour .env** pour générer une ligne `.env` avec un secret en hexadécimal, Base64 ou Base64URL.
+
+## Entropie
+
+L'entropie mesure à quel point un mot de passe est imprévisible et, par conséquent, le nombre d'essais nécessaires pour le trouver. Elle s'exprime en bits, et chaque bit supplémentaire **double** le nombre de combinaisons :
+
+| Bits | Combinaisons | Comme deviner… |
+| --- | --- | --- |
+| 1 | 2 | Pile ou face |
+| 10 | 1 024 | Un nombre entre 1 et 1 000, approximativement |
+| 20 | ~1 million | Un code PIN à 6 chiffres |
+| 40 | ~1 000 milliards | |
+| 80 | ~10²⁴ | |
+| 128 | ~3 × 10³⁸ | Irréalisable avec la puissance de calcul actuelle |
+
+Pour un mot de passe aléatoire, elle se calcule avec `longueur × log2(taille du jeu)`. Le jeu est le nombre de caractères possibles à chaque position : 26 avec des minuscules uniquement, 89 avec des minuscules, des majuscules, des chiffres et des symboles. La formule n'est valable que si chaque caractère est choisi au hasard ; un mot de passe inventé par une personne a beaucoup moins d'entropie.
+
+| Mot de passe | Jeu | Entropie |
+| --- | --- | --- |
+| 8 minuscules | 26 | 38 bits — faible |
+| 12 caractères variés | 89 | 77 bits — moyenne |
+| 20 caractères variés | 89 | 129 bits — très forte |

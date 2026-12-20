@@ -2,6 +2,7 @@
   "en": {
     "name": "JSON ↔ TypeScript",
     "short": "Generate TypeScript types from a JSON sample, or a sample JSON from types.",
+    "keywords": "models, enum, typings",
     "title": "JSON to TypeScript and TypeScript to JSON converter",
     "description": "Convert JSON to TypeScript interfaces or types online, and generate a sample JSON from your TypeScript interfaces. Detects optional fields, nulls and mixed arrays. 100% in your browser.",
     "h1": "JSON ↔ TypeScript",
@@ -16,6 +17,7 @@
   "es": {
     "name": "JSON ↔ TypeScript",
     "short": "Genera tipos de TypeScript a partir de un JSON, o un JSON de ejemplo a partir de tipos.",
+    "keywords": "convertir, generar tipos, interfaces, modelos, tipado, ejemplo",
     "title": "Convertir JSON a TypeScript y TypeScript a JSON",
     "description": "Convierte JSON a interfaces o types de TypeScript online y genera un JSON de ejemplo a partir de tus interfaces. Detecta campos opcionales, nulos y arrays mixtos. 100% en tu navegador.",
     "h1": "JSON ↔ TypeScript",
@@ -30,17 +32,31 @@
   "fr": {
     "name": "JSON ↔ TypeScript",
     "short": "Générez des types TypeScript depuis un JSON, ou un JSON d'exemple depuis vos types.",
+    "keywords": "convertir, générer des types, interfaces, modèles, typage, exemple",
     "title": "Convertisseur JSON vers TypeScript et TypeScript vers JSON",
     "description": "Convertissez du JSON en interfaces ou types TypeScript en ligne, et générez un JSON d'exemple à partir de vos interfaces. 100 % dans votre navigateur.",
     "h1": "JSON ↔ TypeScript",
-    "lead": "Collez un exemple JSON pour obtenir des types TypeScript, ou collez vos interfaces et inversez pour obtenir un JSON d'exemple."
+    "lead": "Collez un exemple JSON pour obtenir des types TypeScript, ou collez vos interfaces et inversez pour obtenir un JSON d'exemple.",
+    "placeholder": "Collez ou déposez un objet JSON ou un tableau d'objets…",
+    "rootName": "Type racine",
+    "declaration": "Déclaration",
+    "placeholderTs": "Collez ou déposez des interfaces, types ou enums TypeScript…",
+    "optional": "Champs optionnels",
+    "looksLikeTs": "Le contenu ressemble à du TypeScript, pas à du JSON. Appuyez sur Inverser pour générer un JSON d'exemple à partir de ces types."
   },
   "pt": {
     "name": "JSON ↔ TypeScript",
     "short": "Gere tipos TypeScript a partir de um JSON, ou um JSON de exemplo a partir dos seus tipos.",
+    "keywords": "converter, gerar tipos, interfaces, modelos, tipagem, exemplo",
     "title": "Conversor de JSON para TypeScript e TypeScript para JSON",
     "description": "Converta JSON em interfaces ou types TypeScript online e gere um JSON de exemplo a partir das suas interfaces. 100% no seu navegador.",
     "h1": "JSON ↔ TypeScript",
-    "lead": "Cole um exemplo JSON para obter tipos TypeScript, ou cole suas interfaces e inverta para obter um JSON de exemplo."
+    "lead": "Cole um exemplo JSON para obter tipos TypeScript, ou cole suas interfaces e inverta para obter um JSON de exemplo.",
+    "placeholder": "Cole ou arraste um objeto JSON ou um array de objetos…",
+    "rootName": "Tipo raiz",
+    "declaration": "Declaração",
+    "placeholderTs": "Cole ou arraste interfaces, types ou enums de TypeScript…",
+    "optional": "Campos opcionais",
+    "looksLikeTs": "O conteúdo parece TypeScript, não JSON. Clique em Inverter para gerar um JSON de exemplo a partir destes tipos."
   }
 }

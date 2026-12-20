@@ -13,6 +13,7 @@ import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { useToolOption } from "@/hooks/use-tool-option";
 import { generateSchema, validateJsonSchema, type SchemaError } from "@/lib/utils/api/json-schema";
+import { schemaErrorText } from "@/lib/utils/api/schema-error-text";
 import { schemaToOpenApi, schemaToZod, type OpenApiVersion } from "@/lib/utils/api/schema-export";
 import { analyzeJson, type JsonIssue } from "@/lib/utils/json/analyze";
 
@@ -65,28 +66,7 @@ export default function JsonSchemaTool() {
     return view === "zod" ? schemaToZod(s) : schemaToOpenApi(s, openapiVersion);
   }, [view, s, openapiVersion]);
 
-  // Ajv only speaks English: rebuild each message from its keyword and params.
-  const errorMessage = useCallback(
-    (e: SchemaError): string => {
-      const name =
-        e.keyword === "false schema"
-          ? "falseSchema"
-          : e.keyword === "contains" && e.params.max !== undefined
-            ? "containsRange"
-            : e.keyword;
-      const key = `validation.${name}`;
-      if (!t.has(key)) return e.message;
-      const params = { ...e.params };
-      if (e.keyword === "type") {
-        params.type = String(e.params.type)
-          .split(",")
-          .map((type) => (t.has(`types.${type}`) ? t(`types.${type}`) : type))
-          .join(t("types.or"));
-      }
-      return t(key, params);
-    },
-    [t],
-  );
+  const errorMessage = useCallback((e: SchemaError): string => schemaErrorText(e, t), [t]);
 
   // Syntax errors are marked in the editor that has them, even while the other one is empty.
   const schemaIssues = useMemo(() => syntaxIssues(s), [s]);

@@ -1,0 +1,47 @@
+export const faq = [
+  {
+    q: "Minha consulta é enviada a um servidor?",
+    a: "Não. A formatação é executada no seu navegador com a biblioteca sql-formatter, portanto os nomes das tabelas e os dados da consulta nunca saem do seu dispositivo.",
+  },
+  {
+    q: "Por que o dialeto importa?",
+    a: "Porque cada motor estende o padrão com sua própria sintaxe: identificadores entre crases no MySQL, colchetes no SQL Server, ou conversões :: e parâmetros $1 no PostgreSQL. O analisador precisa conhecer o dialeto para dividir a consulta em tokens corretamente.",
+  },
+  {
+    q: "Ele altera o que a consulta faz?",
+    a: "Não. Só são modificados os espaços e, se você escolher, as maiúsculas e minúsculas das palavras-chave, e nenhum dos dois é significativo em SQL. As strings, os identificadores e os comentários são mantidos.",
+  },
+];
+
+## O que ele faz?
+
+Analisa uma consulta SQL escrita em uma única linha, como as que aparecem em um log, na saída de um ORM ou em um relatório de consultas lentas, e **coloca cada cláusula em sua própria linha**, com indentação uniforme e palavras-chave em maiúsculas. Também realiza a operação inversa: **compacta a consulta em uma linha** para incluí-la em código ou em um arquivo de configuração.
+
+## Opções
+
+- **Dialeto**: PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, Oracle PL/SQL, BigQuery, Snowflake ou SQL padrão.
+- **Palavras-chave**: em maiúsculas, em minúsculas ou como estão.
+- **Indentação**: 2 ou 4 espaços.
+
+## Exemplo
+
+```sql
+select u.id,u.email,count(o.id) as orders from users u left join orders o on o.user_id=u.id where u.active=true group by u.id,u.email
+```
+
+se torna
+
+```sql
+SELECT
+  u.id,
+  u.email,
+  count(o.id) AS orders
+FROM
+  users u
+  LEFT JOIN orders o ON o.user_id = u.id
+WHERE
+  u.active = TRUE
+GROUP BY
+  u.id,
+  u.email
+```

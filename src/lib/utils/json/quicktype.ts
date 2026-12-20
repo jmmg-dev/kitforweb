@@ -1,5 +1,5 @@
 import { InputData, jsonInputForTargetLanguage, quicktype } from "quicktype-core";
-import { errorMessage, fail, ok, type ConvertResult } from "../convert/result";
+import { errorMessage, fail, failWith, ok, type ConvertResult } from "../convert/result";
 import { parseJsonStrict } from "./parse";
 import { toTypeName } from "./type-name";
 
@@ -24,7 +24,7 @@ export async function jsonToTypes(req: QuicktypeRequest): Promise<ConvertResult>
   const parsed = parseJsonStrict(req.json);
   if (!parsed.ok) return parsed.result;
   if (parsed.value === null || typeof parsed.value !== "object") {
-    return fail("The JSON sample must be an object or an array of objects.");
+    return failWith("objectsExpected", "The JSON sample must be an object or an array of objects.");
   }
   const name = toTypeName(req.rootName);
   try {

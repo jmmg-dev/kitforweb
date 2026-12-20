@@ -2,6 +2,7 @@
   "en": {
     "name": "docker run → Compose",
     "short": "Convert docker run commands into a docker-compose.yml and back.",
+    "keywords": "convert, services, yml",
     "title": "Convert docker run to docker-compose.yml online",
     "description": "Paste one or more docker run commands and get the equivalent docker-compose.yml: ports, environment, volumes, networks, restart policy, healthcheck, logging, limits and GPUs. Flags without a Compose equivalent are listed. 100% in your browser.",
     "h1": "docker run to Docker Compose",
@@ -21,6 +22,7 @@
   "es": {
     "name": "docker run → Compose",
     "short": "Convierte comandos docker run en un docker-compose.yml y viceversa.",
+    "keywords": "convertir, contenedor, contenedores, servicios, imagen, puertos, volúmenes",
     "title": "Convertir docker run a docker-compose.yml online",
     "description": "Pega uno o varios comandos docker run y obtén el docker-compose.yml equivalente: puertos, variables de entorno, volúmenes, redes, política de reinicio, healthcheck, logging, límites y GPUs. Los flags sin equivalente en Compose se indican. 100% en tu navegador.",
     "h1": "docker run a Docker Compose",
@@ -40,17 +42,41 @@
   "fr": {
     "name": "docker run → Compose",
     "short": "Transformez des commandes docker run en docker-compose.yml.",
+    "keywords": "convertir, conteneur, conteneurs, services, image, ports, volumes",
     "title": "Convertir docker run en docker-compose.yml en ligne",
     "description": "Collez des commandes docker run et obtenez le docker-compose.yml équivalent : ports, variables, volumes, réseaux, healthcheck et plus. 100 % dans votre navigateur.",
     "h1": "docker run vers Docker Compose",
-    "lead": "Collez la commande et obtenez le service prêt."
+    "lead": "Collez la commande et obtenez le service prêt.",
+    "placeholder": "Collez ou déposez des commandes docker run…\ndocker run -d -p 80:80 --name web nginx",
+    "ignored": "Options omises, car elles n'ont pas d'équivalent dans Compose : {flags}",
+    "errors": {
+      "not-docker-run": "Ce n'est pas une commande docker run.",
+      "no-image": "La commande ne contient pas d'image.",
+      "quotes": "Un guillemet n'est pas fermé.",
+      "yaml": "Le YAML n'est pas valide.",
+      "no-services": "Il manque la section services avec au moins un service."
+    },
+    "placeholderCompose": "Collez ou déposez un docker-compose.yml…\nservices:\n  web:\n    image: nginx\n    ports: [\"80:80\"]",
+    "ignoredKeys": "Clés omises, car elles n'ont pas d'équivalent dans docker run : {keys}"
   },
   "pt": {
     "name": "docker run → Compose",
     "short": "Transforme comandos docker run em um docker-compose.yml.",
+    "keywords": "converter, contêiner, contêineres, serviços, imagem, portas, volumes",
     "title": "Converter docker run para docker-compose.yml online",
     "description": "Cole comandos docker run e obtenha o docker-compose.yml equivalente: portas, variáveis, volumes, redes, healthcheck e mais. 100% no seu navegador.",
     "h1": "docker run para Docker Compose",
-    "lead": "Cole o comando e obtenha o serviço pronto."
+    "lead": "Cole o comando e obtenha o serviço pronto.",
+    "placeholder": "Cole ou arraste comandos docker run…\ndocker run -d -p 80:80 --name web nginx",
+    "ignored": "Opções omitidas por não terem equivalente no Compose: {flags}",
+    "errors": {
+      "not-docker-run": "Não é um comando docker run.",
+      "no-image": "O comando não tem imagem.",
+      "quotes": "Há aspas não fechadas.",
+      "yaml": "O YAML não é válido.",
+      "no-services": "Falta a seção services com pelo menos um serviço."
+    },
+    "placeholderCompose": "Cole ou arraste um docker-compose.yml…\nservices:\n  web:\n    image: nginx\n    ports: [\"80:80\"]",
+    "ignoredKeys": "Chaves omitidas por não terem equivalente no docker run: {keys}"
   }
 }

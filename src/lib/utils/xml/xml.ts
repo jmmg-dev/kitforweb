@@ -1,5 +1,5 @@
 import { XMLBuilder, XMLParser, XMLValidator } from "fast-xml-parser";
-import { fail, ok, type ConvertResult } from "../convert/result";
+import { failWith, ok, type ConvertResult } from "../convert/result";
 import { parseJsonStrict } from "../json/parse";
 
 export type XmlCheck = { ok: true } | { ok: false; error: string; line: number; column: number };
@@ -104,7 +104,7 @@ export function jsonToXml(
   if (!parsed.ok) return parsed.result;
   const value = parsed.value;
   if (value === null || typeof value !== "object" || Array.isArray(value))
-    return fail("The JSON must be an object (its keys become the root elements).");
+    return failWith("xmlObject", "The JSON must be an object (its keys become the root elements).");
   const builder = new XMLBuilder({
     ignoreAttributes: false,
     attributeNamePrefix: attributePrefix,
@@ -118,7 +118,14 @@ export function jsonToXml(
   const keys = Object.keys(value);
   const body = String(builder.build(value)).trim();
   const warnings =
-    keys.length > 1 ? ["An XML document needs a single root element; the JSON has several top-level keys."] : undefined;
+    keys.length > 1
+      ? [
+          {
+            text: "An XML document needs a single root element; the JSON has several top-level keys.",
+            code: "xmlSingleRoot",
+          },
+        ]
+      : undefined;
   return ok(`<?xml version="1.0" encoding="UTF-8"?>\n${body}\n`, warnings);
 }
 

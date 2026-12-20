@@ -1,5 +1,5 @@
 import Papa from "papaparse";
-import { fail, ok, type ConvertResult } from "../convert/result";
+import { fail, failWith, ok, type ConvertResult } from "../convert/result";
 import { parseJsonStrict } from "./parse";
 
 type Flat = Record<string, unknown>;
@@ -43,9 +43,9 @@ export function jsonToCsv(json: string, delimiter: Delimiter = ","): ConvertResu
   const parsed = parseJsonStrict(json);
   if (!parsed.ok) return parsed.result;
   const rows = Array.isArray(parsed.value) ? parsed.value : [parsed.value];
-  if (rows.length === 0) return fail("The array is empty.");
+  if (rows.length === 0) return failWith("emptyArray", "The array is empty.");
   if (rows.some((r) => r === null || typeof r !== "object" || Array.isArray(r))) {
-    return fail("Expected an object or an array of objects.");
+    return failWith("objectsExpected", "Expected an object or an array of objects.");
   }
   const flat = rows.map((r) => flatten(r));
   const columns: string[] = [];
@@ -53,6 +53,14 @@ export function jsonToCsv(json: string, delimiter: Delimiter = ","): ConvertResu
   const data = flat.map((row) => columns.map((c) => (row[c] === null || row[c] === undefined ? "" : row[c])));
   return ok(Papa.unparse({ fields: columns, data }, { delimiter, newline: "\n" }));
 }
+
+/** Papa Parse errors with a translation. Its message has the number of fields. */
+const CSV_CODES: Partial<Record<string, string>> = {
+  MissingQuotes: "csvMissingQuotes",
+  InvalidQuotes: "csvInvalidQuotes",
+  TooFewFields: "csvFields",
+  TooManyFields: "csvFields",
+};
 
 /** CSV → JSON. Numbers, booleans and empty cells (null) are typed automatically. */
 export function csvToJson(csv: string, delimiter: Delimiter | "auto" = "auto"): ConvertResult {
@@ -64,8 +72,15 @@ export function csvToJson(csv: string, delimiter: Delimiter | "auto" = "auto"): 
     transform: (v) => v,
   });
   const error = result.errors.find((e) => e.code !== "UndetectableDelimiter");
-  if (error) return fail(error.message, error.row !== undefined ? error.row + 2 : undefined, 1);
-  if (result.data.length === 0) return fail("No rows found.");
+  if (error) {
+    const line = error.row === undefined ? undefined : error.row + 2;
+    const [expected = 0, found = 0] = (error.message.match(/\d+/g) ?? []).map(Number);
+    const code = CSV_CODES[error.code];
+    return code
+      ? failWith(code, error.message, { params: { expected, found }, line, column: 1 })
+      : fail(error.message, line, 1);
+  }
+  if (result.data.length === 0) return failWith("noRows", "No rows found.");
   const rows = result.data.map((row) =>
     unflatten(Object.fromEntries(Object.entries(row).map(([k, v]) => [k, v === "" ? null : v]))),
   );

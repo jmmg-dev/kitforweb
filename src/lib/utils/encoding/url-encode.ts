@@ -1,4 +1,4 @@
-import { fail, ok, type ConvertResult } from "../convert/result";
+import { failWith, ok, type ConvertResult } from "../convert/result";
 
 export interface UrlEncodings {
   /** encodeURIComponent: for a single value (query value, path segment). */
@@ -31,16 +31,20 @@ export function urlDecode(text: string, plusAsSpace = false): ConvertResult {
       try {
         decodeURIComponent(input.slice(match.index, match.index + 12).replace(/%(?![0-9a-f]{2})/gi, "%25"));
       } catch {
-        return fail(
-          `Malformed percent-encoding near "${input.slice(match.index, match.index + 9)}"`,
-          1,
-          match.index + 1,
-        );
+        const near = input.slice(match.index, match.index + 9);
+        return failWith("percentNear", `Malformed percent-encoding near "${near}"`, {
+          params: { text: near },
+          line: 1,
+          column: match.index + 1,
+        });
       }
       if (!/^%[0-9a-f]{2}$/i.test(match[0])) {
-        return fail(`"%" must be followed by two hexadecimal digits`, 1, match.index + 1);
+        return failWith("percentDigits", `"%" must be followed by two hexadecimal digits`, {
+          line: 1,
+          column: match.index + 1,
+        });
       }
     }
-    return fail("Malformed percent-encoding (invalid UTF-8 sequence)");
+    return failWith("percentUtf8", "Malformed percent-encoding (invalid UTF-8 sequence)");
   }
 }

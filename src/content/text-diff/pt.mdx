@@ -1,0 +1,31 @@
+export const faq = [
+  {
+    q: "Meus textos são enviados para serem comparados?",
+    a: "Não. A comparação é executada em um Web Worker no seu navegador, uma thread separada da interface: arquivos longos não bloqueiam a página e o conteúdo nunca sai do seu dispositivo.",
+  },
+  {
+    q: "O que significam os dois tons de destaque?",
+    a: "O fundo suave marca as linhas modificadas; o tom forte marca as palavras específicas que diferem dentro delas. Isso permite localizar a alteração de um único caractere em uma linha longa.",
+  },
+  {
+    q: "Posso obter o resultado como um patch?",
+    a: "Sim. A ação Copiar gera um diff unificado, o formato do git diff, que pode ser anexado a uma revisão ou aplicado com git apply.",
+  },
+];
+
+## O que ele faz?
+
+**Compara dois textos** (código, configuração, documentos, SQL…) e mostra as diferenças **por linha e por palavra**, em duas colunas (**Lado a lado**) ou em uma só (**Em linha**), como em uma pull request.
+
+## Opções
+
+- **Ignorar espaços**: não considera alterações a indentação nem os espaços no fim da linha.
+- **Ignorar maiúsculas**: considera `SELECT` e `select` iguais.
+- **Somente alterações**: oculta os blocos sem modificações e mantém três linhas de contexto, como o git diff.
+- **Inverter**: troca o texto original pelo modificado.
+
+## Usos comuns
+
+- Verificar o que um formatador ou uma refatoração modificou.
+- Comparar um arquivo de configuração entre dois ambientes.
+- Revisar as alterações de um texto que não está sob controle de versão.

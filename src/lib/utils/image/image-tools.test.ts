@@ -66,6 +66,13 @@ describe("SVG optimizer", () => {
     expect(r.output.split("\n").length).toBeGreaterThan(2);
   });
 
+  it("keeps the role, which screen readers need", () => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1 1"><path d="M0 0h1v1z"/></svg>';
+    const r = optimizeSvg({ svg, options: DEFAULT_SVG_OPTIONS });
+    if (!r.ok) throw new Error(r.error);
+    expect(r.output).toContain('role="img"');
+  });
+
   it("reports invalid input", () => {
     expect(optimizeSvg({ svg: "<div></div>", options: DEFAULT_SVG_OPTIONS })).toEqual({ ok: false, error: "not-svg" });
     const broken = optimizeSvg({ svg: "<svg><path></svg>", options: DEFAULT_SVG_OPTIONS });

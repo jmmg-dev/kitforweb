@@ -1,0 +1,37 @@
+export const faq = [
+  {
+    q: "Devo usar UUID v4 ou v7?",
+    a: "Use v7 para chaves primárias de banco de dados: ele começa com um timestamp, portanto as novas linhas são inseridas no fim do índice B-tree e a fragmentação é evitada. Use v4 quando o identificador não deve revelar o momento da criação.",
+  },
+  {
+    q: "Dois UUIDs podem colidir?",
+    a: "É possível em teoria e desprezível na prática. Um v4 tem 122 bits aleatórios: seria preciso gerar cerca de 2,7 × 10¹⁸ identificadores para chegar a 50% de probabilidade de uma única colisão.",
+  },
+  {
+    q: "Os UUIDs gerados são seguros?",
+    a: "Eles são gerados com crypto.getRandomValues, um gerador criptograficamente seguro. Mesmo assim, um UUID é um identificador, não um segredo: costuma aparecer em URLs e logs, portanto não deve ser usado como senha nem como chave de API.",
+  },
+];
+
+## O que ele faz?
+
+**Gera UUIDs** (identificadores únicos universais de 128 bits) da versão 4, aleatórios, ou da versão 7, ordenados por tempo, em lotes de até 1.000. Também **inspeciona** qualquer UUID: verifica a validade e indica a versão, a variante e, nas versões baseadas em tempo (1, 6 e 7), o momento da criação.
+
+## Como usar
+
+1. Escolha **v4** ou **v7** e a quantidade. Ajuste as maiúsculas, os hifens e as chaves ao formato do seu projeto.
+2. Copie a lista, ou clique em **Gerar novamente** para gerar outro lote.
+3. Insira um UUID à esquerda para inspecioná-lo.
+
+## Anatomia de um UUID v7
+
+```
+0190a5b8-6e1f-7c3a-9b2d-4e5f6a7b8c9d
+\___________/ |\_/ |\______________/
+      |       | |  |       |
+      |       | |  |       +--- aleatório (62 bits)
+      |       | |  +----------- variante (10xx)
+      |       | +-------------- aleatório (12 bits)
+      |       +---------------- versão (7)
+      +------------------------ ms Unix (48 bits)
+```

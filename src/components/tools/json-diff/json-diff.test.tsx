@@ -10,7 +10,7 @@ describe("JSON diff", () => {
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     const list = await screen.findByRole("list", { name: "Diferencias" });
     expect(screen.getByText("2 añadidos")).toBeInTheDocument();
-    expect(screen.getByText("1 eliminados")).toBeInTheDocument();
+    expect(screen.getByText("1 eliminado")).toBeInTheDocument();
     expect(screen.getByText("2 modificados")).toBeInTheDocument();
     expect(within(list).getAllByLabelText("Añadido")).toHaveLength(2);
     expect(within(list).getByLabelText("Eliminado")).toBeInTheDocument();
@@ -48,6 +48,6 @@ describe("JSON diff", () => {
     renderWithIntl(<JsonDiff />);
     pickFile(new File(["[1]"], "a.json"), 0);
     pickFile(new File(["[2]"], "b.json"), 1);
-    expect(await screen.findByText("1 modificados")).toBeInTheDocument();
+    expect(await screen.findByText("1 modificado")).toBeInTheDocument();
   });
 });

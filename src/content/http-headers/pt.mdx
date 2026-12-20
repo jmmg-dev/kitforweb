@@ -1,0 +1,34 @@
+export const faq = [
+  {
+    q: "Como copio os cabeçalhos de resposta?",
+    a: "Na aba Rede do DevTools, selecione a requisição e, em Cabeçalhos → Cabeçalhos de resposta, ative a exibição bruta e copie-os. Em um terminal, curl -I https://example.com devolve os mesmos cabeçalhos.",
+  },
+  {
+    q: "Quais cabeçalhos de segurança são mais importantes?",
+    a: "Content-Security-Policy, que mitiga XSS; Strict-Transport-Security, que impõe HTTPS; X-Content-Type-Options: nosniff, que impede a dedução do tipo MIME; a diretiva frame-ancestors da CSP, que impede clickjacking; e Referrer-Policy, que limita as informações enviadas a outros sites.",
+  },
+  {
+    q: "Access-Control-Allow-Origin: * é perigoso?",
+    a: "Não para recursos públicos e somente leitura. O risco vem com as credenciais: o navegador recusa combiná-las com o curinga, e a solução errada é devolver qualquer Origin recebido, o que permite que qualquer site leia respostas autenticadas.",
+  },
+];
+
+## O que ele faz?
+
+Lê os cabeçalhos de uma resposta HTTP e:
+
+- **Explica a função de cada cabeçalho**, agrupados por categoria: cache, CORS, cookies, segurança, conteúdo e conexão.
+- **Detecta configurações ausentes ou arriscadas**: sem CSP, sem HSTS, cookies sem `Secure`, `HttpOnly` ou `SameSite`, curingas de CORS com credenciais, versões em `Server` ou `X-Powered-By` e cabeçalhos obsoletos.
+
+## Configuração de referência
+
+```
+Content-Security-Policy: default-src 'self'; frame-ancestors 'none'
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Set-Cookie: session=…; Secure; HttpOnly; SameSite=Lax
+```
+
+Implante primeiro a política como `Content-Security-Policy-Report-Only`: o navegador informa as violações sem bloquear os recursos, o que permite ajustá-la antes de aplicá-la.

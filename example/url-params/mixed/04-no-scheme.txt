@@ -1,1 +1,0 @@
-example.com/buscar?q=hola+mundo&lang=es

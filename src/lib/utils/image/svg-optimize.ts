@@ -67,9 +67,12 @@ export function decodeCharacterReferences(svg: string): string {
 export function optimizeSvg({ svg, options }: SvgOptimizeRequest): SvgOptimizeResult {
   if (!/<svg[\s>]/i.test(svg)) return { ok: false, error: "not-svg" };
   // SVGO 4's preset keeps the viewBox and <title>; removing them is opt-in here too.
-  const plugins: Config["plugins"] = [
-    { name: "preset-default", params: { overrides: options.keepTitle ? { removeDesc: false } : {} } },
-  ];
+  // `role` is kept too: without role="img", screen readers may skip an inline SVG.
+  const overrides = {
+    removeUnknownsAndDefaults: { keepRoleAttr: true },
+    ...(options.keepTitle && { removeDesc: false as const }),
+  };
+  const plugins: Config["plugins"] = [{ name: "preset-default", params: { overrides } }];
   if (!options.keepViewBox) plugins.push("removeViewBox");
   if (!options.keepTitle) plugins.push("removeTitle");
   const config: Config = {

@@ -30,7 +30,8 @@ export const svgOptimize = defineTool({
     };
     const link = { main: svg, options };
     const r = optimizeSvg({ svg, options });
-    if (!r.ok) return { valid: false, lines: [context.error(r)], link };
+    if (!r.ok)
+      return { valid: false, lines: [r.error === "not-svg" ? context.page("notSvg") : context.error(r)], link };
     return {
       valid: true,
       lines: [`${r.before} → ${r.after} bytes`],
@@ -40,20 +41,28 @@ export const svgOptimize = defineTool({
   },
 });
 
-/** Images do not fit in a URL: the user opens the file on the page. */
-const OPEN_FILE = "Images do not travel in the link: the user opens the file on the page, where it is converted.";
-
 export const favicon = defineTool({
   description:
     "Get the page that generates every favicon size, the .ico file and the web manifest from an image. The user opens the image on the page.",
   input: {},
-  run: () => onPage(OPEN_FILE),
+  // Images do not fit in a URL: the user opens the file on the page.
+  run: (_, context) => onPage(context, "openImage"),
 });
 
 export const webp = defineTool({
-  description: "Get the page that converts PNG and JPEG images to WebP. The user opens the image on the page.",
-  input: {},
-  run: () => onPage(OPEN_FILE),
+  description:
+    "Get the page that converts PNG and JPEG images to WebP, with the quality and the size already set. The user opens the image on the page.",
+  input: {
+    quality: z.number().int().min(1).max(100).optional().describe("Default: 80."),
+    max_width: z
+      .number()
+      .int()
+      .min(1)
+      .max(16_383)
+      .optional()
+      .describe("Width in px to reduce larger images to, keeping their proportions (default: original size)."),
+  },
+  run: ({ quality = 80, max_width: maxWidth = 0 }, context) => onPage(context, "openImage", { quality, maxWidth }),
 });
 
 export const qr = defineTool({
@@ -82,14 +91,14 @@ export const qr = defineTool({
     background: color("Background color, #rrggbb (default #ffffff)."),
     error_correction: z.enum(["L", "M", "Q", "H"]).optional().describe("Default: M. H to add a logo on the page."),
   },
-  run({ content = "", wifi, contact, foreground: fg = "#0f172a", background: bg = "#ffffff", ...rest }) {
+  run({ content = "", wifi, contact, foreground: fg = "#0f172a", background: bg = "#ffffff", ...rest }, { t, page }) {
     const level = rest.error_correction ?? "M";
     const style = { fg, bg, level };
     if (wifi) {
       const { ssid, encryption = "WPA", hidden = false } = wifi;
       const link = { mode: "wifi", wifi: { ssid, encryption, hidden, password: "" }, ...style };
-      const next = encryption === "nopass" ? [] : ["The user writes the password on the page, not here."];
-      return { lines: ["The page opens with the network filled in.", ...next], link };
+      const next = encryption === "nopass" ? [] : [t("qrPassword")];
+      return { lines: [t("qrWifi"), ...next], link };
     }
     if (contact) {
       const data = {
@@ -101,17 +110,14 @@ export const qr = defineTool({
         url: contact.url ?? "",
       };
       return {
-        lines: ["The page shows the QR code of the contact."],
+        lines: [t("qrContact")],
         link: { mode: "contact", contact: data, ...style },
       };
     }
     const link = { main: content, mode: "text", ...style };
     const r = qrMatrix(content, level);
-    if (!r.ok) {
-      const error = r.error === "empty" ? "There is nothing to encode." : "The content does not fit in a QR code.";
-      return { valid: false, lines: [error], link };
-    }
-    return { valid: true, lines: [`QR version ${r.qr.version}, ${r.qr.size}×${r.qr.size} modules.`], link };
+    if (!r.ok) return { valid: false, lines: [page(`errors.${r.error}`)], link };
+    return { valid: true, lines: [page("info", { version: r.qr.version, size: r.qr.size, level })], link };
   },
 });
 
@@ -119,12 +125,12 @@ export const markdown = defineTool({
   description:
     "Preview Markdown (GitHub flavored) and get its outline and statistics, optionally with a table of contents inserted at the start.",
   input: { markdown: text("The document."), table_of_contents: flag("Insert an index at the start.") },
-  run({ markdown: source, table_of_contents: withIndex = false }) {
+  run({ markdown: source, table_of_contents: withIndex = false }, { t }) {
     const main = withIndex ? insertTableOfContents(source) : source;
     const { words, lines, readingMinutes } = markdownStats(source);
     const outline = extractHeadings(source).map((h) => `${"  ".repeat(h.depth - 1)}- ${h.text}`);
     return {
-      lines: [`${words} words, ${lines} lines, ${readingMinutes} min read`, ...outline],
+      lines: [t("markdownStats", { words, lines, minutes: readingMinutes }), ...outline],
       code: withIndex ? [{ lang: "markdown", text: main }] : [],
       link: { main },
     };
@@ -146,10 +152,10 @@ export const mermaid = defineTool({
   description:
     "Validate a Mermaid diagram of any type (flowchart, sequence, gantt, er, class, state…) and open it in the live editor, which exports it as SVG or PNG. Call it with every Mermaid diagram you write.",
   input: { code: text("The Mermaid code, without the Markdown fence.") },
-  async run({ code }) {
+  async run({ code }, { t }) {
     const link = { main: code };
     try {
-      return { valid: true, lines: [`Diagram type: ${await parseMermaid(code)}`], link };
+      return { valid: true, lines: [t("diagramType", { type: await parseMermaid(code) })], link };
     } catch (e) {
       return { valid: false, code: [{ lang: "text", text: e instanceof Error ? e.message : String(e) }], link };
     }

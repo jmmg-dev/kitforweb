@@ -2,6 +2,7 @@
   "en": {
     "name": "QR Code Generator",
     "short": "Generate QR codes for text, URLs, WiFi or contacts, with colors and a logo.",
+    "keywords": "emoji, contact, link, scan",
     "title": "QR code generator: URL, WiFi and contact, with logo (PNG/SVG)",
     "description": "Generate QR codes for any text or URL, to join a WiFi network or to save a contact (vCard). Choose colors, error correction and a center logo, and download as PNG or SVG. Free, without tracking redirects: the QR contains exactly your data.",
     "h1": "QR Code Generator",
@@ -61,6 +62,7 @@
   "es": {
     "name": "Generador de códigos QR",
     "short": "Genera códigos QR de texto, URL, WiFi o contacto, con colores y logo.",
+    "keywords": "generar, generador, código qr, contacto, red, contraseña, enlace, escanear, emoji",
     "title": "Generador de códigos QR: URL, WiFi y contacto, con logo (PNG/SVG)",
     "description": "Genera códigos QR de cualquier texto o URL, para conectarse a una red WiFi o para guardar un contacto (vCard). Elige colores, nivel de corrección de errores y un logo en el centro, y descárgalo en PNG o SVG. Gratis y sin redirecciones de seguimiento: el QR contiene exactamente tus datos.",
     "h1": "Generador de códigos QR",
@@ -120,17 +122,121 @@
   "fr": {
     "name": "Générateur de QR code",
     "short": "Créez des QR codes pour du texte, des URL, le WiFi ou des contacts.",
+    "keywords": "générer, générateur, code qr, contact, réseau, mot de passe, lien, scanner, emoji",
     "title": "Générateur de QR code : URL, WiFi et contact, avec logo",
     "description": "Générez des QR codes pour du texte, une URL, un réseau WiFi ou un contact (vCard), avec couleurs et logo. Export PNG ou SVG, sans redirection.",
     "h1": "Générateur de QR code",
-    "lead": "Le code contient directement vos données."
+    "lead": "Le code contient directement vos données.",
+    "content": "Contenu",
+    "type": "Type",
+    "modes": {
+      "text": "Texte / URL",
+      "contact": "Contact"
+    },
+    "correction": "Correction d'erreurs",
+    "levels": {
+      "L": "L · 7 %",
+      "M": "M · 15 %",
+      "Q": "Q · 25 %",
+      "H": "H · 30 %"
+    },
+    "textLabel": "Texte ou URL",
+    "ssid": "Nom du réseau (SSID)",
+    "password": "Mot de passe",
+    "security": "Sécurité",
+    "open": "Ouvert",
+    "hidden": "Réseau masqué",
+    "contact": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "org": "Entreprise",
+      "url": "Site web"
+    },
+    "foreground": "Couleur",
+    "background": "Arrière-plan",
+    "margin": "Zone de silence (recommandée)",
+    "logo": "Logo au centre (facultatif)",
+    "removeLogo": "Supprimer le logo",
+    "chooseLogo": "Choisir un logo",
+    "emoji": "Ou utiliser un emoji",
+    "emojiGroups": {
+      "smileys": "Émoticônes et émotions",
+      "people": "Personnes et corps",
+      "animals": "Animaux et nature",
+      "food": "Nourriture et boissons",
+      "travel": "Voyages et lieux",
+      "activities": "Activités",
+      "objects": "Objets",
+      "symbols": "Symboles"
+    },
+    "hint": "Saisissez un texte ou une URL, ou les données d'un réseau Wi-Fi ou d'un contact.",
+    "errors": {
+      "empty": "Il n'y a rien à encoder.",
+      "too-long": "Les données dépassent la capacité d'un code QR : raccourcissez-les ou réduisez le niveau de correction d'erreurs."
+    },
+    "alt": "Code QR généré",
+    "info": "Version {version} · {size}×{size} modules · niveau {level}"
   },
   "pt": {
     "name": "Gerador de QR code",
     "short": "Crie QR codes para texto, URLs, WiFi ou contatos.",
+    "keywords": "gerar, gerador, código qr, contato, rede, senha, link, escanear, emoji",
     "title": "Gerador de QR code: URL, WiFi e contato, com logo",
     "description": "Gere QR codes para texto, URL, rede WiFi ou contato (vCard), com cores e logo. Exporte em PNG ou SVG, sem redirecionamento.",
     "h1": "Gerador de QR code",
-    "lead": "O código contém diretamente os seus dados."
+    "lead": "O código contém diretamente os seus dados.",
+    "content": "Conteúdo",
+    "type": "Tipo",
+    "modes": {
+      "text": "Texto / URL",
+      "contact": "Contato"
+    },
+    "correction": "Correção de erros",
+    "levels": {
+      "L": "L · 7%",
+      "M": "M · 15%",
+      "Q": "Q · 25%",
+      "H": "H · 30%"
+    },
+    "textLabel": "Texto ou URL",
+    "ssid": "Nome da rede (SSID)",
+    "password": "Senha",
+    "security": "Segurança",
+    "open": "Aberta",
+    "hidden": "Rede oculta",
+    "contact": {
+      "firstName": "Nome",
+      "lastName": "Sobrenome",
+      "phone": "Telefone",
+      "email": "E-mail",
+      "org": "Empresa",
+      "url": "Site"
+    },
+    "foreground": "Cor",
+    "background": "Fundo",
+    "margin": "Zona de silêncio (recomendada)",
+    "logo": "Logo no centro (opcional)",
+    "removeLogo": "Remover logo",
+    "chooseLogo": "Escolher um logo",
+    "emoji": "Ou usar um emoji",
+    "emojiGroups": {
+      "smileys": "Smileys e emoções",
+      "people": "Pessoas e corpo",
+      "animals": "Animais e natureza",
+      "food": "Comidas e bebidas",
+      "travel": "Viagens e lugares",
+      "activities": "Atividades",
+      "objects": "Objetos",
+      "symbols": "Símbolos"
+    },
+    "hint": "Insira um texto ou URL, ou os dados de uma rede Wi-Fi ou de um contato.",
+    "errors": {
+      "empty": "Não há nada para codificar.",
+      "too-long": "Os dados excedem a capacidade de um código QR: encurte-os ou reduza o nível de correção de erros."
+    },
+    "alt": "Código QR gerado",
+    "info": "Versão {version} · {size}×{size} módulos · nível {level}"
   }
 }

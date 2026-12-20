@@ -1,1 +1,0 @@
-select c.name as customer, count(o.id) as orders, sum(oi.quantity * oi.unit_price) as total from customers c inner join orders o on o.customer_id = c.id left join order_items oi on oi.order_id = o.id where o.status in ('paid', 'shipped') group by c.name having sum(oi.quantity * oi.unit_price) > 1000 order by total desc;

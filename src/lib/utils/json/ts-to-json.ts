@@ -1,4 +1,4 @@
-import { fail, ok, type ConvertResult } from "../convert/result";
+import { failWith, ok, type ConvertResult, type MessageParams } from "../convert/result";
 
 /**
  * TypeScript → sample JSON. A small parser for the type syntax people paste
@@ -19,13 +19,25 @@ interface Token {
 
 class TsSyntaxError extends Error {
   constructor(
+    readonly code: string,
     message: string,
     readonly line: number,
     readonly column: number,
+    readonly params: MessageParams = {},
   ) {
     super(message);
   }
 }
+
+/** What the parser may expect, besides a given symbol. */
+const EXPECTED = {
+  name: "a name",
+  declaration: "an interface, type or enum declaration",
+  member: "an enum member",
+  number: "a number",
+  type: "a type",
+  property: "a property name",
+} as const;
 
 const PUNCT = ["=>", "...", "{", "}", "[", "]", "(", ")", "<", ">", ",", ";", ":", "?", "|", "&", "=", ".", "-"];
 
@@ -50,7 +62,7 @@ function tokenize(source: string): Token[] {
       while (i < source.length && source[i] !== "\n") advance(1);
     } else if (source.startsWith("/*", i)) {
       const end = source.indexOf("*/", i + 2);
-      if (end < 0) throw new TsSyntaxError("Unclosed comment", line, column);
+      if (end < 0) throw new TsSyntaxError("tsComment", "Unclosed comment", line, column);
       advance(end + 2 - i);
     } else if (c === '"' || c === "'" || c === "`") {
       const startLine = line;
@@ -66,7 +78,7 @@ function tokenize(source: string): Token[] {
           advance(1);
         }
       }
-      if (i >= source.length) throw new TsSyntaxError("Unclosed string", startLine, startColumn);
+      if (i >= source.length) throw new TsSyntaxError("tsString", "Unclosed string", startLine, startColumn);
       advance(1);
       tokens.push({ kind: "string", value, line: startLine, column: startColumn });
     } else if (/[0-9]/.test(c)) {
@@ -79,7 +91,7 @@ function tokenize(source: string): Token[] {
       advance(m[0].length);
     } else {
       const p = PUNCT.find((s) => source.startsWith(s, i));
-      if (!p) throw new TsSyntaxError(`Unexpected character "${c}"`, line, column);
+      if (!p) throw new TsSyntaxError("tsChar", `Unexpected character "${c}"`, line, column, { char: c });
       tokens.push({ kind: "punct", value: p, line, column });
       advance(p.length);
     }
@@ -155,16 +167,23 @@ class Parser {
     return false;
   }
   private expect(value: string): Token {
-    if (!this.is(value)) this.error(`Expected "${value}"`);
+    if (!this.is(value)) this.error(value);
     return this.next();
   }
-  private error(message: string): never {
+  private error(expected: string): never {
     const t = this.tok;
-    const found = t.kind === "eof" ? "end of input" : `"${t.value}"`;
-    throw new TsSyntaxError(`${message} but found ${found}`, t.line, t.column);
+    const end = t.kind === "eof";
+    const kind = Object.hasOwn(EXPECTED, expected) ? (expected as keyof typeof EXPECTED) : null;
+    throw new TsSyntaxError(
+      "tsExpected",
+      `Expected ${kind ? EXPECTED[kind] : `"${expected}"`} but found ${end ? "end of input" : `"${t.value}"`}`,
+      t.line,
+      t.column,
+      { kind: kind ?? "symbol", symbol: expected, end: String(end), found: t.value },
+    );
   }
   private ident(): string {
-    if (this.tok.kind !== "ident") this.error("Expected a name");
+    if (this.tok.kind !== "ident") this.error("name");
     return this.next().value;
   }
 
@@ -183,7 +202,7 @@ class Parser {
         declarations.push(this.typeDeclaration());
       } else if (this.eat("enum") || (this.eat("const") && this.eat("enum"))) {
         declarations.push(this.enumDeclaration());
-      } else this.error("Expected an interface, type or enum declaration");
+      } else this.error("declaration");
     }
     return declarations;
   }
@@ -231,7 +250,7 @@ class Parser {
     this.expect("{");
     let first: string | number | undefined;
     while (!this.eat("}")) {
-      if (this.tok.kind !== "ident" && this.tok.kind !== "string") this.error("Expected an enum member");
+      if (this.tok.kind !== "ident" && this.tok.kind !== "string") this.error("member");
       this.next();
       let value: string | number | undefined;
       if (this.eat("=")) {
@@ -303,10 +322,10 @@ class Parser {
     if (t.kind === "number" || this.is("-")) {
       const negative = this.eat("-");
       const n = this.next();
-      if (n.kind !== "number") this.error("Expected a number");
+      if (n.kind !== "number") this.error("number");
       return { kind: "literal", value: Number(n.value) * (negative ? -1 : 1) };
     }
-    if (t.kind !== "ident") this.error("Expected a type");
+    if (t.kind !== "ident") this.error("type");
     this.next();
     switch (t.value) {
       case "true":
@@ -358,7 +377,7 @@ class Parser {
     }
     let depth = 1;
     while (depth > 0) {
-      if (this.tok.kind === "eof") this.error('Expected ")"');
+      if (this.tok.kind === "eof") this.error(")");
       if (this.is("(")) depth++;
       else if (this.is(")")) depth--;
       this.next();
@@ -412,7 +431,7 @@ class Parser {
         index = this.type();
       } else {
         const t = this.tok;
-        if (t.kind !== "ident" && t.kind !== "string" && t.kind !== "number") this.error("Expected a property name");
+        if (t.kind !== "ident" && t.kind !== "string" && t.kind !== "number") this.error("property");
         this.next();
         const optional = this.eat("?");
         if (this.is("(") || this.is("<")) {
@@ -434,7 +453,7 @@ class Parser {
     this.expect("(");
     let depth = 1;
     while (depth > 0) {
-      if (this.tok.kind === "eof") this.error('Expected ")"');
+      if (this.tok.kind === "eof") this.error(")");
       if (this.is("(")) depth++;
       else if (this.is(")")) depth--;
       this.next();
@@ -520,7 +539,8 @@ interface Context {
   includeOptional: boolean;
   stack: string[];
   env: Map<string, TypeNode>;
-  warnings: Set<string>;
+  /** Types used but not declared. */
+  unknown: Set<string>;
 }
 
 const isNullish = (t: TypeNode) =>
@@ -651,7 +671,7 @@ function refSample(node: Extract<TypeNode, { kind: "ref" }>, key: string, ctx: C
   }
   const declaration = ctx.declarations.get(node.name);
   if (!declaration) {
-    ctx.warnings.add(`Unknown type "${node.name}": left as null.`);
+    ctx.unknown.add(node.name);
     return null;
   }
   if (declaration.enumValue !== undefined) return declaration.enumValue;
@@ -702,25 +722,31 @@ export function pickRoot(declarations: Declaration[], rootName?: string): Declar
 
 /** Generates a sample JSON document from TypeScript interfaces, type aliases and enums. */
 export function tsToJson(source: string, { rootName, includeOptional = true }: TsToJsonOptions = {}): ConvertResult {
-  if (!source.trim()) return fail("Empty input");
+  if (!source.trim()) return failWith("emptyInput", "Empty input");
   let declarations: Declaration[];
   try {
     declarations = parseTypeScript(source);
   } catch (e) {
-    if (e instanceof TsSyntaxError) return fail(e.message, e.line, e.column);
+    if (e instanceof TsSyntaxError)
+      return failWith(e.code, e.message, { params: e.params, line: e.line, column: e.column });
     throw e;
   }
-  if (declarations.length === 0) return fail("No interface, type or enum found.");
+  if (declarations.length === 0) return failWith("tsNoTypes", "No interface, type or enum found.");
   const root = pickRoot(declarations, rootName);
   const ctx: Context = {
     declarations: new Map(declarations.map((d) => [d.name, d])),
     includeOptional,
     stack: [],
     env: new Map(),
-    warnings: new Set(),
+    unknown: new Set(),
   };
   const value = refSample({ kind: "ref", name: root.name, args: [] }, "", ctx);
-  return ok(JSON.stringify(value === OMIT ? null : value, null, 2), [...ctx.warnings]);
+  const warnings = [...ctx.unknown].map((name) => ({
+    text: `Unknown type "${name}": left as null.`,
+    code: "tsUnknownType",
+    params: { name },
+  }));
+  return ok(JSON.stringify(value === OMIT ? null : value, null, 2), warnings);
 }
 
 /** True when the text looks like TypeScript declarations rather than JSON. */

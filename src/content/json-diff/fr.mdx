@@ -1,0 +1,37 @@
+export const faq = [
+  {
+    q: "L'ordre des clés a-t-il une importance ?",
+    a: "Non. La spécification JSON (RFC 8259) définit un objet comme une collection non ordonnée de paires clé-valeur : deux objets ayant les mêmes clés et les mêmes valeurs sont donc équivalents même si l'ordre diffère.",
+  },
+  {
+    q: "Comment les tableaux sont-ils comparés ?",
+    a: "Par index : items[2] dans l'original est comparé à items[2] dans le document modifié, car l'ordre est significatif dans un tableau. Par conséquent, l'insertion d'un élément au début décale les autres, qui sont alors comparés à un élément différent.",
+  },
+  {
+    q: "1 est-il différent de \"1\" ?",
+    a: "Oui. La comparaison tient compte du type : 1 est un nombre et \"1\" une chaîne, la différence est donc signalée comme une modification.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il compare deux documents JSON selon leur **structure**, et non selon leur texte, et énumère chaque différence **par chemin**, comme `user.address.city` ou `features[2]`. Pour chacune, il indique si la valeur a été **ajoutée**, **supprimée** ou **modifiée**, avec l'ancienne et la nouvelle valeur.
+
+Contrairement à une comparaison de texte, il ignore l'indentation et l'ordre des clés, qui ne changent pas les données. Il est utile pour détecter des changements dans une réponse d'API ou des écarts de configuration entre environnements.
+
+## Comment l'utiliser
+
+1. Collez le JSON **original** dans l'éditeur du haut et le JSON **modifié** dans celui du bas.
+2. La liste des différences se met à jour en temps réel, avec le nombre de valeurs ajoutées, supprimées et modifiées.
+3. Cliquez sur **Inverser** pour changer le sens de la comparaison, ou sur **Copier** pour obtenir les différences en JSON.
+
+## Comment les chemins sont écrits
+
+| Chemin | Signification |
+| --- | --- |
+| `version` | clé de premier niveau |
+| `user.address.city` | objet imbriqué |
+| `features[2]` | troisième élément d'un tableau |
+| `headers["content-type"]` | clé qui n'est pas un identifiant valide, écrite entre guillemets |
+
+Si l'un des documents n'est pas un JSON valide, l'outil indique lequel et la position de l'erreur.

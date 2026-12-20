@@ -2,6 +2,7 @@
   "en": {
     "name": "JSON Mock Generator",
     "short": "Generate synthetic records with the same structure as your JSON.",
+    "keywords": "sample, dummy, records",
     "title": "JSON mock data generator (fake test data)",
     "description": "Generate N synthetic records from a JSON sample: plausible names, emails, dates, IDs, prices and addresses, with the same structure. Reproducible with a seed. 100% in your browser.",
     "h1": "JSON Mock Data Generator",
@@ -14,6 +15,7 @@
   "es": {
     "name": "JSON a Mock",
     "short": "Genera registros sintéticos con la misma estructura que tu JSON.",
+    "keywords": "datos de prueba, datos falsos, ficticios, simulados, aleatorios, generar, registros, semilla",
     "title": "Generador de datos falsos JSON (datos de prueba)",
     "description": "Genera N registros sintéticos a partir de un JSON de ejemplo: nombres, emails, fechas, IDs, precios y direcciones verosímiles, con la misma estructura. Reproducible con una semilla. 100% en tu navegador.",
     "h1": "Generador de datos falsos JSON",
@@ -26,17 +28,27 @@
   "fr": {
     "name": "Générateur de données JSON",
     "short": "Générez des enregistrements fictifs réalistes avec la structure de votre JSON.",
+    "keywords": "données de test, données fictives, factices, simulées, aléatoires, générer, enregistrements, graine",
     "title": "Générateur de données fictives JSON",
     "description": "Générez N enregistrements fictifs réalistes à partir d'un exemple JSON : noms, e-mails, dates, identifiants et adresses. 100 % dans votre navigateur.",
     "h1": "Générateur de données fictives JSON",
-    "lead": "Collez un enregistrement d'exemple et obtenez autant de données de test que nécessaire."
+    "lead": "Collez un enregistrement d'exemple et obtenez autant de données de test que nécessaire.",
+    "placeholder": "Collez ou déposez un enregistrement d'exemple (objet ou tableau d'objets)…",
+    "count": "Enregistrements",
+    "seed": "Graine",
+    "regenerate": "Régénérer"
   },
   "pt": {
     "name": "Gerador de mock JSON",
     "short": "Gere registros falsos realistas com a estrutura do seu JSON.",
+    "keywords": "dados de teste, dados falsos, fictícios, simulados, aleatórios, gerar, registros, semente",
     "title": "Gerador de dados falsos JSON",
     "description": "Gere N registros falsos realistas a partir de um exemplo JSON: nomes, e-mails, datas, IDs e endereços, mantendo a estrutura. 100% no seu navegador.",
     "h1": "Gerador de dados falsos JSON",
-    "lead": "Cole um registro de exemplo e obtenha quantos dados de teste precisar."
+    "lead": "Cole um registro de exemplo e obtenha quantos dados de teste precisar.",
+    "placeholder": "Cole ou arraste um registro de exemplo (objeto ou array de objetos)…",
+    "count": "Registros",
+    "seed": "Semente",
+    "regenerate": "Gerar novamente"
   }
 }

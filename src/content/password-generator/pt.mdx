@@ -1,0 +1,44 @@
+export const faq = [
+  {
+    q: "Que comprimento uma senha deve ter?",
+    a: "Pelo menos 20 caracteres aleatórios se você usa um gerenciador de senhas. Como referência, 80 bits de entropia são adequados para contas online, em que o servidor limita as tentativas; para segredos expostos a um ataque offline, sem esse limite, recomendam-se 128 bits.",
+  },
+  {
+    q: "Como a aleatoriedade é garantida?",
+    a: "A ferramenta usa crypto.getRandomValues, o gerador criptograficamente seguro do navegador. A seleção aplica amostragem por rejeição: descarta os valores que tornariam alguns caracteres mais prováveis que outros, para que a distribuição seja uniforme. O resultado é embaralhado com o algoritmo de Fisher-Yates.",
+  },
+  {
+    q: "Para que serve o segredo para .env?",
+    a: "Para valores como SESSION_SECRET, chaves de assinatura de JWT ou segredos de webhook. O tamanho habitual é de 32 bytes aleatórios (256 bits), em hexadecimal ou Base64.",
+  },
+];
+
+## O que ele faz?
+
+Gera **senhas aleatórias** e **segredos** no seu navegador. Os valores não são armazenados nem enviados, nem mesmo a ferramentas de análise.
+
+- Configure o **comprimento** (de 4 a 128) e os conjuntos de caracteres: minúsculas, maiúsculas, dígitos e símbolos.
+- **Exclua os caracteres ambíguos**, como `0`, `O`, `1`, `l` e `I`, em senhas que serão lidas ou digitadas.
+- Consulte a **entropia** em bits e a avaliação da força.
+- Selecione **Segredo para .env** para gerar uma linha de `.env` com um segredo em hexadecimal, Base64 ou Base64URL.
+
+## Entropia
+
+A entropia mede o quanto uma senha é imprevisível e, portanto, o número de tentativas necessárias para encontrá-la. Ela é expressa em bits, e cada bit adicional **dobra** o número de combinações:
+
+| Bits | Combinações | Como adivinhar… |
+| --- | --- | --- |
+| 1 | 2 | Cara ou coroa |
+| 10 | 1.024 | Um número entre 1 e 1.000, aproximadamente |
+| 20 | ~1 milhão | Um PIN de 6 dígitos |
+| 40 | ~1 trilhão | |
+| 80 | ~10²⁴ | |
+| 128 | ~3 × 10³⁸ | Inviável com a capacidade de cálculo atual |
+
+Para uma senha aleatória, ela é calculada como `comprimento × log2(tamanho do conjunto)`. O conjunto é o número de caracteres possíveis em cada posição: 26 só com letras minúsculas, 89 com minúsculas, maiúsculas, dígitos e símbolos. A fórmula só vale se cada caractere for escolhido ao acaso; uma senha inventada por uma pessoa tem muito menos entropia.
+
+| Senha | Conjunto | Entropia |
+| --- | --- | --- |
+| 8 letras minúsculas | 26 | 38 bits — fraca |
+| 12 caracteres variados | 89 | 77 bits — razoável |
+| 20 caracteres variados | 89 | 129 bits — muito forte |

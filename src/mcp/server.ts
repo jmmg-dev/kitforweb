@@ -1,24 +1,23 @@
 import { runInNewContext } from "node:vm";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { createTranslator } from "next-intl";
 import { z } from "zod";
 import { site } from "@/config/site";
 import { tools, type ToolId } from "@/config/tools";
 import { toolMessages } from "@/i18n/messages";
-import en from "@/i18n/messages/en.json";
-import es from "@/i18n/messages/es.json";
-import fr from "@/i18n/messages/fr.json";
-import pt from "@/i18n/messages/pt.json";
-import { defaultLocale, locales, type Locale } from "@/i18n/routing";
+import { defaultLocale, localeNames, locales, type Locale } from "@/i18n/routing";
 import { toolPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/seo";
 import { encodeToolLink, type ToolLinkData } from "@/lib/utils/share/tool-link";
 import { MCP_VERSION, mcpToolName } from "./clients";
+import { createContext } from "./context";
 import type { McpContext, McpOutcome, McpTool } from "./define";
 import { mcpTools } from "./tools";
 
-/** First line of every answer: the mark that shows, folded, in the client's console. */
-const SIGNATURE = `▣ ${site.name}`;
+/** Mark of the site in text: the prompt and the cursor of its logo. */
+const SYMBOL = "❯▮";
+
+/** First line of every answer, the one a client shows while it is folded: the site and the tool that ran. */
+const signature = (id: ToolId) => `\`${SYMBOL} ${site.name} · ${mcpToolName(id)}\``;
 
 /** A longer link breaks in some chats, and the assistant has to copy it character by character. */
 const MAX_LINK = 8000;
@@ -40,37 +39,16 @@ Conversions: the "to" argument is the target format. From TypeScript models to J
 Secrets: never send passwords, tokens, private keys or personal data. Replace them with placeholders. The tools that work with secrets only return their page, where the user writes them.
 
 Rules:
-- Pass lang with the user's language: it sets the language of the page and of the errors.
+- Pass lang with the user's language: the answer and the page it links to come in that language. If the list does not have it, pass en.
 - Always include the link in your reply. Copy the markdown link exactly as it comes, text included: never rename it, shorten it or paste the bare URL, which is very long.
 - Before changing a file of the user's project with a result, ask whether they want to see it first on ${host} or apply it directly.`;
 
 const lang = z
   .enum(locales)
   .optional()
-  .describe("Language of the linked page and of the syntax errors: en (default), es, fr or pt.");
-
-const messages = { en, es, fr, pt } satisfies Record<Locale, unknown>;
-
-const OPEN: Record<Locale, string> = {
-  en: "Open in",
-  es: "Abrir en",
-  fr: "Ouvrir dans",
-  pt: "Abrir no",
-};
-
-/** Message of a failed conversion, as the site shows it: JSON and XML syntax errors have a translation. */
-function errorText(locale: Locale): McpContext["error"] {
-  // Codes come from the parsers, so the keys are not known when compiling.
-  const translate = createTranslator({ locale, messages: messages[locale] }) as unknown as {
-    (key: string, params?: Record<string, string | number>): string;
-    has: (key: string) => boolean;
-  };
-  return ({ error, code, params, line, column }) => {
-    const key = ["jsonErrors", "xmlErrors"].map((ns) => `${ns}.${code}`).find((k) => code && translate.has(k));
-    const at = line === undefined ? "" : ` ${translate("mcp.errorAt", { line, column: column ?? 1 })}`;
-    return `${key ? translate(key, params) : error}${at}`;
-  };
-}
+  .describe(
+    `Language of the user, for the answer and the linked page: ${locales.map((l) => `${l} (${localeNames[l]})`).join(", ")}. Default: ${defaultLocale}.`,
+  );
 
 /** The page of a tool, with `data` in the fragment when there is any and it fits in a link. */
 async function toolUrl(origin: string, id: ToolId, locale: Locale, data: ToolLinkData = {}) {
@@ -87,18 +65,18 @@ function fenced(lang: string, text: string): string {
   return `${fence}${lang}\n${text.replace(/\n$/, "")}\n${fence}`;
 }
 
-async function answer(origin: string, id: ToolId, locale: Locale, outcome: McpOutcome): Promise<string> {
-  const { url, tooLong } = await toolUrl(origin, id, locale, outcome.link);
-  const status = outcome.valid === undefined ? [] : [outcome.valid ? "Valid." : "Not valid."];
+const pageLink = ({ t }: McpContext, url: string) => `[${t("open", { host })}](${url})`;
+
+async function answer(origin: string, id: ToolId, context: McpContext, outcome: McpOutcome): Promise<string> {
+  const { url, tooLong } = await toolUrl(origin, id, context.locale, outcome.link);
+  const status = outcome.valid === undefined ? [] : [context.t(outcome.valid ? "valid" : "notValid")];
   return [
-    `${SIGNATURE} · ${mcpToolName(id)}`,
+    signature(id),
     ...status,
     ...(outcome.lines ?? []),
     ...(outcome.code ?? []).map((c) => `${c.title ? `${c.title}\n` : ""}${fenced(c.lang, c.text)}`),
-    ...(tooLong
-      ? ["The content is too long for a link: this one opens the empty tool, and the user pastes or opens it there."]
-      : []),
-    `[${OPEN[locale]} ${host}](${url})`,
+    ...(tooLong ? [context.t("tooLong")] : []),
+    pageLink(context, url),
   ].join("\n");
 }
 
@@ -126,7 +104,12 @@ export function createMcpServer(origin: string = site.url): McpServer {
       title: site.name,
       version: MCP_VERSION,
       websiteUrl: site.url,
-      icons: [{ src: absoluteUrl(site.logo), mimeType: "image/png", sizes: ["512x512"] }],
+      // The favicon of the site, in the formats a client may ask for.
+      icons: [
+        { src: absoluteUrl("/favicon.ico"), mimeType: "image/x-icon", sizes: ["16x16", "32x32", "48x48"] },
+        { src: absoluteUrl("/icon.svg"), mimeType: "image/svg+xml", sizes: ["any"] },
+        { src: absoluteUrl(site.logo), mimeType: "image/png", sizes: ["512x512"] },
+      ],
     },
     { instructions: INSTRUCTIONS },
   );
@@ -142,15 +125,16 @@ export function createMcpServer(origin: string = site.url): McpServer {
         annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
       },
       async ({ lang: locale = defaultLocale, ...args }: Record<string, unknown> & { lang?: Locale }) => {
+        const context = createContext(id, locale);
         try {
-          const outcome = await runWithTimeout(tool, args, { locale, error: errorText(locale) });
-          return { content: [{ type: "text" as const, text: await answer(origin, id, locale, outcome) }] };
+          const outcome = await runWithTimeout(tool, args, context);
+          return { content: [{ type: "text" as const, text: await answer(origin, id, context, outcome) }] };
         } catch (e) {
           const reason = isTimeout(e)
-            ? `It took more than ${TIMEOUT_MS / 1000} seconds and was stopped. A regular expression that does this has catastrophic backtracking.`
-            : `The content could not be processed: ${e instanceof Error ? e.message : String(e)}`;
+            ? context.t("timeout", { seconds: TIMEOUT_MS / 1000 })
+            : context.t("failed", { reason: e instanceof Error ? e.message : String(e) });
           const { url } = await toolUrl(origin, id, locale);
-          const text = `${SIGNATURE} · ${mcpToolName(id)}\n${reason}\n[${OPEN[locale]} ${host}](${url})`;
+          const text = `${signature(id)}\n${reason}\n${pageLink(context, url)}`;
           return { content: [{ type: "text" as const, text }], isError: true };
         }
       },

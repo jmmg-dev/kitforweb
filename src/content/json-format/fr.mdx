@@ -1,0 +1,45 @@
+export const faq = [
+  {
+    q: "Peut-on coller ici du JSON de production sans risque ?",
+    a: "Oui. Le formateur s'exécute entièrement dans votre navigateur avec JavaScript : le contenu n'est ni envoyé, ni journalisé, ni stocké sur un serveur. Vous pouvez le vérifier dans l'onglet Réseau des DevTools.",
+  },
+  {
+    q: "Pourquoi mon JSON est-il invalide alors qu'il fonctionne en JavaScript ?",
+    a: "Parce que la syntaxe de JSON est plus stricte que celle des objets littéraux de JavaScript. Elle exige des guillemets doubles autour des clés et des chaînes, et n'admet ni commentaires, ni virgules finales, ni guillemets simples, ni undefined, NaN ou Infinity.",
+  },
+  {
+    q: "Toutes les erreurs sont-elles affichées ou seulement la première ?",
+    a: "Toutes. L'analyseur est tolérant aux erreurs : lorsqu'il en rencontre une, il reprend l'analyse et continue jusqu'à la fin du document. Chaque erreur est soulignée à sa ligne et à sa colonne, et figure dans le panneau de résultat. Survolez le soulignement pour en lire la cause.",
+  },
+  {
+    q: "Peut-on formater de très gros fichiers JSON ?",
+    a: "Oui, y compris des fichiers de plusieurs mégaoctets. Le traitement est local, il n'y a donc pas de temps d'envoi ; la limite est la mémoire de votre appareil. La vue en arbre n'affiche que les branches développées, ce qui la garde fluide avec de gros documents.",
+  },
+];
+
+## À quoi sert ce formateur JSON ?
+
+Il analyse un texte JSON et le renvoie **validé et indenté**, ou **minifié** sur une seule ligne pour réduire sa taille. La validation s'exécute pendant la saisie : chaque erreur de syntaxe est soulignée à sa position, comme dans un éditeur de code.
+
+L'analyseur ne s'arrête pas à la première erreur : il les signale **toutes** à la fois — par exemple, une virgule absente à la ligne 3 et une accolade non fermée à la ligne 40 — pour que vous puissiez les corriger en un seul passage.
+
+## Comment l'utiliser
+
+1. Collez votre JSON à gauche, déposez un fichier `.json` sur l'éditeur ou cliquez sur **Ouvrir un fichier**.
+2. Le résultat apparaît à droite. Choisissez entre **Formater** et **Minifier**, l'indentation (2 espaces, 4 espaces ou tabulations) et, si vous le souhaitez, **Trier les clés** par ordre alphabétique, ce qui facilite la comparaison de deux documents.
+3. Utilisez la vue **Arbre** pour parcourir des structures très imbriquées et replier les branches dont vous n'avez pas besoin.
+4. Cliquez sur **Copier** pour récupérer le résultat, ou sur **Inverser** pour l'utiliser comme nouvelle entrée.
+
+## Erreurs JSON fréquentes
+
+| Erreur | Exemple | Correction |
+| --- | --- | --- |
+| Virgule finale | `{"a": 1,}` | Supprimer la dernière virgule |
+| Guillemets simples | `{'a': 1}` | Utiliser des guillemets doubles : `{"a": 1}` |
+| Clé sans guillemets | `{a: 1}` | Mettre la clé entre guillemets : `{"a": 1}` |
+| Commentaires | `{"a": 1 // id}` | JSON n'a pas de commentaires : les supprimer |
+| Virgule absente | `{"a": 1 "b": 2}` | Ajouter une virgule entre les membres |
+
+## Formater ou minifier
+
+Le JSON formaté est destiné à la lecture : revues de code, débogage de réponses d'API ou fichiers de configuration. Le JSON minifié est destiné à la transmission : il supprime les espaces et les sauts de ligne qui n'apportent aucune information et réduit la taille des données. Les deux représentent exactement les mêmes données, car les espaces situés hors des chaînes ne sont pas significatifs en JSON.

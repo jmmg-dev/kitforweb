@@ -1,0 +1,44 @@
+export const faq = [
+  {
+    q: "Meu diagrama é enviado para algum lugar?",
+    a: "Não. O Mermaid renderiza o diagrama no seu navegador. Quando você compartilha um link, o código é comprimido no fragmento da URL (a parte depois do #), que o navegador nunca envia ao servidor.",
+  },
+  {
+    q: "Posso usar estes diagramas no GitHub?",
+    a: "Sim. GitHub, GitLab e muitas ferramentas de documentação renderizam Mermaid nativamente. Inclua o código em um bloco com a linguagem mermaid, em um README ou na descrição de uma pull request.",
+  },
+  {
+    q: "Como exporto o diagrama?",
+    a: "Como SVG, um formato vetorial nítido em qualquer escala, ou como PNG, uma imagem de mapa de bits em resolução dupla, adequada para apresentações e mensagens.",
+  },
+  {
+    q: "Por que a pré-visualização mostra um erro?",
+    a: "Porque o código contém um erro de sintaxe: o Mermaid é rigoroso com as setas, as palavras-chave e, em alguns diagramas, a indentação. A mensagem indica a linha em que a análise falhou. Enquanto você corrige, o último diagrama válido continua visível, esmaecido.",
+  },
+];
+
+## O que é o Mermaid?
+
+[Mermaid](https://mermaid.js.org) é uma linguagem de texto para definir diagramas: você escreve `A --> B` e o motor calcula a posição dos nós e desenha as conexões. Como é texto simples, o diagrama fica guardado junto do código, versionado com git e revisado nas pull requests.
+
+## Como usar este editor
+
+1. Escreva o código Mermaid à esquerda, ou escolha um **modelo**: fluxograma, sequência, classes, estados, entidade-relacionamento, Gantt, pizza, mapa mental, linha do tempo, jornada do usuário, quadrantes, barras e linhas ou ramos do Git.
+2. O diagrama é atualizado à direita enquanto você digita. Os erros de sintaxe aparecem acima da pré-visualização.
+3. Ajuste o zoom com os botões ou com **Ctrl + roda do mouse**, e arraste o diagrama para se deslocar.
+4. Exporte para **SVG** ou **PNG**, ou clique em **Compartilhar** para gerar um link que contém o diagrama inteiro.
+
+## Referência rápida da sintaxe
+
+```mermaid
+flowchart LR
+  A[Retângulo] --> B(Arredondado)
+  B --> C{Decisão}
+  C -->|sim| D((Círculo))
+  C -.->|não| E[(Banco de dados)]
+```
+
+- `flowchart TD` dispõe os nós de cima para baixo; `flowchart LR`, da esquerda para a direita.
+- `-->` é uma seta contínua; `-.->`, uma pontilhada; `==>`, uma grossa; e `-->|texto|` adiciona um rótulo.
+- Nos diagramas de sequência, `->>` desenha uma linha contínua (requisição) e `-->>` uma tracejada (resposta).
+- As linhas que começam com `%%` são comentários.

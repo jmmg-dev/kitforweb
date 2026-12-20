@@ -1,0 +1,53 @@
+export const faq = [
+  {
+    q: "Quelles versions de JSON Schema sont prises en charge ?",
+    a: "Draft-07, 2019-09 et 2020-12. La version est déterminée par le mot-clé $schema ; s'il est absent, draft-07 s'applique. Les formats comme email, uri, date-time et uuid sont également vérifiés.",
+  },
+  {
+    q: "Comment un schéma est-il généré à partir des données ?",
+    a: "Par inférence de types à partir de l'exemple : les objets déclarent toutes leurs propriétés comme obligatoires, les tableaux adoptent le schéma de leurs éléments, et les chaînes qui ressemblent à une date, une adresse e-mail ou une URI reçoivent un format. Un exemple ne permet pas de savoir ce qui est facultatif : vérifiez la liste required avant d'utiliser le schéma.",
+  },
+  {
+    q: "Pourquoi toutes les erreurs sont-elles affichées et pas seulement la première ?",
+    a: "Parce que la validation s'exécute avec l'option allErrors d'Ajv. Par défaut, Ajv s'arrête à la première erreur ; avec cette option, il évalue toutes les règles et vous pouvez tout corriger en un seul passage.",
+  },
+  {
+    q: "Que génère l'export vers Zod ?",
+    a: "Du code Zod 4 : un schéma exporté pour chaque entrée de $defs, plus le schéma racine, nommé d'après le title du schéma, chacun avec son type TypeScript obtenu par z.infer. Les formats deviennent z.email(), z.url(), z.uuid() ou z.iso.datetime(), et les règles sans méthode directe, comme uniqueItems, minProperties ou dependentRequired, deviennent des vérifications .refine().",
+  },
+  {
+    q: "Perd-on quelque chose lors de la conversion vers Zod ou OpenAPI ?",
+    a: "Les mots-clés sans équivalent ne sont pas supprimés silencieusement : ils figurent dans un commentaire en tête du résultat. En Zod, il s'agit surtout de if/then/else ; en OpenAPI 3.0, s'y ajoutent prefixItems, contains, propertyNames et dependentRequired, que cette version ne prend pas en charge.",
+  },
+  {
+    q: "Faut-il choisir OpenAPI 3.1 ou 3.0 ?",
+    a: "3.1, si vos outils la prennent en charge : ses schémas sont du JSON Schema 2020-12 et la conversion est presque directe. La version 3.0 utilise son propre dialecte, et l'export adapte les différences : les tableaux de types contenant null deviennent nullable: true, const devient un enum à une seule valeur, un exclusiveMinimum numérique devient minimum plus exclusiveMinimum: true, et les schémas true/false deviennent {} et { not: {} }.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il **valide un document JSON par rapport à un JSON Schema**, c'est-à-dire par rapport à la définition formelle de sa structure, de ses types et de ses contraintes. Chaque erreur comprend le chemin du champ (par exemple `/user/email`), la règle enfreinte et une description, et la valeur est soulignée dans l'éditeur de données.
+
+Il réalise aussi l'opération inverse : il **infère un schéma à partir d'un JSON d'exemple**, un point de départ pour documenter les données d'une API ou un fichier de configuration.
+
+Il **exporte également le schéma vers Zod ou OpenAPI** : les mêmes règles sous forme de code TypeScript, pour valider à l'exécution, ou sous forme de document OpenAPI avec les schémas dans `components/schemas`.
+
+## Comment l'utiliser
+
+1. Collez le schéma en haut et les données en bas.
+2. Le résultat se met à jour en temps réel. Survolez une valeur soulignée pour lire son erreur.
+3. Pour partir des données, collez un JSON d'exemple en bas et cliquez sur **Générer le schéma à partir des données**.
+4. Passez à la vue **Zod** ou **OpenAPI** pour convertir le schéma (les données ne sont pas nécessaires), choisissez OpenAPI **3.1** ou **3.0**, puis cliquez sur **Copier**.
+
+## Zod et OpenAPI
+
+- **Zod** : code Zod 4 avec `import { z } from "zod"`, un `…Schema` par définition et son type `z.infer`. Les propriétés obligatoires le restent, les autres reçoivent `.optional()`, et `additionalProperties: false` devient `z.strictObject`.
+- **OpenAPI 3.1** : le schéma est conservé presque tel quel, car la version 3.1 adopte JSON Schema 2020-12. Les `$defs` passent dans `components/schemas` et chaque `$ref` est réécrit pour pointer vers son nouvel emplacement.
+- **OpenAPI 3.0** : le même document, traduit dans le dialecte 3.0 (`nullable`, `enum` au lieu de `const`, `exclusiveMinimum` booléen).
+
+Les règles qui ne peuvent pas être converties figurent dans un commentaire en tête du résultat, afin que vous puissiez les examiner manuellement.
+
+## Exemple
+
+Avec un schéma qui exige `email` au `format: email` et un `plan` parmi `free` ou `pro`, les données `{"email": "ana@", "plan": "gold"}` produisent deux erreurs : l'adresse e-mail ne respecte pas le format et le plan ne fait pas partie des valeurs autorisées. Dans la vue Zod, le même schéma devient `email: z.email()` et `plan: z.enum(["free", "pro"])`.

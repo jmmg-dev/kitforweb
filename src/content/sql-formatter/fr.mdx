@@ -1,0 +1,47 @@
+export const faq = [
+  {
+    q: "Ma requête est-elle envoyée à un serveur ?",
+    a: "Non. Le formatage s'exécute dans votre navigateur avec la bibliothèque sql-formatter : les noms des tables et les données de la requête ne quittent jamais votre appareil.",
+  },
+  {
+    q: "Pourquoi le dialecte est-il important ?",
+    a: "Parce que chaque moteur étend le standard avec sa propre syntaxe : identifiants entre accents graves dans MySQL, crochets dans SQL Server, ou conversions :: et paramètres $1 dans PostgreSQL. L'analyseur doit connaître le dialecte pour découper correctement la requête en tokens.",
+  },
+  {
+    q: "L'outil change-t-il ce que fait la requête ?",
+    a: "Non. Seuls les espaces et, si vous le choisissez, la casse des mots-clés sont modifiés, et aucun des deux n'est significatif en SQL. Les chaînes, les identifiants et les commentaires sont conservés.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il analyse une requête SQL écrite sur une seule ligne, comme celles qu'on trouve dans un journal, dans la sortie d'un ORM ou dans un rapport de requêtes lentes, et **place chaque clause sur sa propre ligne**, avec une indentation uniforme et les mots-clés en majuscules. Il réalise aussi l'opération inverse : il **compacte la requête sur une ligne** pour l'inclure dans du code ou dans un fichier de configuration.
+
+## Options
+
+- **Dialecte** : PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, Oracle PL/SQL, BigQuery, Snowflake ou SQL standard.
+- **Mots-clés** : en majuscules, en minuscules ou tels quels.
+- **Indentation** : 2 ou 4 espaces.
+
+## Exemple
+
+```sql
+select u.id,u.email,count(o.id) as orders from users u left join orders o on o.user_id=u.id where u.active=true group by u.id,u.email
+```
+
+devient
+
+```sql
+SELECT
+  u.id,
+  u.email,
+  count(o.id) AS orders
+FROM
+  users u
+  LEFT JOIN orders o ON o.user_id = u.id
+WHERE
+  u.active = TRUE
+GROUP BY
+  u.id,
+  u.email
+```

@@ -2,6 +2,7 @@
   "en": {
     "name": "UUID",
     "short": "Generate UUID v4 and v7 in bulk, and identify the version of any UUID.",
+    "keywords": "identifier, inspect",
     "title": "UUID generator (v4 and v7) and validator",
     "description": "Generate random UUID v4 or time-ordered UUID v7, one or in bulk, with upper case, hyphens or braces. Paste any UUID to validate it and see its version, variant and creation time. 100% in your browser.",
     "h1": "UUID generator and validator",
@@ -35,6 +36,7 @@
   "es": {
     "name": "UUID",
     "short": "Genera UUID v4 y v7 en lote, e identifica la versión de cualquier UUID.",
+    "keywords": "generar, identificador único, aleatorio, validar, versión, lote",
     "title": "Generador de UUID (v4 y v7) y validador",
     "description": "Genera UUID v4 aleatorios o UUID v7 ordenados por tiempo, uno o en lote, en mayúsculas, con o sin guiones o llaves. Pega cualquier UUID para validarlo y ver su versión, variante y fecha de creación. 100% en tu navegador.",
     "h1": "Generador y validador de UUID",
@@ -68,17 +70,69 @@
   "fr": {
     "name": "UUID",
     "short": "Générez des UUID v4 et v7 en masse, et validez ou identifiez un UUID.",
+    "keywords": "générer, identifiant unique, aléatoire, valider, version, lot",
     "title": "Générateur d'UUID (v4 et v7) et validateur",
     "description": "Générez des UUID v4 aléatoires ou v7 ordonnés dans le temps, et validez un UUID pour voir sa version et sa date de création. 100 % dans votre navigateur.",
     "h1": "Générateur et validateur d'UUID",
-    "lead": "Générez des UUID ou collez-en un pour connaître sa version."
+    "lead": "Générez des UUID ou collez-en un pour connaître sa version.",
+    "inspector": "Inspecter un UUID",
+    "generated": "UUID générés",
+    "version": "Version",
+    "count": "Quantité",
+    "uppercase": "Majuscules",
+    "hyphens": "Tirets",
+    "regenerate": "Régénérer",
+    "paste": "Collez un UUID pour le valider",
+    "valid": "Valide",
+    "nil": "UUID nul",
+    "max": "UUID max",
+    "versionN": "Version {n}",
+    "variant": "Variante",
+    "created": "Créé le",
+    "about": "Description",
+    "versions": {
+      "1": "Basé sur l'heure et l'adresse MAC (hérité).",
+      "3": "Basé sur un nom, avec MD5.",
+      "4": "Aléatoire : 122 bits aléatoires. La version la plus utilisée.",
+      "5": "Basé sur un nom, avec SHA-1.",
+      "6": "Équivalent à la v1, avec les champs réordonnés pour que l'ordre alphabétique soit chronologique.",
+      "7": "Temps Unix en millisecondes plus des bits aléatoires : triable, adapté aux clés de base de données.",
+      "8": "Structure personnalisée, propre à chaque fournisseur."
+    },
+    "invalid": "Ce n'est pas un UUID valide."
   },
   "pt": {
     "name": "UUID",
     "short": "Gere UUID v4 e v7 em lote, e valide ou identifique um UUID.",
+    "keywords": "gerar, identificador único, aleatório, validar, versão, lote",
     "title": "Gerador de UUID (v4 e v7) e validador",
     "description": "Gere UUID v4 aleatórios ou v7 ordenados por tempo, e valide um UUID para ver sua versão e data de criação. 100% no seu navegador.",
     "h1": "Gerador e validador de UUID",
-    "lead": "Gere UUIDs ou cole um para saber sua versão."
+    "lead": "Gere UUIDs ou cole um para saber sua versão.",
+    "inspector": "Inspecionar um UUID",
+    "generated": "UUIDs gerados",
+    "version": "Versão",
+    "count": "Quantidade",
+    "uppercase": "Maiúsculas",
+    "hyphens": "Hifens",
+    "regenerate": "Gerar novamente",
+    "paste": "Cole um UUID para validá-lo",
+    "valid": "Válido",
+    "nil": "UUID nulo",
+    "max": "UUID máximo",
+    "versionN": "Versão {n}",
+    "variant": "Variante",
+    "created": "Criado em",
+    "about": "Descrição",
+    "versions": {
+      "1": "Baseado na hora e no endereço MAC (legado).",
+      "3": "Baseado em nome, com MD5.",
+      "4": "Aleatório: 122 bits aleatórios. A versão mais usada.",
+      "5": "Baseado em nome, com SHA-1.",
+      "6": "Equivalente à v1, com os campos reordenados para que a ordem alfabética seja cronológica.",
+      "7": "Tempo Unix em milissegundos mais bits aleatórios: ordenável, adequado para chaves de banco de dados.",
+      "8": "Estrutura personalizada, própria de cada fornecedor."
+    },
+    "invalid": "Não é um UUID válido."
   }
 }

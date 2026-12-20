@@ -1,0 +1,37 @@
+export const faq = [
+  {
+    q: "A ordem das chaves importa?",
+    a: "Não. A especificação do JSON (RFC 8259) define um objeto como uma coleção não ordenada de pares chave-valor, portanto dois objetos com as mesmas chaves e os mesmos valores são equivalentes mesmo que a ordem seja diferente.",
+  },
+  {
+    q: "Como os arrays são comparados?",
+    a: "Por índice: items[2] do original é comparado com items[2] do documento modificado, porque a ordem é significativa em um array. Como consequência, inserir um elemento no início desloca os demais, que passam a ser comparados com um elemento diferente.",
+  },
+  {
+    q: "1 é diferente de \"1\"?",
+    a: "Sim. A comparação leva em conta o tipo: 1 é um número e \"1\" é uma string, portanto a diferença é informada como uma alteração.",
+  },
+];
+
+## O que ele faz?
+
+Compara dois documentos JSON pela **estrutura**, não pelo texto, e lista cada diferença **por caminho**, como `user.address.city` ou `features[2]`. Para cada uma, indica se o valor foi **adicionado**, **removido** ou **alterado**, com o valor antigo e o novo.
+
+Ao contrário de um diff de texto, ignora a indentação e a ordem das chaves, que não alteram os dados. É útil para detectar mudanças na resposta de uma API ou divergências de configuração entre ambientes.
+
+## Como usar
+
+1. Cole o JSON **original** no editor de cima e o **modificado** no de baixo.
+2. A lista de diferenças é atualizada em tempo real, com o número de valores adicionados, removidos e alterados.
+3. Clique em **Inverter** para trocar o sentido da comparação, ou em **Copiar** para obter as diferenças em JSON.
+
+## Como os caminhos são escritos
+
+| Caminho | Significado |
+| --- | --- |
+| `version` | chave do primeiro nível |
+| `user.address.city` | objeto aninhado |
+| `features[2]` | terceiro elemento de um array |
+| `headers["content-type"]` | chave que não é um identificador válido, por isso escrita entre aspas |
+
+Se um dos documentos não for um JSON válido, a ferramenta indica qual deles e a posição do erro.

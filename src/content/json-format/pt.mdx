@@ -1,0 +1,45 @@
+export const faq = [
+  {
+    q: "É seguro colar JSON de produção aqui?",
+    a: "Sim. O formatador é executado inteiramente no seu navegador com JavaScript: o conteúdo não é enviado, registrado nem armazenado em nenhum servidor. Você pode verificar isso na aba Rede do DevTools.",
+  },
+  {
+    q: "Por que meu JSON é inválido se funciona em JavaScript?",
+    a: "Porque a sintaxe do JSON é mais rígida que a dos objetos literais de JavaScript. Ela exige aspas duplas nas chaves e nas strings, e não permite comentários, vírgulas finais, aspas simples, undefined, NaN nem Infinity.",
+  },
+  {
+    q: "São mostrados todos os erros ou só o primeiro?",
+    a: "Todos. O analisador é tolerante a erros: quando encontra um, ele se recupera e continua até o fim do documento. Cada erro é sublinhado na sua linha e coluna e listado no painel de resultado. Passe o cursor sobre o sublinhado para ler a causa.",
+  },
+  {
+    q: "Posso formatar arquivos JSON muito grandes?",
+    a: "Sim, inclusive arquivos de vários megabytes. O processamento é local, portanto não há tempo de envio; o limite é a memória do seu dispositivo. A visualização em árvore renderiza apenas os ramos expandidos, por isso continua fluida com documentos grandes.",
+  },
+];
+
+## O que este formatador de JSON faz?
+
+Ele analisa um texto JSON e o devolve **validado e indentado**, ou **minificado** em uma única linha para reduzir o tamanho. A validação é executada enquanto você digita: cada erro de sintaxe é sublinhado na sua posição, como em um editor de código.
+
+O analisador não para no primeiro erro: ele informa **todos** de uma vez — por exemplo, uma vírgula ausente na linha 3 e uma chave não fechada na linha 40 — para que você possa corrigi-los em uma única passagem.
+
+## Como usar
+
+1. Cole seu JSON à esquerda, solte um arquivo `.json` no editor ou clique em **Abrir arquivo**.
+2. O resultado aparece à direita. Escolha entre **Formatar** e **Minificar**, a indentação (2 espaços, 4 espaços ou tabulações) e, se quiser, **Ordenar chaves** em ordem alfabética, o que facilita a comparação de dois documentos.
+3. Use a visualização em **Árvore** para navegar por estruturas muito aninhadas e recolher os ramos de que não precisa.
+4. Clique em **Copiar** para levar o resultado, ou em **Inverter** para usá-lo como nova entrada.
+
+## Erros comuns em JSON
+
+| Erro | Exemplo | Correção |
+| --- | --- | --- |
+| Vírgula final | `{"a": 1,}` | Remover a última vírgula |
+| Aspas simples | `{'a': 1}` | Usar aspas duplas: `{"a": 1}` |
+| Chave sem aspas | `{a: 1}` | Colocar a chave entre aspas: `{"a": 1}` |
+| Comentários | `{"a": 1 // id}` | JSON não tem comentários: remova-os |
+| Vírgula ausente | `{"a": 1 "b": 2}` | Adicionar uma vírgula entre os membros |
+
+## Formatar ou minificar
+
+O JSON formatado serve para leitura: revisões de código, depuração de respostas de API ou arquivos de configuração. O JSON minificado serve para transmissão: ele remove os espaços e as quebras de linha que não trazem informação e reduz o tamanho dos dados. Os dois representam exatamente os mesmos dados, porque os espaços fora das strings não são significativos em JSON.

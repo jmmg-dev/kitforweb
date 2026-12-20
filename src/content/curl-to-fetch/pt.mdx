@@ -1,0 +1,50 @@
+export const faq = [
+  {
+    q: "Como copio uma requisição como cURL?",
+    a: "Na aba Rede do DevTools, clique com o botão direito na requisição e escolha Copiar → Copiar como cURL. As variantes bash e cmd (Windows) são aceitas; elas diferem nas aspas e no escape de caracteres.",
+  },
+  {
+    q: "Os cookies e os tokens são enviados para algum lugar?",
+    a: "Não. O comando é analisado e convertido no seu navegador, sem ser executado nem enviado. Lembre-se de que uma requisição copiada inclui seus cookies de sessão e o cabeçalho Authorization: remova-os antes de compartilhar o código.",
+  },
+  {
+    q: "Por que não há Content-Type nos formulários com -F?",
+    a: "Porque o navegador o gera ao enviar um FormData, com um boundary que delimita as partes do corpo. Se você definir o cabeçalho manualmente, falta esse boundary e o servidor não consegue separar os campos.",
+  },
+  {
+    q: "Posso converter código fetch ou axios para cURL?",
+    a: "Sim. Com Inverter, a ferramenta analisa a chamada, inclusive suas variáveis, cabeçalhos, FormData e JSON.stringify, e gera o comando cURL. Os valores conhecidos apenas em tempo de execução, como um token guardado em uma variável, são mantidos como ${token} e informados em um aviso.",
+  },
+];
+
+## O que ele faz?
+
+Converte um **comando cURL** em código para **fetch**, **axios** ou **HttpClient do Angular**. Traduz o método, a URL, os cabeçalhos, os corpos JSON ou de formulário, o envio de arquivos e a autenticação básica.
+
+Permite reproduzir no seu código uma requisição observada no DevTools, no Postman ou na documentação de uma API.
+
+Também realiza a conversão inversa: clique em **Inverter** e insira uma chamada de `fetch`, `axios` ou `HttpClient` para obter o comando cURL e executá-lo no terminal.
+
+## Opções aceitas
+
+| Opção | Significado |
+| --- | --- |
+| `-X`, `--request` | método HTTP |
+| `-H`, `--header` | cabeçalho |
+| `-d`, `--data`, `--data-raw`, `--data-binary` | corpo da requisição; implica o método POST |
+| `--json` | corpo JSON com seus cabeçalhos Content-Type e Accept |
+| `-F`, `--form` | campo ou arquivo de um formulário multipart |
+| `-u`, `--user` | autenticação básica |
+| `-b`, `--cookie` | cookies |
+| `-G` | envia os dados de `-d` na query string |
+
+## Exemplo de resultado
+
+```js
+const response = await fetch("https://api.example.com/v1/orders", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ "productId": 42 }),
+});
+const data = await response.json();
+```

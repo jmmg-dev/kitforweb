@@ -2,6 +2,7 @@
   "en": {
     "name": "JSON Formatter",
     "short": "Format, minify and validate JSON, with every error located.",
+    "keywords": "check, syntax, errors, sort keys, indent, viewer",
     "title": "JSON Formatter & Validator online",
     "description": "Format, beautify, minify and validate JSON online. Every error is underlined at its exact line and column, with a collapsible tree view. 100% in your browser.",
     "h1": "JSON Formatter & Validator",
@@ -27,6 +28,7 @@
   "es": {
     "name": "Formatear JSON",
     "short": "Formatea, minifica y valida JSON, con cada error localizado.",
+    "keywords": "validar, formatear, embellecer, minificar, compactar, comprobar, sintaxis, errores, ordenar claves, sangría, visor, árbol",
     "title": "Formatear y validar JSON online",
     "description": "Formatea, embellece, minifica y valida JSON online. Cada error se subraya en su línea y columna exactas, con vista en árbol plegable. 100% en tu navegador.",
     "h1": "Formatear y validar JSON",
@@ -52,6 +54,7 @@
   "fr": {
     "name": "Formater JSON",
     "short": "Formatez, minifiez et validez du JSON avec chaque erreur signalée.",
+    "keywords": "valider, formater, embellir, minifier, compacter, vérifier, syntaxe, erreurs, trier les clés, indentation, visionneuse, arbre",
     "title": "Formater et valider du JSON en ligne",
     "description": "Formatez, embellissez, minifiez et validez du JSON en ligne. Chaque erreur est soulignée à sa ligne et colonne exactes, avec une vue arborescente repliable. 100 % dans votre navigateur.",
     "h1": "Formateur et validateur JSON",
@@ -77,6 +80,7 @@
   "pt": {
     "name": "Formatar JSON",
     "short": "Formate, minifique e valide JSON com todos os erros marcados.",
+    "keywords": "validar, formatar, embelezar, minificar, compactar, verificar, sintaxe, erros, ordenar chaves, indentação, visualizador, árvore",
     "title": "Formatar e validar JSON online",
     "description": "Formate, embeleze, minifique e valide JSON online. Cada erro é sublinhado na linha e coluna exatas, com visualização em árvore recolhível. 100% no seu navegador.",
     "h1": "Formatador e validador de JSON",

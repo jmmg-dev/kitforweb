@@ -21,6 +21,7 @@ import { detectTools } from "@/lib/detect-tools";
 import { handoff } from "@/lib/handoff";
 import { aboutPath, homePath, mcpPath, supportPath, toolPath } from "@/lib/routes";
 import { matchesQuery, matchRank } from "@/lib/utils/search/match";
+import { searchWords } from "@/lib/utils/search/words";
 import { workspaceActions } from "@/lib/workspace-store";
 import { useIde } from "./ide-context";
 
@@ -55,7 +56,7 @@ function PaletteBody({ initialQuery }: { initialQuery: string }) {
           matchesQuery(pasted ? "" : query, [
             t(`tools.${tool.id}.name`),
             t(`tools.${tool.id}.short`),
-            ...tool.keywords,
+            ...searchWords(tool, t),
           ]),
         )
         .map((tool) => ({ tool, rank: pasted ? 2 : matchRank(query, t(`tools.${tool.id}.name`)) }))

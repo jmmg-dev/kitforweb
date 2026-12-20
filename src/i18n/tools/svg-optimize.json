@@ -2,6 +2,7 @@
   "en": {
     "name": "SVG Optimizer",
     "short": "Reduce the size of an SVG with SVGO and compare the result with the original.",
+    "keywords": "vector, reduce size",
     "title": "SVG optimizer online with SVGO (before and after preview)",
     "description": "Optimize SVG files with SVGO: remove editor metadata, comments and empty groups, round decimals and merge paths, while keeping the viewBox and title. See the size saved and a before/after preview. Runs in a Web Worker in your browser.",
     "h1": "SVG Optimizer",
@@ -20,6 +21,7 @@
   "es": {
     "name": "Optimizar SVG",
     "short": "Reduce el tamaño de un SVG con SVGO y compara el resultado con el original.",
+    "keywords": "optimizar, comprimir, reducir, minificar, limpiar, icono, vectorial, tamaño",
     "title": "Optimizar SVG online con SVGO (vista previa antes y después)",
     "description": "Optimiza ficheros SVG con SVGO: elimina metadatos de editores, comentarios y grupos vacíos, redondea decimales y une trazados, conservando el viewBox y el título. Mira el tamaño ahorrado y una vista previa antes/después. Se ejecuta en un Web Worker en tu navegador.",
     "h1": "Optimizar SVG",
@@ -38,17 +40,39 @@
   "fr": {
     "name": "Optimiser SVG",
     "short": "Nettoyez et réduisez des SVG avec SVGO.",
+    "keywords": "optimiser, compresser, réduire, minifier, nettoyer, icône, vectoriel, taille",
     "title": "Optimiseur SVG en ligne avec SVGO",
     "description": "Optimisez des fichiers SVG avec SVGO : métadonnées, commentaires et groupes inutiles supprimés, décimales arrondies. Aperçu avant/après. 100 % dans votre navigateur.",
     "h1": "Optimiseur SVG",
-    "lead": "Collez un SVG et obtenez-en un plus léger."
+    "lead": "Collez un SVG et obtenez-en un plus léger.",
+    "optimized": "Optimisé",
+    "precision": "Précision",
+    "decimals": "{n, plural, one {# décimale} other {# décimales}}",
+    "pretty": "Indenter",
+    "placeholder": "Collez ou déposez du code SVG…",
+    "notSvg": "Le contenu n'est pas un SVG : l'élément svg est absent.",
+    "saved": "{percent} % économisés",
+    "before": "Avant",
+    "after": "Après",
+    "openInTab": "Ouvrir « {label} » dans un nouvel onglet"
   },
   "pt": {
     "name": "Otimizar SVG",
     "short": "Limpe e reduza SVGs com SVGO.",
+    "keywords": "otimizar, comprimir, reduzir, minificar, limpar, ícone, vetorial, tamanho",
     "title": "Otimizador de SVG online com SVGO",
     "description": "Otimize arquivos SVG com SVGO: remove metadados, comentários e grupos vazios, arredonda decimais. Pré-visualização antes/depois. 100% no seu navegador.",
     "h1": "Otimizador de SVG",
-    "lead": "Cole um SVG e obtenha um mais leve."
+    "lead": "Cole um SVG e obtenha um mais leve.",
+    "optimized": "Otimizado",
+    "precision": "Precisão",
+    "decimals": "{n, plural, one {# casa decimal} other {# casas decimais}}",
+    "pretty": "Indentar",
+    "placeholder": "Cole ou arraste código SVG…",
+    "notSvg": "O conteúdo não é um SVG: falta o elemento svg.",
+    "saved": "{percent}% economizado",
+    "before": "Antes",
+    "after": "Depois",
+    "openInTab": "Abrir “{label}” em uma nova aba"
   }
 }

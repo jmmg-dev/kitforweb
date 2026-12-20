@@ -36,10 +36,10 @@ export const urlEncode = defineTool({
 export const urlParams = defineTool({
   description: "Split a URL into its parts: protocol, host, path, decoded query parameters and fragment.",
   input: { url: text("The URL, with placeholders instead of its tokens.") },
-  run({ url }) {
+  run({ url }, { page }) {
     const link = { main: url };
     const r = parseUrl(url);
-    if ("error" in r) return { valid: false, lines: ["It is not a valid URL."], link };
+    if ("error" in r) return { valid: false, lines: [page("invalid")], link };
     const { protocol, host, pathname, params, hashParams, hash } = r.url;
     const list = (items: typeof params) => items.map(({ key, value }) => ({ key, value }));
     const parts = { protocol, host, pathname, params: list(params), hashParams: list(hashParams), hash };
@@ -48,13 +48,6 @@ export const urlParams = defineTool({
 });
 
 const GENERATORS = { fetch: toFetch, axios: toAxios, angular: toAngular } as const;
-const CURL_ERRORS = {
-  "not-curl": "The input is not a curl command.",
-  "no-url": "The curl command has no URL.",
-  quotes: "There is a quote that is never closed.",
-  empty: "The code has no HTTP request.",
-  "no-request": "The code has no HTTP request.",
-} as const;
 
 export const curlToFetch = defineTool({
   description:
@@ -65,45 +58,49 @@ export const curlToFetch = defineTool({
       .describe('Target: "curl" when the input is JavaScript code, any other when the input is a curl command.'),
     input: text("The curl command or the code, with placeholders instead of its tokens and passwords."),
   },
-  run({ to, input }) {
+  run({ to, input }, { page }) {
     if (to === "curl") {
       const link = { main: input, direction: "1" };
       const r = jsToCurl(input);
-      if (!r.ok) return { valid: false, lines: [CURL_ERRORS[r.error]], link };
+      if (!r.ok) return { valid: false, lines: [page("errors.no-request")], link };
       return {
         valid: true,
-        lines: r.dynamic.length ? [`Values the code only has at run time: ${r.dynamic.join(", ")}`] : [],
+        lines: r.dynamic.length ? [page("warnings.dynamic", { values: r.dynamic.join(", ") })] : [],
         code: [{ lang: "bash", title: "JavaScript → curl", text: toCurl(r.curl) }],
         link,
       };
     }
     const link = { main: input, direction: "0", target: to };
     const r = parseCurl(input);
-    if (!r.ok) return { valid: false, lines: [CURL_ERRORS[r.error]], link };
+    if (!r.ok) return { valid: false, lines: [page(`errors.${r.error}`)], link };
     const lang = to === "angular" ? "typescript" : "javascript";
     return {
       valid: true,
-      lines: r.curl.warnings.includes("insecure")
-        ? ["-k (--insecure) has no equivalent: a browser always checks the certificate."]
-        : [],
+      lines: r.curl.warnings.map((w) => page(`warnings.${w}`)),
       code: [{ lang, title: `curl → ${to}`, text: GENERATORS[to](r.curl) }],
       link,
     };
   },
 });
 
+/** With more results than these, the status codes come without their explanation. */
+const MAX_EXPLAINED = 5;
+
 export const httpStatus = defineTool({
-  description: "Look up HTTP status codes by number (404) or name (gateway). The page explains each one.",
+  description: "Look up HTTP status codes by number (404) or name (gateway). Returns what each one means.",
   input: { query: z.string().min(1).max(100).describe("A code, or part of its name.") },
-  run({ query }) {
+  run({ query }, { page }) {
     const q = query.trim().toLowerCase();
     const exact = findStatus(Number(q));
     const found = exact
       ? [exact]
       : statusCodes.filter((s) => String(s.code).startsWith(q) || s.name.toLowerCase().includes(q));
-    if (!found.length) return { valid: false, lines: ["No status code matches."], link: {} };
+    if (!found.length) return { valid: false, lines: [page("noResults")], link: {} };
     return {
-      lines: found.map((s) => `${s.code} ${s.name} (${statusClass(s.code)})`),
+      lines: found.map((s) => {
+        const name = `${s.code} ${s.name} (${page(`classes.${statusClass(s.code)}`)})`;
+        return found.length > MAX_EXPLAINED ? name : `${name}: ${page(`codes.${s.code}`)}`;
+      }),
       link: { main: exact ? String(exact.code) : query },
     };
   },
@@ -113,14 +110,16 @@ export const httpHeaders = defineTool({
   description:
     "Analyze HTTP response headers: missing security headers and problems with CORS, cookies and cache, with their severity.",
   input: { headers: text("The raw headers, as curl -I prints them, with placeholders instead of the cookie values.") },
-  run({ headers: input }) {
+  run({ headers: input }, { t, page }) {
     const link = { main: input };
     const { status, headers, issues } = analyzeHeaders(input);
-    if (!headers.length) return { valid: false, lines: ["No headers found."], link };
+    if (!headers.length) return { valid: false, lines: [t("noHeaders")], link };
     return {
       lines: [
-        `${status ? `${status.code}${status.text && ` ${status.text}`}, ` : ""}${headers.length} headers, ${issues.length} findings`,
-        ...issues.map((i) => `[${i.severity}] ${i.id}${i.detail ? `: ${i.detail}` : ""}`),
+        `${status ? `${status.code}${status.text && ` ${status.text}`}, ` : ""}${t("headers", { headers: headers.length, findings: issues.length })}`,
+        ...issues.map(
+          (i) => `[${page(`severity.${i.severity}`)}] ${page(`issues.${i.id}`, { detail: i.detail ?? "" })}`,
+        ),
       ],
       link,
     };
@@ -149,7 +148,7 @@ export const metaTags = defineTool({
     twitter_site: z.string().max(100).optional().describe("Twitter (X) account of the site."),
     locale: z.string().max(20).optional().describe("Such as en_US."),
   },
-  run({ title, description, url = "", image = "", type = "website", locale = "", ...rest }) {
+  run({ title, description, url = "", image = "", type = "website", locale = "", ...rest }, { t }) {
     const siteName = rest.site_name ?? "";
     const meta: MetaInput = {
       title,
@@ -163,7 +162,7 @@ export const metaTags = defineTool({
     };
     const tooLong = (name: "title" | "description") =>
       meta[name].length > LIMITS[name]
-        ? [`The ${name} has ${meta[name].length} characters: search results cut it after about ${LIMITS[name]}.`]
+        ? [t("metaTooLong", { field: name, length: meta[name].length, limit: LIMITS[name] })]
         : [];
     return {
       lines: [...tooLong("title"), ...tooLong("description")],
@@ -185,8 +184,8 @@ export const openapiViewer = defineTool({
     return {
       valid: issues.every((i) => i.severity !== "error"),
       lines: [
-        `${title} ${apiVersion} (${version}), ${operations.length} operations`,
-        ...issues.map((i) => `[${i.severity}] ${i.path}: ${i.message}`),
+        `${title} ${apiVersion} (${version}), ${context.t("operations", { count: operations.length })}`,
+        ...issues.map((i) => `[${context.t("severity", { level: i.severity })}] ${i.path}: ${i.message}`),
       ],
       code: list.length ? [{ lang: "text", text: list.join("\n") }] : [],
       link,

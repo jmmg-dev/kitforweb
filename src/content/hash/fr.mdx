@@ -1,0 +1,41 @@
+export const faq = [
+  {
+    q: "Comment vérifier un fichier téléchargé ?",
+    a: "Cliquez sur Calculer l'empreinte d'un fichier, sélectionnez-le et saisissez la somme de contrôle publiée par l'éditeur dans Empreinte attendue. Si un seul bit du fichier diffère, l'empreinte est complètement différente. L'outil indique à quel algorithme elle correspond, ou qu'il n'y a aucune correspondance.",
+  },
+  {
+    q: "MD5 est-il encore sûr ?",
+    a: "Pour la sécurité, non : il est possible de générer deux entrées différentes ayant la même empreinte (une collision), et il en va de même pour SHA-1. Les deux restent valables pour détecter une corruption accidentelle, mais si un attaquant peut altérer les données, vous devez utiliser SHA-256 ou un algorithme plus robuste.",
+  },
+  {
+    q: "Peut-on hacher des mots de passe avec SHA-256 ?",
+    a: "Non. Les fonctions de hachage générales sont conçues pour être rapides, ce qui permet de tester des milliards de mots de passe par seconde sur un GPU. Utilisez une fonction de dérivation lente et salée comme bcrypt, scrypt ou Argon2.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il calcule les empreintes **MD5, SHA-1, SHA-256, SHA-384 et SHA-512** d'un texte ou d'un fichier, en hexadécimal et en Base64. Une fonction de hachage transforme une entrée de taille quelconque en une valeur de longueur fixe qui lui sert d'empreinte. Les empreintes SHA sont calculées avec la Web Crypto API ; MD5, que cette API n'inclut pas, avec spark-md5. Le fichier est lu dans la mémoire du navigateur et n'est pas envoyé.
+
+## Comment l'utiliser
+
+1. Saisissez du texte, ou cliquez sur **Calculer l'empreinte d'un fichier**.
+2. Chaque empreinte est affichée en **Hex** et en **Base64**, les deux représentations habituelles d'une somme de contrôle. SHA-256, SHA-384 et SHA-512 incluent aussi la valeur **SRI** pour l'attribut `integrity`.
+3. Saisissez une somme de contrôle publiée dans **Empreinte attendue** pour la vérifier.
+
+## Vecteurs de test
+
+| Entrée | SHA-256 |
+| --- | --- |
+| (vide) | `e3b0c442…7852b855` |
+| `abc` | `ba7816bf…f20015ad` |
+
+## Subresource Integrity
+
+```html
+<script src="https://cdn.example.com/lib.js"
+        integrity="sha384-…"
+        crossorigin="anonymous"></script>
+```
+
+Le navigateur calcule le SHA-384 du fichier et bloque son exécution s'il ne correspond pas à celui déclaré, ce qui protège contre l'altération d'une ressource servie par un CDN.

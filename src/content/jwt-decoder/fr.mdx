@@ -1,0 +1,45 @@
+export const faq = [
+  {
+    q: "Peut-on coller ici un vrai JWT sans risque ?",
+    a: "Oui. Le décodage et la vérification s'exécutent dans votre navigateur avec la Web Crypto API. Le token n'est envoyé à aucun serveur ni enregistré dans le navigateur. Un token valide reste toutefois un identifiant d'accès : traitez-le comme un mot de passe.",
+  },
+  {
+    q: "N'importe qui peut-il lire le contenu d'un JWT ?",
+    a: "Oui. Un JWT signé (JWS) est encodé en Base64URL, pas chiffré : la signature garantit l'intégrité, pas la confidentialité. Quiconque obtient le token peut lire l'en-tête et le payload, qui ne doivent donc contenir ni mots de passe ni secrets.",
+  },
+  {
+    q: "Pourquoi le décodeur indique-t-il que le token est expiré ?",
+    a: "Parce que le claim exp, un timestamp Unix en secondes, est antérieur à l'heure de votre appareil. Le décodeur affiche exp, iat et nbf sous forme de dates lisibles pour que vous puissiez identifier le moment exact. Si le token devrait encore être valide, vérifiez que l'horloge du système est à l'heure.",
+  },
+  {
+    q: "Quels algorithmes de signature peut-il vérifier ?",
+    a: "Les algorithmes symétriques HMAC (HS256, HS384, HS512), avec le secret partagé, et les algorithmes asymétriques RSA, RSA-PSS, ECDSA (RS*, PS*, ES*) et EdDSA, avec la clé publique au format PEM, sous forme de certificat X.509 ou de JWK.",
+  },
+];
+
+## Qu'est-ce qu'un JWT ?
+
+Un **JSON Web Token** est une chaîne compacte composée de trois parties en Base64URL séparées par des points : `header.payload.signature`. L'en-tête déclare l'algorithme de signature ; le payload contient les *claims*, c'est-à-dire les affirmations sur l'utilisateur et sur le token lui-même, comme son expiration ; et la signature permet au serveur de vérifier que le contenu n'a pas été altéré depuis son émission.
+
+## Comment utiliser ce décodeur JWT
+
+1. Saisissez le token à gauche. Le préfixe `Bearer ` est supprimé automatiquement : vous pouvez coller la valeur complète de l'en-tête `Authorization`.
+2. L'en-tête, le payload et la signature apparaissent à droite, précédés de l'**état de validité** : valide, expiré ou pas encore valide.
+3. Les claims de temps (`exp`, `iat`, `nbf`) sont affichés sous forme de dates, avec le temps écoulé ou restant.
+4. Pour **vérifier la signature**, saisissez le secret (HS256…) ou la clé publique (RS256, ES256…) sous le token.
+
+## Claims enregistrés
+
+| Claim | Signification |
+| --- | --- |
+| `iss` | Issuer : l'émetteur du token |
+| `sub` | Subject : le sujet du token, généralement l'identifiant de l'utilisateur |
+| `aud` | Audience : le destinataire qui doit accepter le token |
+| `exp` | Expiration time : le moment où il expire, en secondes Unix |
+| `nbf` | Not before : le moment à partir duquel le token est valide |
+| `iat` | Issued at : le moment de l'émission |
+| `jti` | JWT ID : identifiant unique, utile pour révoquer le token |
+
+## Pourquoi décoder n'est pas vérifier
+
+Décoder consiste seulement à inverser l'encodage Base64URL et ne demande aucune clé ; vérifier prouve que le token a été signé par le détenteur de la clé. Un backend doit **toujours vérifier** la signature et refuser `alg: none` avant de se fier à un claim. Cet outil refuse les tokens non signés lors de la vérification.

@@ -1,0 +1,43 @@
+export const faq = [
+  {
+    q: "O que acontece com parâmetros repetidos como tag=a&tag=b?",
+    a: "Cada ocorrência tem sua própria linha numerada e mantém a ordem quando a URL é reconstruída. O padrão permite chaves repetidas, mas não define como interpretá-las: muitos frameworks as leem como um array e outros só mantêm o primeiro ou o último valor.",
+  },
+  {
+    q: "Por que há parâmetros depois do #?",
+    a: "O navegador nunca envia o fragmento ao servidor. Por isso, o fluxo implícito do OAuth e algumas aplicações de página única o usam para entregar dados ao cliente, como um access_token. A ferramenta o analisa com as mesmas regras da query string.",
+  },
+  {
+    q: "Um + é um espaço?",
+    a: "Na query string, sim: o formato application/x-www-form-urlencoded interpreta + como espaço, e URLSearchParams o decodifica assim. No caminho, porém, + é um caractere literal.",
+  },
+  {
+    q: "Por que /users/42 não aparece como um parâmetro com nome?",
+    a: "Porque a URL não contém esse nome: só o servidor sabe, pela definição da sua rota (/users/:id), que 42 é um identificador. A ferramenta lista cada segmento pela posição e marca os que parecem dados: números, datas, UUIDs, ObjectIds do MongoDB, ULIDs, hashes hexadecimais, JWTs ou Base64. Todos podem ser editados.",
+  },
+];
+
+## O que ele faz?
+
+Analisa uma URL e a divide em uma **tabela de parâmetros decodificados**. Facilita a leitura de links de rastreamento, redirecionamentos do OAuth e URLs de busca:
+
+- Sequências como `%C3%A9` e o `+` são decodificados: `caf%C3%A9+con+leche` é mostrado como `café con leche`.
+- As chaves repetidas são listadas separadamente.
+- O **caminho** é dividido em segmentos, e os que parecem dados são marcados (`/orders/1042`, um UUID, uma data, um token).
+- Os parâmetros do **fragmento** (`#access_token=…`) aparecem em uma seção própria.
+- Os valores em formato **JSON**, **JWT**, **Base64** ou **URL aninhada** (`redirect_uri`) são detectados e decodificados.
+
+## Como usar
+
+1. Insira uma URL. O esquema é opcional: `example.com/?a=1` também é válido.
+2. Filtre os parâmetros com a caixa de pesquisa.
+3. Edite qualquer valor ou segmento do caminho: a **URL reconstruída** é atualizada com a codificação correta.
+
+## Anatomia de uma URL
+
+```
+https://shop.example.com/search?q=coffee&page=2#reviews
+\___/   \______________/\_____/\______________/\______/
+  |            |           |          |           |
+esquema      host       caminho     query     fragmento
+```

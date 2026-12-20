@@ -1,1 +1,0 @@
-select p.id, p.name, (select avg(r.rating) from reviews r where r.product_id = p.id) as avg_rating from products p where p.category_id in (select id from categories where parent_id = 3) and exists (select 1 from stock s where s.product_id = p.id and s.quantity > 0);

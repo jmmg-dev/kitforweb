@@ -1,0 +1,34 @@
+export const faq = [
+  {
+    q: "favicon.ico est-il encore nécessaire ?",
+    a: "Oui. Certains navigateurs, lecteurs RSS et autres outils demandent directement /favicon.ico, sans analyser le HTML. Le fichier généré contient des versions de 16, 32 et 48 px ; les navigateurs modernes utilisent favicon.svg lorsqu'il est déclaré.",
+  },
+  {
+    q: "Qu'est-ce qu'une icône maskable ?",
+    a: "Une icône préparée pour qu'Android la découpe selon la forme définie par l'appareil, comme un cercle. Son arrière-plan est opaque jusqu'aux bords et le logo se trouve dans la zone de sécurité centrale, de sorte que la découpe n'affecte pas le dessin.",
+  },
+  {
+    q: "Mon logo est-il envoyé ?",
+    a: "Non. Les icônes sont dessinées sur un canvas dans votre navigateur et le ZIP est généré localement avec JSZip.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+À partir d'**une seule image**, il génère les **icônes demandées par chaque plateforme**, ainsi que les fichiers qui les déclarent :
+
+| Fichier | Taille | Utilisé par |
+| --- | --- | --- |
+| favicon.ico | 16, 32, 48 | Navigateurs, outils anciens |
+| favicon.svg | vectoriel | Navigateurs modernes (si la source est un SVG) |
+| apple-touch-icon.png | 180 | Écran d'accueil iOS |
+| icon-192.png, icon-512.png | 192, 512 | Android, installation de PWA |
+| icon-maskable-512.png | 512 | Icônes adaptatives Android |
+| site.webmanifest | — | Métadonnées de la PWA |
+
+Il génère aussi les **balises link** pour le `head` de votre page et permet de télécharger l'ensemble dans un **ZIP**.
+
+## Conseils
+
+- Utilisez un **SVG** ou un PNG carré d'au moins 512 px : agrandir une image plus petite produit des icônes floues.
+- Les détails fins se perdent à 16 px. Si votre logo en comporte, préparez une version simplifiée pour les tailles de 16 et 32 px.

@@ -1,0 +1,37 @@
+export const faq = [
+  {
+    q: "Quelle longueur doivent avoir le titre et la description ?",
+    a: "Google affiche environ 50 à 60 caractères du titre et 150 à 160 de la description. La limite réelle est la largeur en pixels, elle varie donc selon les lettres. Placez les termes les plus importants au début pour que la troncature ne les affecte pas.",
+  },
+  {
+    q: "Pourquoi mon lien affiche-t-il une ancienne image sur les réseaux sociaux ?",
+    a: "Parce que LinkedIn, Facebook et WhatsApp mettent en cache l'aperçu de chaque URL. Forcez une actualisation avec leurs outils de débogage (LinkedIn Post Inspector, Facebook Sharing Debugger) ou changez l'URL de l'image.",
+  },
+  {
+    q: "Quelle taille doit avoir l'image Open Graph ?",
+    a: "1200 × 630 pixels (rapport 1,91:1), en JPG ou PNG et moins de 5 Mo. Gardez le texte important loin des bords, car certaines applications la recadrent en carré.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+À partir du **titre**, de la **description**, de l'**URL** et de l'**image** d'une page, il génère ses balises meta et montre en temps réel leur rendu dans :
+
+- Les résultats de recherche de **Google**.
+- Les cartes de lien de **LinkedIn** et Facebook.
+- Les cartes de **X (Twitter)**.
+- Les aperçus de lien de **WhatsApp**.
+
+Les compteurs de caractères vous avertissent si le titre ou la description est trop court ou sera coupé. Sous les aperçus, l'outil génère les balises pour le `head` de la page : `title`, `description`, `canonical`, **Open Graph** (le protocole lu par les réseaux sociaux) et **Twitter Card**.
+
+## Dans Next.js
+
+```ts
+export const metadata = {
+  title: "Ma page",
+  description: "Le sujet de la page.",
+  openGraph: { images: ["https://example.com/og.png"] },
+};
+```
+
+Next.js génère les mêmes balises à partir de l'objet `metadata` exporté par chaque page.

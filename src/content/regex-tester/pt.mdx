@@ -1,0 +1,38 @@
+export const faq = [
+  {
+    q: "Que motor de regex é usado?",
+    a: "O motor de expressões regulares de JavaScript (ECMAScript) do seu navegador, inclusive grupos nomeados, lookbehind e as flags d, s, u e v. É a mesma sintaxe usada por TypeScript e Node.js, embora o suporte aos recursos mais recentes dependa da versão de cada motor.",
+  },
+  {
+    q: "O que acontece se a regex nunca terminar?",
+    a: "Os testes são executados em um Web Worker que é interrompido após 1,5 segundo, portanto a página nunca fica bloqueada. A causa habitual é o backtracking catastrófico: quantificadores aninhados como (a+)+ ou (.*)* podem dividir a mesma string de muitas formas e, quando não há correspondência, o motor tenta todas. O número de combinações cresce exponencialmente com o comprimento.",
+  },
+  {
+    q: "Qual é a diferença entre “Cada linha” e “Texto inteiro”?",
+    a: "Cada linha avalia a regex separadamente em cada linha: é o modo adequado para padrões de validação, como o de um e-mail. Texto inteiro a executa em todo o conteúdo de uma vez: é o modo adequado para pesquisar dentro de um documento, normalmente com as flags g e m.",
+  },
+];
+
+## O que ele faz?
+
+Avalia uma expressão regular com uma **lista de casos de teste** e mostra, para cada um, se há **correspondência** (verde) ou não (vermelho), o fragmento correspondente e o conteúdo dos **grupos de captura**, numerados ou nomeados. Abaixo, **decompõe o padrão** e explica o que cada componente faz.
+
+## Como usar
+
+1. Digite o padrão sem delimitadores, ou cole um literal completo como `/^\d+$/i`: a ferramenta separa o padrão das flags.
+2. Defina as **flags**, que mudam a interpretação do padrão. Elas são concatenadas em uma única string, por exemplo, `gi`.
+3. Escreva um caso de teste por linha. Inclua strings que devem corresponder e strings que devem ser rejeitadas: é assim que se detectam padrões permissivos demais.
+4. Clique em **Compartilhar** para gerar um link com o padrão e os casos de teste.
+
+## Flags
+
+Uma flag é um modificador de um único caractere que altera o comportamento do motor. As flags são **concatenadas sem separadores** e a ordem é irrelevante: `gim` equivale a `mig` e ativa a busca global, sem distinção de maiúsculas e multilinha. Cada flag só pode aparecer uma vez, e `u` e `v` são mutuamente exclusivas. Com o campo vazio, aplica-se o comportamento padrão: a primeira correspondência, com distinção de maiúsculas.
+
+| Flag | Efeito |
+| --- | --- |
+| `g` | global: devolve todas as correspondências, não só a primeira |
+| `i` | ignora a diferença entre maiúsculas e minúsculas |
+| `m` | multilinha: `^` e `$` se ancoram no início e no fim de cada linha |
+| `s` | dotAll: `.` também inclui as quebras de linha |
+| `u` | Unicode: trata cada ponto de código como um caractere e ativa `\p{…}` |
+| `v` | amplia `u` com operações entre classes de caracteres, como `[\p{L}--[a-z]]` |

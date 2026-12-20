@@ -1,0 +1,41 @@
+export const faq = [
+  {
+    q: "Como verifico um arquivo baixado?",
+    a: "Clique em Calcular o hash de um arquivo, selecione-o e insira em Hash esperado o checksum publicado pelo fornecedor. Se um único bit do arquivo for diferente, o hash é completamente diferente. A ferramenta indica com qual algoritmo ele coincide, ou que não há coincidência.",
+  },
+  {
+    q: "O MD5 ainda é seguro?",
+    a: "Para segurança, não: é viável gerar duas entradas diferentes com o mesmo hash (uma colisão), e o mesmo vale para o SHA-1. Os dois ainda servem para detectar corrupção acidental, mas, se um atacante puder adulterar os dados, use SHA-256 ou um algoritmo mais forte.",
+  },
+  {
+    q: "Posso gerar o hash de senhas com SHA-256?",
+    a: "Não. Os hashes de uso geral são projetados para serem rápidos, o que permite testar bilhões de senhas por segundo em uma GPU. Use uma função de derivação lenta e com salt, como bcrypt, scrypt ou Argon2.",
+  },
+];
+
+## O que ele faz?
+
+Calcula os hashes **MD5, SHA-1, SHA-256, SHA-384 e SHA-512** de um texto ou arquivo, em hexadecimal e Base64. Uma função de hash transforma uma entrada de qualquer tamanho em um valor de comprimento fixo que funciona como sua impressão digital. Os hashes SHA são calculados com a Web Crypto API; o MD5, que essa API não inclui, com spark-md5. O arquivo é lido na memória do navegador e não é enviado.
+
+## Como usar
+
+1. Insira texto, ou clique em **Calcular o hash de um arquivo**.
+2. Cada hash é mostrado em **Hex** e **Base64**, as duas representações habituais de um checksum. SHA-256, SHA-384 e SHA-512 incluem também o valor **SRI** para o atributo `integrity`.
+3. Insira um checksum publicado em **Hash esperado** para verificá-lo.
+
+## Vetores de teste
+
+| Entrada | SHA-256 |
+| --- | --- |
+| (vazia) | `e3b0c442…7852b855` |
+| `abc` | `ba7816bf…f20015ad` |
+
+## Subresource Integrity
+
+```html
+<script src="https://cdn.example.com/lib.js"
+        integrity="sha384-…"
+        crossorigin="anonymous"></script>
+```
+
+O navegador calcula o SHA-384 do arquivo e bloqueia a execução se ele não coincidir com o declarado, o que protege contra a adulteração de um recurso servido por uma CDN.

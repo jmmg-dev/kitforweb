@@ -1,7 +1,0 @@
-services:
-  app:
-    image: alpine:3.20
-    environment:
-      PRICE: "$$5"
-      MIXED: "$$5 for ${CUSTOMER}"
-    command: sh -c 'echo $$PRICE'

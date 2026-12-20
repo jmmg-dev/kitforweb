@@ -1,0 +1,37 @@
+export const faq = [
+  {
+    q: "Ele valida com um XSD ou DTD?",
+    a: "Não. Ele verifica se o documento está bem formado: tags fechadas e aninhadas corretamente, atributos entre aspas, um único elemento raiz e entidades válidas. A validade segundo um esquema é outra verificação, que exige também que os elementos e atributos sigam as regras de um XSD ou de uma DTD.",
+  },
+  {
+    q: "Os comentários e as seções CDATA são mantidos?",
+    a: "Ao formatar, sim: os comentários, as seções CDATA, a declaração XML e as instruções de processamento são mantidos. A minificação remove os comentários e mantém o restante.",
+  },
+  {
+    q: "Meu XML é enviado para algum lugar?",
+    a: "Não. A análise e a formatação são executadas no seu navegador, portanto mensagens SOAP com credenciais ou dados de clientes nunca saem do seu dispositivo.",
+  },
+];
+
+## O que ele faz?
+
+**Formata XML** com indentação uniforme, **minifica-o** em uma única linha e **verifica se está bem formado**. Cada erro indica **a causa, a linha e a coluna**: uma tag não fechada, um atributo sem aspas ou um `&` sem escape.
+
+## Usos comuns
+
+- Inspecionar uma requisição ou resposta SOAP extraída de um log.
+- Verificar um SVG, um feed RSS, um sitemap ou um `pom.xml` do Maven antes de publicá-lo.
+- Compactar XML para incluí-lo em uma string ou em uma fixture de teste.
+
+## Exemplo
+
+`<order><id>42</id><items><item sku="A1"/></items></order>` se torna
+
+```xml
+<order>
+  <id>42</id>
+  <items>
+    <item sku="A1"/>
+  </items>
+</order>
+```

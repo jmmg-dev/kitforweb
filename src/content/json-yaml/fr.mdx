@@ -1,0 +1,44 @@
+export const faq = [
+  {
+    q: "YAML est-il un sur-ensemble de JSON ?",
+    a: "En pratique, oui : la version 1.2 a été conçue pour que les documents JSON soient aussi du YAML valide. C'est pourquoi la conversion de JSON en YAML ne perd aucune information. Dans le sens inverse, les ancres et les alias sont remplacés par leur valeur et les commentaires sont supprimés, car JSON n'a pas d'équivalent.",
+  },
+  {
+    q: "Pourquoi mon YAML échoue-t-il avec une erreur d'indentation ?",
+    a: "YAML exprime l'imbrication par l'indentation et n'admet pas les tabulations pour cela. Les clés d'un même objet doivent commencer à la même colonne. Le message d'erreur indique la ligne et la colonne où l'analyseur a détecté l'incohérence, qui peuvent se situer après sa cause.",
+  },
+  {
+    q: "Que se passe-t-il avec plusieurs documents YAML séparés par --- ?",
+    a: "Ils sont convertis en un tableau JSON avec un élément par document. C'est le cas habituel des manifestes Kubernetes, qui regroupent plusieurs ressources dans un fichier.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il convertit **du JSON en YAML** et **du YAML en JSON**. Les deux représentent les mêmes structures de données : YAML privilégie la lecture et la modification à la main, c'est pourquoi GitHub Actions, GitLab CI, Docker Compose, Kubernetes et Ansible l'utilisent ; JSON est le format d'échange habituel entre applications et API.
+
+## Comment l'utiliser
+
+1. Saisissez le JSON à gauche : le YAML équivalent apparaît à droite.
+2. Cliquez sur **Inverser** pour passer au sens YAML → JSON ; le résultat actuel devient l'entrée.
+3. Choisissez une indentation de 2 ou 4 espaces.
+
+## Exemple
+
+```yaml
+on:
+  push:
+    branches: [main]
+```
+
+équivaut à
+
+```json
+{ "on": { "push": { "branches": ["main"] } } }
+```
+
+## Erreurs YAML fréquentes
+
+- **Tabulations dans l'indentation** : la spécification les interdit ; utilisez des espaces.
+- **Booléens implicites** : les analyseurs YAML 1.1 interprètent `on`, `yes` et `no` comme des booléens. Mettez-les entre guillemets s'ils doivent être des chaînes.
+- **Caractères réservés** : les chaînes qui contiennent `:` suivi d'une espace, ou qui commencent par `*`, `&` ou `!`, doivent être entre guillemets.

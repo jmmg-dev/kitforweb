@@ -1,0 +1,34 @@
+export const faq = [
+  {
+    q: "Quando devo usar encodeURIComponent em vez de encodeURI?",
+    a: "Use encodeURIComponent para um fragmento inserido em uma URL, como um valor da query string ou um segmento do caminho: ele também codifica os delimitadores, que assim não alteram a estrutura. Use encodeURI somente com uma URL completa e já estruturada.",
+  },
+  {
+    q: "Por que um espaço às vezes é %20 e às vezes +?",
+    a: "Porque existem duas convenções. %20 é a codificação percentual definida para qualquer URL. O + vem da codificação de formulários HTML (application/x-www-form-urlencoded), que URLSearchParams também aplica, e só representa um espaço na query string.",
+  },
+  {
+    q: "O que significa \"URI malformed\"?",
+    a: "Que a string contém um % que não é seguido de dois dígitos hexadecimais, ou que os bytes resultantes não formam uma sequência UTF-8 válida. A ferramenta indica a posição em que o problema começa.",
+  },
+];
+
+## O que ele faz?
+
+Aplica ou reverte a **codificação percentual**, que substitui os caracteres não permitidos ou reservados em uma URL por `%` e o seu valor hexadecimal em UTF-8. Ao codificar, mostra as três variantes para que você possa compará-las:
+
+| Função | Caracteres que mantém | Uso comum |
+| --- | --- | --- |
+| `encodeURIComponent` | letras, dígitos e `- _ . ! ~ * ' ( )` | um valor da query string ou um segmento do caminho |
+| `encodeURI` | também `; / ? : @ & = + $ , #` | uma URL completa |
+| codificação de formulário | letras, dígitos e `- _ . *`; o espaço se torna `+` | formulários HTML, URLSearchParams |
+
+## Exemplo
+
+Suponha que o usuário pesquise `rock & roll` e você monte o parâmetro `?q=`. Com `encodeURI`, você obtém `?q=rock%20&%20roll`: o `&` fica sem codificar e o servidor o interpreta como o início de outro parâmetro. Com `encodeURIComponent`, você obtém `rock%20%26%20roll`, que o servidor decodifica para o valor original.
+
+## Como usar
+
+1. Insira o texto a codificar, ou mude para **Decodificar** e insira o texto codificado.
+2. Se os dados vierem de um formulário, ative **+ é um espaço**.
+3. Clique em **Inverter** para realizar a operação inversa com o resultado.

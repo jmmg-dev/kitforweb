@@ -12,6 +12,7 @@ import { isLocale, localeTags, type Locale } from "@/i18n/routing";
 import { loadToolContent } from "@/lib/content";
 import { homePath, toolPath } from "@/lib/routes";
 import { absoluteUrl, alternates, logoImage, openGraph, twitter } from "@/lib/seo";
+import { searchWords } from "@/lib/utils/search/words";
 
 // Unknown slugs render on demand so notFound() shows the localized [locale]/not-found page
 // (with dynamicParams = false Next.js would skip to the English global-not-found).
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[slug]">
   const page = { title: t("title"), description: t("description") };
   return {
     ...page,
-    keywords: tool.keywords,
+    keywords: searchWords(tool, await getTranslations({ locale })),
     alternates: alternates(locale, (l) => toolPath(tool.id, l)),
     openGraph: openGraph(locale, { ...page, url: absoluteUrl(toolPath(tool.id, locale)) }),
     twitter: twitter(page),

@@ -1,0 +1,41 @@
+export const faq = [
+  {
+    q: "Quelles instructions SQL sont prises en charge ?",
+    a: "Les instructions CREATE TABLE de dumps ou de migrations PostgreSQL, MySQL, SQLite et SQL Server : types des colonnes, PRIMARY KEY, REFERENCES en ligne, contraintes FOREIGN KEY au niveau de la table et ALTER TABLE … ADD FOREIGN KEY. Les autres instructions sont ignorées.",
+  },
+  {
+    q: "Comment la cardinalité est-elle déterminée ?",
+    a: "Elle est déduite des contraintes du schéma. Une clé étrangère représente une relation plusieurs-à-un ; si sa colonne est aussi unique ou clé primaire, la relation est un-à-un ; et si elle admet NULL, la relation est facultative.",
+  },
+  {
+    q: "Peut-on modifier le diagramme ?",
+    a: "Oui. Passez à la vue Mermaid pour copier le code erDiagram, ou ouvrez-le dans l'éditeur Mermaid pour le modifier et l'exporter.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il analyse les instructions **CREATE TABLE** et génère le **diagramme entité-relation** : chaque table avec ses colonnes et leurs types, les clés primaires (PK) et étrangères (FK), et une ligne par relation. Il est utile pour comprendre une base de données héritée, documenter un schéma ou relire une migration.
+
+## Comment l'utiliser
+
+1. Saisissez un dump du schéma sans données (`pg_dump --schema-only`, `mysqldump --no-data`) ou vos migrations.
+2. Le diagramme se met à jour en temps réel.
+3. Exportez-le en **SVG** ou en **PNG**, copiez le code **Mermaid**, ou ouvrez-le dans l'éditeur Mermaid.
+
+## Exemple
+
+```sql
+CREATE TABLE authors (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL
+);
+
+CREATE TABLE books (
+  id SERIAL PRIMARY KEY,
+  author_id INT NOT NULL REFERENCES authors(id),
+  title TEXT NOT NULL
+);
+```
+
+génère deux tables reliées par une relation un-à-plusieurs : un auteur peut avoir plusieurs livres.

@@ -2,6 +2,7 @@
   "en": {
     "name": "SQL Formatter",
     "short": "Format SQL queries according to their dialect, or compact them into one line.",
+    "keywords": "indent, pretty, one line",
     "title": "SQL formatter and beautifier online",
     "description": "Format SQL queries with upper-case keywords and one clause per line, or compact them into a single line. Dialects: PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, Oracle PL/SQL, BigQuery and Snowflake.",
     "h1": "SQL Formatter",
@@ -20,6 +21,7 @@
   "es": {
     "name": "Formatear SQL",
     "short": "Formatea consultas SQL según su dialecto o las compacta en una línea.",
+    "keywords": "formatear, embellecer, minificar, consulta, sangría, dialecto, una línea",
     "title": "Formatear SQL online (SQL formatter)",
     "description": "Formatea consultas SQL con las palabras clave en mayúsculas y una cláusula por línea, o compáctalas en una sola línea. Dialectos: PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, Oracle PL/SQL, BigQuery y Snowflake.",
     "h1": "Formatear SQL",
@@ -38,17 +40,39 @@
   "fr": {
     "name": "Formater SQL",
     "short": "Formatez des requêtes SQL illisibles ou compactez-les en une ligne.",
+    "keywords": "formater, embellir, minifier, requête, indentation, dialecte, une ligne",
     "title": "Formateur SQL en ligne",
     "description": "Formatez des requêtes SQL avec mots-clés en majuscules et une clause par ligne, ou compactez-les. PostgreSQL, MySQL, SQL Server, SQLite et plus.",
     "h1": "Formater SQL",
-    "lead": "Collez une requête et rendez-la lisible."
+    "lead": "Collez une requête et rendez-la lisible.",
+    "placeholder": "Collez ou déposez une ou plusieurs instructions SQL…",
+    "mode": "Mode",
+    "format": "Formater",
+    "minify": "Une ligne",
+    "dialect": "Dialecte",
+    "keywordCase": "Mots-clés",
+    "preserve": "Tels quels",
+    "indent": "Indentation",
+    "spaces": "{n} espaces",
+    "unclosedComment": "Commentaire non fermé : il manque le */ correspondant à ce /*."
   },
   "pt": {
     "name": "Formatar SQL",
     "short": "Formate consultas SQL ilegíveis ou compacte-as em uma linha.",
+    "keywords": "formatar, embelezar, minificar, consulta, indentação, dialeto, uma linha",
     "title": "Formatador de SQL online",
     "description": "Formate consultas SQL com palavras-chave em maiúsculas e uma cláusula por linha, ou compacte-as. PostgreSQL, MySQL, SQL Server, SQLite e mais.",
     "h1": "Formatar SQL",
-    "lead": "Cole uma consulta e deixe-a legível."
+    "lead": "Cole uma consulta e deixe-a legível.",
+    "placeholder": "Cole ou arraste uma ou mais instruções SQL…",
+    "mode": "Modo",
+    "format": "Formatar",
+    "minify": "Uma linha",
+    "dialect": "Dialeto",
+    "keywordCase": "Palavras-chave",
+    "preserve": "Como está",
+    "indent": "Indentação",
+    "spaces": "{n} espaços",
+    "unclosedComment": "Comentário não fechado: falta o */ correspondente a este /*."
   }
 }

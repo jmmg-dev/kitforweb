@@ -1,0 +1,31 @@
+export const faq = [
+  {
+    q: "Mes textes sont-ils envoyés pour être comparés ?",
+    a: "Non. La comparaison s'exécute dans un Web Worker de votre navigateur, un thread distinct de celui de l'interface : les longs fichiers ne bloquent pas la page et le contenu ne quitte jamais votre appareil.",
+  },
+  {
+    q: "Que signifient les deux tons de surlignage ?",
+    a: "Le fond clair marque les lignes modifiées ; le ton soutenu marque les mots précis qui diffèrent à l'intérieur. Cela permet de repérer la modification d'un seul caractère dans une longue ligne.",
+  },
+  {
+    q: "Peut-on obtenir le résultat sous forme de patch ?",
+    a: "Oui. L'action Copier génère un diff unifié, le format de git diff, qui peut être joint à une revue ou appliqué avec git apply.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il **compare deux textes** (code, configuration, documents, SQL…) et montre les différences **par ligne et par mot**, sur deux colonnes (**Côte à côte**) ou sur une seule (**En ligne**), comme dans une pull request.
+
+## Options
+
+- **Ignorer les espaces** : ne considère pas l'indentation ni les espaces en fin de ligne comme des changements.
+- **Ignorer la casse** : considère `SELECT` et `select` comme égaux.
+- **Modifications seulement** : masque les blocs inchangés et garde trois lignes de contexte, comme git diff.
+- **Inverser** : échange le texte original et le texte modifié.
+
+## Utilisations courantes
+
+- Vérifier ce qu'un formateur ou un refactoring a modifié.
+- Comparer un fichier de configuration entre deux environnements.
+- Relire les changements d'un texte qui n'est pas sous contrôle de version.

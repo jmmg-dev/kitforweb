@@ -1,5 +1,5 @@
 import { faker } from "@faker-js/faker/locale/en";
-import { fail, ok, type ConvertResult } from "../convert/result";
+import { failWith, ok, type ConvertResult } from "../convert/result";
 import { parseJsonStrict } from "./parse";
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
@@ -106,11 +106,12 @@ export interface MockOptions {
 export function generateMock(json: string, { count, seed }: MockOptions): ConvertResult {
   const parsed = parseJsonStrict(json);
   if (!parsed.ok) return parsed.result;
-  if (!Number.isInteger(count) || count < 1 || count > 1000) return fail("Count must be between 1 and 1000.");
+  if (!Number.isInteger(count) || count < 1 || count > 1000)
+    return failWith("mockCount", "Count must be between 1 and 1000.");
   const sample = parsed.value as Json;
   const template = Array.isArray(sample) ? mergeTemplate(sample) : sample;
   if (template === null || typeof template !== "object")
-    return fail("The sample must be an object or an array of objects.");
+    return failWith("objectsExpected", "The sample must be an object or an array of objects.");
   faker.seed(seed ?? Date.now());
   // With a seed, dates are relative to a fixed day so results are reproducible.
   faker.setDefaultRefDate(seed === undefined ? new Date() : new Date("2026-01-01T00:00:00Z"));

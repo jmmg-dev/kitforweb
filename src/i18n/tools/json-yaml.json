@@ -2,6 +2,7 @@
   "en": {
     "name": "JSON ↔ YAML",
     "short": "Convert JSON to YAML and back, with syntax errors located.",
+    "keywords": "config, validate",
     "title": "JSON to YAML converter (and YAML to JSON)",
     "description": "Convert JSON to YAML and YAML to JSON online, for GitHub Actions, docker-compose, Kubernetes or OpenAPI. YAML indentation errors are shown with their line. 100% in your browser.",
     "h1": "JSON ↔ YAML converter",
@@ -13,6 +14,7 @@
   "es": {
     "name": "JSON ↔ YAML",
     "short": "Convierte JSON a YAML y viceversa, con los errores de sintaxis localizados.",
+    "keywords": "convertir, validar, configuración, sangría",
     "title": "Convertir JSON a YAML (y YAML a JSON)",
     "description": "Convierte JSON a YAML y YAML a JSON online, para GitHub Actions, docker-compose, Kubernetes u OpenAPI. Los errores de indentación del YAML se muestran con su línea. 100% en tu navegador.",
     "h1": "Conversor JSON ↔ YAML",
@@ -24,17 +26,25 @@
   "fr": {
     "name": "JSON ↔ YAML",
     "short": "Convertissez du JSON en YAML et inversement, avec erreurs d'indentation signalées.",
+    "keywords": "convertir, valider, configuration, indentation",
     "title": "Convertisseur JSON vers YAML (et YAML vers JSON)",
     "description": "Convertissez JSON en YAML et YAML en JSON en ligne, pour GitHub Actions, docker-compose ou Kubernetes. Les erreurs d'indentation sont signalées. 100 % dans votre navigateur.",
     "h1": "Convertisseur JSON ↔ YAML",
-    "lead": "Convertissez dans les deux sens avec le bouton Inverser."
+    "lead": "Convertissez dans les deux sens avec le bouton Inverser.",
+    "placeholder": "Collez ou déposez un JSON (ou un YAML après avoir appuyé sur Inverser)…",
+    "indent": "Indentation",
+    "spaces": "{n} espaces"
   },
   "pt": {
     "name": "JSON ↔ YAML",
     "short": "Converta JSON em YAML e vice-versa, com erros de indentação marcados.",
+    "keywords": "converter, validar, configuração, indentação",
     "title": "Conversor de JSON para YAML (e YAML para JSON)",
     "description": "Converta JSON em YAML e YAML em JSON online, para GitHub Actions, docker-compose ou Kubernetes. Erros de indentação aparecem com a linha. 100% no seu navegador.",
     "h1": "Conversor JSON ↔ YAML",
-    "lead": "Converta nos dois sentidos com o botão Inverter."
+    "lead": "Converta nos dois sentidos com o botão Inverter.",
+    "placeholder": "Cole ou arraste um JSON (ou um YAML depois de clicar em Inverter)…",
+    "indent": "Indentação",
+    "spaces": "{n} espaços"
   }
 }

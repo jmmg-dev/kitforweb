@@ -24,7 +24,7 @@ test.describe("3.1 JSON", () => {
   test("JSON → TypeScript generates interfaces in a worker", async ({ page }) => {
     await openTool(page, "/en/json-to-typescript");
     await loadExample(page);
-    await expect(converterOutput(page)).toContainText("export interface User {", { timeout: 20_000 });
+    await expect(converterOutput(page)).toContainText("export interface Root {", { timeout: 20_000 });
     await expect(converterOutput(page)).toContainText("email?:");
   });
 

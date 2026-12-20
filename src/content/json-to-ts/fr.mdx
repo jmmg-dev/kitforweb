@@ -1,0 +1,71 @@
+export const faq = [
+  {
+    q: "Comment détermine-t-on les champs facultatifs ?",
+    a: "Les éléments d'un tableau sont comparés : si une clé est absente d'au moins un objet, la propriété est déclarée facultative (champ?: type). Un seul objet ne fournit pas assez d'informations pour le déduire : saisissez plusieurs exemples représentatifs.",
+  },
+  {
+    q: "Que se passe-t-il avec les valeurs null et les tableaux mixtes ?",
+    a: "Un champ toujours null est typé null ; s'il n'est null que dans certains éléments, il est typé comme une union avec null. Un tableau contenant des nombres et des chaînes est typé Array<number | string>.",
+  },
+  {
+    q: "Interface ou type : lequel utiliser ?",
+    a: "Les deux décrivent la forme d'un objet. Les interfaces prennent en charge l'héritage (extends) et la fusion de déclarations, ce qui convient aux API publiques extensibles ; les alias de type peuvent aussi exprimer des unions, des intersections et des types mappés. Si vous n'avez besoin de rien de cela, suivez la convention de votre projet.",
+  },
+  {
+    q: "Peut-on générer du JSON à partir de types TypeScript ?",
+    a: "Oui. Cliquez sur Inverser et saisissez vos interfaces, types ou enums : l'outil construit un JSON qui les respecte, avec des valeurs plausibles selon le nom de chaque propriété. Il prend en charge les unions, les tableaux, les génériques, Record, Partial, Pick et Omit, et le résultat est déterministe : les mêmes types produisent le même JSON.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il analyse un **exemple de JSON** — une réponse d'API, une fixture, un fichier de configuration — et infère les **interfaces TypeScript** qui le décrivent. Chaque objet imbriqué produit sa propre interface nommée, de sorte que les types peuvent être réutilisés séparément.
+
+L'inférence est réalisée par [quicktype](https://quicktype.io) dans un Web Worker, un thread distinct de celui de l'interface : la page reste réactive avec de gros exemples et les données ne quittent jamais votre navigateur.
+
+## Comment l'utiliser
+
+1. Saisissez un objet JSON ou, de préférence, un **tableau contenant plusieurs exemples** de la même entité.
+2. Nommez le **type racine** (`User`, `Order`…). Les types imbriqués prennent le nom de leur clé.
+3. Choisissez entre `interface` et `type`, et activez `readonly` si les données ne sont pas modifiées après leur création.
+4. Copiez le résultat dans votre projet.
+
+## Exemple
+
+```json
+[{ "id": 1, "email": "ada@example.com" }, { "id": 2 }]
+```
+
+devient
+
+```ts
+export interface User {
+  id: number;
+  email?: string;
+}
+```
+
+## De TypeScript à JSON
+
+Cliquez sur **Inverser** pour réaliser l'opération inverse : saisissez des **interfaces, des alias de type ou des enums** et obtenez un **JSON d'exemple** qui les respecte, utilisable comme fixture, comme réponse d'API simulée ou comme corps de requête.
+
+```ts
+interface User {
+  id: number;
+  email: string;
+  roles: ("admin" | "editor")[];
+}
+```
+
+devient
+
+```json
+{ "id": 1, "email": "ada@example.com", "roles": ["admin"] }
+```
+
+Le champ **Type racine** définit le type de départ. S'il est vide ou n'existe pas, l'outil utilise le type dont aucun autre ne dépend. Désactivez **Champs optionnels** pour omettre les propriétés `champ?:`.
+
+## Conseils
+
+- L'inférence ne connaît que ce qui figure dans l'exemple : incluez un cas de chaque variante que l'API peut renvoyer.
+- Les types TypeScript disparaissent à la compilation. Pour valider à l'exécution, générez un JSON Schema à partir de vos données avec le [validateur JSON Schema](/fr/valider-json-schema) et exportez-le vers Zod.

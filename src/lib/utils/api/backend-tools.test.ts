@@ -116,11 +116,16 @@ describe("SQL → ER diagram", () => {
   it("generates a Mermaid erDiagram", () => {
     const m = toMermaidEr(parseSchema(ddl));
     expect(m.split("\n")[0]).toBe("erDiagram");
-    expect(m).toContain('users ||--|{ orders : "user_id"');
-    expect(m).toContain('users ||--|| profiles : "user_id"');
+    expect(m).toContain('users ||--o{ orders : "user_id"');
+    expect(m).toContain('users ||--o| profiles : "user_id"');
     expect(m).toContain("VARCHAR(255) email UK");
-    expect(m).toContain("NUMERIC(10-2) total");
+    expect(m).toContain("NUMERIC(10,2) total");
     expect(m).toContain('TIMESTAMP created_at "nullable"');
+  });
+
+  it("draws an optional parent when the foreign key accepts NULL", () => {
+    const m = toMermaidEr(parseSchema("CREATE TABLE a (id INT PRIMARY KEY, boss_id INT REFERENCES a(id));"));
+    expect(m).toContain('a |o--o{ a : "boss_id"');
   });
 
   it("returns an empty schema when there is no CREATE TABLE", () => {
@@ -161,7 +166,7 @@ describe("XML", () => {
     expect(jsonToXml("[1]", { attributePrefix: "@_" }).ok).toBe(false);
     expect(jsonToXml('{"a":1,"b":2}', { attributePrefix: "@_" })).toMatchObject({
       ok: true,
-      warnings: [expect.any(String)],
+      warnings: [{ code: "xmlSingleRoot" }],
     });
   });
 

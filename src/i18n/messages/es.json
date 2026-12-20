@@ -84,6 +84,27 @@
     "invalidAttributeName": "«{name}» no es un nombre de atributo válido.",
     "attributeRepeated": "El atributo «{name}» está repetido en la misma etiqueta."
   },
+  "inputErrors": {
+    "emptyInput": "La entrada está vacía.",
+    "emptyArray": "El array está vacío.",
+    "objectsExpected": "El JSON debe ser un objeto o un array de objetos.",
+    "noRows": "El CSV no tiene filas de datos: necesita una línea de cabecera y al menos una más.",
+    "csvMissingQuotes": "Un campo entrecomillado no se cierra: falta la comilla doble final.",
+    "csvInvalidQuotes": "Hay texto después de la comilla doble que cierra un campo. Dentro de un campo, la comilla doble se escribe dos veces.",
+    "csvFields": "La fila tiene {found, plural, one {# campo} other {# campos}}, pero la cabecera tiene {expected}.",
+    "mockCount": "El número de registros debe estar entre 1 y 1000.",
+    "xmlObject": "El JSON debe ser un objeto: sus claves se convierten en los elementos del XML.",
+    "xmlSingleRoot": "Un documento XML necesita un único elemento raíz y el JSON tiene varias claves en el primer nivel.",
+    "percentNear": "Codificación porcentual incorrecta cerca de «{text}».",
+    "percentDigits": "El signo % debe ir seguido de dos dígitos hexadecimales.",
+    "percentUtf8": "Codificación porcentual incorrecta: los bytes no forman una secuencia UTF-8 válida.",
+    "tsComment": "Comentario sin cerrar.",
+    "tsString": "Cadena sin cerrar.",
+    "tsChar": "Carácter inesperado «{char}».",
+    "tsExpected": "Se esperaba {kind, select, name {un nombre} declaration {una declaración interface, type o enum} member {un miembro del enum} number {un número} type {un tipo} property {un nombre de propiedad} other {«{symbol}»}}, pero se ha encontrado {end, select, true {el final de la entrada} other {«{found}»}}.",
+    "tsNoTypes": "La entrada no contiene ninguna interface, type o enum.",
+    "tsUnknownType": "Tipo desconocido «{name}»: su valor queda como null."
+  },
   "common": {
     "copy": "Copiar",
     "copied": "Copiado",

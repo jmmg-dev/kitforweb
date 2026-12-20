@@ -44,8 +44,8 @@ describe("tool registry", () => {
     for (const tool of tools) if (tool.sensitive) expect(tool.shareable, tool.id).toBe(false);
   });
 
-  it.each(toolIds)("%s has SEO content in English and Spanish", (id) => {
-    for (const locale of ["en", "es"]) {
+  it.each(toolIds)("%s has SEO content in English and Spanish, and in every language once published", (id) => {
+    for (const locale of tools.some((tool) => tool.id === id) ? locales : ["en", "es"]) {
       expect(existsSync(join(process.cwd(), "src/content", id, `${locale}.mdx`)), `${id}/${locale}.mdx`).toBe(true);
     }
   });

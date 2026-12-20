@@ -31,16 +31,16 @@ export const unicode = defineTool({
   description:
     "Inspect the characters of a text: code point, category and UTF-8 bytes. Finds invisible characters and look-alikes.",
   input: { text: text("The text to inspect.") },
-  run({ text: main }) {
+  run({ text: main }, { t }) {
     const chars = analyzeText(main, MAX_CHARS);
     const invisible = chars.filter((c) => c.invisible).length;
     return {
-      lines: [`${invisible} invisible characters in the first ${chars.length}`],
+      lines: [t("invisible", { count: invisible, total: chars.length })],
       code: [
         {
           lang: "text",
           text: chars
-            .map((c) => `${c.invisible ? "(invisible)" : c.char}  ${c.label}  ${c.name ?? c.category}  ${c.utf8}`)
+            .map((c) => `${c.invisible ? t("invisibleChar") : c.char}  ${c.label}  ${c.name ?? c.category}  ${c.utf8}`)
             .join("\n"),
         },
       ],
@@ -55,11 +55,11 @@ export const punycode = defineTool({
     to: z.enum(["ascii", "unicode"]).describe('Target: "ascii" gives the xn-- form.'),
     domains: text("One domain per line."),
   },
-  run({ to, domains }) {
+  run({ to, domains }, { page }) {
     const { output, errors } = convertLines(domains, to === "ascii");
     return {
       valid: errors.length === 0,
-      lines: errors.length ? [`Lines that are not valid domains: ${errors.join(", ")}`] : [],
+      lines: errors.length ? [page("lineErrors", { lines: errors.join(", ") })] : [],
       code: [{ lang: "text", text: output }],
       link: { main: domains, direction: to === "ascii" ? "0" : "1" },
     };
@@ -77,20 +77,20 @@ export const numberBase = defineTool({
     radix: z.enum(["2", "8", "10", "16"]).optional().describe("Base of the number (default 10)."),
     byte_format: z.enum(["hex", "binary", "decimal"]).optional().describe("Format of the bytes (default hex)."),
   },
-  run({ action, input, radix: r = "10", byte_format: format = "hex" }) {
+  run({ action, input, radix: r = "10", byte_format: format = "hex" }, { t, page }) {
     if (action === "number") {
       const radix = RADIX[r];
       const link = { mode: "number", source: { radix, text: input } };
       const n = parseInteger(input, radix);
-      if (!n.ok) return { valid: false, lines: [`It is not an integer in base ${radix}.`], link };
-      const lines = Object.values(RADIX).map((base) => `base ${base}: ${formatInteger(n.value, base)}`);
+      if (!n.ok) return { valid: false, lines: [page("invalidDigits", { base: radix })], link };
+      const lines = Object.values(RADIX).map((base) => t("base", { base, value: formatInteger(n.value, base) }));
       return { valid: true, lines, link };
     }
     const toText = action === "bytes_to_text";
     const link = { mode: "text", main: input, direction: toText ? "toText" : "toBytes", format };
     if (!toText) return { valid: true, code: [{ lang: "text", text: textToBytes(input, format) }], link };
     const decoded = bytesToText(input, format);
-    if (!decoded.ok) return { valid: false, lines: ["The bytes are not valid UTF-8 text."], link };
+    if (!decoded.ok) return { valid: false, lines: [page(`errors.${decoded.error}`)], link };
     return { valid: true, code: [{ lang: "text", text: decoded.text }], link };
   },
 });
@@ -102,7 +102,7 @@ export const gzip = defineTool({
     input: text("The text, or the compressed data in Base64."),
     format: z.enum(["gzip", "deflate", "deflate-raw"]).optional().describe("Default: gzip; detected when reading."),
   },
-  async run({ mode, input, format }) {
+  async run({ mode, input, format }, { t, page }) {
     if (mode === "compress") {
       const r = await compressText(input, format ?? "gzip");
       const link = { main: input, direction: "0", format: format ?? "gzip" };
@@ -110,8 +110,8 @@ export const gzip = defineTool({
     }
     const link = { main: input, direction: "1", format: format ?? "auto" };
     const r = await decompressBase64(input, format ?? "auto");
-    if (!r.ok) return { valid: false, lines: ["It cannot be decompressed into text."], link };
-    return { valid: true, lines: [`Format: ${r.format}`], code: [{ lang: "text", text: r.text }], link };
+    if (!r.ok) return { valid: false, lines: [page(`errors.${r.error}`)], link };
+    return { valid: true, lines: [t("format", { format: r.format })], code: [{ lang: "text", text: r.text }], link };
   },
 });
 
@@ -121,10 +121,10 @@ export const timestamp = defineTool({
     input: text("The timestamp or the date."),
     unit: z.enum(["auto", "s", "ms", "us", "ns"]).optional().describe("Unit of the timestamp (default auto)."),
   },
-  run({ input, unit = "auto" }, { locale }) {
+  run({ input, unit = "auto" }, { locale, page }) {
     const link = { main: input, unit };
     const r = parseTimeInput(input, unit);
-    if (!r.ok) return { valid: false, lines: ["It is not a timestamp or a date."], link };
+    if (!r.ok) return { valid: false, lines: [page(`errors.${r.error}`)], link };
     const { seconds, milliseconds, iso, utc, relative, dayOfWeek, week } = formatTime(
       r.date,
       locale,
@@ -146,13 +146,13 @@ export const timezones = defineTool({
     from: z.string().max(60).describe("Source IANA zone, such as Europe/Madrid."),
     to: z.array(z.string().max(60)).min(1).max(20).describe("Target IANA zones."),
   },
-  run({ local, from: reference, to }, { locale }) {
+  run({ local, from: reference, to }, { locale, t }) {
     const unknown = [reference, ...to].filter((zone) => !isTimeZone(zone));
-    if (unknown.length) return { valid: false, lines: [`Unknown time zones: ${unknown.join(", ")}`] };
+    if (unknown.length) return { valid: false, lines: [t("unknownZones", { list: unknown.join(", ") })] };
     const zones = [...new Set([reference, ...to])];
     const link = { zones: JSON.stringify(zones), reference, local };
     const date = zonedTimeToUtc(local, reference);
-    if (!date) return { valid: false, lines: ["The date is not valid."] };
+    if (!date) return { valid: false, lines: [t("invalidDate")] };
     const lines = timeInZones(date, zones, locale, reference).map(
       (z) => `${z.zone}: ${z.date} ${z.time} (${z.offset})`,
     );
@@ -180,15 +180,18 @@ export const dateDiff = defineTool({
     hours: amount,
     minutes: amount,
   },
-  run({ action, start: from, end: to, ...amounts }) {
+  run({ action, start: from, end: to, ...amounts }, { locale, t }) {
     const start = withTime(from);
     if (action === "difference") {
-      if (!to) return { valid: false, lines: ['"end" is required for the difference.'] };
+      if (!to) return { valid: false, lines: [t("required", { name: "end" })] };
       const end = withTime(to);
       const { parts, totalDays, businessDays } = dateDifference(new Date(start), new Date(end));
-      const detail = Object.entries(parts).map(([unit, n]) => `${n} ${unit}`);
+      const detail = Object.entries(parts).map(([units, n]) =>
+        // "years" → "year", the name Intl gives the unit.
+        new Intl.NumberFormat(locale, { style: "unit", unit: units.slice(0, -1), unitDisplay: "long" }).format(n),
+      );
       return {
-        lines: [detail.join(", "), `${totalDays} days, ${businessDays} of them working days`],
+        lines: [detail.join(", "), t("workingDays", { days: totalDays, working: businessDays })],
         link: { start, end },
       };
     }
@@ -204,10 +207,10 @@ export const cron = defineTool({
   input: {
     expression: z.string().min(1).max(200).describe("5 or 6 fields, or a macro such as @daily."),
   },
-  run({ expression }, { locale }) {
+  run({ expression }, { locale, t }) {
     const link = { main: expression, zone: "UTC" };
     const r = analyzeCron(expression, locale, { count: 5, tz: "UTC" });
     if (!r.ok) return { valid: false, lines: [r.error], link };
-    return { valid: true, lines: [r.description, ...r.next.map((d) => `next (UTC): ${d.toISOString()}`)], link };
+    return { valid: true, lines: [r.description, ...r.next.map((d) => t("nextRun", { date: d.toISOString() }))], link };
   },
 });

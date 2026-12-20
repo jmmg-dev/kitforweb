@@ -1,0 +1,29 @@
+export const faq = [
+  {
+    q: "Le SVG optimisé aura-t-il le même aspect ?",
+    a: "Oui, à condition que la précision soit suffisante pour son échelle, car l'arrondi des coordonnées est la seule option qui entraîne une perte perceptible. Deux décimales suffisent pour des icônes ; pour de grandes illustrations aux détails fins, utilisez-en trois ou plus. Comparez les aperçus pour le confirmer.",
+  },
+  {
+    q: "Pourquoi conserver le viewBox ?",
+    a: "Parce qu'il définit le système de coordonnées du dessin. Sans viewBox, modifier width ou height avec CSS recadre le SVG au lieu de le redimensionner. Ne le supprimez que si le graphique est toujours utilisé à sa taille d'origine.",
+  },
+  {
+    q: "Mon fichier est-il envoyé ?",
+    a: "Non. SVGO s'exécute dans un Web Worker de votre navigateur : les logos et illustrations non publiés ne quittent jamais votre appareil.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il optimise des fichiers SVG avec **SVGO**, la bibliothèque utilisée par de nombreux outils de build. Les applications de conception exportent des informations dont le navigateur n'a pas besoin pour le rendu : métadonnées de l'éditeur, commentaires, groupes vides, attributs à leur valeur par défaut ou coordonnées à six décimales. Les supprimer réduit la taille sans changer le dessin.
+
+## Options
+
+- **Précision** : nombre de décimales conservées dans les coordonnées. Moins de décimales réduisent davantage la taille, au détriment de l'exactitude.
+- **Multipass** : répète l'optimisation jusqu'à ce qu'un passage n'apporte plus de réduction.
+- **Indenter** : génère un résultat lisible au lieu d'une seule ligne.
+- **viewBox** et **title** : conservés par défaut ; le premier permet de redimensionner le graphique et le second est son texte accessible.
+
+## Quand est-ce important ?
+
+La réduction dépend du programme d'origine : plus il exporte de métadonnées et de groupes imbriqués, plus elle est grande. Elle compte surtout pour les icônes insérées dans le HTML, car leur poids s'ajoute à chaque page et n'est pas mis en cache séparément.

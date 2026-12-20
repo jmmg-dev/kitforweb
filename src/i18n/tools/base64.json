@@ -2,6 +2,7 @@
   "en": {
     "name": "Base64",
     "short": "Encode and decode text and files in Base64 and Base64URL.",
+    "keywords": "text, binary, decoder, encoder",
     "title": "Base64 encode and decode online (text and files)",
     "description": "Encode and decode Base64 and Base64URL online, from text or files, with UTF-8 support, data URLs and image preview. Decoded binary files can be downloaded. 100% in your browser.",
     "h1": "Base64 encoder and decoder",
@@ -23,6 +24,7 @@
   "es": {
     "name": "Base64",
     "short": "Codifica y decodifica texto y archivos en Base64 y Base64URL.",
+    "keywords": "codificar, decodificar, descodificar, imagen, archivo, fichero, texto, binario",
     "title": "Codificar y decodificar Base64 online (texto y archivos)",
     "description": "Codifica y decodifica Base64 y Base64URL online, de texto o archivos, con soporte UTF-8, data URLs y vista previa de imágenes. Los archivos binarios decodificados se pueden descargar. 100% en tu navegador.",
     "h1": "Codificar y decodificar Base64",
@@ -44,17 +46,45 @@
   "fr": {
     "name": "Base64",
     "short": "Encodez et décodez du Base64 et Base64URL, texte et fichiers.",
+    "keywords": "encoder, décoder, image, fichier, texte, binaire",
     "title": "Encoder et décoder Base64 en ligne (texte et fichiers)",
     "description": "Encodez et décodez Base64 et Base64URL en ligne, texte ou fichiers, avec UTF-8, data URL et aperçu des images. 100 % dans votre navigateur.",
     "h1": "Encodeur et décodeur Base64",
-    "lead": "Encodez un texte ou un fichier en Base64, ou décodez du Base64."
+    "lead": "Encodez un texte ou un fichier en Base64, ou décodez du Base64.",
+    "plain": "Texte",
+    "mode": "Mode",
+    "encode": "Encoder",
+    "decode": "Décoder",
+    "encodeFile": "Encoder un fichier",
+    "placeholderEncode": "Saisissez ou collez le texte à encoder…",
+    "placeholderDecode": "Collez du Base64, du Base64URL ou une URL data:…",
+    "errors": {
+      "alphabet": "L'entrée contient des caractères étrangers à l'alphabet Base64.",
+      "length": "Longueur non valide : la chaîne est peut-être tronquée."
+    },
+    "binary": "Données binaires",
+    "preview": "Image décodée"
   },
   "pt": {
     "name": "Base64",
     "short": "Codifique e decodifique Base64 e Base64URL, texto e arquivos.",
+    "keywords": "codificar, decodificar, imagem, arquivo, texto, binário",
     "title": "Codificar e decodificar Base64 online (texto e arquivos)",
     "description": "Codifique e decodifique Base64 e Base64URL online, de texto ou arquivos, com UTF-8, data URLs e pré-visualização de imagens. 100% no seu navegador.",
     "h1": "Codificador e decodificador Base64",
-    "lead": "Codifique um texto ou arquivo em Base64, ou decodifique Base64."
+    "lead": "Codifique um texto ou arquivo em Base64, ou decodifique Base64.",
+    "plain": "Texto",
+    "mode": "Modo",
+    "encode": "Codificar",
+    "decode": "Decodificar",
+    "encodeFile": "Codificar um arquivo",
+    "placeholderEncode": "Digite ou cole o texto a codificar…",
+    "placeholderDecode": "Cole Base64, Base64URL ou uma URL data:…",
+    "errors": {
+      "alphabet": "A entrada contém caracteres fora do alfabeto Base64.",
+      "length": "Comprimento inválido: a string pode estar truncada."
+    },
+    "binary": "Dados binários",
+    "preview": "Imagem decodificada"
   }
 }

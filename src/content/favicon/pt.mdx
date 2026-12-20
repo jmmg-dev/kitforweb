@@ -1,0 +1,34 @@
+export const faq = [
+  {
+    q: "Ainda preciso do favicon.ico?",
+    a: "Sim. Alguns navegadores, leitores de RSS e outras ferramentas solicitam /favicon.ico diretamente, sem analisar o HTML. O arquivo gerado contém versões de 16, 32 e 48 px; os navegadores modernos usam favicon.svg quando ele está declarado.",
+  },
+  {
+    q: "O que é um ícone maskable?",
+    a: "Um ícone preparado para que o Android o recorte com a forma definida pelo dispositivo, como um círculo. Ele tem um fundo opaco até as bordas e coloca o logo na zona segura central, de modo que o recorte não afete o desenho.",
+  },
+  {
+    q: "Meu logo é enviado?",
+    a: "Não. Os ícones são renderizados em um canvas no seu navegador e o ZIP é gerado localmente com JSZip.",
+  },
+];
+
+## O que ele faz?
+
+A partir de **uma única imagem**, gera os **ícones que cada plataforma solicita**, além dos arquivos que os declaram:
+
+| Arquivo | Tamanho | Usado por |
+| --- | --- | --- |
+| favicon.ico | 16, 32, 48 | Navegadores, ferramentas antigas |
+| favicon.svg | vetorial | Navegadores modernos (se a origem for SVG) |
+| apple-touch-icon.png | 180 | Tela de início do iOS |
+| icon-192.png, icon-512.png | 192, 512 | Android, instalação de PWA |
+| icon-maskable-512.png | 512 | Ícones adaptativos do Android |
+| site.webmanifest | — | Metadados da PWA |
+
+Também gera as **tags link** para o `head` da sua página e permite baixar o conjunto completo em um **ZIP**.
+
+## Dicas
+
+- Use um **SVG** ou um PNG quadrado de pelo menos 512 px: ampliar uma imagem menor gera ícones borrados.
+- Os detalhes finos se perdem em 16 px. Se o seu logo os tiver, prepare uma versão simplificada para os tamanhos de 16 e 32 px.

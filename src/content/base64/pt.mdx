@@ -1,0 +1,33 @@
+export const faq = [
+  {
+    q: "Base64 é criptografia?",
+    a: "Não. É uma codificação reversível sem chave: qualquer pessoa pode decodificá-la. Sua finalidade é representar dados binários com caracteres ASCII para transportá-los em formatos de texto como JSON, HTML ou e-mail.",
+  },
+  {
+    q: "Qual é a diferença entre Base64 e Base64URL?",
+    a: "O alfabeto. O Base64URL substitui + por - e / por _, que têm significado próprio nas URLs, e costuma omitir o preenchimento =. Assim, o resultado pode ser usado em uma URL ou em um nome de arquivo sem outra codificação. É a variante usada pelos JWTs.",
+  },
+  {
+    q: "Por que os caracteres acentuados são decodificados errado em outros sistemas?",
+    a: "Por uma diferença na codificação de caracteres. A função btoa do navegador trabalha com Latin-1, enquanto a maioria dos sistemas espera UTF-8. Esta ferramenta converte o texto para UTF-8 antes de codificá-lo.",
+  },
+];
+
+## O que ele faz?
+
+**Codifica** texto ou arquivos em Base64 e **decodifica** Base64 para texto, imagens ou arquivos. Aceita:
+
+- Texto **UTF-8**, inclusive caracteres acentuados e emojis.
+- **Base64URL** (`-` e `_`, sem preenchimento), a variante usada pelos JWTs.
+- **Data URLs** (`data:image/png;base64,…`) nos dois sentidos.
+- **Arquivos** de qualquer tipo, com pré-visualização das imagens e download dos dados binários decodificados.
+
+## Como usar
+
+1. Para codificar, insira texto ou clique em **Codificar um arquivo**.
+2. Para decodificar, mude para **Decodificar** e insira Base64, Base64URL ou uma data URL. Os espaços e as quebras de linha são ignorados.
+3. Clique em **Inverter** para usar o resultado como entrada no modo oposto.
+
+## Efeito no tamanho
+
+Cada caractere Base64 representa 6 bits, portanto cada 3 bytes (24 bits) se tornam 4 caracteres: o resultado é cerca de **33% maior** que o original. Além disso, uma imagem incorporada como data URL não pode ser armazenada em cache separadamente do documento, por isso convém reservar essa técnica para ícones pequenos.

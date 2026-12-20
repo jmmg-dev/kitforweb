@@ -20,6 +20,7 @@ import { FAVORITES_BOOT_STYLE_ID } from "@/lib/layout-prefs";
 const FAVORITES_ON_TEXT = "[html[data-favorites=on]_&]:text-primary";
 import { homePath, mcpPath, supportPath, toolPath } from "@/lib/routes";
 import { matchesQuery } from "@/lib/utils/search/match";
+import { searchWords } from "@/lib/utils/search/words";
 import { workspaceActions } from "@/lib/workspace-store";
 import { cn } from "cn";
 import { useIde } from "./ide-context";
@@ -240,7 +241,7 @@ export function Explorer() {
       matchesQuery(query, [
         t(`tools.${tool.id}.name`),
         t(`tools.${tool.id}.short`),
-        ...tool.keywords,
+        ...searchWords(tool, t),
         tool.slugs[locale],
       ]);
     return new Set(tools.filter(match).map((x) => x.id));

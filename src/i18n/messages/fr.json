@@ -84,6 +84,27 @@
     "invalidAttributeName": "« {name} » n’est pas un nom d’attribut valide.",
     "attributeRepeated": "L’attribut « {name} » est répété dans la même balise."
   },
+  "inputErrors": {
+    "emptyInput": "L’entrée est vide.",
+    "emptyArray": "Le tableau est vide.",
+    "objectsExpected": "Le JSON doit être un objet ou un tableau d’objets.",
+    "noRows": "Le CSV ne contient aucune ligne de données : il faut une ligne d’en-tête et au moins une autre ligne.",
+    "csvMissingQuotes": "Un champ entre guillemets n’est jamais fermé : le guillemet double final est absent.",
+    "csvInvalidQuotes": "Du texte suit le guillemet double qui ferme un champ. Dans un champ, le guillemet double s’écrit deux fois.",
+    "csvFields": "La ligne comporte {found, plural, one {# champ} other {# champs}}, mais l’en-tête en comporte {expected}.",
+    "mockCount": "Le nombre d’enregistrements doit être compris entre 1 et 1000.",
+    "xmlObject": "Le JSON doit être un objet : ses clés deviennent les éléments du XML.",
+    "xmlSingleRoot": "Un document XML exige un élément racine unique, et le JSON comporte plusieurs clés au premier niveau.",
+    "percentNear": "Encodage pourcent incorrect près de « {text} ».",
+    "percentDigits": "Le signe % doit être suivi de deux chiffres hexadécimaux.",
+    "percentUtf8": "Encodage pourcent incorrect : les octets ne forment pas une séquence UTF-8 valide.",
+    "tsComment": "Commentaire non fermé.",
+    "tsString": "Chaîne non fermée.",
+    "tsChar": "Caractère inattendu « {char} ».",
+    "tsExpected": "{kind, select, name {Un nom était attendu} declaration {Une déclaration interface, type ou enum était attendue} member {Un membre de l’enum était attendu} number {Un nombre était attendu} type {Un type était attendu} property {Un nom de propriété était attendu} other {« {symbol} » était attendu}}, mais {end, select, true {la fin de l’entrée a été atteinte} other {« {found} » a été trouvé}}.",
+    "tsNoTypes": "L’entrée ne contient aucune interface, aucun type ni aucun enum.",
+    "tsUnknownType": "Type inconnu « {name} » : sa valeur reste null."
+  },
   "common": {
     "copy": "Copier",
     "copied": "Copié",

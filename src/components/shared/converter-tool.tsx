@@ -9,7 +9,7 @@ import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { handoff } from "@/lib/handoff";
 import type { DataKind } from "@/lib/utils/detect/detectors";
-import { errorMessage, fail, type ConvertResult } from "@/lib/utils/convert/result";
+import { errorMessage, fail, translated, type ConvertResult } from "@/lib/utils/convert/result";
 import { cn } from "cn";
 import { CodeEditor, type EditorDiagnostic, type EditorLanguage } from "./code-editor";
 import { FileDrop, FileOpenButton } from "./file-drop";
@@ -80,6 +80,7 @@ export function ConverterTool({
   const tc = useTranslations("common");
   const tj = useTranslations("jsonErrors");
   const tx = useTranslations("xmlErrors");
+  const ti = useTranslations("inputErrors");
   const [input, setInput] = useToolInput(toolId, "");
   // Remembered with the input, which only makes sense in its direction. Content from the smart
   // detector opens in the one whose input reads its kind instead (YAML → JSON).
@@ -104,11 +105,10 @@ export function ConverterTool({
   const exampleFor = (d: number) => (typeof example === "function" ? example(d) : example);
 
   // A JSON or XML syntax error is translated and marked in the input, like in the JSON Formatter.
-  // "xmlErrors" is only loaded by the XML tools (`messages` in the registry), the only ones that return its codes.
+  // "xmlErrors" and "inputErrors" are only loaded by the tools that return their codes (`messages` in the registry).
   const errorText = useCallback(
-    (r: Extract<ConvertResult, { ok: false }>) =>
-      !r.code ? r.error : tj.has(r.code) ? tj(r.code) : tx.has(r.code) ? tx(r.code, r.params) : r.error,
-    [tj, tx],
+    (r: Extract<ConvertResult, { ok: false }>) => translated({ ...r, text: r.error }, [tj, tx, ti]),
+    [tj, tx, ti],
   );
   const inputDiagnostics = useMemo<EditorDiagnostic[]>(
     () =>
@@ -189,12 +189,14 @@ export function ConverterTool({
                   className="shrink-0 space-y-1 border-b bg-warning/10 px-3 py-2 text-xs text-warning"
                   data-testid="converter-warnings"
                 >
-                  {result.warnings.map((w) => (
-                    <li key={w} className="flex items-start gap-2">
-                      <TriangleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                      {w}
-                    </li>
-                  ))}
+                  {result.warnings
+                    .map((w) => translated(w, [ti]))
+                    .map((w) => (
+                      <li key={w} className="flex items-start gap-2">
+                        <TriangleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                        {w}
+                      </li>
+                    ))}
                 </ul>
               )}
               <div className="min-h-0 flex-1" data-testid="converter-output">

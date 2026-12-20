@@ -2,6 +2,7 @@
   "en": {
     "name": "JSON Diff",
     "short": "Compare two JSON documents and list the differences by path.",
+    "keywords": "versions, side by side, objects",
     "title": "JSON Diff: compare two JSON online",
     "description": "Compare two JSON documents and get the added, removed and changed values, identified by their path (user.address.city) and regardless of key order. 100% in your browser.",
     "h1": "JSON Diff",
@@ -23,6 +24,7 @@
   "es": {
     "name": "Comparar JSON",
     "short": "Compara dos documentos JSON y enumera las diferencias por ruta.",
+    "keywords": "comparar, diferencias, cambios, versiones, objetos, ruta, dos json",
     "title": "Comparar dos JSON online (JSON diff)",
     "description": "Compara dos documentos JSON y obtén los valores añadidos, eliminados y modificados, identificados por su ruta (user.address.city) y sin tener en cuenta el orden de las claves. 100% en tu navegador.",
     "h1": "Comparar JSON",
@@ -37,24 +39,52 @@
     "added": "Añadido",
     "removed": "Eliminado",
     "changed": "Modificado",
-    "addedCount": "{count} añadidos",
-    "removedCount": "{count} eliminados",
-    "changedCount": "{count} modificados"
+    "addedCount": "{count, plural, one {# añadido} other {# añadidos}}",
+    "removedCount": "{count, plural, one {# eliminado} other {# eliminados}}",
+    "changedCount": "{count, plural, one {# modificado} other {# modificados}}"
   },
   "fr": {
     "name": "Comparer JSON",
     "short": "Comparez deux JSON et listez les différences par chemin.",
+    "keywords": "comparer, différences, changements, versions, objets, chemin, deux json",
     "title": "Comparer deux JSON en ligne (JSON diff)",
     "description": "Comparez deux documents JSON et voyez ce qui a été ajouté, supprimé ou modifié, par chemin, sans tenir compte de l'ordre des clés. 100 % dans votre navigateur.",
     "h1": "Comparer JSON",
-    "lead": "Collez le JSON original et le modifié : chaque différence est listée par chemin."
+    "lead": "Collez le JSON original et le modifié : chaque différence est listée par chemin.",
+    "placeholder": "Collez ou déposez un JSON…",
+    "original": "Original",
+    "modified": "Modifié",
+    "differences": "Différences",
+    "hint": "Saisissez un document JSON dans chaque éditeur ou chargez l'exemple.",
+    "errorIn": "Le JSON {side} n'est pas valide.",
+    "identical": "Les deux documents sont équivalents.",
+    "added": "Ajouté",
+    "removed": "Supprimé",
+    "changed": "Modifié",
+    "addedCount": "{count, plural, one {# ajouté} other {# ajoutés}}",
+    "removedCount": "{count, plural, one {# supprimé} other {# supprimés}}",
+    "changedCount": "{count, plural, one {# modifié} other {# modifiés}}"
   },
   "pt": {
     "name": "Comparar JSON",
     "short": "Compare dois JSON e veja as diferenças por caminho.",
+    "keywords": "comparar, diferenças, alterações, mudanças, versões, objetos, caminho, dois json",
     "title": "Comparar dois JSON online (JSON diff)",
     "description": "Compare dois documentos JSON e veja o que foi adicionado, removido ou alterado, por caminho, ignorando a ordem das chaves. 100% no seu navegador.",
     "h1": "Comparar JSON",
-    "lead": "Cole o JSON original e o modificado: cada diferença aparece por caminho."
+    "lead": "Cole o JSON original e o modificado: cada diferença aparece por caminho.",
+    "placeholder": "Cole ou arraste um JSON…",
+    "original": "Original",
+    "modified": "Modificado",
+    "differences": "Diferenças",
+    "hint": "Insira um documento JSON em cada editor ou carregue o exemplo.",
+    "errorIn": "O JSON {side} não é válido.",
+    "identical": "Os dois documentos são equivalentes.",
+    "added": "Adicionado",
+    "removed": "Removido",
+    "changed": "Alterado",
+    "addedCount": "{count, plural, one {# adicionado} other {# adicionados}}",
+    "removedCount": "{count, plural, one {# removido} other {# removidos}}",
+    "changedCount": "{count, plural, one {# alterado} other {# alterados}}"
   }
 }

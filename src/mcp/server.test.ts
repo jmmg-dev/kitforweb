@@ -33,7 +33,7 @@ describe("MCP server", () => {
 
   it("answers with the result and a link that carries the content", async () => {
     const { text, url } = await call("json-format", { json: '{"a":1}', lang: "es" });
-    expect(text).toContain(`▣ ${site.name} · json_format\nValid.\n`);
+    expect(text).toContain(`\`❯▮ ${site.name} · json_format\`\nVálido.\n`);
     expect(text).toContain('```json\n{\n  "a": 1\n}\n```');
     expect(text).toContain("[Abrir en ");
     const [page, hash] = url.split("#");
@@ -49,14 +49,15 @@ describe("MCP server", () => {
   it("writes syntax errors in the user's language, with their position", async () => {
     const es = await call("json-format", { json: '{"a":1,}', lang: "es" });
     const en = await call("json-format", { json: '{"a":1,}' });
-    expect(es.text).toContain("Not valid.");
+    expect(es.text).toContain("No es válido.");
+    expect(en.text).toContain("Not valid.");
     expect(es.text).toMatch(/línea 1/);
     expect(en.text).toMatch(/line 1/);
   });
 
   it("keeps the original message of an error without a translation", async () => {
     const { text } = await call("json-yaml", { to: "json", input: "a: [1", lang: "es" });
-    expect(text).toContain("Not valid.");
+    expect(text).toContain("No es válido.");
     expect(text).toMatch(/flow/i);
   });
 

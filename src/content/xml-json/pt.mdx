@@ -1,0 +1,39 @@
+export const faq = [
+  {
+    q: "Como os atributos XML são representados em JSON?",
+    a: "Como chaves com um prefixo configurável, @_ por padrão, que os distingue dos elementos filhos: id=\"7\" gera a chave @_id. Se um elemento tiver texto além de atributos ou filhos, o texto é guardado na chave #text.",
+  },
+  {
+    q: "O que acontece com elementos repetidos?",
+    a: "Os elementos irmãos com o mesmo nome são agrupados em um array. Um elemento único não é, porque o XML não indica se ele pertence a uma lista. Se uma lista puder ter um único elemento, seu código deve lidar com as duas formas.",
+  },
+  {
+    q: "A conversão é reversível?",
+    a: "Sim. Com o mesmo prefixo, o JSON resultante gera um XML equivalente, inclusive os atributos. Os espaços de formatação podem variar, assim como a ordem dos atributos, que não é significativa em XML.",
+  },
+];
+
+## O que ele faz?
+
+**Converte XML para JSON** e **JSON para XML** mantendo as características do XML que não têm equivalente direto em JSON: atributos, texto misturado com elementos filhos, seções CDATA e comentários. Opcionalmente, converte valores como `42` ou `true` em número e booleano, já que todo conteúdo em XML é texto.
+
+É voltado para **serviços SOAP, integrações B2B, feeds RSS e APIs legadas**, em que os dados são trocados em XML e a aplicação trabalha com JSON.
+
+## Exemplo
+
+```xml
+<invoice number="INV-2026-042">
+  <total currency="EUR">1250.50</total>
+</invoice>
+```
+
+se torna
+
+```json
+{
+  "invoice": {
+    "@_number": "INV-2026-042",
+    "total": { "@_currency": "EUR", "#text": 1250.5 }
+  }
+}
+```

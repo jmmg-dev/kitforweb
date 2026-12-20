@@ -1,7 +1,8 @@
 import { z } from "zod";
 import type { Locale } from "@/i18n/routing";
-import type { ConvertResult } from "@/lib/utils/convert/result";
+import type { ConvertResult, ConvertWarning, MessageParams, Translator } from "@/lib/utils/convert/result";
 import type { ToolLinkData } from "@/lib/utils/share/tool-link";
+import type { McpMessageKey } from "./messages";
 
 /** Size limit of a request to the server, in kilobytes. */
 export const MAX_KB = 100;
@@ -28,7 +29,15 @@ export interface McpOutcome {
 
 export interface McpContext {
   locale: Locale;
-  /** Message of a failed conversion, with its position. JSON and XML errors come translated. */
+  /** Texts of the answers, in the user's language. */
+  t: (key: McpMessageKey, params?: MessageParams) => string;
+  /** Messages of the page of the tool. */
+  page: Translator;
+  /** Messages the pages share, by namespace ("regex"). */
+  shared: (namespace: string) => Translator;
+  /** Text of a warning, translated when it has a code. */
+  text: (message: ConvertWarning) => string;
+  /** Message of a failed conversion, translated when it has a code, and its position. */
   error: (result: Omit<Extract<ConvertResult, { ok: false }>, "ok">) => string;
 }
 
@@ -65,14 +74,14 @@ export function converted(
   if (!result.ok) return { valid: false, lines: [context.error(result)], link };
   return {
     valid: true,
-    lines: [...(result.warnings ?? []), ...(result.notes ?? [])],
+    lines: [...(result.warnings ?? []).map(context.text), ...(result.notes ?? [])],
     code: [{ lang, title, text: result.output }],
     link,
   };
 }
 
 /** A tool whose content must not leave the browser: the page opens with its options, without the secret. */
-export const onPage = (what: string, link: ToolLinkData = {}): McpOutcome => ({
-  lines: [`${what} It is done only on the page, in the user's browser: do not ask for the content or send it here.`],
+export const onPage = ({ t }: McpContext, what: McpMessageKey, link: ToolLinkData = {}): McpOutcome => ({
+  lines: [`${t(what)} ${t("onlyOnPage")}`],
   link,
 });

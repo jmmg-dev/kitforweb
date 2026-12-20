@@ -8,6 +8,7 @@ import { NumberField } from "@/components/shared/number-field";
 import { ToolShell } from "@/components/shared/tool-shell";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { useToolOption } from "@/hooks/use-tool-option";
 import { downloadBlob } from "@/lib/download";
 import { brandExamples, exampleFile } from "@/lib/examples";
 import { fileHandoff } from "@/lib/handoff";
@@ -15,6 +16,8 @@ import { canvasToBlob, createCanvas, loadImage } from "@/lib/image-canvas";
 import { openImageInTab } from "@/lib/preview-tab";
 import { formatBytes } from "@/lib/utils/format/bytes";
 import { outputName, savings, scaledSize } from "@/lib/utils/image/convert";
+
+const QUALITIES = Array.from({ length: 100 }, (_, i) => i + 1);
 
 interface Output {
   key: string;
@@ -40,8 +43,8 @@ export default function WebpConverter() {
       if (prev) URL.revokeObjectURL(prev.url);
       return f ? { file: f, url: URL.createObjectURL(f) } : null;
     });
-  const [quality, setQuality] = useState(80);
-  const [maxWidth, setMaxWidth] = useState(0);
+  const [quality, setQuality] = useToolOption("webp", "quality", 80, QUALITIES);
+  const [maxWidth, setMaxWidth] = useToolOption("webp", "maxWidth", 0);
   const [out, setOut] = useState<Output | { key: string; error: true } | null>(null);
   const key = file ? `${file.name}:${file.size}:${quality}:${maxWidth}` : "";
 
@@ -53,7 +56,7 @@ export default function WebpConverter() {
     const id = window.setTimeout(async () => {
       try {
         const img = await loadImage(file);
-        const size = scaledSize(img.width, img.height, Number.isFinite(maxWidth) ? maxWidth : 0);
+        const size = scaledSize(img.width, img.height, maxWidth > 0 ? maxWidth : 0);
         const [canvas, ctx] = createCanvas(size.width, size.height);
         ctx.drawImage(img.source, 0, 0, size.width, size.height);
         img.dispose();

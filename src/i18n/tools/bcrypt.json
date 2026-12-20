@@ -2,6 +2,7 @@
   "en": {
     "name": "Bcrypt",
     "short": "Generate the bcrypt hash of a password and verify a password against a hash.",
+    "keywords": "encrypt, login",
     "title": "Bcrypt hash generator and checker online",
     "description": "Generate the bcrypt hash of a password with the cost you choose and verify whether a password matches a bcrypt hash ($2a$, $2b$, $2y$). Everything runs in your browser: passwords are never sent.",
     "h1": "Bcrypt generator and checker",
@@ -27,6 +28,7 @@
   "es": {
     "name": "Bcrypt",
     "short": "Genera el hash bcrypt de una contraseña y verifica una contraseña contra un hash.",
+    "keywords": "contraseña, clave, cifrar, encriptar, verificar, comparar, coste, sal, rondas",
     "title": "Generador y verificador de hash bcrypt online",
     "description": "Genera el hash bcrypt de una contraseña con el coste que elijas y comprueba si una contraseña coincide con un hash bcrypt ($2a$, $2b$, $2y$). Todo se ejecuta en tu navegador: las contraseñas nunca se envían.",
     "h1": "Generador y verificador bcrypt",
@@ -52,17 +54,53 @@
   "fr": {
     "name": "Bcrypt",
     "short": "Hachez un mot de passe avec bcrypt et vérifiez un mot de passe.",
+    "keywords": "mot de passe, chiffrer, hacher, vérifier, comparer, coût, sel, tours",
     "title": "Générateur et vérificateur de hash bcrypt en ligne",
     "description": "Générez le hash bcrypt d'un mot de passe avec le coût choisi et vérifiez si un mot de passe correspond à un hash. 100 % dans votre navigateur.",
     "h1": "Générateur et vérificateur bcrypt",
-    "lead": "Créez un hash bcrypt ou vérifiez un mot de passe."
+    "lead": "Créez un hash bcrypt ou vérifiez un mot de passe.",
+    "hashTitle": "Générer une empreinte",
+    "verifyTitle": "Vérifier un mot de passe",
+    "password": "Mot de passe",
+    "tooLong": "bcrypt ne traite que les 72 premiers octets du mot de passe ; le reste est ignoré.",
+    "cost": "Coût",
+    "rounds": "itérations",
+    "costHint": "Chaque incrément de 1 double le temps de calcul. Les valeurs habituelles sur un serveur vont de 10 à 12.",
+    "errors": {
+      "cost": "Le coût doit être compris entre 4 et 15.",
+      "length": "Le mot de passe dépasse 72 octets.",
+      "hash": "Ce n'est pas une empreinte bcrypt valide."
+    },
+    "hash": "Empreinte bcrypt",
+    "version": "Version",
+    "salt": "Sel",
+    "match": "Le mot de passe correspond à l'empreinte",
+    "noMatch": "Le mot de passe ne correspond pas"
   },
   "pt": {
     "name": "Bcrypt",
     "short": "Gere o hash bcrypt de uma senha e verifique uma senha contra um hash.",
+    "keywords": "senha, criptografar, verificar, comparar, custo, sal, rodadas",
     "title": "Gerador e verificador de hash bcrypt online",
     "description": "Gere o hash bcrypt de uma senha com o custo escolhido e verifique se uma senha corresponde a um hash. 100% no seu navegador.",
     "h1": "Gerador e verificador bcrypt",
-    "lead": "Crie um hash bcrypt ou verifique uma senha."
+    "lead": "Crie um hash bcrypt ou verifique uma senha.",
+    "hashTitle": "Gerar um hash",
+    "verifyTitle": "Verificar uma senha",
+    "password": "Senha",
+    "tooLong": "O bcrypt só processa os primeiros 72 bytes da senha; o restante é ignorado.",
+    "cost": "Custo",
+    "rounds": "iterações",
+    "costHint": "Cada incremento de 1 dobra o tempo de cálculo. Os valores habituais em servidores ficam entre 10 e 12.",
+    "errors": {
+      "cost": "O custo deve estar entre 4 e 15.",
+      "length": "A senha tem mais de 72 bytes.",
+      "hash": "Não é um hash bcrypt válido."
+    },
+    "hash": "Hash bcrypt",
+    "version": "Versão",
+    "salt": "Salt",
+    "match": "A senha coincide com o hash",
+    "noMatch": "A senha não coincide"
   }
 }

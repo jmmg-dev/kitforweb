@@ -1,0 +1,37 @@
+export const faq = [
+  {
+    q: "Comment les objets imbriqués sont-ils convertis en colonnes ?",
+    a: "Ils sont aplatis avec la notation par points, car CSV est un format tabulaire qui n'admet pas l'imbrication : { \"address\": { \"city\": \"London\" } } produit la colonne address.city. Les tableaux utilisent l'index, comme tags.0 et tags.1. La conversion inverse interprète cette notation et reconstruit la structure d'origine.",
+  },
+  {
+    q: "Pourquoi Excel ouvre-t-il le CSV dans une seule colonne ?",
+    a: "Excel analyse le CSV avec le séparateur de liste des paramètres régionaux, qui est le point-virgule dans de nombreux pays européens, dont la France. Sélectionnez ce séparateur avant de télécharger le fichier.",
+  },
+  {
+    q: "Les nombres et les booléens sont-ils conservés lors de la conversion de CSV en JSON ?",
+    a: "Oui. CSV ne stocke pas les types, ils sont donc déduits du contenu : les cellules numériques et true/false sont converties dans leur type, et les cellules vides en null. C'est pourquoi un code commençant par des zéros, comme 00123, peut être interprété comme un nombre.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il convertit un **tableau d'objets JSON en CSV**, compatible avec Excel, Google Sheets ou Numbers, et **du CSV en JSON**. Chaque objet est une ligne et chaque clé une colonne. Si les objets n'ont pas les mêmes clés, les colonnes sont l'union de toutes les clés et les cellules sans valeur restent vides.
+
+## Comment l'utiliser
+
+1. Saisissez un tableau JSON à gauche pour obtenir le CSV à droite.
+2. Choisissez le **séparateur** : virgule, point-virgule, tabulation ou barre verticale.
+3. Cliquez sur **Inverser** pour convertir du CSV en JSON. Dans ce sens, **Auto** détecte le séparateur à partir du contenu.
+
+## Exemple
+
+```json
+[{ "id": 1, "address": { "city": "London" }, "tags": ["a", "b"] }]
+```
+
+```csv
+id,address.city,tags.0,tags.1
+1,London,a,b
+```
+
+Les valeurs qui contiennent le séparateur, des guillemets ou des sauts de ligne sont placées entre guillemets selon la RFC 4180, afin de ne pas être interprétées comme des limites de cellule.

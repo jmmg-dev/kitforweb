@@ -2,6 +2,7 @@
   "en": {
     "name": "XML ↔ JSON",
     "short": "Convert XML to JSON and back, keeping the attributes.",
+    "keywords": "tags, transform",
     "title": "XML to JSON converter (and JSON to XML)",
     "description": "Convert XML to JSON and JSON to XML online, keeping attributes, text nodes, CDATA and comments. Numbers and booleans can be typed automatically. Ideal for SOAP, B2B integrations and legacy APIs. 100% in your browser.",
     "h1": "XML ↔ JSON converter",
@@ -13,6 +14,7 @@
   "es": {
     "name": "XML ↔ JSON",
     "short": "Convierte XML a JSON y viceversa, conservando los atributos.",
+    "keywords": "convertir, transformar, atributos, etiquetas, elementos",
     "title": "Convertir XML a JSON (y JSON a XML)",
     "description": "Convierte XML a JSON y JSON a XML online, conservando atributos, nodos de texto, CDATA y comentarios. Los números y booleanos se pueden tipar automáticamente. Ideal para SOAP, integraciones B2B y APIs antiguas. 100% en tu navegador.",
     "h1": "Conversor XML ↔ JSON",
@@ -24,17 +26,25 @@
   "fr": {
     "name": "XML ↔ JSON",
     "short": "Convertissez du XML en JSON et inversement, en gardant les attributs.",
+    "keywords": "convertir, transformer, attributs, balises, éléments",
     "title": "Convertisseur XML vers JSON (et JSON vers XML)",
     "description": "Convertissez du XML en JSON et du JSON en XML, en conservant attributs, textes, CDATA et commentaires. Idéal pour SOAP et les API B2B. 100 % dans votre navigateur.",
     "h1": "Convertisseur XML ↔ JSON",
-    "lead": "Les attributs deviennent des clés préfixées."
+    "lead": "Les attributs deviennent des clés préfixées.",
+    "placeholder": "Collez ou déposez un XML (ou un JSON après avoir appuyé sur Inverser)…",
+    "prefix": "Préfixe des attributs",
+    "parseValues": "Typer les nombres et booléens"
   },
   "pt": {
     "name": "XML ↔ JSON",
     "short": "Converta XML em JSON e vice-versa, mantendo os atributos.",
+    "keywords": "converter, transformar, atributos, tags, elementos",
     "title": "Conversor de XML para JSON (e JSON para XML)",
     "description": "Converta XML em JSON e JSON em XML, mantendo atributos, textos, CDATA e comentários. Ideal para SOAP e APIs B2B. 100% no seu navegador.",
     "h1": "Conversor XML ↔ JSON",
-    "lead": "Os atributos viram chaves com prefixo."
+    "lead": "Os atributos viram chaves com prefixo.",
+    "placeholder": "Cole ou arraste um XML (ou um JSON depois de clicar em Inverter)…",
+    "prefix": "Prefixo dos atributos",
+    "parseValues": "Tipar números e booleanos"
   }
 }

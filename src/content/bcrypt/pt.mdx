@@ -1,0 +1,36 @@
+export const faq = [
+  {
+    q: "Que custo devo escolher?",
+    a: "O mais alto que o seu servidor suportar. Como referência, um hash deve levar entre 100 e 300 ms, o que costuma corresponder a um custo de 10 a 12. O custo é um expoente: cada unidade dobra o número de iterações, tanto para você quanto para quem tentar um ataque de força bruta.",
+  },
+  {
+    q: "Por que a mesma senha gera um hash diferente a cada vez?",
+    a: "Porque o bcrypt gera um salt aleatório a cada execução e o guarda dentro do próprio hash. Assim, dois usuários com a mesma senha têm hashes diferentes, e as tabelas pré-calculadas são inúteis. Para verificar, use bcrypt.compare, que extrai o salt e repete o cálculo, em vez de comparar strings.",
+  },
+  {
+    q: "O que significam $2a$, $2b$ e $2y$?",
+    a: "Eles identificam a revisão do algoritmo. Foram introduzidos para distinguir os hashes gerados por implementações com falhas dos gerados pelas corrigidas. São compatíveis entre si para senhas de comprimento normal; $2b$ é a versão atual.",
+  },
+];
+
+## O que ele faz?
+
+Gera o hash **bcrypt** de uma senha com o fator de custo indicado e verifica se uma senha **coincide** com um hash existente, por exemplo, um da tabela de usuários ao depurar um login. O bcrypt é uma função deliberadamente lenta, projetada para armazenar senhas.
+
+O cálculo é executado no seu navegador com bcryptjs. As senhas não são armazenadas nem enviadas.
+
+## Anatomia de um hash bcrypt
+
+```
+$2b$10$WDHsS2e05u6fibtdF4fGpOLaoZCbgsENgQwk5ytDhrADLa89sOyYa
+ \/ \/ \____________________/\_____________________________/
+ |  |            |                          |
+ |  |            |                          +--- hash (31 caracteres)
+ |  |            +------------------------------ salt (22 caracteres)
+ |  +------------------------------------------- custo: 2^10 = 1024 iterações
+ +---------------------------------------------- versão
+```
+
+## O limite de 72 bytes
+
+O bcrypt processa apenas os **primeiros 72 bytes** da senha. O limite é medido em bytes, não em caracteres: em UTF-8, uma letra acentuada ocupa 2 bytes e um emoji, 4 ou mais. A maioria das implementações trunca o excedente sem avisar; esta ferramenta avisa.

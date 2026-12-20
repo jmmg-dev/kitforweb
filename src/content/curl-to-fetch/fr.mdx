@@ -1,0 +1,50 @@
+export const faq = [
+  {
+    q: "Comment copier une requête au format cURL ?",
+    a: "Dans l'onglet Réseau des DevTools, faites un clic droit sur la requête et choisissez Copier → Copier comme cURL. Les variantes bash et cmd (Windows) sont prises en charge ; elles diffèrent par les guillemets et l'échappement des caractères.",
+  },
+  {
+    q: "Les cookies et les tokens sont-ils envoyés quelque part ?",
+    a: "Non. La commande est analysée et convertie dans votre navigateur, sans être exécutée ni envoyée. Notez qu'une requête copiée contient vos cookies de session et l'en-tête Authorization : supprimez-les avant de partager le code.",
+  },
+  {
+    q: "Pourquoi n'y a-t-il pas de Content-Type avec les formulaires -F ?",
+    a: "Parce que le navigateur le génère lors de l'envoi d'un FormData, avec un boundary qui délimite les parties du corps. Si vous définissez l'en-tête à la main, ce boundary est absent et le serveur ne peut pas séparer les champs.",
+  },
+  {
+    q: "Peut-on convertir du code fetch ou axios en cURL ?",
+    a: "Oui. Avec Inverser, l'outil analyse l'appel, y compris ses variables, ses en-têtes, FormData et JSON.stringify, et génère la commande cURL. Les valeurs connues seulement à l'exécution, comme un token stocké dans une variable, sont conservées sous la forme ${token} et signalées par un avertissement.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il convertit une **commande cURL** en code pour **fetch**, **axios** ou **HttpClient d'Angular**. Il traduit la méthode, l'URL, les en-têtes, les corps JSON ou de formulaire, l'envoi de fichiers et l'authentification basique.
+
+Il permet de reproduire dans votre code une requête observée dans les DevTools, dans Postman ou dans la documentation d'une API.
+
+Il réalise aussi la conversion inverse : cliquez sur **Inverser** et saisissez un appel `fetch`, `axios` ou `HttpClient` pour obtenir la commande cURL et l'exécuter dans le terminal.
+
+## Options prises en charge
+
+| Option | Signification |
+| --- | --- |
+| `-X`, `--request` | méthode HTTP |
+| `-H`, `--header` | en-tête |
+| `-d`, `--data`, `--data-raw`, `--data-binary` | corps de la requête ; implique la méthode POST |
+| `--json` | corps JSON avec ses en-têtes Content-Type et Accept |
+| `-F`, `--form` | champ ou fichier d'un formulaire multipart |
+| `-u`, `--user` | authentification basique |
+| `-b`, `--cookie` | cookies |
+| `-G` | envoie les données de `-d` dans la chaîne de requête |
+
+## Exemple de résultat
+
+```js
+const response = await fetch("https://api.example.com/v1/orders", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ "productId": 42 }),
+});
+const data = await response.json();
+```

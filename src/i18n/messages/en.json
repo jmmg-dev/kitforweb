@@ -84,6 +84,27 @@
     "invalidAttributeName": "“{name}” is not a valid attribute name.",
     "attributeRepeated": "The attribute “{name}” is repeated in the same tag."
   },
+  "inputErrors": {
+    "emptyInput": "The input is empty.",
+    "emptyArray": "The array is empty.",
+    "objectsExpected": "The JSON must be an object or an array of objects.",
+    "noRows": "The CSV has no data rows: it needs a header line and at least one more.",
+    "csvMissingQuotes": "A quoted field is never closed: the closing double quote is missing.",
+    "csvInvalidQuotes": "There is text after the closing double quote of a field. A double quote inside a field is written twice.",
+    "csvFields": "The row has {found, plural, one {# field} other {# fields}}, but the header has {expected}.",
+    "mockCount": "The number of records must be between 1 and 1000.",
+    "xmlObject": "The JSON must be an object: its keys become the elements of the XML.",
+    "xmlSingleRoot": "An XML document needs a single root element, and the JSON has several top-level keys.",
+    "percentNear": "Malformed percent-encoding near “{text}”.",
+    "percentDigits": "The % sign must be followed by two hexadecimal digits.",
+    "percentUtf8": "Malformed percent-encoding: the bytes are not a valid UTF-8 sequence.",
+    "tsComment": "Unclosed comment.",
+    "tsString": "Unclosed string.",
+    "tsChar": "Unexpected character “{char}”.",
+    "tsExpected": "Expected {kind, select, name {a name} declaration {an interface, type or enum declaration} member {an enum member} number {a number} type {a type} property {a property name} other {“{symbol}”}} but found {end, select, true {the end of the input} other {“{found}”}}.",
+    "tsNoTypes": "The input has no interface, type or enum.",
+    "tsUnknownType": "Unknown type “{name}”: its value is left as null."
+  },
   "common": {
     "copy": "Copy",
     "copied": "Copied",

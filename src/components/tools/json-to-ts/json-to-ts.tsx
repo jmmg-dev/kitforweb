@@ -46,7 +46,7 @@ export interface Address {
 
 export default function JsonToTs() {
   const t = useTranslations("tools.json-to-ts");
-  const [rootName, setRootName] = useToolOption("json-to-ts", "rootName", "User");
+  const [rootName, setRootName] = useToolOption("json-to-ts", "rootName", "Root");
   const [kind, setKind] = useToolOption<"interface" | "type">("json-to-ts", "kind", "interface", ["interface", "type"]);
   const [readonly, setReadonly] = useToolOption("json-to-ts", "readonly", false);
   const [includeOptional, setIncludeOptional] = useToolOption("json-to-ts", "includeOptional", true);

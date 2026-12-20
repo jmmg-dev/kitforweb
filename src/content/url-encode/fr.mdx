@@ -1,0 +1,34 @@
+export const faq = [
+  {
+    q: "Quand utiliser encodeURIComponent plutôt que encodeURI ?",
+    a: "Utilisez encodeURIComponent pour un fragment inséré dans une URL, comme une valeur de la chaîne de requête ou un segment du chemin : il encode aussi les délimiteurs, qui ne modifient donc pas la structure. Utilisez encodeURI uniquement avec une URL complète et déjà structurée.",
+  },
+  {
+    q: "Pourquoi une espace est-elle parfois %20 et parfois + ?",
+    a: "Parce qu'il existe deux conventions. %20 est l'encodage pourcent défini pour toute URL. Le + vient de l'encodage des formulaires HTML (application/x-www-form-urlencoded), que URLSearchParams applique aussi, et il ne représente une espace que dans la chaîne de requête.",
+  },
+  {
+    q: "Que signifie « URI malformed » ?",
+    a: "Que la chaîne contient un % qui n'est pas suivi de deux chiffres hexadécimaux, ou que les octets obtenus ne forment pas une séquence UTF-8 valide. L'outil indique la position où commence le problème.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il applique ou inverse l'**encodage pourcent**, qui remplace les caractères interdits ou réservés dans une URL par `%` et leur valeur hexadécimale en UTF-8. À l'encodage, il affiche les trois variantes pour que vous puissiez les comparer :
+
+| Fonction | Caractères conservés | Utilisation courante |
+| --- | --- | --- |
+| `encodeURIComponent` | lettres, chiffres et `- _ . ! ~ * ' ( )` | une valeur de la chaîne de requête ou un segment du chemin |
+| `encodeURI` | également `; / ? : @ & = + $ , #` | une URL complète |
+| encodage de formulaire | lettres, chiffres et `- _ . *` ; l'espace devient `+` | formulaires HTML, URLSearchParams |
+
+## Exemple
+
+Supposons que l'utilisateur recherche `rock & roll` et que vous construisiez le paramètre `?q=`. Avec `encodeURI`, vous obtenez `?q=rock%20&%20roll` : le `&` n'est pas encodé et le serveur l'interprète comme le début d'un autre paramètre. Avec `encodeURIComponent`, vous obtenez `rock%20%26%20roll`, que le serveur décode en retrouvant la valeur d'origine.
+
+## Comment l'utiliser
+
+1. Saisissez le texte à encoder, ou passez à **Décoder** et saisissez le texte encodé.
+2. Si les données proviennent d'un formulaire, activez **+ est une espace**.
+3. Cliquez sur **Inverser** pour réaliser l'opération inverse avec le résultat.

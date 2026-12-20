@@ -1,0 +1,38 @@
+export const faq = [
+  {
+    q: "Quel moteur de regex est utilisé ?",
+    a: "Le moteur d'expressions régulières JavaScript (ECMAScript) de votre navigateur, y compris les groupes nommés, le lookbehind et les drapeaux d, s, u et v. C'est la même syntaxe que TypeScript et Node.js, même si la prise en charge des fonctions les plus récentes dépend de la version de chaque moteur.",
+  },
+  {
+    q: "Que se passe-t-il si la regex ne se termine jamais ?",
+    a: "Les tests s'exécutent dans un Web Worker arrêté au bout de 1,5 seconde, la page n'est donc jamais bloquée. La cause habituelle est le backtracking catastrophique : des quantificateurs imbriqués comme (a+)+ ou (.*)* peuvent découper la même chaîne de nombreuses façons et, en l'absence de correspondance, le moteur les essaie toutes. Le nombre de combinaisons croît de façon exponentielle avec la longueur.",
+  },
+  {
+    q: "Quelle est la différence entre « Chaque ligne » et « Texte entier » ?",
+    a: "Chaque ligne évalue la regex séparément sur chaque ligne : c'est le mode adapté aux motifs de validation, comme celui d'une adresse e-mail. Texte entier l'exécute sur tout le contenu à la fois : c'est le mode adapté à la recherche dans un document, généralement avec les drapeaux g et m.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il évalue une expression régulière sur une **liste de cas de test** et montre, pour chacun, s'il y a une **correspondance** (vert) ou non (rouge), le fragment correspondant et le contenu des **groupes de capture**, numérotés ou nommés. En dessous, il **décompose le motif** et explique le rôle de chaque composant.
+
+## Comment l'utiliser
+
+1. Saisissez le motif sans délimiteurs, ou collez un littéral complet comme `/^\d+$/i` : l'outil sépare le motif des drapeaux.
+2. Définissez les **drapeaux**, qui changent l'interprétation du motif. Ils se concatènent en une seule chaîne, par exemple `gi`.
+3. Écrivez un cas de test par ligne. Incluez des chaînes qui doivent correspondre et d'autres qui doivent être refusées : c'est ainsi qu'on détecte les motifs trop permissifs.
+4. Cliquez sur **Partager** pour générer un lien avec le motif et les cas de test.
+
+## Drapeaux
+
+Un drapeau est un modificateur d'un seul caractère qui change le comportement du moteur. Les drapeaux se **concatènent sans séparateur** et leur ordre est indifférent : `gim` équivaut à `mig` et active la recherche globale, insensible à la casse et multiligne. Chaque drapeau ne peut apparaître qu'une fois, et `u` et `v` s'excluent mutuellement. Si le champ est vide, le comportement par défaut s'applique : la première correspondance, sensible à la casse.
+
+| Drapeau | Effet |
+| --- | --- |
+| `g` | global : renvoie toutes les correspondances, pas seulement la première |
+| `i` | ignore la différence entre majuscules et minuscules |
+| `m` | multiligne : `^` et `$` s'ancrent au début et à la fin de chaque ligne |
+| `s` | dotAll : `.` inclut aussi les sauts de ligne |
+| `u` | Unicode : traite chaque point de code comme un caractère et active `\p{…}` |
+| `v` | étend `u` avec des opérations entre classes de caractères, comme `[\p{L}--[a-z]]` |

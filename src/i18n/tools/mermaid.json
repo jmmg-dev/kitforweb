@@ -2,6 +2,7 @@
   "en": {
     "name": "Mermaid Editor",
     "short": "Edit Mermaid diagrams in real time, with zoom, templates and SVG/PNG export.",
+    "keywords": "mindmap, pie, class, state, timeline, git",
     "title": "Mermaid Live Editor online",
     "description": "Write Mermaid code and get the diagram in real time: flowchart, sequence, class, state, ER, Gantt and more. Zoom, templates, SVG/PNG export and share links. 100% in your browser.",
     "h1": "Mermaid Live Editor",
@@ -35,6 +36,7 @@
   "es": {
     "name": "Editor Mermaid",
     "short": "Edita diagramas Mermaid en tiempo real, con zoom, plantillas y exportación SVG/PNG.",
+    "keywords": "diagrama, editor, flujo, flujograma, secuencia, clases, estados, mapa mental, gráfico, línea de tiempo, cronograma",
     "title": "Editor de Mermaid online en vivo",
     "description": "Escribe código Mermaid y obtén el diagrama en tiempo real: de flujo, de secuencia, de clases, de estados, ER, Gantt y más. Zoom, plantillas, exportación SVG/PNG y enlaces para compartir. 100% en tu navegador.",
     "h1": "Editor de Mermaid en vivo",
@@ -68,6 +70,7 @@
   "fr": {
     "name": "Éditeur Mermaid",
     "short": "Éditeur Mermaid en direct avec zoom, modèles et export SVG/PNG.",
+    "keywords": "diagramme, éditeur, flux, organigramme, séquence, classes, états, carte mentale, graphique, chronologie",
     "title": "Éditeur Mermaid en ligne et en direct",
     "description": "Écrivez du code Mermaid et voyez le diagramme en direct : organigrammes, séquence, classes, états, ER, Gantt et plus. Zoom, modèles, export SVG/PNG et liens de partage. 100 % dans votre navigateur.",
     "h1": "Éditeur Mermaid en direct",
@@ -101,6 +104,7 @@
   "pt": {
     "name": "Editor Mermaid",
     "short": "Editor Mermaid ao vivo com zoom, modelos e exportação SVG/PNG.",
+    "keywords": "diagrama, editor, fluxo, fluxograma, sequência, classes, estados, mapa mental, gráfico, linha do tempo, cronograma",
     "title": "Editor Mermaid online ao vivo",
     "description": "Escreva código Mermaid e veja o diagrama ao vivo: fluxogramas, sequência, classes, estados, ER, Gantt e mais. Zoom, modelos, exportação SVG/PNG e links para compartilhar. 100% no seu navegador.",
     "h1": "Editor Mermaid ao vivo",

@@ -1,0 +1,40 @@
+export const faq = [
+  {
+    q: "Como os dados de cada campo são escolhidos?",
+    a: "O nome de cada chave e o seu valor de exemplo são analisados. Chaves como email, firstName, city, price ou createdAt são associadas a um gerador específico; datas ISO, UUIDs e URLs são reconhecidos pelo formato. Os demais recebem um valor aleatório do mesmo tipo.",
+  },
+  {
+    q: "Posso obter sempre os mesmos dados?",
+    a: "Sim. O gerador é pseudoaleatório e parte de uma semente: com o mesmo exemplo, o mesmo número de registros e a mesma semente, a sequência é idêntica, o que permite usar os dados em testes de snapshot. Clique em Gerar novamente para mudar a semente.",
+  },
+  {
+    q: "Os dados são reais?",
+    a: "Não. Todos os valores são gerados com a biblioteca Faker. Os nomes, e-mails e endereços são plausíveis, mas não vêm de dados de pessoas reais.",
+  },
+];
+
+## O que ele faz?
+
+A partir de **um registro de exemplo**, gera **N registros fictícios** com a mesma estrutura: as mesmas chaves, o mesmo aninhamento e os mesmos tipos. Use-o para popular um banco de dados, desenvolver a interface antes que a API esteja disponível ou preparar fixtures de teste.
+
+## Como usar
+
+1. Insira um objeto de exemplo, ou um array; nesse caso, as chaves de todos os seus elementos são reunidas em um único modelo.
+2. Defina o número de **registros** (até 1.000).
+3. Mantenha a **semente** para reproduzir os mesmos dados, ou clique em **Gerar novamente** para obter outros.
+4. Copie o array, ou clique em **Inverter** para usá-lo como novo exemplo.
+
+## Campos reconhecidos
+
+| Nome ou valor do campo | Valor gerado |
+| --- | --- |
+| `id` | 1, 2, 3… |
+| `email`, `mail` | endereço de e-mail realista |
+| `firstName`, `lastName`, `name` | nomes de pessoas |
+| `createdAt`, datas ISO | data aleatória dos últimos 3 anos |
+| `price`, `amount`, `total` | preço com o mesmo número de decimais |
+| `city`, `country`, `zip`, `address` | dados de localização |
+| `avatar`, `image`, URLs | URLs de imagens ou de sites |
+| booleanos, outros números e strings | valor aleatório do mesmo tipo |
+
+Os arrays contêm até cinco itens, gerados a partir do primeiro. Os valores `null` são mantidos.

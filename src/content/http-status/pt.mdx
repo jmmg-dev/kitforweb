@@ -1,0 +1,36 @@
+export const faq = [
+  {
+    q: "401 ou 403?",
+    a: "401 Unauthorized indica que a requisição não está autenticada: o token falta ou é inválido, e autenticar-se pode resolver. 403 Forbidden indica que o usuário está autenticado, mas não autorizado: autenticar-se de novo não muda o resultado.",
+  },
+  {
+    q: "400 ou 422 para erros de validação?",
+    a: "Use 400 quando a requisição não pode ser analisada (JSON malformado, tipos incorretos) e 422 quando está bem formada, mas viola uma regra de negócio. Muitas APIs usam 400 nos dois casos; o importante é aplicar um critério uniforme.",
+  },
+  {
+    q: "301 ou 308?",
+    a: "Os dois indicam um redirecionamento permanente. A diferença é que 308 garante que o método e o corpo sejam mantidos, enquanto com 301 o navegador pode transformar um POST em GET. Para páginas web, 301 é suficiente; para APIs, é preferível 308, e 307 para redirecionamentos temporários.",
+  },
+];
+
+## O que ele faz?
+
+É uma **referência de todos os códigos de status HTTP**, com o significado de cada um e **os casos em que uma API deve devolvê-lo**. Pesquise por número (`404`), por nome (`unauthorized`) ou por palavra-chave, e filtre por classe.
+
+## As cinco classes
+
+| Classe | Significado | Exemplos |
+| --- | --- | --- |
+| 1xx | Informativo | 101 Switching Protocols |
+| 2xx | Sucesso | 200 OK, 201 Created, 204 No Content |
+| 3xx | Redirecionamento | 301, 304 Not Modified, 308 |
+| 4xx | Erro do cliente | 400, 401, 403, 404, 429 |
+| 5xx | Erro do servidor | 500, 502, 503, 504 |
+
+## Códigos essenciais em uma API
+
+- **201** com um cabeçalho `Location` depois de criar um recurso.
+- **204** depois de uma exclusão que não devolve conteúdo.
+- **409** em caso de conflito, como um registro duplicado.
+- **429** com `Retry-After` ao aplicar um limite de requisições.
+- **503** com `Retry-After` durante uma manutenção.

@@ -11,11 +11,11 @@ describe("JSON → TypeScript", () => {
   it("generates interfaces or types, readonly, with the chosen root name", async () => {
     const { user } = renderWithIntl(<JsonToTs />);
     setEditor("input.json", '{"id":1}');
-    await waitFor(() => expect(editorValue("User.ts")).toMatch(/export interface User \{\s+id: number;/));
+    await waitFor(() => expect(editorValue("Root.ts")).toMatch(/export interface Root \{\s+id: number;/));
     await user.click(screen.getByRole("radio", { name: "type" }));
-    await waitFor(() => expect(editorValue("User.ts")).toMatch(/export type User = \{/));
+    await waitFor(() => expect(editorValue("Root.ts")).toMatch(/export type Root = \{/));
     await user.click(screen.getByRole("switch", { name: "readonly" }));
-    await waitFor(() => expect(editorValue("User.ts")).toContain("readonly id: number;"));
+    await waitFor(() => expect(editorValue("Root.ts")).toContain("readonly id: number;"));
     fireEvent.change(screen.getByRole("textbox", { name: "Tipo raíz" }), { target: { value: "order item" } });
     await waitFor(() => expect(editorValue("OrderItem.ts")).toContain("OrderItem"));
   });

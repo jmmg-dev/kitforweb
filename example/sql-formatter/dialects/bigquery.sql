@@ -1,1 +1,0 @@
-select user_id, event.name as event_name, count(*) as events from `my-project.analytics.events_2026*`, unnest(events) as event where _table_suffix between '1201' and '1231' group by user_id, event_name qualify row_number() over (partition by user_id order by events desc) = 1;

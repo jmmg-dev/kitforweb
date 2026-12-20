@@ -1,0 +1,37 @@
+export const faq = [
+  {
+    q: "Peut-on utiliser ces tokens en production ?",
+    a: "Les tokens sont des JWT valides, mais l'outil est destiné aux tests. En production, le token doit être émis par le backend avec une clé qui ne le quitte jamais : le détenteur de la clé peut émettre des tokens au nom de n'importe quel utilisateur.",
+  },
+  {
+    q: "De quelle clé ai-je besoin pour RS256 ou ES256 ?",
+    a: "D'une clé privée au format PEM PKCS#8 (-----BEGIN PRIVATE KEY-----) ou JWK. Cliquez sur Générer une paire de clés pour en créer une dans votre navigateur ; la clé publique correspondante apparaît sous le token pour que vous puissiez le vérifier.",
+  },
+  {
+    q: "iat et exp sont-ils ajoutés automatiquement ?",
+    a: "Seulement si le payload ne les contient pas. Désactivez iat ou mettez exp à 0 pour que le payload soit signé exactement tel que vous l'avez écrit.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il crée et **signe un JSON Web Token** à partir du payload indiqué. Il prend en charge les algorithmes symétriques, HMAC (`HS256`, `HS384`, `HS512`), et asymétriques : RSA (`RS*`, `PS*`), ECDSA (`ES*`) et `EdDSA`.
+
+La signature est réalisée avec la bibliothèque [jose](https://github.com/panva/jose) et la Web Crypto API du navigateur. Le payload, la clé et le token ne quittent jamais votre appareil et ne sont pas stockés.
+
+## Comment l'utiliser
+
+1. Écrivez le payload sous forme d'objet JSON, ou chargez l'exemple.
+2. Choisissez l'algorithme et saisissez un secret ou, pour les algorithmes asymétriques, une clé privée. Vous pouvez aussi cliquer sur **Générer une paire de clés**.
+3. Si nécessaire, ajoutez `iat`, une expiration en minutes (`exp`) et un identifiant de clé (`kid`), qui indique au destinataire avec quelle clé vérifier.
+4. Copiez le token ou cliquez sur **Ouvrir dans le décodeur JWT** pour l'inspecter.
+
+## HS256 ou RS256 ?
+
+| | HS256 | RS256 / ES256 |
+| --- | --- | --- |
+| Clé | un secret partagé | la clé privée signe, la clé publique vérifie |
+| Qui peut vérifier | quiconque connaît le secret, et peut donc aussi signer | quiconque possède la clé publique, sans pouvoir signer |
+| Utilisation courante | un seul backend | fournisseurs d'identité, microservices, JWKS |
+
+Le secret HMAC doit être aléatoire et comporter au moins autant d'octets que la sortie du hash (32 pour HS256) : un secret court peut être trouvé par force brute à partir d'un seul token.

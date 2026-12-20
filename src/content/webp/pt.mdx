@@ -1,0 +1,28 @@
+export const faq = [
+  {
+    q: "Por que WebP?",
+    a: "Porque comprime melhor que os formatos anteriores: segundo estudos do Google, uma imagem WebP é de 25% a 34% menor que um JPEG de qualidade equivalente. Também permite transparência, como o PNG, e funciona em todos os navegadores atuais.",
+  },
+  {
+    q: "Que qualidade devo usar?",
+    a: "Entre 70 e 85 para fotografias: a perda é quase imperceptível e o tamanho diminui consideravelmente. Para capturas de tela com texto, use de 85 a 95, porque a compressão com perda gera artefatos nas bordas de alto contraste.",
+  },
+  {
+    q: "Minhas imagens são enviadas?",
+    a: "Não. A decodificação e a codificação são feitas no seu navegador com a Canvas API, portanto as imagens nunca saem do seu dispositivo.",
+  },
+];
+
+## O que ele faz?
+
+Converte imagens JPEG, PNG e de outros formatos para **WebP**, com **qualidade ajustável** e uma **largura máxima** opcional. Mostra o tamanho resultante ao lado do original para que você possa avaliar a redução.
+
+## Efeito no desempenho
+
+As imagens costumam representar a maior parte do peso de uma página. Reduzi-lo encurta o tempo de download e, com ele, o Largest Contentful Paint (LCP), a métrica que mede quando o elemento principal é exibido.
+
+## Dicas
+
+- Redimensione antes de comprimir: uma foto de 4000 px exibida em 800 px baixa cerca de 25 vezes mais pixels do que o necessário.
+- Para diagramas com linhas finas, use uma qualidade de 90 a 100 para manter as bordas nítidas.
+- O canal alfa é mantido: logos e ícones preservam o fundo transparente.

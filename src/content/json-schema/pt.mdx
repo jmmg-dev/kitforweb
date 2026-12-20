@@ -1,0 +1,53 @@
+export const faq = [
+  {
+    q: "Quais versões do JSON Schema são compatíveis?",
+    a: "Draft-07, 2019-09 e 2020-12. A versão é determinada pela palavra-chave $schema; se ela estiver ausente, aplica-se draft-07. Formatos como email, uri, date-time e uuid também são verificados.",
+  },
+  {
+    q: "Como um schema é gerado a partir dos dados?",
+    a: "Por inferência de tipos a partir do exemplo: os objetos declaram todas as suas propriedades como obrigatórias, os arrays adotam o schema dos seus itens, e as strings que parecem data, e-mail ou URI recebem um formato. Um exemplo não permite saber o que é opcional, portanto revise a lista required antes de usar o schema.",
+  },
+  {
+    q: "Por que são mostrados todos os erros e não só o primeiro?",
+    a: "Porque a validação é executada com a opção allErrors do Ajv. Por padrão, o Ajv para no primeiro erro; com essa opção, ele avalia todas as regras e você pode corrigi-las em uma única passagem.",
+  },
+  {
+    q: "O que a exportação para Zod gera?",
+    a: "Código Zod 4: um schema exportado para cada entrada de $defs mais o schema raiz, nomeado a partir do title do schema, cada um com seu tipo TypeScript obtido com z.infer. Os formatos se tornam z.email(), z.url(), z.uuid() ou z.iso.datetime(), e as regras sem método direto, como uniqueItems, minProperties ou dependentRequired, se tornam verificações .refine().",
+  },
+  {
+    q: "Algo se perde na conversão para Zod ou OpenAPI?",
+    a: "As palavras-chave sem equivalente não são descartadas em silêncio: elas são listadas em um comentário no início do resultado. Em Zod, trata-se principalmente de if/then/else; em OpenAPI 3.0, somam-se prefixItems, contains, propertyNames e dependentRequired, que essa versão não admite.",
+  },
+  {
+    q: "Devo escolher OpenAPI 3.1 ou 3.0?",
+    a: "3.1, se as suas ferramentas forem compatíveis: seus schemas são JSON Schema 2020-12 e a conversão é quase direta. A 3.0 usa um dialeto próprio, e a exportação adapta as diferenças: arrays de tipos com null se tornam nullable: true, const se torna um enum de um único valor, um exclusiveMinimum numérico se torna minimum mais exclusiveMinimum: true, e os schemas true/false se tornam {} e { not: {} }.",
+  },
+];
+
+## O que ele faz?
+
+**Valida um documento JSON com um JSON Schema**, isto é, com a definição formal da sua estrutura, dos seus tipos e das suas restrições. Cada erro inclui o caminho do campo (por exemplo, `/user/email`), a regra violada e uma descrição, e o valor é sublinhado no editor de dados.
+
+Também realiza a operação inversa: **infere um schema a partir de um JSON de exemplo**, um ponto de partida para documentar os dados de uma API ou um arquivo de configuração.
+
+Além disso, **exporta o schema para Zod ou OpenAPI**: as mesmas regras como código TypeScript, para validar em tempo de execução, ou como um documento OpenAPI com os schemas em `components/schemas`.
+
+## Como usar
+
+1. Cole o schema em cima e os dados embaixo.
+2. O resultado é atualizado em tempo real. Passe o cursor sobre um valor sublinhado para ler o erro.
+3. Para partir dos dados, cole um JSON de exemplo embaixo e clique em **Gerar schema a partir dos dados**.
+4. Mude a visualização para **Zod** ou **OpenAPI** para converter o schema (os dados não são necessários), escolha OpenAPI **3.1** ou **3.0** e clique em **Copiar**.
+
+## Zod e OpenAPI
+
+- **Zod**: código Zod 4 com `import { z } from "zod"`, um `…Schema` por definição e seu tipo `z.infer`. As propriedades obrigatórias continuam obrigatórias, as demais recebem `.optional()`, e `additionalProperties: false` se torna `z.strictObject`.
+- **OpenAPI 3.1**: o schema é mantido quase sem alterações, porque a 3.1 adota o JSON Schema 2020-12. Os `$defs` passam para `components/schemas` e cada `$ref` é reescrito para apontar para o novo local.
+- **OpenAPI 3.0**: o mesmo documento, traduzido para o dialeto 3.0 (`nullable`, `enum` em vez de `const`, `exclusiveMinimum` booleano).
+
+As regras que não podem ser convertidas são listadas em um comentário no início do resultado, para que você possa revisá-las manualmente.
+
+## Exemplo
+
+Com um schema que exige `email` com `format: email` e um `plan` entre `free` e `pro`, os dados `{"email": "ana@", "plan": "gold"}` geram dois erros: o e-mail não segue o formato e o plano não está entre os valores permitidos. Na visualização Zod, o mesmo schema se torna `email: z.email()` e `plan: z.enum(["free", "pro"])`.

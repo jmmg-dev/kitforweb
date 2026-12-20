@@ -1,0 +1,31 @@
+export const faq = [
+  {
+    q: "Como são tratadas siglas como HTTP ou XML?",
+    a: "Como uma única palavra: XMLHttpRequest gera xml_http_request e getHTTPResponseCode gera get-http-response-code. O limite é detectado na última maiúscula antes de uma minúscula. Os dígitos permanecem unidos à palavra anterior.",
+  },
+  {
+    q: "Posso converter muitos nomes de uma vez?",
+    a: "Sim. Insira um identificador por linha, por exemplo, as colunas de uma tabela ou as chaves da resposta de uma API, e cada convenção mostra a lista completa convertida.",
+  },
+  {
+    q: "Que estilo devo usar?",
+    a: "O da convenção de cada ecossistema: camelCase para variáveis JavaScript e APIs JSON desse ambiente, PascalCase para classes e componentes React, snake_case para Python e colunas SQL, kebab-case para URLs, classes CSS e nomes de arquivos, e CONSTANT_CASE para constantes e variáveis de ambiente.",
+  },
+];
+
+## O que ele faz?
+
+Converte identificadores entre as **convenções de nomenclatura** habituais: `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, `CONSTANT_CASE`, `Title Case`, `Sentence case`, `dot.case`, `path/case` e `Train-Case`. Cada identificador é dividido em palavras qualquer que seja o seu formato de origem, portanto a lista pode misturar vários.
+
+## Usos comuns
+
+- Converter colunas de banco de dados (`created_at`) em propriedades TypeScript (`createdAt`).
+- Deduzir o nome do arquivo de um componente (`UserProfileCard` → `user-profile-card`).
+- Gerar nomes de variáveis de ambiente (`apiBaseUrl` → `API_BASE_URL`).
+
+## Exemplo
+
+| Entrada | camelCase | snake_case | kebab-case |
+| --- | --- | --- | --- |
+| user first name | userFirstName | user_first_name | user-first-name |
+| XMLHttpRequest | xmlHttpRequest | xml_http_request | xml-http-request |

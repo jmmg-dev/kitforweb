@@ -21,6 +21,7 @@ export interface Relation {
   toColumns: string[];
   /** One-to-one when the FK columns are unique or the primary key. */
   oneToOne: boolean;
+  /** The FK accepts NULL: a row can exist without the one it would reference. */
   optional: boolean;
 }
 
@@ -183,16 +184,21 @@ export function parseSchema(input: string): Schema {
 const entity = (s: string) => s.replace(/[^\w-]/g, "_");
 const attrType = (s: string) =>
   s
-    .replace(/\s*,\s*/g, "-")
+    .replace(/\s*,\s*/g, ",")
     .replace(/\s+/g, "_")
-    .replace(/[^\w()[\]-]/g, "") || "unknown";
+    .replace(/[^\w()[\],-]/g, "") || "unknown";
 
-/** Mermaid erDiagram for the schema: each foreign key is a "many to one" (or one to one) line. */
+/**
+ * Mermaid erDiagram for the schema: each foreign key is a "many to one" (or one to one) line.
+ * Whether the FK accepts NULL decides the parent's side: exactly one parent, or at most one. The
+ * child's side always starts at zero, because SQL cannot force a parent to have children.
+ */
 export function toMermaidEr(schema: Schema): string {
   const lines = ["erDiagram"];
   for (const r of schema.relations) {
-    const child = r.oneToOne ? (r.optional ? "o|" : "||") : r.optional ? "o{" : "|{";
-    lines.push(`  ${entity(r.to)} ||--${child} ${entity(r.from)} : "${r.fromColumns.join(", ")}"`);
+    const parent = r.optional ? "|o" : "||";
+    const child = r.oneToOne ? "o|" : "o{";
+    lines.push(`  ${entity(r.to)} ${parent}--${child} ${entity(r.from)} : "${r.fromColumns.join(", ")}"`);
   }
   for (const t of schema.tables) {
     lines.push(`  ${entity(t.name)} {`);

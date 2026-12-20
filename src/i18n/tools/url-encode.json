@@ -2,6 +2,7 @@
   "en": {
     "name": "URL Encode",
     "short": "Encode and decode text for URLs with encodeURIComponent, encodeURI or form encoding.",
+    "keywords": "link, special characters, spaces",
     "title": "URL encode and decode online (percent-encoding)",
     "description": "Encode and decode text for URLs online and see the difference between encodeURIComponent, encodeURI and form encoding. Malformed percent sequences are located. 100% in your browser.",
     "h1": "URL encode and decode",
@@ -23,6 +24,7 @@
   "es": {
     "name": "URL Encode",
     "short": "Codifica y decodifica texto para URLs con encodeURIComponent, encodeURI o codificación de formulario.",
+    "keywords": "codificar, decodificar, descodificar, escapar, enlace, caracteres especiales, espacios, porcentaje",
     "title": "Codificar y decodificar URL online (percent-encoding)",
     "description": "Codifica y decodifica texto para URLs online y mira la diferencia entre encodeURIComponent, encodeURI y la codificación de formularios. Localiza las secuencias % mal formadas. 100% en tu navegador.",
     "h1": "Codificar y decodificar URL",
@@ -44,17 +46,45 @@
   "fr": {
     "name": "Encodage URL",
     "short": "Encodez et décodez du texte pour les URL : encodeURIComponent vs encodeURI.",
+    "keywords": "encoder, décoder, échapper, lien, caractères spéciaux, espaces, pourcentage",
     "title": "Encoder et décoder une URL en ligne",
     "description": "Encodez et décodez du texte pour les URL et voyez la différence entre encodeURIComponent, encodeURI et l'encodage des formulaires. 100 % dans votre navigateur.",
     "h1": "Encoder et décoder une URL",
-    "lead": "Les trois façons d'encoder un texte pour une URL et quand les utiliser."
+    "lead": "Les trois façons d'encoder un texte pour une URL et quand les utiliser.",
+    "text": "Texte",
+    "encoded": "Encodé",
+    "mode": "Mode",
+    "encode": "Encoder",
+    "decode": "Décoder",
+    "plusAsSpace": "+ est une espace",
+    "placeholderEncode": "Saisissez ou collez le texte à encoder…",
+    "placeholderDecode": "Collez un texte encodé en pourcentage (caf%C3%A9)…",
+    "hint": {
+      "component": "Pour une seule valeur : un paramètre de requête ou un segment de chemin. Encode aussi les délimiteurs & = ? / #.",
+      "uri": "Pour une URL entière : conserve les délimiteurs : / ? # & =, qui définissent sa structure.",
+      "form": "Format des formulaires HTML (application/x-www-form-urlencoded) : l'espace est encodée en +."
+    }
   },
   "pt": {
     "name": "URL Encode",
     "short": "Codifique e decodifique texto para URLs: encodeURIComponent vs encodeURI.",
+    "keywords": "codificar, decodificar, escapar, link, caracteres especiais, espaços, porcentagem",
     "title": "Codificar e decodificar URL online",
     "description": "Codifique e decodifique texto para URLs e veja a diferença entre encodeURIComponent, encodeURI e a codificação de formulários. 100% no seu navegador.",
     "h1": "Codificar e decodificar URL",
-    "lead": "As três formas de codificar um texto para URL e quando usar cada uma."
+    "lead": "As três formas de codificar um texto para URL e quando usar cada uma.",
+    "text": "Texto",
+    "encoded": "Codificado",
+    "mode": "Modo",
+    "encode": "Codificar",
+    "decode": "Decodificar",
+    "plusAsSpace": "+ é um espaço",
+    "placeholderEncode": "Digite ou cole o texto a codificar…",
+    "placeholderDecode": "Cole um texto codificado com porcentagem (caf%C3%A9)…",
+    "hint": {
+      "component": "Para um único valor: um parâmetro de consulta ou um segmento do caminho. Também codifica os delimitadores & = ? / #.",
+      "uri": "Para uma URL inteira: mantém os delimitadores : / ? # & =, que definem sua estrutura.",
+      "form": "Formato dos formulários HTML (application/x-www-form-urlencoded): o espaço é codificado como +."
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { fail, type ConvertResult } from "../convert/result";
+import { failWith, type ConvertResult } from "../convert/result";
 import { analyzeJson } from "./analyze";
 
 export type ParsedJson = { ok: true; value: unknown } | { ok: false; result: ConvertResult };
@@ -23,6 +23,6 @@ export function parseJsonStrict(text: string): ParsedJson {
           offset: first.offset,
           length: first.length,
         }
-      : fail("Empty input"),
+      : failWith("emptyInput", "Empty input"),
   };
 }

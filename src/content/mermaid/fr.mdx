@@ -1,0 +1,44 @@
+export const faq = [
+  {
+    q: "Mon diagramme est-il envoyé quelque part ?",
+    a: "Non. Mermaid dessine le diagramme dans votre navigateur. Lorsque vous partagez un lien, le code est compressé dans le fragment de l'URL (la partie après le #), que le navigateur n'envoie jamais au serveur.",
+  },
+  {
+    q: "Peut-on utiliser ces diagrammes dans GitHub ?",
+    a: "Oui. GitHub, GitLab et de nombreux outils de documentation affichent Mermaid nativement. Placez le code dans un bloc en langage mermaid, dans un README ou dans la description d'une pull request.",
+  },
+  {
+    q: "Comment exporter le diagramme ?",
+    a: "En SVG, un format vectoriel net à toutes les échelles, ou en PNG, une image matricielle en double résolution, adaptée aux présentations et à la messagerie.",
+  },
+  {
+    q: "Pourquoi l'aperçu affiche-t-il une erreur ?",
+    a: "Parce que le code contient une erreur de syntaxe : Mermaid est strict sur les flèches, les mots-clés et, dans certains diagrammes, l'indentation. Le message indique la ligne où l'analyse a échoué. Pendant que vous la corrigez, le dernier diagramme valide reste visible, estompé.",
+  },
+];
+
+## Qu'est-ce que Mermaid ?
+
+[Mermaid](https://mermaid.js.org) est un langage texte pour définir des diagrammes : vous écrivez `A --> B` et le moteur calcule la position des nœuds et dessine les connexions. Comme il s'agit de texte brut, le diagramme est stocké à côté du code, versionné avec git et relu dans les pull requests.
+
+## Comment utiliser cet éditeur
+
+1. Écrivez le code Mermaid à gauche, ou choisissez un **modèle** : organigramme, séquence, classes, états, entité-relation, Gantt, camembert, carte mentale, chronologie, parcours utilisateur, quadrants, barres et lignes ou branches Git.
+2. Le diagramme se met à jour à droite pendant la saisie. Les erreurs de syntaxe apparaissent au-dessus de l'aperçu.
+3. Zoomez avec les boutons ou avec **Ctrl + molette de la souris**, et faites glisser le diagramme pour vous déplacer.
+4. Exportez en **SVG** ou en **PNG**, ou cliquez sur **Partager** pour générer un lien qui contient tout le diagramme.
+
+## Aide-mémoire de la syntaxe
+
+```mermaid
+flowchart LR
+  A[Rectangle] --> B(Arrondi)
+  B --> C{Décision}
+  C -->|oui| D((Cercle))
+  C -.->|non| E[(Base de données)]
+```
+
+- `flowchart TD` dispose les nœuds de haut en bas ; `flowchart LR`, de gauche à droite.
+- `-->` est une flèche pleine ; `-.->`, une flèche en pointillés ; `==>`, une flèche épaisse ; et `-->|texte|` ajoute une étiquette.
+- Dans les diagrammes de séquence, `->>` dessine une ligne pleine (requête) et `-->>` une ligne en tirets (réponse).
+- Les lignes qui commencent par `%%` sont des commentaires.

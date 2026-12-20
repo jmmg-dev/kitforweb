@@ -2,6 +2,7 @@
   "en": {
     "name": "URL Parameters",
     "short": "Parse a URL, decode its parameters, edit them and rebuild it.",
+    "keywords": "link, split, edit",
     "title": "URL parser: decode query string parameters online",
     "description": "Break any URL into a decoded key/value table with search: repeated keys, # fragment parameters, nested redirect_uri URLs and JSON, Base64 or JWT values detected. Edit values and rebuild the URL. 100% in your browser.",
     "h1": "URL Parameters",
@@ -30,6 +31,7 @@
   "es": {
     "name": "Parámetros URL",
     "short": "Analiza una URL, decodifica sus parámetros y permite editarlos y reconstruirla.",
+    "keywords": "parámetros, analizar, desglosar, enlace, editar, consulta, fragmento, decodificar",
     "title": "Desglosar parámetros de una URL online",
     "description": "Desglosa cualquier URL en una tabla clave/valor decodificada con buscador: claves repetidas, parámetros del fragmento #, URLs anidadas (redirect_uri) y valores JSON, Base64 o JWT detectados. Edita valores y reconstruye la URL. 100% en tu navegador.",
     "h1": "Parámetros de una URL",
@@ -58,17 +60,59 @@
   "fr": {
     "name": "Paramètres d'URL",
     "short": "Décomposez une URL en tableau clé/valeur décodé et reconstruisez-la.",
+    "keywords": "paramètres, analyser, décomposer, lien, modifier, requête, fragment, décoder",
     "title": "Analyser les paramètres d'une URL en ligne",
     "description": "Décomposez une URL en tableau clé/valeur décodé : clés répétées, paramètres du fragment #, URL imbriquées et valeurs JSON, Base64 ou JWT détectées. 100 % dans votre navigateur.",
     "h1": "Paramètres d'une URL",
-    "lead": "Collez une URL pour voir chaque paramètre décodé, modifiez-les et reconstruisez l'URL."
+    "lead": "Collez une URL pour voir chaque paramètre décodé, modifiez-les et reconstruisez l'URL.",
+    "placeholder": "https://example.com/path?utm_source=…&redirect_uri=…",
+    "parameters": "Paramètres",
+    "invalid": "Le contenu ne ressemble pas à une URL valide.",
+    "protocol": "Protocole",
+    "host": "Hôte",
+    "path": "Chemin",
+    "search": "Rechercher des paramètres…",
+    "query": "Chaîne de requête",
+    "segments": "Segments du chemin",
+    "segmentOf": "Segment {n}",
+    "kinds": {
+      "number": "Nombre",
+      "date": "Date"
+    },
+    "fragment": "Fragment (#)",
+    "none": "Aucun paramètre.",
+    "key": "Clé",
+    "value": "Valeur",
+    "valueOf": "Valeur de {key}",
+    "rebuilt": "URL reconstruite"
   },
   "pt": {
     "name": "Parâmetros de URL",
     "short": "Decomponha uma URL em uma tabela chave/valor decodificada e reconstrua.",
+    "keywords": "parâmetros, analisar, decompor, link, editar, consulta, fragmento, decodificar",
     "title": "Analisar parâmetros de URL online",
     "description": "Decomponha qualquer URL em uma tabela chave/valor decodificada: chaves repetidas, parâmetros do fragmento #, URLs aninhadas e valores JSON, Base64 ou JWT detectados. 100% no seu navegador.",
     "h1": "Parâmetros de uma URL",
-    "lead": "Cole uma URL para ver cada parâmetro decodificado, edite e reconstrua a URL."
+    "lead": "Cole uma URL para ver cada parâmetro decodificado, edite e reconstrua a URL.",
+    "placeholder": "https://example.com/path?utm_source=…&redirect_uri=…",
+    "parameters": "Parâmetros",
+    "invalid": "O conteúdo não parece uma URL válida.",
+    "protocol": "Protocolo",
+    "host": "Host",
+    "path": "Caminho",
+    "search": "Pesquisar parâmetros…",
+    "query": "Query string",
+    "segments": "Segmentos do caminho",
+    "segmentOf": "Segmento {n}",
+    "kinds": {
+      "number": "Número",
+      "date": "Data"
+    },
+    "fragment": "Fragmento (#)",
+    "none": "Sem parâmetros.",
+    "key": "Chave",
+    "value": "Valor",
+    "valueOf": "Valor de {key}",
+    "rebuilt": "URL reconstruída"
   }
 }

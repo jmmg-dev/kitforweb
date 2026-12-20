@@ -3,43 +3,13 @@
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import type { RegexNode } from "@/lib/utils/regex/blocks";
-import { describeQuantifier, explain } from "@/lib/utils/regex/explain";
+import { describeNode } from "@/lib/utils/regex/describe";
+import { explain } from "@/lib/utils/regex/explain";
 
 /** Uses the shared "regex" message namespace (declared by regex tools in the registry). */
 export function useDescribeNode() {
   const t = useTranslations("regex");
-  return (node: RegexNode): string => {
-    let text: string;
-    switch (node.type) {
-      case "literal":
-        text = t("explain.literal", { value: node.value });
-        break;
-      case "charset":
-        text = t(node.negate ? "explain.charsetNegated" : "explain.charset", { chars: node.chars });
-        break;
-      case "group":
-        text = node.capture
-          ? node.name
-            ? t("explain.groupNamed", { name: node.name })
-            : t("explain.groupCapture")
-          : t("explain.groupPlain");
-        break;
-      case "alt":
-        text = t("explain.alt", { count: node.branches.length });
-        break;
-      case "raw":
-        text = t("explain.raw", { source: node.source });
-        break;
-      default:
-        text = t(`explain.${node.type}`);
-    }
-    const q = describeQuantifier(node.quantifier);
-    if (q) {
-      text += ` — ${t(`quantifier.${q.kind}`, { min: q.min, max: q.max ?? 0 })}`;
-      if (node.quantifier?.lazy) text += ` (${t("quantifier.lazy")})`;
-    }
-    return text;
-  };
+  return (node: RegexNode): string => describeNode(node, t);
 }
 
 /** Part-by-part explanation of a regex, in the user's language. */

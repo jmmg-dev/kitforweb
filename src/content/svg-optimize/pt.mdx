@@ -1,0 +1,29 @@
+export const faq = [
+  {
+    q: "O SVG otimizado terá a mesma aparência?",
+    a: "Sim, desde que a precisão seja suficiente para a sua escala, porque o arredondamento das coordenadas é a única opção com perda perceptível. Duas casas decimais bastam para ícones; para ilustrações grandes com detalhes finos, use três ou mais. Compare as pré-visualizações para confirmar.",
+  },
+  {
+    q: "Por que manter o viewBox?",
+    a: "Porque ele define o sistema de coordenadas do desenho. Sem viewBox, alterar width ou height com CSS recorta o SVG em vez de redimensioná-lo. Remova-o somente se o gráfico for sempre usado no tamanho original.",
+  },
+  {
+    q: "Meu arquivo é enviado?",
+    a: "Não. O SVGO é executado em um Web Worker no seu navegador, portanto logos e ilustrações não publicados nunca saem do seu dispositivo.",
+  },
+];
+
+## O que ele faz?
+
+Otimiza arquivos SVG com o **SVGO**, a biblioteca usada por muitas ferramentas de build. Os aplicativos de design exportam informações de que o navegador não precisa para renderizar: metadados do editor, comentários, grupos vazios, atributos com o valor padrão ou coordenadas com seis casas decimais. Removê-las reduz o tamanho sem alterar o desenho.
+
+## Opções
+
+- **Precisão**: número de casas decimais mantidas nas coordenadas. Menos casas reduzem mais o tamanho, à custa da exatidão.
+- **Multipass**: repete a otimização até que uma passagem não traga mais redução.
+- **Indentar**: gera um resultado legível em vez de uma única linha.
+- **viewBox** e **title**: mantidos por padrão; o primeiro permite redimensionar o gráfico e o segundo é o seu texto acessível.
+
+## Quando faz diferença
+
+A redução depende do programa de origem: quanto mais metadados e grupos aninhados ele exporta, maior ela é. É especialmente relevante nos ícones inseridos no HTML, porque o seu peso se soma a cada página e não é armazenado em cache separadamente.

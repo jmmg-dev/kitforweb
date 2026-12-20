@@ -1,0 +1,37 @@
+export const faq = [
+  {
+    q: "L'outil valide-t-il par rapport à un XSD ou une DTD ?",
+    a: "Non. Il vérifie que le document est bien formé : balises fermées et correctement imbriquées, attributs entre guillemets, un seul élément racine et entités valides. La validité par rapport à un schéma est une autre vérification, qui exige en plus que les éléments et les attributs suivent les règles d'un XSD ou d'une DTD.",
+  },
+  {
+    q: "Les commentaires et les sections CDATA sont-ils conservés ?",
+    a: "Au formatage, oui : les commentaires, les sections CDATA, la déclaration XML et les instructions de traitement sont conservés. La minification supprime les commentaires et conserve le reste.",
+  },
+  {
+    q: "Mon XML est-il envoyé quelque part ?",
+    a: "Non. L'analyse et le formatage s'exécutent dans votre navigateur : les messages SOAP contenant des identifiants ou des données de clients ne quittent jamais votre appareil.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il **formate du XML** avec une indentation uniforme, **le minifie** sur une seule ligne et **vérifie qu'il est bien formé**. Chaque erreur indique **la cause, la ligne et la colonne** : une balise non fermée, un attribut sans guillemets ou un `&` non échappé.
+
+## Utilisations courantes
+
+- Examiner une requête ou une réponse SOAP extraite d'un journal.
+- Vérifier un SVG, un flux RSS, un sitemap ou un `pom.xml` de Maven avant de le déployer.
+- Compacter du XML pour l'inclure dans une chaîne ou une fixture de test.
+
+## Exemple
+
+`<order><id>42</id><items><item sku="A1"/></items></order>` devient
+
+```xml
+<order>
+  <id>42</id>
+  <items>
+    <item sku="A1"/>
+  </items>
+</order>
+```

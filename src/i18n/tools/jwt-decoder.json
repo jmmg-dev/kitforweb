@@ -2,6 +2,7 @@
   "en": {
     "name": "JWT Decoder",
     "short": "Decode a JWT, check its validity period and verify its signature.",
+    "keywords": "payload, expired, login",
     "title": "JWT Decoder & Verifier online (private)",
     "description": "Decode JSON Web Tokens online: header, payload and signature, with exp, iat and nbf as readable dates and an expiry warning. Verify HS, RS, ES and PS signatures. Runs 100% in your browser.",
     "h1": "JWT Decoder",
@@ -45,6 +46,7 @@
   "es": {
     "name": "Decodificador JWT",
     "short": "Decodifica un JWT, comprueba su vigencia y verifica la firma.",
+    "keywords": "decodificar, descodificar, leer, verificar, firma, caducidad, expirado, sesión, autenticación",
     "title": "Decodificar y verificar JWT online (privado)",
     "description": "Decodifica JSON Web Tokens online: cabecera, payload y firma, con exp, iat y nbf en fecha legible y aviso de caducidad. Verifica firmas HS, RS, ES y PS. 100% en tu navegador.",
     "h1": "Decodificador JWT",
@@ -88,6 +90,7 @@
   "fr": {
     "name": "Décodeur JWT",
     "short": "Décodez un JWT, vérifiez son expiration et sa signature.",
+    "keywords": "décoder, lire, vérifier, signature, expiration, expiré, session, authentification",
     "title": "Décoder et vérifier un JWT en ligne (privé)",
     "description": "Décodez des JSON Web Tokens en ligne : en-tête, payload et signature, avec exp, iat et nbf en dates lisibles et alerte d'expiration. Vérifiez les signatures HS, RS, ES et PS. 100 % dans votre navigateur.",
     "h1": "Décodeur JWT",
@@ -131,6 +134,7 @@
   "pt": {
     "name": "Decodificador JWT",
     "short": "Decodifique um JWT, confira a expiração e verifique a assinatura.",
+    "keywords": "decodificar, ler, verificar, assinatura, expiração, expirado, sessão, autenticação",
     "title": "Decodificar e verificar JWT online (privado)",
     "description": "Decodifique JSON Web Tokens online: cabeçalho, payload e assinatura, com exp, iat e nbf como datas legíveis e aviso de expiração. Verifique assinaturas HS, RS, ES e PS. 100% no seu navegador.",
     "h1": "Decodificador JWT",
@@ -169,6 +173,6 @@
       "nbf": "válido a partir de",
       "exp": "expira"
     },
-    "milliseconds": "«{claim}» parece estar em milissegundos. Os JWT usam segundos, então os servidores o leem como uma data daqui a milhares de anos. Provavelmente devia ser {date}."
+    "milliseconds": "“{claim}” parece estar em milissegundos. Os JWT usam segundos, então os servidores o leem como uma data daqui a milhares de anos. Provavelmente devia ser {date}."
   }
 }

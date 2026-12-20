@@ -1,0 +1,52 @@
+export const faq = [
+  {
+    q: "Quais opções são convertidas?",
+    a: "As que têm equivalente no Compose: --name, -p, -e, --env-file, -v, --mount, --network, --restart, -w, -u, --entrypoint, -h, labels, --add-host, DNS, capabilities, dispositivos, tmpfs, limites de memória e CPU, healthcheck, logging, ulimits, sysctls e --gpus, entre outras. As que só afetam a execução do comando, como -d ou --rm, são omitidas.",
+  },
+  {
+    q: "Posso converter vários contêineres de uma vez?",
+    a: "Sim. Insira um docker run por linha, ou vários unidos com &&, e cada um gera um serviço. Os volumes nomeados e as redes personalizadas são declarados no primeiro nível do arquivo, como o Compose exige.",
+  },
+  {
+    q: "Por que as redes são marcadas como externas?",
+    a: "Porque docker run com --network se conecta a uma rede que já existe, e external: true indica ao Compose que não a crie nem a remova. Retire essa chave se quiser que o Compose gerencie a rede.",
+  },
+  {
+    q: "Posso transformar um docker-compose.yml em comandos docker run?",
+    a: "Sim, com Inverter. Cada serviço gera um docker run, precedido de docker network create para as suas redes e de docker build se o serviço só definir build. As chaves sem equivalente, como depends_on, são listadas nos avisos.",
+  },
+];
+
+## O que ele faz?
+
+Converte comandos **docker run** no **docker-compose.yml** equivalente. O comando é imperativo e precisa ser repetido a cada execução; o arquivo do Compose é declarativo e pode ser versionado. Cada comando gera um serviço, com suas portas, variáveis de ambiente, volumes, redes, política de reinício e outras opções.
+
+Também realiza a conversão inversa: clique em **Inverter** e insira um `docker-compose.yml` para obter os comandos `docker run` equivalentes. Eles são gerados na ordem de `depends_on` e em uma rede compartilhada, para que os serviços continuem sendo resolvidos pelo nome.
+
+## Como usar
+
+1. Insira um ou mais comandos `docker run`. As continuações de linha com `\` são aceitas.
+2. Copie ou baixe o YAML e execute `docker compose up -d`.
+3. Revise os avisos, que listam as opções sem equivalente no Compose.
+
+## Exemplo
+
+```bash
+docker run -d --name web -p 8080:80 -v ./site:/usr/share/nginx/html:ro --restart unless-stopped nginx:1.27
+```
+
+se torna
+
+```yaml
+services:
+  web:
+    image: nginx:1.27
+    container_name: web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+```
+
+As portas ficam entre aspas porque o YAML 1.1 interpreta valores como `22:22` como números em base 60.

@@ -1,0 +1,33 @@
+export const faq = [
+  {
+    q: "Base64 est-il un chiffrement ?",
+    a: "Non. C'est un encodage réversible sans clé : n'importe qui peut le décoder. Il sert à représenter des données binaires avec des caractères ASCII afin de les transporter dans des formats texte comme JSON, HTML ou le courrier électronique.",
+  },
+  {
+    q: "Quelle est la différence entre Base64 et Base64URL ?",
+    a: "L'alphabet. Base64URL remplace + par - et / par _, qui ont une signification propre dans les URL, et omet généralement le remplissage =. Le résultat peut ainsi être utilisé dans une URL ou un nom de fichier sans autre encodage. C'est la variante utilisée par les JWT.",
+  },
+  {
+    q: "Pourquoi les caractères accentués sont-ils mal décodés dans d'autres systèmes ?",
+    a: "À cause d'une différence d'encodage des caractères. La fonction btoa du navigateur travaille en Latin-1, alors que la plupart des systèmes attendent de l'UTF-8. Cet outil convertit le texte en UTF-8 avant de l'encoder.",
+  },
+];
+
+## À quoi sert cet outil ?
+
+Il **encode** du texte ou des fichiers en Base64 et **décode** du Base64 en texte, en images ou en fichiers. Il prend en charge :
+
+- Le texte **UTF-8**, y compris les caractères accentués et les emojis.
+- **Base64URL** (`-` et `_`, sans remplissage), la variante utilisée par les JWT.
+- Les **data URLs** (`data:image/png;base64,…`) dans les deux sens.
+- Les **fichiers** de tout type, avec un aperçu des images et le téléchargement des données binaires décodées.
+
+## Comment l'utiliser
+
+1. Pour encoder, saisissez du texte ou cliquez sur **Encoder un fichier**.
+2. Pour décoder, passez à **Décoder** et saisissez du Base64, du Base64URL ou une data URL. Les espaces et les sauts de ligne sont ignorés.
+3. Cliquez sur **Inverser** pour utiliser le résultat comme entrée dans le mode opposé.
+
+## Effet sur la taille
+
+Chaque caractère Base64 représente 6 bits, donc 3 octets (24 bits) deviennent 4 caractères : le résultat est environ **33 % plus volumineux** que l'original. De plus, une image intégrée sous forme de data URL ne peut pas être mise en cache séparément du document : mieux vaut réserver cette technique aux petites icônes.

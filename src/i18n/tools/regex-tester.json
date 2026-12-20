@@ -2,6 +2,7 @@
   "en": {
     "name": "Regex Tester",
     "short": "Evaluate a regular expression against several test cases, with matches, groups and explanation.",
+    "keywords": "regexp, pattern, flags, validate",
     "title": "Regex tester online with explanation",
     "description": "Evaluate a regular expression against a list of test cases: the result of each case, its matches, its capture groups and an explanation of every component of the pattern. JavaScript syntax, 100% in your browser.",
     "h1": "Regex Tester",
@@ -21,6 +22,7 @@
   "es": {
     "name": "Regex Tester",
     "short": "Evalúa una expresión regular contra varios casos de prueba, con coincidencias, grupos y explicación.",
+    "keywords": "expresión regular, expresiones regulares, probar, patrón, coincidencias, grupos, explicar, validar",
     "title": "Probar regex online con explicación",
     "description": "Evalúa una expresión regular contra una lista de casos de prueba: resultado de cada caso, coincidencias, grupos de captura y explicación de cada componente del patrón. Sintaxis de JavaScript, 100% en tu navegador.",
     "h1": "Probador de regex",
@@ -40,17 +42,41 @@
   "fr": {
     "name": "Regex Tester",
     "short": "Testez une regex sur plusieurs chaînes, avec correspondances et explication.",
+    "keywords": "expression régulière, expressions régulières, tester, motif, correspondances, groupes, expliquer, valider",
     "title": "Tester une regex en ligne avec explication",
     "description": "Écrivez une expression régulière et une liste de chaînes de test : chacune s'affiche en vert ou en rouge, avec les groupes capturés et une explication. 100 % dans votre navigateur.",
     "h1": "Testeur de regex",
-    "lead": "Un cas de test par ligne : voyez lesquels correspondent et pourquoi."
+    "lead": "Un cas de test par ligne : voyez lesquels correspondent et pourquoi.",
+    "pattern": "Motif",
+    "results": "Résultats",
+    "mode": "Mode de test",
+    "eachLine": "Chaque ligne",
+    "wholeText": "Texte entier",
+    "flags": "Drapeaux",
+    "tests": "Cas de test",
+    "testsPlaceholder": "Écrivez les chaînes de test, une par ligne…",
+    "timeout": "Exécution arrêtée : la regex a dépassé le temps limite. La cause habituelle est un retour sur trace catastrophique, comme dans (a+)+.",
+    "summary": "{passed} sur {total} correspondent",
+    "explanation": "Explication"
   },
   "pt": {
     "name": "Regex Tester",
     "short": "Teste uma regex com vários textos, com correspondências e explicação.",
+    "keywords": "expressão regular, expressões regulares, testar, padrão, correspondências, grupos, explicar, validar",
     "title": "Testar regex online com explicação",
     "description": "Escreva uma expressão regular e uma lista de textos de teste: cada um aparece em verde ou vermelho, com os grupos capturados e uma explicação. 100% no seu navegador.",
     "h1": "Testador de regex",
-    "lead": "Um caso de teste por linha: veja quais correspondem e por quê."
+    "lead": "Um caso de teste por linha: veja quais correspondem e por quê.",
+    "pattern": "Padrão",
+    "results": "Resultados",
+    "mode": "Modo de teste",
+    "eachLine": "Cada linha",
+    "wholeText": "Texto inteiro",
+    "flags": "Flags",
+    "tests": "Casos de teste",
+    "testsPlaceholder": "Escreva as strings de teste, uma por linha…",
+    "timeout": "Execução interrompida: a regex excedeu o tempo limite. A causa habitual é o backtracking catastrófico, como em (a+)+.",
+    "summary": "{passed} de {total} correspondem",
+    "explanation": "Explicação"
   }
 }
