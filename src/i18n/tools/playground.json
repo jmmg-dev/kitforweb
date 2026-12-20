@@ -3,7 +3,7 @@
     "name": "HTML/CSS/JS Playground",
     "short": "Edit HTML, CSS and JS with a live sandboxed preview, console and CDN libraries.",
     "title": "HTML, CSS and JavaScript playground online with console",
-    "description": "Write HTML, CSS and JavaScript and see the result live in an isolated sandbox, with a console that captures console.log and errors. Add libraries from jsDelivr, unpkg or cdnjs in one click, import npm packages through esm.sh and share your code by link.",
+    "description": "Write HTML, CSS and JavaScript and see the result live in an isolated sandbox, with a console that captures console.log and errors. Add libraries from jsDelivr, unpkg or cdnjs in one click and import npm packages through esm.sh.",
     "h1": "HTML, CSS and JS Playground",
     "lead": "A quick place to try an idea: no account, no build step, and the code never leaves your browser.",
     "code": "Code",
@@ -30,7 +30,7 @@
     "name": "Playground HTML/CSS/JS",
     "short": "Edita HTML, CSS y JS con vista previa aislada en vivo, consola y librerías por CDN.",
     "title": "Playground de HTML, CSS y JavaScript online con consola",
-    "description": "Escribe HTML, CSS y JavaScript y mira el resultado en vivo en un sandbox aislado, con una consola que captura console.log y los errores. Añade librerías de jsDelivr, unpkg o cdnjs con un clic, importa paquetes de npm a través de esm.sh y comparte tu código por enlace.",
+    "description": "Escribe HTML, CSS y JavaScript y mira el resultado en vivo en un sandbox aislado, con una consola que captura console.log y los errores. Añade librerías de jsDelivr, unpkg o cdnjs con un clic e importa paquetes de npm a través de esm.sh.",
     "h1": "Playground de HTML, CSS y JS",
     "lead": "Un sitio rápido para probar una idea: sin cuenta, sin build y sin que el código salga de tu navegador.",
     "code": "Código",
@@ -57,7 +57,7 @@
     "name": "Playground HTML/CSS/JS",
     "short": "Éditez HTML, CSS et JS avec un aperçu isolé en direct et une console.",
     "title": "Playground HTML, CSS et JavaScript en ligne",
-    "description": "Écrivez du HTML, du CSS et du JavaScript avec aperçu en direct dans un sandbox isolé, console, bibliothèques CDN et import maps via esm.sh. Partage par lien.",
+    "description": "Écrivez du HTML, du CSS et du JavaScript avec aperçu en direct dans un sandbox isolé, console, bibliothèques CDN et import maps via esm.sh.",
     "h1": "Playground HTML, CSS et JS",
     "lead": "Testez une idée sans compte ni build."
   },
@@ -65,7 +65,7 @@
     "name": "Playground HTML/CSS/JS",
     "short": "Edite HTML, CSS e JS com pré-visualização isolada ao vivo e console.",
     "title": "Playground de HTML, CSS e JavaScript online",
-    "description": "Escreva HTML, CSS e JavaScript com pré-visualização ao vivo em um sandbox isolado, console, bibliotecas via CDN e import maps via esm.sh. Compartilhe por link.",
+    "description": "Escreva HTML, CSS e JavaScript com pré-visualização ao vivo em um sandbox isolado, console, bibliotecas via CDN e import maps via esm.sh.",
     "h1": "Playground de HTML, CSS e JS",
     "lead": "Teste uma ideia sem conta nem build."
   }

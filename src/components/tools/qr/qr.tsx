@@ -129,24 +129,24 @@ export default function Qr() {
       }}
       outputCopy={payload}
       toolbar={
-        <>
-          <Segmented
-            label={t("type")}
-            value={mode}
-            onChange={setMode}
-            options={[
-              { value: "text", label: t("modes.text") },
-              { value: "wifi", label: "WiFi" },
-              { value: "contact", label: t("modes.contact") },
-            ]}
-          />
-          <ToolbarSelect
-            label={t("correction")}
-            value={effectiveLevel}
-            onChange={setLevel}
-            options={(["L", "M", "Q", "H"] as const).map((l) => ({ value: l, label: t(`levels.${l}`) }))}
-          />
-        </>
+        <Segmented
+          label={t("type")}
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: "text", label: t("modes.text") },
+            { value: "wifi", label: "WiFi" },
+            { value: "contact", label: t("modes.contact") },
+          ]}
+        />
+      }
+      outputOptions={
+        <ToolbarSelect
+          label={t("correction")}
+          value={effectiveLevel}
+          onChange={setLevel}
+          options={(["L", "M", "Q", "H"] as const).map((l) => ({ value: l, label: t(`levels.${l}`) }))}
+        />
       }
       input={
         <div className="space-y-4 p-4">

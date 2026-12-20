@@ -122,7 +122,7 @@ export function SmartDetector() {
     return () => clearInterval(timer);
   }, [counting, targetId, targetKind, countdownKey, text, upload, router, locale]);
 
-  // Ctrl+V anywhere on the home page (with nothing focused/selected) goes to the detector.
+  // Pasting anywhere on the home page (with nothing focused/selected) goes to the detector.
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       if (isEditable(document.activeElement)) return;
@@ -148,9 +148,6 @@ export function SmartDetector() {
           {t("detector.title")}
         </h2>
         <div className="ms-auto -me-2 flex shrink-0 items-center gap-2 sm:me-0">
-          <kbd className="hidden rounded border bg-background px-1.5 font-mono text-[10px] text-muted-foreground sm:inline">
-            Ctrl V
-          </kbd>
           <FileOpenButton onText={changeFile} />
         </div>
       </div>

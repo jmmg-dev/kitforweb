@@ -125,7 +125,6 @@ export default function RegexBuilder() {
         set([]);
         setSelected(null);
       }}
-      onShare={() => share.createLink({ source: regex, flags })}
       toolbar={
         <>
           <Button type="button" variant="ghost" size="sm" onClick={undo} disabled={!canUndo} aria-label={t("undo")}>

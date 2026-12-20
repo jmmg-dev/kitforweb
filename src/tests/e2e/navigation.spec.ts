@@ -111,6 +111,18 @@ test("the smart detector opens the right tool with the content, not via the URL"
   await expect(page.getByText('"name": "Ada Lovelace"')).toBeVisible();
 });
 
+test("content pasted on the home page without focusing anything reaches the smart detector", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/en");
+  await expect(detector(page)).toBeVisible();
+  await page.evaluate((text) => navigator.clipboard.writeText(text), JWT);
+  await page.keyboard.press("ControlOrMeta+v");
+  await expect(page.getByText("Looks like JWT:")).toBeVisible();
+});
+
 test("the smart detector counts down and opens YAML in the YAML → JSON direction", async ({ page }) => {
   await page.goto("/en");
   await detector(page).fill(["name: kitforweb", "features:", "  - json", "  - yaml", ""].join("\n"));

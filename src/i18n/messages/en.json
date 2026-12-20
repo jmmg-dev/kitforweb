@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "kitforweb · Developer tools that run in your browser",
-    "homeTitle": "kitforweb · Free web developer tools, 100% in your browser",
-    "description": "Free online tools for web developers: JSON formatter and validator, JWT decoder, regex tester, Mermaid live editor and more. Everything runs locally: your data never leaves your browser."
+    "homeTitle": "Free online developer tools: JSON, JWT, SQL · kitforweb",
+    "description": "The definitive toolkit for developers: format, validate and convert JSON, XML, YAML, SQL and more. Free, and everything runs in your browser."
   },
   "nav": {
     "activity": "Main navigation",
@@ -112,15 +112,12 @@
     "clear": "Clear",
     "swap": "Swap",
     "example": "Example",
-    "share": "Share",
-    "linkCopied": "Link copied",
     "actions": "Actions",
     "sensitive": "Sensitive: not saved in the browser",
-    "sensitiveHint": "The content only exists in the memory of this tab: it is not saved in the browser, it is lost when you close the tab and it is not sent to any server.",
-    "emptyHint": "Enter content in the editor on the left, or load the example.",
+    "sensitiveHint": "The content only exists in the memory of this tab: it is not saved in the browser and it is lost when you close the tab. The privacy of your information is 100% secure: everything runs on your machine.",
+    "emptyHint": "Enter content in the input editor, or load the example.",
     "openFile": "Open file",
     "close": "Close",
-    "shareHint": "The content travels in the URL fragment (the part after the #), which the browser never sends to the server.",
     "working": "Working…",
     "position": "Ln {line}, Col {column}",
     "download": "Download",
@@ -133,7 +130,7 @@
   "status": {
     "local": "100% local · 0 bytes sent",
     "localShort": "100%",
-    "localHint": "All processing runs in your browser and the content is not uploaded to any server. You can check it in the Network tab of DevTools.",
+    "localHint": "The privacy of your information is 100% secure: everything runs on your machine. You can check it in the Network tab of DevTools.",
     "detected": "Detected: {kind}",
     "position": "Ln {line}, Col {column}",
     "chars": "{count} chars"
@@ -214,7 +211,7 @@
   },
   "detector": {
     "title": "Paste or drop content. The site identifies its format and opens the right tool.",
-    "placeholder": "Paste a JSON, a JWT, a Mermaid diagram… or drop a file here (Ctrl+V works anywhere on this page)",
+    "placeholder": "Paste a JSON, a JWT, a Mermaid diagram… or drop a file here",
     "looksLike": "Looks like {kind}:",
     "or": "or",
     "nothing": "The format of this content was not recognised. Choose a tool from the list.",
@@ -224,13 +221,13 @@
     "image": "It's an image ({name}):",
     "binary": "{name} is neither a text file nor a supported image.",
     "clearFile": "Remove file",
-    "private": "100% local: the content is processed in your browser and is not sent to any server."
+    "private": "The privacy of your information is 100% secure: everything runs on your machine."
   },
   "home": {
-    "title": "One kit. Every tool. Zero uploads.",
-    "lead": "Format JSON, decode JWTs, test regular expressions or generate diagrams. All processing runs in your browser: what you paste is not sent to any server.",
+    "title": "The definitive toolkit for developers.",
+    "lead": "Format, validate, convert and generate code, data and images in your browser.",
     "point1Title": "Private by design",
-    "point1Text": "No backend processes your input: the logic runs on the client and 0 bytes of what you paste are sent.",
+    "point1Text": "The privacy of your information is 100% secure: everything runs on your machine.",
     "point3Title": "One common interface",
     "point3Text": "Each tool solves one task and shares the same interface as the rest: you enter the input and the result updates in real time.",
     "toolsTitle": "All tools",
@@ -241,7 +238,7 @@
     "title": "About the project",
     "role": "Solution Architect",
     "p1": "<b>kitforweb</b> is a workspace for developers with the interface of an IDE: formatters, converters, generators and validators in one place.",
-    "p2": "<b>100% local</b>: all processing runs in your browser and the content is not sent to any server. <b>No ads, no accounts, open source.</b>"
+    "p2": "The privacy of your information is 100% secure: everything runs on your machine. <b>No ads, no accounts, open source.</b>"
   },
   "notFound": {
     "title": "Page not found",

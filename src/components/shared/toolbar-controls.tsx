@@ -88,6 +88,18 @@ export function ToolbarSwitch({
   );
 }
 
+/** Several controls of the action bar: in a line, or on phones in two even columns. */
+export function ToolbarGrid({ children }: { children: ReactNode }) {
+  return (
+    <div
+      data-toolbar-row
+      className="flex flex-wrap items-center gap-1 max-md:grid max-md:w-full max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-2"
+    >
+      {children}
+    </div>
+  );
+}
+
 /** Small labelled input that fits in the action bar. */
 export function ToolbarField({
   label,

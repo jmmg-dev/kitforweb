@@ -41,7 +41,7 @@ export default function JsonMock() {
       example={EXAMPLE}
       placeholder={t("placeholder")}
       fileAccept=".json,application/json"
-      toolbar={
+      outputOptions={
         <>
           <ToolbarField
             label={t("count")}
@@ -61,7 +61,7 @@ export default function JsonMock() {
           />
           <Button type="button" variant="ghost" size="sm" onClick={() => setSeed(randomSeed())}>
             <RefreshCw />
-            {t("regenerate")}
+            <span className="max-md:sr-only">{t("regenerate")}</span>
           </Button>
         </>
       }

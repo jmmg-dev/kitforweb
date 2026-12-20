@@ -1,7 +1,7 @@
 export const faq = [
   {
     q: "Is it safe to paste a real JWT here?",
-    a: "Yes. Decoding and verification run in your browser with the Web Crypto API. The token is not sent to any server or saved in the browser. Even so, a valid token is a credential: treat it like a password.",
+    a: "Yes. Decoding and verification run in your browser with the Web Crypto API. The token is not saved in the browser. The privacy of your information is 100% secure: everything runs on your machine. Even so, a valid token is a credential: treat it like a password.",
   },
   {
     q: "Can anyone read the contents of a JWT?",
@@ -23,8 +23,8 @@ A **JSON Web Token** is a compact string made of three Base64URL parts separated
 
 ## How to use this JWT decoder
 
-1. Enter the token on the left. The `Bearer ` prefix is removed automatically, so you can paste the whole value of the `Authorization` header.
-2. The header, the payload and the signature appear on the right, preceded by the **validity status**: valid, expired or not valid yet.
+1. Enter the token in the input. The `Bearer ` prefix is removed automatically, so you can paste the whole value of the `Authorization` header.
+2. The header, the payload and the signature appear in the result, preceded by the **validity status**: valid, expired or not valid yet.
 3. Time claims (`exp`, `iat`, `nbf`) are shown as dates, with the elapsed or remaining time.
 4. To **verify the signature**, enter the secret (HS256…) or the public key (RS256, ES256…) under the token.
 

@@ -44,7 +44,7 @@ export default function UuidTool() {
       }}
       onClear={() => setCheck("")}
       outputCopy={ids.join("\n")}
-      toolbar={
+      outputOptions={
         <>
           <Segmented
             label={t("version")}
@@ -69,7 +69,7 @@ export default function UuidTool() {
           <ToolbarSwitch label="{ }" checked={braces} onChange={setBraces} />
           <Button type="button" variant="ghost" size="sm" onClick={() => setSeed((s) => s + 1)}>
             <RefreshCw />
-            {t("regenerate")}
+            <span className="max-md:sr-only">{t("regenerate")}</span>
           </Button>
         </>
       }

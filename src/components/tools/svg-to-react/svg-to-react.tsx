@@ -74,7 +74,7 @@ export default function SvgToReact() {
       }}
       placeholder={(direction) => (direction === 1 ? t("placeholderReact") : t("placeholder"))}
       fileAccept=".svg,.jsx,.tsx,image/svg+xml"
-      toolbar={(direction) =>
+      outputOptions={(direction) =>
         // The options only shape the component that is written.
         direction === 1 ? null : (
           <>

@@ -29,5 +29,7 @@ describe("XML ↔ JSON", () => {
     await user.click(screen.getByRole("button", { name: "Intercambiar" }));
     expect(screen.queryByRole("switch")).not.toBeInTheDocument();
     await waitFor(() => expect(editorValue("output.xml")).toContain("<a>1</a>"));
+    await user.click(screen.getByRole("button", { name: "Ejemplo" }));
+    await waitFor(() => expect(editorValue("output.xml")).toContain('<invoice number="INV-2026-042">'));
   });
 });

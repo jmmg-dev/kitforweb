@@ -91,7 +91,7 @@ export function ogCard({ title, subtitle, footer, wordmarkSrc, width = ogSize.wi
             lineHeight: 1.1,
           },
         },
-        // A slogan of short sentences only breaks between them ("One kit. Every tool. / Zero uploads.").
+        // A title of several short sentences only breaks between them.
         ...sentences(title).map((s) =>
           h("span", { key: s, style: sentences(title).length > 1 ? { whiteSpace: "nowrap" } : {} }, s),
         ),

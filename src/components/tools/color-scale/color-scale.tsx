@@ -41,7 +41,7 @@ export default function ColorScale() {
       onExample={() => setText("#6d28d9")}
       onClear={() => setText("")}
       outputCopy={code}
-      toolbar={
+      outputOptions={
         <>
           <ToolbarField label={t("scaleName")} value={name} onChange={setName} width="w-24" />
           <Segmented

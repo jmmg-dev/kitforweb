@@ -18,16 +18,26 @@ interface PageMeta {
   title: string;
   description: string;
   url: string;
+  /** Alternative text of the social image: what it says, in the language of the page. */
+  imageAlt: string;
 }
+
+/**
+ * The image drawn by the `opengraph-image` or `twitter-image` file of the page. It is declared here,
+ * and not left to Next.js, because the `alt` of those files cannot depend on the language.
+ */
+const socialImage = (pageUrl: string, file: "opengraph-image" | "twitter-image", alt: string) => [
+  { url: `${pageUrl}/${file}`, width: 1200, height: 630, type: "image/png", alt },
+];
 
 /**
  * Full Open Graph object for a page. Metadata merges shallowly, so a page that
  * sets `openGraph` replaces the layout's: every page repeats the shared fields.
- * The image comes from the `opengraph-image` file of the segment.
  */
-export function openGraph(locale: Locale, page: PageMeta): Metadata["openGraph"] {
+export function openGraph(locale: Locale, { imageAlt, ...page }: PageMeta): Metadata["openGraph"] {
   return {
     ...page,
+    images: socialImage(page.url, "opengraph-image", imageAlt),
     siteName: site.name,
     type: "website",
     locale: ogLocale[locale],
@@ -35,9 +45,17 @@ export function openGraph(locale: Locale, page: PageMeta): Metadata["openGraph"]
   };
 }
 
-/** Large card; the image comes from the `twitter-image` file of the segment. */
-export function twitter({ title, description }: Omit<PageMeta, "url">): Metadata["twitter"] {
-  return { card: "summary_large_image", title, description };
+/** Large card. */
+export function twitter({ title, description, url, imageAlt }: PageMeta): Metadata["twitter"] {
+  return { card: "summary_large_image", title, description, images: socialImage(url, "twitter-image", imageAlt) };
+}
+
+const TITLE_MAX = 60;
+
+/** Adds the site name to a title only when it fits: Google cuts titles at about 60 characters. */
+export function pageTitle(title: string): Metadata["title"] {
+  const full = `${title} · ${site.name}`;
+  return { absolute: full.length <= TITLE_MAX ? full : title };
 }
 
 /** The 512px logo as a schema.org ImageObject. */

@@ -171,10 +171,10 @@
   body {
     @apply bg-background text-foreground;
   }
-  /* Thin scrollbars in the theme's cyan (--primary follows light/dark). */
+  /* Thin, quiet scrollbars: the color of the borders around them. */
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--primary) transparent;
+    scrollbar-color: var(--border) transparent;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -212,7 +212,7 @@ html[data-favorites="on"] [data-explorer-extras] {
   }
 }
 
-/* Safari has no scrollbar-color yet: same thin cyan bar with the WebKit pseudo-elements. */
+/* Safari has no scrollbar-color yet: same thin bar with the WebKit pseudo-elements. */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar {
     width: 6px;
@@ -224,7 +224,7 @@ html[data-favorites="on"] [data-explorer-extras] {
   }
   ::-webkit-scrollbar-thumb {
     border-radius: 9999px;
-    background: var(--primary);
+    background: var(--border);
   }
 }
 
@@ -394,4 +394,43 @@ html[data-favorites="on"] [data-explorer-extras] {
 }
 .markdown-preview .hljs-deletion {
   color: var(--destructive);
+}
+
+/*
+ * Phones: the controls of the tool bars, and the buttons marked as touch-target, get a size a finger can hit. Outside
+ * the layers, so it wins over the compact sizes of each component.
+ */
+@media (width < 48rem) {
+  .touch-target,
+  .touch-bar :is(button:not([role="switch"]), a, input, label) {
+    min-height: 2.5rem;
+  }
+  .touch-target,
+  .touch-bar :is(button:not([role="switch"]), a) {
+    min-width: 2.5rem;
+  }
+  .touch-target svg,
+  .touch-bar :is(button:not([role="combobox"]), a) svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  [data-slot="switch"] {
+    width: 2.25rem;
+    height: 1.25rem;
+  }
+  /* The height of the switch without its border: the thumb moves its own width minus 2px. */
+  [data-slot="switch-thumb"] {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  [data-slot="slider"][data-orientation="horizontal"] {
+    min-height: 2rem;
+  }
+  [data-slot="slider-track"][data-orientation="horizontal"] {
+    height: 0.5rem;
+  }
+  [data-slot="slider-thumb"] {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
 }

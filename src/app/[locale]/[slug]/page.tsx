@@ -11,7 +11,7 @@ import { clientMessages } from "@/i18n/messages";
 import { isLocale, localeTags, type Locale } from "@/i18n/routing";
 import { loadToolContent } from "@/lib/content";
 import { homePath, toolPath } from "@/lib/routes";
-import { absoluteUrl, alternates, logoImage, openGraph, twitter } from "@/lib/seo";
+import { absoluteUrl, alternates, logoImage, openGraph, pageTitle, twitter } from "@/lib/seo";
 import { searchWords } from "@/lib/utils/search/words";
 
 // Unknown slugs render on demand so notFound() shows the localized [locale]/not-found page
@@ -34,12 +34,18 @@ async function resolve(params: PageProps<"/[locale]/[slug]">["params"]) {
 export async function generateMetadata({ params }: PageProps<"/[locale]/[slug]">): Promise<Metadata> {
   const { locale, tool } = await resolve(params);
   const t = await getTranslations({ locale, namespace: `tools.${tool.id}` });
-  const page = { title: t("title"), description: t("description") };
+  const page = {
+    title: t("title"),
+    description: t("description"),
+    url: absoluteUrl(toolPath(tool.id, locale)),
+    imageAlt: `${t("name")}: ${t("short")}`,
+  };
   return {
-    ...page,
+    title: pageTitle(page.title),
+    description: page.description,
     keywords: searchWords(tool, await getTranslations({ locale })),
     alternates: alternates(locale, (l) => toolPath(tool.id, l)),
-    openGraph: openGraph(locale, { ...page, url: absoluteUrl(toolPath(tool.id, locale)) }),
+    openGraph: openGraph(locale, page),
     twitter: twitter(page),
   };
 }
@@ -94,7 +100,7 @@ export default async function ToolPage({ params }: PageProps<"/[locale]/[slug]">
   // Desktop: the page is exactly as tall as <main> and the tool fills what the header leaves.
   // With the explorer collapsed (w-64 → w-12 rail) the tool grows by the 208px it frees.
   return (
-    <div className="mx-auto flex w-full max-w-[1600px] flex-col px-3 pt-3 pb-16 md:h-full md:px-4 md:pb-3 [html[data-explorer=collapsed]_&]:max-w-[1808px]">
+    <div className="mx-auto flex w-full max-w-[1600px] flex-col p-3 md:h-full md:px-4 [html[data-explorer=collapsed]_&]:max-w-[1808px]">
       <JsonLd data={structuredData} />
       <header className="mb-3 flex shrink-0 flex-col gap-1 md:flex-row md:items-baseline md:gap-4">
         <h1 className="shrink-0 font-heading text-lg font-semibold tracking-tight md:text-xl">

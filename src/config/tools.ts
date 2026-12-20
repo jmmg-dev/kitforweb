@@ -184,8 +184,8 @@ export interface ToolDefinition {
   icon: LucideIcon;
   slugs: Record<Locale, string>; // slug per locale
   keywords: string[]; // search and Ctrl+K
-  sensitive: boolean; // no persistence or share link
-  shareable: boolean; // content stored in the URL hash
+  sensitive: boolean; // no persistence, and never opened with content from a link
+  shareable: boolean; // a link can open it with content in the URL hash
   detects: DataKind[]; // smart-detector data kinds that open this tool
   messages?: string[]; // shared message namespaces it needs on the client (e.g. "regex")
   load: () => Promise<{ default: ComponentType }>;

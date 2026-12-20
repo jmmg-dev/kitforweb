@@ -125,18 +125,18 @@ export default function JsonSchemaTool() {
             : ""
       }
       toolbar={
-        <>
-          <Button type="button" variant="ghost" size="sm" onClick={generate} disabled={!data.trim()}>
-            <Wand2 />
-            {t("generate")}
-          </Button>
-          <Segmented
-            label={t("view")}
-            value={view}
-            options={(["validation", "zod", "openapi"] as const).map((v) => ({ value: v, label: t(`views.${v}`) }))}
-            onChange={setView}
-          />
-        </>
+        <Button type="button" variant="ghost" size="sm" onClick={generate} disabled={!data.trim()}>
+          <Wand2 />
+          <span className="max-md:sr-only">{t("generate")}</span>
+        </Button>
+      }
+      outputOptions={
+        <Segmented
+          label={t("view")}
+          value={view}
+          options={(["validation", "zod", "openapi"] as const).map((v) => ({ value: v, label: t(`views.${v}`) }))}
+          onChange={setView}
+        />
       }
       outputActions={
         view === "openapi" && (

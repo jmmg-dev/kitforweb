@@ -33,7 +33,7 @@ export default function XmlFormat() {
       placeholder={t("placeholder")}
       fileAccept=".xml,.svg,.xsd,.wsdl,text/xml"
       wrapOutput={mode === "minify"}
-      toolbar={
+      outputOptions={
         <>
           <Segmented
             label={t("mode")}

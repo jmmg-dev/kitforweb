@@ -67,7 +67,7 @@ export default function SvgOptimize() {
           </Button>
         )
       }
-      toolbar={
+      outputOptions={
         <>
           <ToolbarSelect
             label={t("precision")}
@@ -113,6 +113,7 @@ export default function SvgOptimize() {
                     <Button
                       variant="ghost"
                       size="icon-xs"
+                      className="touch-target"
                       onClick={() => openSvgInTab(src, `${label} · ${t("name")}`)}
                       aria-label={t("openInTab", { label })}
                       title={t("openInTab", { label })}

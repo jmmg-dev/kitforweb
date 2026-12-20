@@ -15,6 +15,11 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    // Their imports also serve the tests of unpublished tools, which are commented out (see docs/tools.md).
+    files: ["src/tests/e2e/block-*.spec.ts"],
+    rules: { "@typescript-eslint/no-unused-vars": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

@@ -105,26 +105,26 @@ export default function Base64Tool() {
       inputCopy={input}
       outputCopy={output}
       toolbar={
-        <>
-          <Segmented
-            label={t("mode")}
-            value={mode}
-            onChange={(m) => {
-              setMode(m);
-              if (m === "decode") setFile(null);
-            }}
-            options={[
-              { value: "encode", label: t("encode") },
-              { value: "decode", label: t("decode") },
-            ]}
-          />
-          {mode === "encode" && (
-            <>
-              <ToolbarSwitch label="Base64URL" checked={urlSafe} onChange={setUrlSafe} />
-              <ToolbarSwitch label="Data URL" checked={dataUrl} onChange={setDataUrl} />
-            </>
-          )}
-        </>
+        <Segmented
+          label={t("mode")}
+          value={mode}
+          onChange={(m) => {
+            setMode(m);
+            if (m === "decode") setFile(null);
+          }}
+          options={[
+            { value: "encode", label: t("encode") },
+            { value: "decode", label: t("decode") },
+          ]}
+        />
+      }
+      outputOptions={
+        mode === "encode" && (
+          <>
+            <ToolbarSwitch label="Base64URL" checked={urlSafe} onChange={setUrlSafe} />
+            <ToolbarSwitch label="Data URL" checked={dataUrl} onChange={setDataUrl} />
+          </>
+        )
       }
       inputActions={
         <>

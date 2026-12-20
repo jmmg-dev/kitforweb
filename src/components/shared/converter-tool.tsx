@@ -36,6 +36,8 @@ export interface ConverterToolProps {
   /** A string, or a function that may load it (e.g. a file from public/examples/). */
   example: string | ((direction: number) => string | Promise<string>);
   toolbar?: ReactNode | ((direction: number) => ReactNode);
+  /** Options of the result, shown in its panel. */
+  outputOptions?: ReactNode | ((direction: number) => ReactNode);
   placeholder?: string | ((direction: number) => string);
   fileAccept?: string;
   wrapOutput?: boolean;
@@ -68,6 +70,7 @@ export function ConverterTool({
   convert,
   example,
   toolbar,
+  outputOptions,
   placeholder,
   fileAccept,
   wrapOutput = false,
@@ -139,6 +142,7 @@ export function ConverterTool({
       inputCopy={input}
       outputCopy={output}
       toolbar={typeof toolbar === "function" ? toolbar(direction) : toolbar}
+      outputOptions={typeof outputOptions === "function" ? outputOptions(direction) : outputOptions}
       inputActions={<FileOpenButton accept={fileAccept} onText={setInput} />}
       outputActions={outputActions}
       input={

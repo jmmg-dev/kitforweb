@@ -6,5 +6,5 @@ package-lock.json
 test-results
 playwright-report
 .lighthouseci
-example
 coverage
+.claude/settings.local.json

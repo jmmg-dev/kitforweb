@@ -1,0 +1,2 @@
+# Every text file uses LF, also on Windows: Prettier checks it.
+* text=auto eol=lf

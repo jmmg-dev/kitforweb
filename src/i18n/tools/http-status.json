@@ -96,7 +96,7 @@
     "short": "Referencia de los códigos de estado HTTP, con su significado y cuándo usarlos.",
     "keywords": "códigos de estado, error, redirección, respuesta, significado, lista, chuleta, no encontrado, servidor",
     "title": "Códigos de estado HTTP: lista completa explicada",
-    "description": "Referencia de todos los códigos de estado HTTP, del 100 Continue al 511, con buscador, el significado de cada uno y los casos en los que debería devolverlo tu API.",
+    "description": "Referencia de todos los códigos de estado HTTP, del 100 al 511, con buscador, el significado de cada uno y cuándo debería devolverlo tu API.",
     "h1": "Códigos de estado HTTP",
     "lead": "Busca por número o nombre y consulta qué significa cada código y en qué casos debe devolverse.",
     "codes_title": "Códigos",

@@ -20,6 +20,17 @@ test.describe("3.7 Back: SQL and APIs", () => {
     await expect(page.getByTestId("er-diagram").locator("svg")).toBeVisible({ timeout: 15_000 });
   });
 
+  test("SQL → ER diagram opens in the Mermaid editor through the link", async ({ page }) => {
+    await openTool(page, "/en/sql-to-er-diagram");
+    await loadExample(page);
+    await page.getByRole("link", { name: "Open in Mermaid" }).click();
+    await expect(page).toHaveURL(/\/en\/mermaid-editor/);
+    await expect(page.getByRole("region", { name: "diagram.mmd" }).locator(".cm-content").first()).toContainText(
+      "erDiagram",
+    );
+    await expect(page.getByTestId("mermaid-preview").locator("svg")).toContainText("order_items", { timeout: 15_000 });
+  });
+
   // add-doc:off openapi-viewer start
   // test("OpenAPI viewer lists the operations", async ({ page }) => {
   //   await openTool(page, "/en/openapi-viewer");

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { CircleAlert, Download, ExternalLink, ImageDown } from "lucide-react";
+import { CircleAlert, Download, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
 import { useDiagramZoom, ZoomControls } from "@/components/shared/diagram-zoom";
@@ -73,7 +73,7 @@ export default function SqlEr() {
       onClear={() => setSql("")}
       inputCopy={sql}
       outputCopy={mermaidCode}
-      toolbar={
+      outputOptions={
         <Segmented
           label={t("view")}
           value={view}
@@ -123,13 +123,13 @@ export default function SqlEr() {
               disabled={!svg}
               onClick={async () => downloadBlob(await svgToPng(await embedFont(svg)), "schema.png")}
             >
-              <ImageDown />
+              <Download />
               PNG
             </Button>
             {/* Full navigation: the Mermaid editor reads the diagram from the #. */}
             <a href={mermaidHref} className={buttonVariants({ variant: "ghost", size: "xs" })}>
               <ExternalLink />
-              {t("openMermaid")}
+              <span className="max-md:sr-only">{t("openMermaid")}</span>
             </a>
           </>
         )

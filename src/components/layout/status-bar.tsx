@@ -49,7 +49,7 @@ export function StatusBar() {
           </TooltipContent>
         </Tooltip>
         {status?.kind && (
-          <span className={item} data-testid="status-kind">
+          <span className={`${item} max-md:hidden`} data-testid="status-kind">
             {t("status.detected", { kind: t(`kinds.${status.kind}`) })}
           </span>
         )}
@@ -66,7 +66,7 @@ export function StatusBar() {
         )}
         {/* Signature: "Powered by" stays in English everywhere; the year is when the site was created. */}
         <span className="flex h-full items-center px-2 whitespace-pre">
-          {"Powered by "}
+          <span className="max-md:hidden">{"Powered by "}</span>
           <a
             href="https://jmmg.dev"
             target="_blank"

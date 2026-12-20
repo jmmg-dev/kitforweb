@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { cn } from "cn";
 
 interface CopyButtonProps {
   text: string | (() => string);
@@ -58,10 +59,11 @@ export function CopyButton({
       disabled={disabled}
       aria-label={ariaLabel ?? (iconOnly ? content : undefined)}
       title={ariaLabel ?? (iconOnly ? (copied ? t("copied") : content) : undefined)}
-      className={className}
+      className={cn("touch-target", className)}
     >
       {copied ? <Check className="text-success" /> : <Copy />}
-      {!iconOnly && <span>{copied ? t("copied") : content}</span>}
+      {/* On phones "Copy" is only its icon; a label that says more ("Copy without…") stays. */}
+      {!iconOnly && <span className={label ? undefined : "max-md:sr-only"}>{copied ? t("copied") : content}</span>}
       <span className="sr-only" aria-live="polite">
         {copied ? t("copied") : ""}
       </span>
@@ -102,7 +104,7 @@ export function EditorHeader({
 }) {
   return (
     // Same as the panel headers of ToolShell: the label shrinks first, then the buttons wrap
-    <div className="flex min-h-7 shrink-0 items-center justify-between gap-2 bg-surface-1 ps-3 pe-1.5">
+    <div className="touch-bar flex min-h-7 shrink-0 items-center justify-between gap-2 bg-surface-1 ps-3 pe-1.5">
       <span className="min-w-0 shrink-[999] truncate font-mono text-[11px] text-muted-foreground">{label}</span>
       <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-1">
         {actions}

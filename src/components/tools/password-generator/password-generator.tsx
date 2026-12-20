@@ -77,21 +77,21 @@ export default function PasswordGenerator() {
       }}
       onClear={() => setSeed((s) => s + 1)}
       toolbar={
-        <>
-          <Segmented
-            label={t("mode")}
-            value={mode}
-            onChange={setMode}
-            options={[
-              { value: "password", label: t("passwords") },
-              { value: "secret", label: t("secretTitle") },
-            ]}
-          />
-          <Button type="button" variant="ghost" size="sm" onClick={() => setSeed((s) => s + 1)}>
-            <RefreshCw />
-            {t("regenerate")}
-          </Button>
-        </>
+        <Segmented
+          label={t("mode")}
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: "password", label: t("passwords") },
+            { value: "secret", label: t("secretTitle") },
+          ]}
+        />
+      }
+      outputOptions={
+        <Button type="button" variant="ghost" size="sm" onClick={() => setSeed((s) => s + 1)}>
+          <RefreshCw />
+          <span className="max-md:sr-only">{t("regenerate")}</span>
+        </Button>
       }
       input={
         mode === "secret" ? (

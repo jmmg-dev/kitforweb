@@ -22,7 +22,8 @@ test.describe("JSON formatter", () => {
   test("minifies", async ({ page }) => {
     await page.goto("/en/json-formatter");
     await page.getByRole("button", { name: "Example" }).click();
-    await page.getByRole("radio", { name: "Minify" }).click();
+    // The options of the result are in its panel, not in the action bar.
+    await page.getByRole("region", { name: "output.json" }).getByRole("radio", { name: "Minify" }).click();
     await expect(editorText(page, "output.min.json")).toContainText('{"name":"kitforweb","version":"1.0.0"');
   });
 });
@@ -51,18 +52,12 @@ test.describe("JWT decoder", () => {
 
 test.describe("clamp() generator", () => {
   // add-doc:off css-clamp start
-  // test("builds a fluid clamp() and shares it through the hash", async ({ page }) => {
+  // test("builds a fluid clamp()", async ({ page }) => {
   //   await page.goto("/en/css-clamp-generator");
   //   const output = page.getByTestId("clamp-output");
   //   await expect(output).toContainText("clamp(1rem, ");
   //   await page.getByLabel("Maximum size").fill("32");
   //   await expect(output).toContainText("2rem)");
-  //
-  //   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-  //   await page.getByRole("button", { name: "Share" }).click();
-  //   await expect(page).toHaveURL(/#.+/);
-  //   await page.reload();
-  //   await expect(page.getByLabel("Maximum size")).toHaveValue("32");
   // });
   // add-doc:off css-clamp end
 });

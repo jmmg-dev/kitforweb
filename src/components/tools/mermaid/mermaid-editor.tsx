@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleAlert, Download, ImageDown } from "lucide-react";
+import { CircleAlert, Download } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CodeEditor } from "@/components/shared/code-editor";
@@ -47,7 +47,6 @@ export default function MermaidEditor() {
       inputActions={<FileOpenButton accept=".mmd,.mermaid,.txt,text/plain" onText={setCode} />}
       // The preview copies the rendered SVG; the code is copied from the editor.
       outputCopy={svg ?? ""}
-      onShare={() => share.createLink({ code })}
       toolbar={
         <Select value={current ?? ""} onValueChange={(v) => setCode(mermaidTemplates[v as MermaidTemplate])}>
           <SelectTrigger size="sm" className="h-7 w-auto gap-1 text-xs" aria-label={t("templates")}>
@@ -97,7 +96,7 @@ export default function MermaidEditor() {
             disabled={!svg}
             onClick={async () => downloadBlob(await svgToPng(await embedFont(svg)), "diagram.png")}
           >
-            <ImageDown />
+            <Download />
             PNG
           </Button>
         </>

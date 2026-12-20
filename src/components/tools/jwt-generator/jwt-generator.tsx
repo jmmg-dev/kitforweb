@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { CodeEditor } from "@/components/shared/code-editor";
 import { CopyButton } from "@/components/shared/copy-button";
 import { ToolShell } from "@/components/shared/tool-shell";
-import { ToolbarField, ToolbarSelect, ToolbarSwitch } from "@/components/shared/toolbar-controls";
+import { ToolbarField, ToolbarGrid, ToolbarSelect, ToolbarSwitch } from "@/components/shared/toolbar-controls";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -85,7 +85,7 @@ export default function JwtGenerator() {
       }}
       inputCopy={payload}
       toolbar={
-        <>
+        <ToolbarGrid>
           <ToolbarSelect
             label={t("algorithm")}
             value={alg}
@@ -95,18 +95,24 @@ export default function JwtGenerator() {
               setPublicKey("");
             }}
             options={jwtAlgorithms.map((a) => ({ value: a, label: a }))}
+            className="max-md:w-full"
           />
           <ToolbarSwitch label="iat" checked={iat} onChange={setIat} />
           <ToolbarField
             label={t("expMinutes")}
             type="number"
             min={0}
-            width="w-20"
+            width="w-20 max-md:w-auto max-md:min-w-0 max-md:flex-1"
             value={expMinutes}
             onChange={setExpMinutes}
           />
-          <ToolbarField label="kid" value={kid} onChange={setKid} width="w-24" />
-        </>
+          <ToolbarField
+            label="kid"
+            value={kid}
+            onChange={setKid}
+            width="w-24 max-md:w-auto max-md:min-w-0 max-md:flex-1"
+          />
+        </ToolbarGrid>
       }
       input={
         <div className="flex h-full min-h-0 flex-col">

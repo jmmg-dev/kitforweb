@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "kitforweb · Outils pour développeurs qui tournent dans votre navigateur",
-    "homeTitle": "kitforweb · Outils gratuits pour développeurs web, 100 % dans votre navigateur",
-    "description": "Outils en ligne gratuits pour développeurs web : formateur et validateur JSON, décodeur JWT, testeur de regex, éditeur Mermaid et plus. Tout s'exécute en local : vos données ne quittent jamais votre navigateur."
+    "homeTitle": "Outils en ligne pour développeurs web · kitforweb",
+    "description": "La boîte à outils ultime des développeurs : formatez, validez et convertissez JSON, XML, YAML, SQL et plus. Gratuit, tout dans votre navigateur."
   },
   "nav": {
     "activity": "Navigation principale",
@@ -112,15 +112,12 @@
     "clear": "Effacer",
     "swap": "Inverser",
     "example": "Exemple",
-    "share": "Partager",
-    "linkCopied": "Lien copié",
     "actions": "Actions",
     "sensitive": "Sensible : non enregistré dans le navigateur",
-    "sensitiveHint": "Ce que vous saisissez ne vit que dans cet onglet : rien n’est enregistré dans le navigateur et tout disparaît à sa fermeture. Rien n’est envoyé à un serveur.",
-    "emptyHint": "Collez ou tapez quelque chose à gauche, ou chargez l'exemple.",
+    "sensitiveHint": "Ce que vous saisissez n'existe que dans cet onglet : rien n'est enregistré dans le navigateur et tout disparaît à sa fermeture. La confidentialité de vos informations est 100 % assurée : tout s'exécute sur votre machine.",
+    "emptyHint": "Saisissez du contenu dans l'éditeur d'entrée ou chargez l'exemple.",
     "openFile": "Ouvrir un fichier",
     "close": "Fermer",
-    "shareHint": "Le lien de partage stocke tout après le # de l'URL, qui n'est jamais envoyé à un serveur.",
     "working": "Traitement…",
     "position": "Ligne {line}, Col {column}",
     "download": "Télécharger",
@@ -133,7 +130,7 @@
   "status": {
     "local": "100 % local · 0 octet envoyé",
     "localShort": "100 %",
-    "localHint": "Tout est traité dans votre navigateur. Rien de ce que vous collez n'est envoyé : vérifiez-le dans l'onglet Réseau des DevTools.",
+    "localHint": "La confidentialité de vos informations est 100 % assurée : tout s'exécute sur votre machine. Vous pouvez le vérifier dans l'onglet Réseau des DevTools.",
     "detected": "Détecté : {kind}",
     "position": "Ligne {line}, Col {column}",
     "chars": "{count} caractères"
@@ -214,7 +211,7 @@
   },
   "detector": {
     "title": "Collez ou déposez l'information. Le site détecte automatiquement l'outil adapté.",
-    "placeholder": "Collez un JSON, un JWT, un diagramme Mermaid… ou déposez un fichier ici (Ctrl+V fonctionne partout sur cette page)",
+    "placeholder": "Collez un JSON, un JWT, un diagramme Mermaid… ou déposez un fichier ici",
     "looksLike": "On dirait {kind} :",
     "or": "ou",
     "nothing": "Contenu non reconnu. Essayez la liste des outils ci-dessous.",
@@ -224,13 +221,13 @@
     "image": "C'est une image ({name}) :",
     "binary": "{name} n'est ni du texte ni une image que nous pouvons ouvrir.",
     "clearFile": "Retirer le fichier",
-    "private": "100 % local : tout est traité dans votre navigateur et rien ne transite par un serveur."
+    "private": "La confidentialité de vos informations est 100 % assurée : tout s'exécute sur votre machine."
   },
   "home": {
-    "title": "Un kit. Tous les outils. Zéro envoi.",
-    "lead": "Formatez du JSON, décodez des JWT, testez des expressions régulières ou dessinez des diagrammes. Tout est traité dans votre navigateur : ce que vous collez n'est jamais envoyé à un serveur et reste sur votre appareil.",
+    "title": "La boîte à outils ultime des développeurs.",
+    "lead": "Formatez, validez, convertissez et générez du code, des données et des images dans votre navigateur.",
     "point1Title": "Privé par conception",
-    "point1Text": "Aucun serveur ne traite votre saisie. 0 octet de ce que vous collez n'est envoyé.",
+    "point1Text": "La confidentialité de vos informations est 100 % assurée : tout s'exécute sur votre machine.",
     "point3Title": "Droit au but",
     "point3Text": "Un outil, une page, des résultats en direct pendant la saisie. Qui en connaît un les connaît tous.",
     "toolsTitle": "Tous les outils",
@@ -241,7 +238,7 @@
     "title": "À propos du projet",
     "role": "Solution Architect",
     "p1": "<b>kitforweb</b> est une boîte à outils pour les développeurs avec l'âme d'un IDE : formateurs, convertisseurs, générateurs et validateurs dans un seul espace de travail.",
-    "p2": "<b>100 % local</b> : tout est traité dans votre navigateur et rien ne part vers un serveur. <b>Sans publicité, sans compte, open source.</b>"
+    "p2": "La confidentialité de vos informations est 100 % assurée : tout s'exécute sur votre machine. <b>Sans publicité, sans compte, open source.</b>"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -306,8 +303,8 @@
     "kofi": "Offrez-moi un café sur Ko-fi"
   },
   "mcp": {
-    "metaTitle": "Serveur MCP : les outils de kitforweb dans votre assistant IA",
-    "metaDescription": "Connectez kitforweb à Claude, Cursor ou VS Code via MCP : validez, formatez et convertissez JSON, XML, YAML, SQL, regex ou Mermaid et ouvrez le résultat sur le site.",
+    "metaTitle": "Serveur MCP de kitforweb pour votre assistant IA",
+    "metaDescription": "Connectez kitforweb à Claude, Cursor ou VS Code via MCP : validez, formatez et convertissez JSON, XML, YAML, SQL, regex ou Mermaid.",
     "eyebrow": "Model Context Protocol",
     "title": "Les outils de kitforweb dans votre assistant IA",
     "lead": "Le serveur MCP permet à un assistant IA de valider, formater, convertir et générer du contenu avec le même code que le site. Chaque réponse inclut un lien qui ouvre l'outil avec le contenu chargé.",

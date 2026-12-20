@@ -24,12 +24,17 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/mcp">): 
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = await getTranslations({ locale, namespace: "mcp" });
-  const page = { title: t("metaTitle"), description: t("metaDescription") };
+  const page = {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    url: absoluteUrl(mcpPath(locale)),
+    imageAlt: t("title"),
+  };
   return {
     title: { absolute: page.title },
     description: page.description,
     alternates: alternates(locale, mcpPath),
-    openGraph: openGraph(locale, { ...page, url: absoluteUrl(mcpPath(locale)) }),
+    openGraph: openGraph(locale, page),
     twitter: twitter(page),
   };
 }

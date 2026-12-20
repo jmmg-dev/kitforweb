@@ -86,8 +86,10 @@ export default function JsonToTs() {
       placeholder={(d) => (d === 0 ? t("placeholder") : t("placeholderTs"))}
       fileAccept=".json,.ts,.d.ts,application/json"
       toolbar={(d) => (
+        <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? "JSON → TS" : "TS → JSON"}</span>
+      )}
+      outputOptions={(d) => (
         <>
-          <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? "JSON → TS" : "TS → JSON"}</span>
           <ToolbarField label={t("rootName")} value={rootName} onChange={setRootName} />
           {d === 0 ? (
             <>

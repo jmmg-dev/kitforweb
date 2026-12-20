@@ -59,8 +59,10 @@ export default function XmlJson() {
       placeholder={t("placeholder")}
       fileAccept=".xml,.json"
       toolbar={(d) => (
+        <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? "XML → JSON" : "JSON → XML"}</span>
+      )}
+      outputOptions={(d) => (
         <>
-          <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? "XML → JSON" : "JSON → XML"}</span>
           <ToolbarField label={t("prefix")} value={prefix} onChange={setPrefix} width="w-16" />
           {d === 0 && <ToolbarSwitch label={t("parseValues")} checked={parseValues} onChange={setParseValues} />}
         </>

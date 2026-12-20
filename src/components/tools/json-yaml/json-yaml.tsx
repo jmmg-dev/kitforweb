@@ -63,19 +63,19 @@ export default function JsonYaml() {
       placeholder={t("placeholder")}
       fileAccept=".json,.yaml,.yml"
       toolbar={(d) => (
-        <>
-          <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? "JSON → YAML" : "YAML → JSON"}</span>
-          <ToolbarSelect
-            label={t("indent")}
-            value={indent}
-            onChange={setIndent}
-            options={[
-              { value: "2", label: t("spaces", { n: 2 }) },
-              { value: "4", label: t("spaces", { n: 4 }) },
-            ]}
-          />
-        </>
+        <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? "JSON → YAML" : "YAML → JSON"}</span>
       )}
+      outputOptions={
+        <ToolbarSelect
+          label={t("indent")}
+          value={indent}
+          onChange={setIndent}
+          options={[
+            { value: "2", label: t("spaces", { n: 2 }) },
+            { value: "4", label: t("spaces", { n: 4 }) },
+          ]}
+        />
+      }
     />
   );
 }

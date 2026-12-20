@@ -79,6 +79,7 @@ export default function WebpConverter() {
     <Button
       variant="ghost"
       size="icon-xs"
+      className="touch-target"
       onClick={() => void openImageInTab(image, `${label} · ${t("name")}`)}
       aria-label={t("openInTab", { label })}
       title={t("openInTab", { label })}

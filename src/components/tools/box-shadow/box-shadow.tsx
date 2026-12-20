@@ -22,7 +22,6 @@ const EXAMPLE =
 
 export default function BoxShadow() {
   const t = useTranslations("tools.box-shadow");
-  const tc = useTranslations("common");
   const share = useShareHash("box-shadow", isShare);
   const [layers, setLayers] = useState<ShadowLayer[]>(
     () =>
@@ -51,7 +50,6 @@ export default function BoxShadow() {
       defaultInputSize={45}
       onExample={() => setLayers(parseBoxShadow(EXAMPLE)!)}
       onClear={() => setLayers([DEFAULT_LAYER])}
-      onShare={() => share.createLink({ css: value })}
       input={
         <div className="space-y-4 p-4">
           <div className="flex flex-wrap gap-1.5">
@@ -160,7 +158,6 @@ export default function BoxShadow() {
               </code>
               <CopyButton text={tailwind} size="icon-sm" />
             </div>
-            <p className="text-xs text-muted-foreground">{tc("shareHint")}</p>
           </div>
         </div>
       }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aboutPath, homePath, mcpPath, supportPath, switchLocalePath, toolFromPath, toolPath } from "./routes";
-import { absoluteUrl, alternates, jsonLd, logoImage, openGraph, twitter } from "./seo";
+import { absoluteUrl, alternates, jsonLd, logoImage, openGraph, pageTitle, twitter } from "./seo";
 import { site } from "@/config/site";
 
 describe("routes", () => {
@@ -38,18 +38,26 @@ describe("seo", () => {
   });
 
   it("builds Open Graph, Twitter and logo data", () => {
-    expect(openGraph("fr", { title: "T", description: "D", url: "u" })).toMatchObject({
+    const page = { title: "T", description: "D", url: "u", imageAlt: "A" };
+    expect(openGraph("fr", page)).toMatchObject({
       title: "T",
       siteName: site.name,
       locale: "fr_FR",
       alternateLocale: ["en_US", "es_ES", "pt_BR"],
+      images: [{ url: "u/opengraph-image", width: 1200, height: 630, alt: "A" }],
     });
-    expect(twitter({ title: "T", description: "D" })).toEqual({
+    expect(twitter(page)).toMatchObject({
       card: "summary_large_image",
       title: "T",
       description: "D",
+      images: [{ url: "u/twitter-image", alt: "A" }],
     });
     expect(logoImage()).toMatchObject({ "@type": "ImageObject", width: 512 });
+  });
+
+  it("adds the site name to a title only when it fits", () => {
+    expect(pageTitle("JSON formatter")).toEqual({ absolute: `JSON formatter · ${site.name}` });
+    expect(pageTitle("x".repeat(55))).toEqual({ absolute: "x".repeat(55) });
   });
 
   it("escapes JSON-LD for a script tag", () => {

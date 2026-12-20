@@ -91,6 +91,46 @@ describe("useDiagramZoom", () => {
     pointer("pointermove", 0, 0);
     expect([el.scrollLeft, el.scrollTop]).toEqual([70, 50]);
   });
+
+  it("zooms by pinching with two fingers, within the limits, and ignores one finger", () => {
+    function Pinchable() {
+      const { zoom, ref } = useDiagramZoom();
+      return (
+        <div ref={ref} data-testid="viewer">
+          <div data-testid="diagram" style={{ transform: `scale(${zoom})` }}>
+            {Math.round(zoom * 100)}%
+          </div>
+        </div>
+      );
+    }
+    render(<Pinchable />);
+    const el = screen.getByTestId("viewer");
+    const diagram = screen.getByTestId("diagram");
+    // jsdom has no layout: a diagram 100px wide that grows with its scale
+    Object.defineProperty(diagram, "offsetWidth", { value: 100 });
+    diagram.getBoundingClientRect = () =>
+      new DOMRect(0, 0, 100 * Number(/scale\((.+)\)/.exec(diagram.style.transform)![1]), 100);
+    const fingers = (...xs: number[]) => ({ touches: xs.map((clientX) => ({ clientX, clientY: 0 })) });
+
+    fireEvent.touchStart(el, fingers(10));
+    fireEvent.touchMove(el, fingers(60));
+    expect(diagram).toHaveTextContent("100%");
+
+    fireEvent.touchStart(el, fingers(40, 60));
+    fireEvent.touchMove(el, fingers(30, 70));
+    expect(diagram).toHaveTextContent("200%");
+    // The point between the fingers (50) is now at 100: the scroll brings it back under them
+    expect(el.scrollLeft).toBe(50);
+    fireEvent.touchMove(el, fingers(0, 1000));
+    expect(diagram).toHaveTextContent("400%");
+    fireEvent.touchEnd(el, fingers(0));
+    fireEvent.touchMove(el, fingers(40, 60));
+    expect(diagram).toHaveTextContent("400%");
+
+    fireEvent.touchStart(el, fingers(0, 1000));
+    fireEvent.touchMove(el, fingers(40, 41));
+    expect(diagram).toHaveTextContent("25%");
+  });
 });
 
 describe("ImageDrop", () => {

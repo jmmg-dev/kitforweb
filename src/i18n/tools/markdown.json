@@ -4,28 +4,28 @@
     "short": "Edit Markdown with a GitHub-style preview, Mermaid diagrams and HTML export.",
     "keywords": "table of contents, document",
     "title": "Online Markdown editor with live preview (GitHub flavored)",
-    "description": "Markdown editor with a real-time GitHub-flavored preview: tables, task lists, syntax highlighting and embedded Mermaid diagrams. Insert a table of contents and export to Markdown or HTML. 100% in your browser.",
+    "description": "Markdown editor with live GitHub-style preview: tables, task lists, code and Mermaid diagrams. Export to Markdown or HTML. 100% in your browser.",
     "h1": "Markdown Editor",
     "lead": "Write a README or a pull request description with a GitHub-style preview.",
     "placeholder": "# Title\n\nWrite, paste or drop **Markdown**…",
     "preview": "Preview",
     "insertToc": "Insert TOC",
     "stats": "{words, plural, one {# word} other {# words}} · {minutes} min",
-    "hint": "Type Markdown on the left to see the preview here."
+    "hint": "Type Markdown in the editor to see the preview here."
   },
   "es": {
     "name": "Editor Markdown",
     "short": "Edita Markdown con vista previa al estilo de GitHub, diagramas Mermaid y exportación a HTML.",
     "keywords": "editor, vista previa, léeme, documento, índice, tabla de contenidos, exportar",
     "title": "Editor de Markdown online con vista previa (estilo GitHub)",
-    "description": "Editor de Markdown con vista previa en tiempo real al estilo de GitHub: tablas, listas de tareas, resaltado de sintaxis y diagramas Mermaid incrustados. Inserta un índice y exporta a Markdown o HTML. 100% en tu navegador.",
+    "description": "Editor de Markdown con vista previa al estilo de GitHub: tablas, tareas, código y diagramas Mermaid. Exporta a Markdown o HTML. 100% en tu navegador.",
     "h1": "Editor de Markdown",
     "lead": "Redacta un README o la descripción de una pull request con una vista previa al estilo de GitHub.",
     "placeholder": "# Título\n\nEscribe, pega o arrastra **Markdown**…",
     "preview": "Vista previa",
     "insertToc": "Insertar índice",
     "stats": "{words, plural, one {# palabra} other {# palabras}} · {minutes} min",
-    "hint": "Escribe Markdown a la izquierda para ver aquí la vista previa."
+    "hint": "Escribe Markdown en el editor para ver aquí la vista previa."
   },
   "fr": {
     "name": "Éditeur Markdown",
@@ -39,20 +39,20 @@
     "preview": "Aperçu",
     "insertToc": "Insérer un sommaire",
     "stats": "{words, plural, one {# mot} other {# mots}} · {minutes} min",
-    "hint": "Écrivez du Markdown à gauche pour voir l'aperçu ici."
+    "hint": "Écrivez du Markdown dans l'éditeur pour voir l'aperçu ici."
   },
   "pt": {
     "name": "Editor Markdown",
     "short": "Escreva Markdown com pré-visualização ao vivo estilo GitHub e exportação HTML.",
     "keywords": "editor, pré-visualização, leia-me, documento, sumário, índice, exportar",
-    "title": "Editor de Markdown online com pré-visualização (estilo GitHub)",
-    "description": "Editor de Markdown com pré-visualização ao vivo estilo GitHub: tabelas, listas de tarefas, código destacado e diagramas Mermaid. Exporte para HTML. 100% no seu navegador.",
+    "title": "Editor de Markdown online com prévia (estilo GitHub)",
+    "description": "Editor de Markdown com prévia ao vivo estilo GitHub: tabelas, tarefas, código e diagramas Mermaid. Exporte para Markdown ou HTML. 100% no seu navegador.",
     "h1": "Editor de Markdown",
     "lead": "Escreva seu README e veja como no GitHub.",
     "placeholder": "# Título\n\nEscreva, cole ou arraste **Markdown**…",
     "preview": "Pré-visualização",
     "insertToc": "Inserir sumário",
     "stats": "{words, plural, one {# palavra} other {# palavras}} · {minutes} min",
-    "hint": "Escreva Markdown à esquerda para ver a pré-visualização aqui."
+    "hint": "Escreva Markdown no editor para ver a pré-visualização aqui."
   }
 }

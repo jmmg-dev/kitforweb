@@ -62,7 +62,7 @@ export default function CurlToFetch() {
       convert={convert}
       example={(direction) => (direction === 1 ? exampleCode(target) : EXAMPLE)}
       placeholder={(direction) => (direction === 1 ? t("placeholderJs") : t("placeholder"))}
-      toolbar={(direction) =>
+      outputOptions={(direction) =>
         direction === 0 ? (
           <Segmented
             label={t("target")}

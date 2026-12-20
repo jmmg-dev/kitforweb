@@ -85,7 +85,7 @@ export default function JsonFormat() {
       inputCopy={input}
       outputCopy={output || report}
       inputActions={<FileOpenButton accept=".json,application/json" onText={setInput} />}
-      toolbar={
+      outputOptions={
         <>
           <div role="radiogroup" aria-label={t("mode")} className="flex rounded-md bg-background p-0.5">
             {(["format", "minify"] as const).map((m) => (

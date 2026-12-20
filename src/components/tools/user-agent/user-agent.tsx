@@ -50,7 +50,7 @@ export default function UserAgent() {
       toolbar={
         <Button type="button" variant="ghost" size="sm" onClick={() => setUa(navigator.userAgent)}>
           <Globe />
-          {t("mine")}
+          <span className="max-md:sr-only">{t("mine")}</span>
         </Button>
       }
       input={

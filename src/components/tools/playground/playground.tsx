@@ -174,7 +174,6 @@ export default function Playground() {
       outputCopy={
         src.html.trim() || src.css.trim() || src.js.trim() ? () => buildDocument(src, "export", "*") : undefined
       }
-      onShare={() => share.createLink(src)}
       toolbar={
         <>
           <Button type="button" size="sm" onClick={() => setManual((m) => ({ src, n: m.n + 1 }))}>

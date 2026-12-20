@@ -45,32 +45,32 @@ export default function CronTool() {
       onClear={() => setExpr("")}
       outputCopy={expr.trim()}
       toolbar={
-        <>
-          <ToolbarSelect
-            label={t("presets")}
-            value={
-              (Object.entries(CRON_PRESETS).find(([, v]) => v === expr.trim())?.[0] ?? "custom") as
-                keyof typeof CRON_PRESETS | "custom"
-            }
-            onChange={(k) => k !== "custom" && setExpr(CRON_PRESETS[k])}
-            options={[
-              { value: "custom" as const, label: t("presets") },
-              ...(Object.keys(CRON_PRESETS) as (keyof typeof CRON_PRESETS)[]).map((k) => ({
-                value: k,
-                label: t(`preset.${k}`),
-              })),
-            ]}
-          />
-          <Segmented
-            label={t("zone")}
-            value={zone}
-            onChange={setZone}
-            options={[
-              { value: "local", label: t("local") },
-              { value: "UTC", label: "UTC" },
-            ]}
-          />
-        </>
+        <ToolbarSelect
+          label={t("presets")}
+          value={
+            (Object.entries(CRON_PRESETS).find(([, v]) => v === expr.trim())?.[0] ?? "custom") as
+              keyof typeof CRON_PRESETS | "custom"
+          }
+          onChange={(k) => k !== "custom" && setExpr(CRON_PRESETS[k])}
+          options={[
+            { value: "custom" as const, label: t("presets") },
+            ...(Object.keys(CRON_PRESETS) as (keyof typeof CRON_PRESETS)[]).map((k) => ({
+              value: k,
+              label: t(`preset.${k}`),
+            })),
+          ]}
+        />
+      }
+      outputOptions={
+        <Segmented
+          label={t("zone")}
+          value={zone}
+          onChange={setZone}
+          options={[
+            { value: "local", label: t("local") },
+            { value: "UTC", label: "UTC" },
+          ]}
+        />
       }
       input={
         <div className="space-y-5 p-4">

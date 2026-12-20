@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "kitforweb · Ferramentas para desenvolvedores que rodam no seu navegador",
-    "homeTitle": "kitforweb · Ferramentas grátis para desenvolvedores web, 100% no seu navegador",
-    "description": "Ferramentas online grátis para desenvolvedores web: formatador e validador de JSON, decodificador de JWT, testador de regex, editor Mermaid e mais. Tudo roda localmente: seus dados nunca saem do navegador."
+    "homeTitle": "Ferramentas online para desenvolvedores · kitforweb",
+    "description": "O kit de ferramentas definitivo para desenvolvedores: formate, valide e converta JSON, XML, YAML, SQL e mais. Grátis e tudo no seu navegador."
   },
   "nav": {
     "activity": "Navegação principal",
@@ -112,15 +112,12 @@
     "clear": "Limpar",
     "swap": "Inverter",
     "example": "Exemplo",
-    "share": "Compartilhar",
-    "linkCopied": "Link copiado",
     "actions": "Ações",
     "sensitive": "Sensível: não é salvo no navegador",
-    "sensitiveHint": "O que você digita só existe nesta aba: não é salvo no navegador e desaparece ao fechá-la. Nada é enviado a nenhum servidor.",
-    "emptyHint": "Cole ou digite algo à esquerda, ou carregue o exemplo.",
+    "sensitiveHint": "O que você digita só existe nesta aba: não é salvo no navegador e desaparece ao fechá-la. A privacidade das suas informações é 100% segura: tudo é executado na sua máquina.",
+    "emptyHint": "Insira conteúdo no editor de entrada ou carregue o exemplo.",
     "openFile": "Abrir arquivo",
     "close": "Fechar",
-    "shareHint": "O link de compartilhamento guarda tudo depois do # da URL, que nunca é enviado a nenhum servidor.",
     "working": "Processando…",
     "position": "Lin {line}, Col {column}",
     "download": "Baixar",
@@ -133,7 +130,7 @@
   "status": {
     "local": "100% local · 0 bytes enviados",
     "localShort": "100%",
-    "localHint": "Tudo é processado no seu navegador. Nada do que você cola é enviado: confira na aba Rede das DevTools.",
+    "localHint": "A privacidade das suas informações é 100% segura: tudo é executado na sua máquina. Você pode verificar isso na aba Rede do DevTools.",
     "detected": "Detectado: {kind}",
     "position": "Lin {line}, Col {column}",
     "chars": "{count} caracteres"
@@ -214,7 +211,7 @@
   },
   "detector": {
     "title": "Cole ou arraste a informação. O site detecta automaticamente a ferramenta certa.",
-    "placeholder": "Cole um JSON, um JWT, um diagrama Mermaid… ou arraste um arquivo para cá (Ctrl+V funciona em qualquer lugar desta página)",
+    "placeholder": "Cole um JSON, um JWT, um diagrama Mermaid… ou arraste um arquivo para cá",
     "looksLike": "Parece {kind}:",
     "or": "ou",
     "nothing": "Não reconhecemos o conteúdo. Tente a lista de ferramentas abaixo.",
@@ -224,13 +221,13 @@
     "image": "É uma imagem ({name}):",
     "binary": "{name} não é texto nem uma imagem que possamos abrir.",
     "clearFile": "Remover arquivo",
-    "private": "100% local: tudo é processado no seu navegador e nada viaja para nenhum servidor."
+    "private": "A privacidade das suas informações é 100% segura: tudo é executado na sua máquina."
   },
   "home": {
-    "title": "Um kit. Todas as ferramentas. Zero uploads.",
-    "lead": "Formate JSON, decodifique JWTs, teste expressões regulares ou desenhe diagramas. Tudo é processado no seu navegador: o que você cola nunca é enviado a um servidor e fica no seu dispositivo.",
+    "title": "O kit de ferramentas definitivo para desenvolvedores.",
+    "lead": "Formate, valide, converta e gere código, dados e imagens no seu navegador.",
     "point1Title": "Privado por design",
-    "point1Text": "Nenhum servidor processa o que você digita. 0 bytes do que você cola são enviados.",
+    "point1Text": "A privacidade das suas informações é 100% segura: tudo é executado na sua máquina.",
     "point3Title": "Direto ao ponto",
     "point3Text": "Uma ferramenta, uma página, resultados ao vivo enquanto você digita. Aprendeu uma, sabe usar todas.",
     "toolsTitle": "Todas as ferramentas",
@@ -241,7 +238,7 @@
     "title": "Sobre o projeto",
     "role": "Solution Architect",
     "p1": "<b>kitforweb</b> é uma caixa de ferramentas para desenvolvedores com alma de IDE: formatadores, conversores, geradores e validadores em um único espaço de trabalho.",
-    "p2": "<b>100% local</b>: tudo é processado no seu navegador e nada viaja para nenhum servidor. <b>Sem anúncios, sem contas, código aberto.</b>"
+    "p2": "A privacidade das suas informações é 100% segura: tudo é executado na sua máquina. <b>Sem anúncios, sem contas, código aberto.</b>"
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -306,7 +303,7 @@
     "kofi": "Me pague um café no Ko-fi"
   },
   "mcp": {
-    "metaTitle": "Servidor MCP: as ferramentas do kitforweb no seu assistente de IA",
+    "metaTitle": "Servidor MCP do kitforweb para seu assistente de IA",
     "metaDescription": "Conecte o kitforweb ao Claude, Cursor ou VS Code via MCP: valide, formate e converta JSON, XML, YAML, SQL, regex ou Mermaid e abra o resultado no site.",
     "eyebrow": "Model Context Protocol",
     "title": "As ferramentas do kitforweb no seu assistente de IA",

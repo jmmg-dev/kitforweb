@@ -272,7 +272,7 @@ export default function TextDiff() {
         setRight(left);
       }}
       outputCopy={left !== right ? () => unifiedPatch(left, right) : undefined}
-      toolbar={
+      outputOptions={
         <>
           <Segmented
             label={t("view")}

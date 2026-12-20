@@ -27,7 +27,6 @@ function initial(text: string): Bezier {
 
 export default function CubicBezier() {
   const t = useTranslations("tools.cubic-bezier");
-  const tc = useTranslations("common");
   const share = useShareHash("cubic-bezier", isShare);
   const [b, setB] = useState<Bezier>(() =>
     initial(initialToolInput("cubic-bezier", "", { initial: () => share.readInitial()?.css ?? null })),
@@ -67,7 +66,6 @@ export default function CubicBezier() {
       defaultInputSize={50}
       onExample={() => setB([...PRESETS.easeOutBack])}
       onClear={() => setB([...PRESETS.ease])}
-      onShare={() => share.createLink({ css })}
       toolbar={
         <ToolbarSelect
           label={t("presets")}
@@ -170,7 +168,6 @@ export default function CubicBezier() {
             ))}
           </div>
           <style>{"@keyframes bezier-slide { to { left: calc(100% - 2.25rem); } }"}</style>
-          <p className="text-xs text-muted-foreground">{tc("shareHint")}</p>
         </div>
       }
     />

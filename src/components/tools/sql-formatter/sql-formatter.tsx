@@ -59,7 +59,7 @@ export default function SqlFormatter() {
       placeholder={t("placeholder")}
       fileAccept=".sql,text/plain"
       wrapOutput={mode === "minify"}
-      toolbar={
+      outputOptions={
         <>
           <Segmented
             label={t("mode")}

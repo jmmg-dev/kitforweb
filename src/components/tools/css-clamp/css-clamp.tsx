@@ -72,7 +72,6 @@ function NumberField({
 
 export default function CssClamp() {
   const t = useTranslations("tools.css-clamp");
-  const tc = useTranslations("common");
   const share = useShareHash("css-clamp", isClampState);
   const [state, setState] = useToolOption<ClampState>("css-clamp", "state", () => share.readInitial() ?? DEFAULTS);
   const [viewport, setViewport] = useState(() => Math.round((state.minViewport + state.maxViewport) / 2));
@@ -99,7 +98,6 @@ export default function CssClamp() {
       defaultInputSize={38}
       onExample={() => setState(EXAMPLE)}
       onClear={() => setState(DEFAULTS)}
-      onShare={() => share.createLink(state)}
       input={
         <form className="grid gap-4 p-4 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
           <div className="space-y-1.5 sm:col-span-2">
@@ -190,7 +188,6 @@ export default function CssClamp() {
                   {t("sample")}
                 </p>
               </div>
-              <p className="text-xs text-muted-foreground">{tc("shareHint")}</p>
             </div>
           </div>
         )

@@ -1,7 +1,7 @@
 export const faq = [
   {
     q: "Peut-on coller ici un vrai JWT sans risque ?",
-    a: "Oui. Le décodage et la vérification s'exécutent dans votre navigateur avec la Web Crypto API. Le token n'est envoyé à aucun serveur ni enregistré dans le navigateur. Un token valide reste toutefois un identifiant d'accès : traitez-le comme un mot de passe.",
+    a: "Oui. Le décodage et la vérification s'exécutent dans votre navigateur avec la Web Crypto API. Le token n'est pas enregistré dans le navigateur. La confidentialité de vos informations est 100 % assurée : tout s'exécute sur votre machine. Un token valide reste toutefois un identifiant d'accès : traitez-le comme un mot de passe.",
   },
   {
     q: "N'importe qui peut-il lire le contenu d'un JWT ?",
@@ -23,8 +23,8 @@ Un **JSON Web Token** est une chaîne compacte composée de trois parties en Bas
 
 ## Comment utiliser ce décodeur JWT
 
-1. Saisissez le token à gauche. Le préfixe `Bearer ` est supprimé automatiquement : vous pouvez coller la valeur complète de l'en-tête `Authorization`.
-2. L'en-tête, le payload et la signature apparaissent à droite, précédés de l'**état de validité** : valide, expiré ou pas encore valide.
+1. Saisissez le token dans l'entrée. Le préfixe `Bearer ` est supprimé automatiquement : vous pouvez coller la valeur complète de l'en-tête `Authorization`.
+2. L'en-tête, le payload et la signature apparaissent dans le résultat, précédés de l'**état de validité** : valide, expiré ou pas encore valide.
 3. Les claims de temps (`exp`, `iat`, `nbf`) sont affichés sous forme de dates, avec le temps écoulé ou restant.
 4. Pour **vérifier la signature**, saisissez le secret (HS256…) ou la clé publique (RS256, ES256…) sous le token.
 

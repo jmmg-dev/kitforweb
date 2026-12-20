@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { WorkerTimeoutError } from "@/lib/worker-rpc";
 import { encodeShareState } from "@/lib/utils/share/hash";
-import { editorValue, renderWithIntl, setEditor, stubClipboard } from "@/tests/render";
+import { editorValue, renderWithIntl, setEditor } from "@/tests/render";
 import RegexTester from "./regex-tester";
 
 const worker = vi.hoisted(() => ({ error: null as Error | null }));
@@ -19,9 +19,8 @@ vi.mock("@/lib/workers", async () => {
 const pattern = () => screen.getByLabelText("Patrón", { selector: "input" });
 
 describe("Regex tester", () => {
-  it("tests the example line by line, explains it and shares a link", async () => {
+  it("tests the example line by line and explains it", async () => {
     const { user } = renderWithIntl(<RegexTester />);
-    const writeText = stubClipboard();
     expect(screen.getByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
     expect(await screen.findByText("3 de 5 coinciden")).toBeInTheDocument();
@@ -33,9 +32,6 @@ describe("Regex tester", () => {
     await user.click(screen.getByRole("radio", { name: "Texto completo" }));
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/de 1 coinciden/));
 
-    await user.click(screen.getByRole("button", { name: "Compartir" }));
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("#"));
-    expect(await screen.findByText("Enlace copiado")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
     expect(pattern()).toHaveValue("");
   });

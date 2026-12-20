@@ -34,25 +34,25 @@ export default function HtmlEntities() {
       placeholder={t("placeholder")}
       wrapOutput
       toolbar={(d) => (
-        <>
-          <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? t("encode") : t("decode")}</span>
-          {d === 0 && (
-            <>
-              <ToolbarSelect
-                label={t("style")}
-                value={style}
-                onChange={setStyle}
-                options={[
-                  { value: "named", label: "&amp;" },
-                  { value: "decimal", label: "&#38;" },
-                  { value: "hex", label: "&#x26;" },
-                ]}
-              />
-              <ToolbarSwitch label={t("nonAscii")} checked={nonAscii} onChange={setNonAscii} />
-            </>
-          )}
-        </>
+        <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? t("encode") : t("decode")}</span>
       )}
+      outputOptions={(d) =>
+        d === 0 && (
+          <>
+            <ToolbarSelect
+              label={t("style")}
+              value={style}
+              onChange={setStyle}
+              options={[
+                { value: "named", label: "&amp;" },
+                { value: "decimal", label: "&#38;" },
+                { value: "hex", label: "&#x26;" },
+              ]}
+            />
+            <ToolbarSwitch label={t("nonAscii")} checked={nonAscii} onChange={setNonAscii} />
+          </>
+        )
+      }
     />
   );
 }

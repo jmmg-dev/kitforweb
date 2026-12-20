@@ -32,9 +32,9 @@ const EMPTY: MetaInput = {
 };
 
 const EXAMPLE: MetaInput = {
-  title: "kitforweb · One kit. Every tool. Zero uploads.",
+  title: "kitforweb · The definitive toolkit for developers",
   description:
-    "Format JSON, decode JWTs, test regular expressions or draw diagrams. Everything is processed in your browser: what you paste is never sent to a server.",
+    "Format, validate, convert and generate code, data and images in your browser. The privacy of your information is 100% secure: everything runs on your machine.",
   url: "https://kitforweb.com/en",
   image: "https://kitforweb.com/en/opengraph-image",
   siteName: "kitforweb",

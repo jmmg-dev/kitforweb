@@ -42,7 +42,6 @@ const ratioOptions = RATIOS.map((r) => ({ value: String(r.value), label: `${r.va
 
 export default function TypeScale() {
   const t = useTranslations("tools.type-scale");
-  const tc = useTranslations("common");
   const share = useShareHash("type-scale", isInput);
   const [input, setInput] = useToolOption<TypeScaleInput>("type-scale", "input", () => share.readInitial() ?? DEFAULTS);
   const [format, setFormat] = useToolOption<TypeScaleFormat>("type-scale", "format", "css", [
@@ -66,8 +65,7 @@ export default function TypeScale() {
       onExample={() => setInput(EXAMPLE)}
       onClear={() => setInput(DEFAULTS)}
       outputCopy={code}
-      onShare={() => share.createLink(input)}
-      toolbar={
+      outputOptions={
         <Segmented
           label={t("format")}
           value={format}
@@ -188,7 +186,6 @@ export default function TypeScale() {
                 ariaLabel={t("scale")}
               />
             </div>
-            <p className="border-t px-4 py-2 text-xs text-muted-foreground">{tc("shareHint")}</p>
           </div>
         )
       }

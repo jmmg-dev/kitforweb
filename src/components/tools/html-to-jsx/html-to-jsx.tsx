@@ -73,7 +73,7 @@ export default function HtmlToJsx() {
       example={(direction) => (direction === 1 ? exampleJsx() : EXAMPLE)}
       placeholder={(direction) => (direction === 1 ? t("placeholderJsx") : t("placeholder"))}
       fileAccept=".html,.htm,.svg,.jsx,.tsx,text/html"
-      toolbar={(direction) =>
+      outputOptions={(direction) =>
         // The options only shape the JSX that is written; reading JSX back needs none.
         direction === 1 ? null : (
           <>

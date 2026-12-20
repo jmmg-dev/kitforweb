@@ -20,7 +20,7 @@ export function GET() {
     "",
     `> ${messages.meta.description}`,
     "",
-    "On the site, every tool runs 100% in the browser: nothing the user pastes is sent to any server, so it is safe to use with tokens, certificates or production data. Available in English, Spanish (/es), French (/fr) and Brazilian Portuguese (/pt).",
+    "On the site, the privacy of the user's information is 100% secure: every tool runs on the user's machine, so it is safe to use with tokens, certificates or production data. Available in English, Spanish (/es), French (/fr) and Brazilian Portuguese (/pt).",
     "",
     "## MCP server",
     "",

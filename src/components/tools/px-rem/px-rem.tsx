@@ -55,7 +55,7 @@ export default function PxRem() {
       }}
       inputCopy={text}
       outputCopy={batch?.output ?? ""}
-      toolbar={
+      outputOptions={
         <>
           <Segmented
             label={t("from")}

@@ -43,7 +43,8 @@ describe("worker entries", () => {
     expect(r).toMatchObject({ ok: true, value: { ok: true } });
   });
 
-  it("generates types with quicktype", async () => {
+  // Loading quicktype takes seconds when the machine is busy with the rest of the suite.
+  it("generates types with quicktype", { timeout: 30_000 }, async () => {
     const r = await ask(() => import("./quicktype.worker"), {
       json: '{"a":1}',
       target: "typescript",

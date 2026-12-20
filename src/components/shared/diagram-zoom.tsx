@@ -53,8 +53,63 @@ function dragToScroll(el: HTMLElement): () => void {
 }
 
 /**
+ * Zooms the diagram inside `el` by pinching it with two fingers: the point between them stays under
+ * them, so moving both also moves the diagram. Returns the function that turns it off.
+ */
+function pinchToZoom(el: HTMLElement, onZoom: (zoom: number) => void): () => void {
+  let pinch: { diagram: HTMLElement; zoom: number; distance: number; x: number; y: number } | null = null;
+  const read = ([a, b]: TouchList) => ({
+    distance: Math.hypot(a!.clientX - b!.clientX, a!.clientY - b!.clientY),
+    x: (a!.clientX + b!.clientX) / 2,
+    y: (a!.clientY + b!.clientY) / 2,
+  });
+  const onStart = (e: TouchEvent) => {
+    const diagram = el.firstElementChild;
+    if (e.touches.length !== 2 || !(diagram instanceof HTMLElement) || !diagram.offsetWidth) return;
+    e.preventDefault();
+    const { distance, x, y } = read(e.touches);
+    const box = diagram.getBoundingClientRect();
+    const zoom = box.width / diagram.offsetWidth;
+    // The point of the diagram between the fingers, at 100 %
+    pinch = { diagram, zoom, distance: Math.max(distance, 1), x: (x - box.left) / zoom, y: (y - box.top) / zoom };
+    diagram.style.transition = "none";
+  };
+  const onMove = (e: TouchEvent) => {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    const { distance, x, y } = read(e.touches);
+    const zoom = clamp((pinch.zoom * distance) / pinch.distance);
+    // Applied here too, before React does: the scroll needs the new size
+    pinch.diagram.style.transform = `scale(${zoom})`;
+    const box = pinch.diagram.getBoundingClientRect();
+    el.scrollLeft += box.left + pinch.x * zoom - x;
+    el.scrollTop += box.top + pinch.y * zoom - y;
+    onZoom(zoom);
+  };
+  const onEnd = () => {
+    if (pinch) pinch.diagram.style.transition = "";
+    pinch = null;
+  };
+  // One finger scrolls as usual; two are ours, not the zoom of the page
+  el.style.touchAction = "pan-x pan-y";
+  // Native listeners: React's touch handlers are passive
+  el.addEventListener("touchstart", onStart, { passive: false });
+  el.addEventListener("touchmove", onMove, { passive: false });
+  el.addEventListener("touchend", onEnd);
+  el.addEventListener("touchcancel", onEnd);
+  return () => {
+    onEnd();
+    el.style.touchAction = "";
+    el.removeEventListener("touchstart", onStart);
+    el.removeEventListener("touchmove", onMove);
+    el.removeEventListener("touchend", onEnd);
+    el.removeEventListener("touchcancel", onEnd);
+  };
+}
+
+/**
  * Zoom level and pointer mode of a diagram preview. `ref` goes on its scroll container:
- * Ctrl/Cmd + wheel over it zooms, and in "pan" mode dragging with the mouse scrolls it.
+ * Ctrl/Cmd + wheel over it or pinching it with two fingers zooms, and in "pan" mode dragging with the mouse scrolls it.
  */
 export function useDiagramZoom<T extends HTMLElement = HTMLDivElement>() {
   const [zoom, setZoom] = useState(1);
@@ -71,6 +126,9 @@ export function useDiagramZoom<T extends HTMLElement = HTMLDivElement>() {
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
+  }, [el]);
+  useEffect(() => {
+    if (el) return pinchToZoom(el, setZoom);
   }, [el]);
   useEffect(() => {
     if (el && mode === "pan") return dragToScroll(el);

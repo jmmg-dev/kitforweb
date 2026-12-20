@@ -33,16 +33,21 @@ export const viewport: Viewport = {
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const t = await getTranslations({ locale, namespace: "meta" });
-  const page = { title: t("title"), description: t("description") };
-  // Icons, manifest and social images come from the metadata files in app/.
+  const t = await getTranslations({ locale });
+  const page = {
+    title: t("meta.title"),
+    description: t("meta.description"),
+    url: absoluteUrl(homePath(locale)),
+    imageAlt: t("home.title"),
+  };
+  // Icons and manifest come from the metadata files in app/.
   return {
     metadataBase: new URL(site.url),
     title: { default: page.title, template: `%s · ${site.name}` },
     description: page.description,
     applicationName: site.name,
     alternates: alternates(locale, homePath),
-    openGraph: openGraph(locale, { ...page, url: absoluteUrl(homePath(locale)) }),
+    openGraph: openGraph(locale, page),
     twitter: twitter(page),
     robots: { index: true, follow: true },
   };

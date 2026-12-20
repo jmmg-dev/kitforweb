@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import * as download from "@/lib/download";
 import { encodeShareState } from "@/lib/utils/share/hash";
-import { choose, editorValue, pickFile, renderWithIntl, setEditor, stubClipboard } from "@/tests/render";
+import { choose, editorValue, pickFile, renderWithIntl, setEditor } from "@/tests/render";
 import MermaidEditor from "./mermaid-editor";
 import { mermaidTemplates, templateOf, type MermaidTemplate } from "./templates";
 
@@ -60,9 +60,8 @@ describe("Mermaid editor", () => {
     await waitFor(() => expect(save).toHaveBeenLastCalledWith(expect.any(Blob), "diagram.png"));
   });
 
-  it("loads templates, shows errors, clears and shares", async () => {
+  it("loads templates, shows errors and clears", async () => {
     const { user } = renderWithIntl(<MermaidEditor />);
-    const writeText = stubClipboard();
     await choose(user, "Plantillas", "Diagrama de secuencia");
     expect(editorValue("Código Mermaid")).toBe(mermaidTemplates.sequence);
 
@@ -71,8 +70,6 @@ describe("Mermaid editor", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("Parse error on line 2");
     mermaid.error = null;
 
-    await user.click(screen.getByRole("button", { name: "Compartir" }));
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("#"));
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
     expect(await screen.findByText(/Introduce contenido en el editor/)).toBeInTheDocument();
     // The example is the last type of diagram that was open, also after clearing it.

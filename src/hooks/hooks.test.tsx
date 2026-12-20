@@ -51,14 +51,11 @@ describe("useSettled", () => {
 describe("useShareHash", () => {
   const isState = (v: unknown): v is { a: number } => typeof v === "object" && v !== null && "a" in v;
 
-  it("reads and writes state in the URL fragment of shareable tools", () => {
+  it("reads the state in the URL fragment of shareable tools", () => {
     window.location.hash = encodeShareState({ a: 1 });
     const { result } = renderHook(() => useShareHash("regex-tester", isState));
     expect(result.current.enabled).toBe(true);
     expect(result.current.readInitial()).toEqual({ a: 1 });
-    const link = result.current.createLink({ a: 2 });
-    expect(link).toContain(`#${encodeShareState({ a: 2 })}`);
-    expect(window.location.hash).toBe(`#${encodeShareState({ a: 2 })}`);
   });
 
   it("is disabled for sensitive or not shareable tools", () => {

@@ -53,28 +53,28 @@ export default function HmacTool() {
         setExpected("");
       }}
       inputCopy={message}
+      outputOptions={
+        <ToolbarSelect
+          label={t("algorithm")}
+          value={algorithm}
+          onChange={setAlgorithm}
+          options={(["SHA-256", "SHA-384", "SHA-512", "SHA-1"] as const).map((a) => ({
+            value: a,
+            label: `HMAC-${a}`,
+          }))}
+        />
+      }
       toolbar={
-        <>
-          <ToolbarSelect
-            label={t("algorithm")}
-            value={algorithm}
-            onChange={setAlgorithm}
-            options={(["SHA-256", "SHA-384", "SHA-512", "SHA-1"] as const).map((a) => ({
-              value: a,
-              label: `HMAC-${a}`,
-            }))}
-          />
-          <ToolbarSelect
-            label={t("keyEncoding")}
-            value={encoding}
-            onChange={setEncoding}
-            options={[
-              { value: "utf8", label: t("keyText") },
-              { value: "hex", label: t("keyHex") },
-              { value: "base64", label: t("keyBase64") },
-            ]}
-          />
-        </>
+        <ToolbarSelect
+          label={t("keyEncoding")}
+          value={encoding}
+          onChange={setEncoding}
+          options={[
+            { value: "utf8", label: t("keyText") },
+            { value: "hex", label: t("keyHex") },
+            { value: "base64", label: t("keyBase64") },
+          ]}
+        />
       }
       input={
         <div className="flex h-full min-h-0 flex-col">

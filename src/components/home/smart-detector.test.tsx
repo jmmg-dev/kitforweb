@@ -31,7 +31,8 @@ describe("Smart detector", () => {
   it("offers the matching tools and hands over the content with its kind", async () => {
     const { user } = renderWithIntl(<SmartDetector />);
     expect(status()).toHaveTextContent("");
-    expect(screen.getByText(/100 % local/)).toBeInTheDocument();
+    expect(screen.getByText(/100% segura/)).toBeInTheDocument();
+    expect(screen.queryByText(/ctrl/i)).toBeNull();
     fireEvent.change(area(), { target: { value: "CREATE TABLE a (id INT PRIMARY KEY);" } });
     expect(status()).toHaveTextContent(/^Parece/);
     expect(choices()).toHaveLength(2);
@@ -85,7 +86,7 @@ describe("Smart detector", () => {
     expect(screen.queryByText(/Abriendo/)).not.toBeInTheDocument();
   });
 
-  it("catches Ctrl+V anywhere on the page unless something editable has focus", () => {
+  it("catches what is pasted anywhere on the page unless something editable has focus", () => {
     renderWithIntl(
       <>
         <SmartDetector />

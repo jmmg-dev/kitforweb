@@ -85,19 +85,21 @@ export default function HttpStatus() {
       }}
       outputCopy={`${current.code} ${current.name}`}
       toolbar={
-        <Segmented
-          label={t("class")}
-          value={filter}
-          onChange={setFilter}
-          options={[
-            { value: "all", label: t("all") },
-            { value: "informational", label: "1xx" },
-            { value: "success", label: "2xx" },
-            { value: "redirection", label: "3xx" },
-            { value: "client", label: "4xx" },
-            { value: "server", label: "5xx" },
-          ]}
-        />
+        <div data-toolbar-row>
+          <Segmented
+            label={t("class")}
+            value={filter}
+            onChange={setFilter}
+            options={[
+              { value: "all", label: t("all") },
+              { value: "informational", label: "1xx" },
+              { value: "success", label: "2xx" },
+              { value: "redirection", label: "3xx" },
+              { value: "client", label: "4xx" },
+              { value: "server", label: "5xx" },
+            ]}
+          />
+        </div>
       }
       input={
         <div className="flex h-full min-h-0 flex-col">

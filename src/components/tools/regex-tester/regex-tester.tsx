@@ -93,8 +93,7 @@ export default function RegexTester() {
       inputCopy={source ? toLiteral(source, effectiveFlags) : ""}
       // The matches found, one per line; nothing when no line matches.
       outputCopy={result?.ok ? result.lines.flatMap((l) => l.matches.map((m) => m.text)).join("\n") : ""}
-      onShare={() => share.createLink({ source, flags: effectiveFlags, text })}
-      toolbar={
+      outputOptions={
         <Segmented
           label={t("mode")}
           value={mode}

@@ -54,6 +54,21 @@ export default function Gzip() {
     [format, locale, t],
   );
 
+  // The format of the result when compressing, and of the input when decompressing.
+  const formatSelect = (direction: number) => (
+    <ToolbarSelect
+      label={t("format")}
+      value={direction === 0 && format === "auto" ? "gzip" : format}
+      onChange={setFormat}
+      options={[
+        ...(direction === 1 ? [{ value: "auto" as const, label: t("auto") }] : []),
+        { value: "gzip" as const, label: "gzip" },
+        { value: "deflate" as const, label: "deflate (zlib)" },
+        { value: "deflate-raw" as const, label: "deflate-raw" },
+      ]}
+    />
+  );
+
   return (
     <ConverterTool
       toolId="gzip"
@@ -68,19 +83,10 @@ export default function Gzip() {
       toolbar={(d) => (
         <>
           <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? t("compress") : t("decompress")}</span>
-          <ToolbarSelect
-            label={t("format")}
-            value={d === 0 && format === "auto" ? "gzip" : format}
-            onChange={setFormat}
-            options={[
-              ...(d === 1 ? [{ value: "auto" as const, label: t("auto") }] : []),
-              { value: "gzip" as const, label: "gzip" },
-              { value: "deflate" as const, label: "deflate (zlib)" },
-              { value: "deflate-raw" as const, label: "deflate-raw" },
-            ]}
-          />
+          {d === 1 && formatSelect(d)}
         </>
       )}
+      outputOptions={(d) => d === 0 && formatSelect(d)}
     />
   );
 }

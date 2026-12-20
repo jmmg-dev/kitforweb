@@ -28,7 +28,6 @@ const EXAMPLE = "linear-gradient(135deg, #0ea5e9 0%, #6366f1 45%, #d946ef 100%)"
 
 export default function GradientTool() {
   const t = useTranslations("tools.gradient");
-  const tc = useTranslations("common");
   const share = useShareHash("gradient", isShare);
   const [g, setG] = useState<Gradient>(
     () =>
@@ -52,7 +51,6 @@ export default function GradientTool() {
       defaultInputSize={45}
       onExample={() => setG(parseGradient(EXAMPLE)!)}
       onClear={() => setG(DEFAULT_GRADIENT)}
-      onShare={() => share.createLink({ css })}
       toolbar={
         <>
           <Segmented
@@ -188,7 +186,6 @@ export default function GradientTool() {
               </pre>
               <CopyButton text={declaration} size="icon-sm" />
             </div>
-            <p className="text-xs text-muted-foreground">{tc("shareHint")}</p>
           </div>
         </div>
       }

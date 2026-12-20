@@ -25,7 +25,7 @@ import {
 
 const EXAMPLE = `# kitforweb
 
-Developer tools that run **100% in your browser**.
+**The definitive toolkit for developers.** Format, validate, convert and generate code, data and images in your browser.
 
 ## Features
 
@@ -53,7 +53,7 @@ flowchart LR
   Input --> Detector --> Tool
 \`\`\`
 
-> Nothing you paste leaves your device.
+> The privacy of your information is 100% secure: everything runs on your machine.
 `;
 
 // Keep the language class on code blocks so highlighting and Mermaid still work after sanitizing.
@@ -149,7 +149,7 @@ export default function MarkdownTool() {
             onClick={() => setText(insertTableOfContents(text))}
           >
             <ListTree />
-            {t("insertToc")}
+            <span className="max-md:sr-only">{t("insertToc")}</span>
           </Button>
           <FileOpenButton accept=".md,.markdown,text/markdown,text/plain" onText={setText} />
           <Button

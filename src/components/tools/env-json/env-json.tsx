@@ -67,8 +67,10 @@ export default function EnvJson() {
       placeholder={t("placeholder")}
       fileAccept=".env,.json,text/plain"
       toolbar={(d) => (
+        <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? ".env → JSON" : "JSON → .env"}</span>
+      )}
+      outputOptions={(d) => (
         <>
-          <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? ".env → JSON" : "JSON → .env"}</span>
           {d === 0 ? (
             <>
               <ToolbarSwitch label={t("typed")} checked={typed} onChange={setTyped} />

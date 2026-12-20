@@ -45,6 +45,11 @@ export default function JsonCsv() {
     { value: "|" as const, label: t("pipe") },
   ];
 
+  // With CSV it belongs to the result or to the input, depending on the direction.
+  const delimiterSelect = (
+    <ToolbarSelect label={t("delimiter")} value={delimiter} onChange={setDelimiter} options={options} />
+  );
+
   return (
     <ConverterTool
       toolId="json-csv"
@@ -59,9 +64,10 @@ export default function JsonCsv() {
       toolbar={(d) => (
         <>
           <span className="px-1 font-mono text-xs text-accent-text">{d === 0 ? "JSON → CSV" : "CSV → JSON"}</span>
-          <ToolbarSelect label={t("delimiter")} value={delimiter} onChange={setDelimiter} options={options} />
+          {d === 1 && delimiterSelect}
         </>
       )}
+      outputOptions={(d) => d === 0 && delimiterSelect}
     />
   );
 }

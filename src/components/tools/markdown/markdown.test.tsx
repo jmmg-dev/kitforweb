@@ -11,7 +11,7 @@ describe("Markdown", () => {
   it("previews the example with tables, highlighted code and Mermaid, and exports it", async () => {
     const save = vi.spyOn(download, "downloadBlob").mockImplementation(() => {});
     const { user } = renderWithIntl(<MarkdownTool />);
-    expect(screen.getByText(/Escribe Markdown a la izquierda/)).toBeInTheDocument();
+    expect(screen.getByText(/Escribe Markdown en el editor/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Insertar índice" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "MD" })).toBeDisabled();
     await user.click(screen.getByRole("button", { name: "Ejemplo" }));
@@ -34,7 +34,7 @@ describe("Markdown", () => {
     await user.click(screen.getByRole("button", { name: "HTML" }));
     expect(save).toHaveBeenCalledWith(expect.any(Blob), "kitforweb.html");
     await user.click(screen.getByRole("button", { name: "Limpiar" }));
-    expect(await screen.findByText(/Escribe Markdown a la izquierda/)).toBeInTheDocument();
+    expect(await screen.findByText(/Escribe Markdown en el editor/)).toBeInTheDocument();
   });
 
   it("sanitizes HTML, shows Mermaid errors and names untitled documents", async () => {

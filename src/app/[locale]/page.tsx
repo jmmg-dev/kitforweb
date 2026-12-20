@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fragment } from "react";
 import { ArrowRight, ShieldCheck, Zap } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AboutSection } from "@/components/home/about-section";
@@ -19,13 +18,18 @@ import { absoluteUrl, alternates, logoImage, openGraph, twitter } from "@/lib/se
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const t = await getTranslations({ locale, namespace: "meta" });
-  const page = { title: t("homeTitle"), description: t("description") };
+  const t = await getTranslations({ locale });
+  const page = {
+    title: t("meta.homeTitle"),
+    description: t("meta.description"),
+    url: absoluteUrl(homePath(locale)),
+    imageAlt: t("home.title"),
+  };
   return {
     title: { absolute: page.title },
     description: page.description,
     alternates: alternates(locale, homePath),
-    openGraph: openGraph(locale, { ...page, url: absoluteUrl(homePath(locale)) }),
+    openGraph: openGraph(locale, page),
     twitter: twitter(page),
   };
 }
@@ -73,16 +77,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <header className="max-w-4xl">
         <Logo blink className="mb-6 h-8 w-auto md:h-10" />
-        <h1 className="font-heading text-3xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
-          {/* On desktop the slogan only breaks between its sentences ("One kit. Every tool. / Zero uploads."). */}
-          {t("home.title")
-            .split(/(?<=[.!?])\s+/)
-            .map((sentence, i) => (
-              <Fragment key={i}>
-                {i > 0 && " "}
-                <span className="md:whitespace-nowrap">{sentence}</span>
-              </Fragment>
-            ))}
+        <h1 className="font-heading text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl md:text-5xl">
+          {t("home.title")}
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-pretty text-muted-foreground md:text-lg">
           {t("home.lead")}
