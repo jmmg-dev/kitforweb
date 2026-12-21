@@ -7,7 +7,7 @@ import { toolMessages } from "@/i18n/messages";
 import { defaultLocale, localeNames, locales, type Locale } from "@/i18n/routing";
 import { toolPath } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/seo";
-import { encodeToolLink, type ToolLinkData } from "@/lib/utils/share/tool-link";
+import { encodeToolLink, MAX_TOOL_LINK, type ToolLinkData } from "@/lib/utils/share/tool-link";
 import { MCP_VERSION, mcpToolName } from "./clients";
 import { createContext } from "./context";
 import type { McpContext, McpOutcome, McpTool } from "./define";
@@ -18,9 +18,6 @@ const SYMBOL = "❯▮";
 
 /** First line of every answer, the one a client shows while it is folded: the site and the tool that ran. */
 const signature = (id: ToolId) => `\`${SYMBOL} ${site.name} · ${mcpToolName(id)}\``;
-
-/** A longer link breaks in some chats, and the assistant has to copy it character by character. */
-const MAX_LINK = 8000;
 
 /** Longest time a tool may compute. Stops a regular expression with catastrophic backtracking. */
 const TIMEOUT_MS = 2000;
@@ -55,7 +52,7 @@ async function toolUrl(origin: string, id: ToolId, locale: Locale, data: ToolLin
   const page = `${origin}${toolPath(id, locale)}`;
   if (!Object.keys(data).length) return { url: page, tooLong: false };
   const url = `${page}#${await encodeToolLink(data)}`;
-  return url.length > MAX_LINK ? { url: page, tooLong: true } : { url, tooLong: false };
+  return url.length > MAX_TOOL_LINK ? { url: page, tooLong: true } : { url, tooLong: false };
 }
 
 /** A fence longer than any run of backticks in the text, so Markdown inside does not close it. */

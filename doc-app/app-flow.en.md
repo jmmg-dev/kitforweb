@@ -105,20 +105,21 @@ There is no layout above `[locale]`: the `<html>` element comes from [`layout.ts
 
 ## How they communicate
 
-| From → to                           | Mechanism                             | Example in the project                                                                                                                                                         |
-| ----------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| URL → page                          | Route parameters (`params`)           | [`page.tsx`](../src/app/[locale]/[slug]/page.tsx) reads `locale` and `slug` and finds the tool with `findToolBySlug`.                                                          |
-| Server page → client component      | Props                                 | The page passes `toolId` to [`ToolWorkspace`](../src/components/tools/tool-workspace.tsx).                                                                                     |
-| Tool → shared skeleton              | Props                                 | `JsonFormat` passes [`ToolShell`](../src/components/shared/tool-shell.tsx) the panels, their titles and `onExample`, `onClear`, `onSwap`.                                      |
-| Any file → tool data                | Shared module                         | [`tools.ts`](../src/config/tools.ts): slugs, menu group, icon, whether it is sensitive.                                                                                        |
-| Server → browser (texts)            | next-intl context                     | `NextIntlClientProvider` in the layout and in the page; components read them with `useTranslations`. [`clientMessages`](../src/i18n/messages.ts) decides which texts are sent. |
-| Frame components among themselves   | React context                         | [`ide-context.tsx`](../src/components/layout/ide-context.tsx): explorer open, Ctrl+K, settings.                                                                                |
-| Home page detector → tool           | Shared memory (module)                | [`handoff.ts`](../src/lib/handoff.ts) keeps what was pasted; the tool reads it when it starts. The content never goes through the URL.                                         |
-| MCP server → tool                   | URL fragment (`#data=…`)              | [`tool-link.ts`](../src/lib/tool-link.ts) decompresses it and [`use-tool-option.ts`](../src/hooks/use-tool-option.ts) applies it to each option.                               |
-| Editor → status bar                 | External store                        | [`status-store.ts`](../src/lib/status-store.ts): line, column and size of the text.                                                                                            |
-| User preferences                    | `localStorage` with the `kfw:` prefix | [`workspace-store.ts`](../src/lib/workspace-store.ts): favourites, tabs, theme and whether each tool remembers its last input.                                                 |
-| Preferences visible before painting | Cookies and attributes on `<html>`    | [`layout-prefs.ts`](../src/lib/layout-prefs.ts): collapsed explorer and favourites filter (`data-explorer`, `data-favorites`).                                                 |
-| Chosen language                     | `NEXT_LOCALE` cookie                  | [`locale-links.tsx`](../src/components/layout/locale-links.tsx) writes it; [`proxy.ts`](../src/proxy.ts) reads it when someone enters `/`.                                     |
+| From → to                           | Mechanism                             | Example in the project                                                                                                                                                                                       |
+| ----------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| URL → page                          | Route parameters (`params`)           | [`page.tsx`](../src/app/[locale]/[slug]/page.tsx) reads `locale` and `slug` and finds the tool with `findToolBySlug`.                                                                                        |
+| Server page → client component      | Props                                 | The page passes `toolId` to [`ToolWorkspace`](../src/components/tools/tool-workspace.tsx).                                                                                                                   |
+| Tool → shared skeleton              | Props                                 | `JsonFormat` passes [`ToolShell`](../src/components/shared/tool-shell.tsx) the panels, their titles and `onExample`, `onClear`, `onSwap`.                                                                    |
+| Any file → tool data                | Shared module                         | [`tools.ts`](../src/config/tools.ts): slugs, menu group, icon, whether it is sensitive.                                                                                                                      |
+| Server → browser (texts)            | next-intl context                     | `NextIntlClientProvider` in the layout and in the page; components read them with `useTranslations`. [`clientMessages`](../src/i18n/messages.ts) decides which texts are sent.                               |
+| Frame components among themselves   | React context                         | [`ide-context.tsx`](../src/components/layout/ide-context.tsx): explorer open, Ctrl+K, settings.                                                                                                              |
+| Home page detector → tool           | Shared memory (module)                | [`handoff.ts`](../src/lib/handoff.ts) keeps what was pasted; the tool reads it when it starts. The content never goes through the URL.                                                                       |
+| MCP server → tool                   | URL fragment (`#data=…`)              | [`tool-link.ts`](../src/lib/tool-link.ts) decompresses it and [`use-tool-option.ts`](../src/hooks/use-tool-option.ts) applies it to each option.                                                             |
+| Tool → Share button                 | Shared memory (module)                | `useToolInput` and `useToolOption` record their value in [`share-state.ts`](../src/lib/share-state.ts); [`share-button.tsx`](../src/components/shared/share-button.tsx) compresses it into a `#data=…` link. |
+| Editor → status bar                 | External store                        | [`status-store.ts`](../src/lib/status-store.ts): line, column and size of the text.                                                                                                                          |
+| User preferences                    | `localStorage` with the `kfw:` prefix | [`workspace-store.ts`](../src/lib/workspace-store.ts): favourites, tabs, theme and whether each tool remembers its last input.                                                                               |
+| Preferences visible before painting | Cookies and attributes on `<html>`    | [`layout-prefs.ts`](../src/lib/layout-prefs.ts): collapsed explorer and favourites filter (`data-explorer`, `data-favorites`).                                                                               |
+| Chosen language                     | `NEXT_LOCALE` cookie                  | [`locale-links.tsx`](../src/components/layout/locale-links.tsx) writes it; [`proxy.ts`](../src/proxy.ts) reads it when someone enters `/`.                                                                   |
 
 ## Full walkthrough of a page
 
@@ -191,7 +192,7 @@ Since the page was generated at build time, the server returns the finished HTML
 | [`tool-workspace.tsx`](../src/components/tools/tool-workspace.tsx)       | `ToolWorkspace`, `useToolLink` | Reads a possible `#data=…` link and, once it is ready, mounts the tool. Meanwhile it shows a loading block.                          | Browser |
 | [`tool-loaders.ts`](../src/config/tool-loaders.ts)                       | `toolLoaders`                  | The `import()` of every tool. Only `ToolWorkspace` imports it: that way the browser downloads only the open tool.                    | Browser |
 | [`json-format.tsx`](../src/components/tools/json-format/json-format.tsx) | `JsonFormat`                   | The tool: its state, its options and the two panels.                                                                                 | Browser |
-| [`tool-shell.tsx`](../src/components/shared/tool-shell.tsx)              | `ToolShell`                    | The shared skeleton: bar with Example, Clear and Swap, input panel, result panel with its options, and copy buttons.                 | Browser |
+| [`tool-shell.tsx`](../src/components/shared/tool-shell.tsx)              | `ToolShell`                    | The shared skeleton: bar with Example, Clear, Swap and Share, input panel, result panel with its options, and copy buttons.          | Browser |
 | [`code-editor.tsx`](../src/components/shared/code-editor.tsx)            | `CodeEditor`                   | The CodeMirror editor, which is also downloaded the first time it is used.                                                           | Browser |
 
 ### 6. Interaction: pasting a JSON
@@ -203,13 +204,13 @@ Since the page was generated at build time, the server returns the finished HTML
 5. The errors become marks on the editor (`diagnostics`) and the result is rendered in the second, read-only editor.
 6. After 300 ms without changes, `usePersistInput` stores the text in `localStorage` for the next visit. Tools marked `sensitive` in the registry store nothing.
 
-| File                                                    | Function                                              | What it does                                                                              |
-| ------------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [`use-tool-input.ts`](../src/hooks/use-tool-input.ts)   | `useToolInput`, `initialToolInput`, `usePersistInput` | Initial value of the input and how it is kept in the browser.                             |
-| [`use-tool-option.ts`](../src/hooks/use-tool-option.ts) | `useToolOption`                                       | State of an option that a link can set.                                                   |
-| [`use-debounced.ts`](../src/hooks/use-debounced.ts)     | `useDebounced`                                        | Returns the value once it has stopped changing for a while.                               |
-| [`analyze.ts`](../src/lib/utils/json/analyze.ts)        | `analyzeJson`, `formatJson`, `minifyJson`, `sortKeys` | The formatter's logic, without React.                                                     |
-| [`storage.ts`](../src/lib/storage.ts)                   | `readStorage`, `writeStorage`                         | Read and write `localStorage` with the `kfw:` prefix, without failing when it is blocked. |
+| File                                                    | Function                                              | What it does                                                                                 |
+| ------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [`use-tool-input.ts`](../src/hooks/use-tool-input.ts)   | `useToolInput`, `initialToolInput`, `usePersistInput` | Initial value of the input, how it is kept in the browser and how it reaches the Share link. |
+| [`use-tool-option.ts`](../src/hooks/use-tool-option.ts) | `useToolOption`                                       | State of an option that a link can set and that the Share link carries.                      |
+| [`use-debounced.ts`](../src/hooks/use-debounced.ts)     | `useDebounced`                                        | Returns the value once it has stopped changing for a while.                                  |
+| [`analyze.ts`](../src/lib/utils/json/analyze.ts)        | `analyzeJson`, `formatJson`, `minifyJson`, `sortKeys` | The formatter's logic, without React.                                                        |
+| [`storage.ts`](../src/lib/storage.ts)                   | `readStorage`, `writeStorage`                         | Read and write `localStorage` with the `kfw:` prefix, without failing when it is blocked.    |
 
 ## The other routes
 

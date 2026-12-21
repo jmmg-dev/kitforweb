@@ -16,6 +16,7 @@ import { useToolInput } from "@/hooks/use-tool-input";
 import { useToolOption } from "@/hooks/use-tool-option";
 import { downloadBlob } from "@/lib/download";
 import { emojiToDataUrl } from "@/lib/image-canvas";
+import { useShareNotice } from "@/lib/share-state";
 import { brandExamples, exampleFile } from "@/lib/examples";
 import { svgToPng } from "@/lib/svg-export";
 import { convertColor } from "@/lib/utils/css/color";
@@ -30,6 +31,9 @@ import {
 } from "@/lib/utils/image/qr";
 
 type Mode = "text" | "wifi" | "contact";
+
+// A shared link never carries the WiFi password, as the MCP server never asks for it.
+const withoutPassword = (wifi: WifiInput): WifiInput => ({ ...wifi, password: "" });
 
 const EMPTY_CONTACT: ContactInput = { firstName: "", lastName: "", phone: "", email: "", org: "", url: "" };
 
@@ -68,18 +72,26 @@ export default function Qr() {
   const [text, setText] = useToolInput("qr", "");
   // Payloads handed off by the detector (WIFI:…, vCards) are plain text too.
   const [mode, setMode] = useToolOption<Mode>("qr", "mode", "text", ["text", "wifi", "contact"]);
-  const [wifi, setWifi] = useToolOption<WifiInput>("qr", "wifi", {
-    ssid: "",
-    password: "",
-    encryption: "WPA",
-    hidden: false,
-  });
+  const [wifi, setWifi] = useToolOption<WifiInput>(
+    "qr",
+    "wifi",
+    {
+      ssid: "",
+      password: "",
+      encryption: "WPA",
+      hidden: false,
+    },
+    undefined,
+    withoutPassword,
+  );
   const [contact, setContact] = useToolOption<ContactInput>("qr", "contact", EMPTY_CONTACT);
   const [fg, setFg] = useToolOption("qr", "fg", "#0f172a");
   const [bg, setBg] = useToolOption("qr", "bg", "#ffffff");
   const [level, setLevel] = useToolOption<ErrorLevel>("qr", "level", "M", ["L", "M", "Q", "H"]);
   const [margin, setMargin] = useToolOption("qr", "margin", true);
   const [logo, setLogo] = useState<string | null>(null);
+  useShareNotice("qr", mode === "wifi" && wifi.password ? { message: "shareNoWifiPassword", blocks: false } : null);
+  useShareNotice("qr", logo ? { message: "shareNoLogo", blocks: false } : null);
 
   const payload =
     mode === "text"

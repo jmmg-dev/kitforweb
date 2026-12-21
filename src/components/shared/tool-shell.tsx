@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { getTool, type ToolId } from "@/config/tools";
 import { CodeCopyButton } from "./copy-button";
+import { ShareButton } from "./share-button";
 import { SplitPane } from "./split-pane";
 
 export interface ToolShellProps {
@@ -45,7 +46,7 @@ function PanelHeader({ label, actions, copy }: { label: string; actions?: ReactN
   return (
     // In a narrow panel the label gives way first and then the buttons wrap: a wider header would
     // make the whole panel scroll sideways.
-    <div className="touch-bar flex min-h-9 shrink-0 items-center justify-between gap-2 border-b bg-surface-1 ps-3 pe-2">
+    <div className="touch-bar flex min-h-9 shrink-0 items-center justify-between gap-2 border-b bg-surface-1 ps-3 pe-2 max-md:py-1">
       <span className="min-w-0 shrink-[999] truncate font-mono text-xs text-muted-foreground">{label}</span>
       <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-1">
         {copy !== undefined && <CodeCopyButton text={copy} name={label} />}
@@ -58,7 +59,8 @@ function PanelHeader({ label, actions, copy }: { label: string; actions?: ReactN
 /**
  * The skeleton every tool shares: input on the left, result on the right with
  * its options above it, a fixed action bar (example, clear, swap) and a
- * copy button in the header of each panel. Learn one, know them all.
+ * copy button in the header of each panel. Learn one, know them all. Shareable tools add, at the
+ * end of the bar, a button that copies a link to the view as it is.
  * On phones the panels stack and the actions are only their icons.
  */
 export function ToolShell({
@@ -112,6 +114,11 @@ export function ToolShell({
           // On phones what is marked with data-toolbar-row (ToolbarGrid…) takes its own row, under the actions
           <div className="flex flex-wrap items-center gap-1 border-l ps-2 max-md:has-[>[data-toolbar-row]]:w-full max-md:has-[>[data-toolbar-row]]:border-t max-md:has-[>[data-toolbar-row]]:border-l-0 max-md:has-[>[data-toolbar-row]]:px-1 max-md:has-[>[data-toolbar-row]]:pt-2">
             {toolbar}
+          </div>
+        )}
+        {tool.shareable && !tool.sensitive && (
+          <div className="ms-auto flex flex-wrap items-center justify-end gap-1">
+            <ShareButton toolId={toolId} />
           </div>
         )}
         {tool.sensitive && (

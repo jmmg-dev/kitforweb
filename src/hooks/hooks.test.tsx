@@ -61,7 +61,7 @@ describe("useShareHash", () => {
   it("is disabled for sensitive or not shareable tools", () => {
     window.location.hash = encodeShareState({ a: 1 });
     expect(renderHook(() => useShareHash("jwt-decoder", isState)).result.current.readInitial()).toBeNull();
-    expect(renderHook(() => useShareHash("base64", isState)).result.current.enabled).toBe(false);
+    expect(renderHook(() => useShareHash("uuid", isState)).result.current.enabled).toBe(false);
   });
 });
 

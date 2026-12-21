@@ -125,11 +125,17 @@
     "output": "Sortie",
     "options": "Options",
     "invalid": "Entrée invalide",
-    "linkDamaged": "Le lien est incomplet ou endommagé et son contenu est illisible. Copiez-le à nouveau en entier."
+    "linkDamaged": "Le lien est incomplet ou endommagé et son contenu est illisible. Copiez-le à nouveau en entier.",
+    "share": "Partager",
+    "linkCopied": "Lien copié",
+    "shareTooLong": "Le contenu est trop long pour tenir dans un lien (8000 caractères au maximum).",
+    "shareNoFile": "Un fichier ne tient pas dans un lien : retirez-le pour partager le texte.",
+    "shareNoLogo": "Le lien n’inclut pas le logo.",
+    "shareNoWifiPassword": "Le lien n’inclut pas le mot de passe du WiFi.",
+    "shareFailed": "Impossible de copier le lien dans le presse-papiers."
   },
   "status": {
     "local": "100 % local",
-    "localShort": "100 %",
     "localHint": "La confidentialité de vos informations est 100 % assurée : tout s'exécute sur votre machine. Vous pouvez le vérifier dans l'onglet Réseau des DevTools.",
     "detected": "Détecté : {kind}",
     "position": "Ligne {line}, Col {column}",

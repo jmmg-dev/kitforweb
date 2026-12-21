@@ -184,7 +184,7 @@ export interface ToolDefinition {
   slugs: Record<Locale, string>; // slug per locale
   keywords: string[]; // search and Ctrl+K
   sensitive: boolean; // no persistence, and never opened with content from a link
-  shareable: boolean; // a link can open it with content in the URL hash
+  shareable: boolean; // has the Share button: a link that opens it with the content on screen
   detects: DataKind[]; // smart-detector data kinds that open this tool
   messages?: string[]; // shared message namespaces it needs on the client (e.g. "regex")
 }
@@ -202,7 +202,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "json-formatter", es: "formatear-json", fr: "formater-json", pt: "formatar-json" },
     keywords: ["json", "format", "formatter", "beautify", "minify", "validate", "validator", "lint", "pretty", "tree"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["json"],
   },
   {
@@ -212,7 +212,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "json-diff", es: "comparar-json", fr: "comparer-json", pt: "comparar-json" },
     keywords: ["json", "diff", "compare", "difference", "changes", "path", "delta"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: [],
   },
   {
@@ -227,7 +227,7 @@ export const tools: readonly ToolDefinition[] = [
     },
     keywords: ["json schema", "validate", "validator", "ajv", "schema", "generate schema", "draft 2020-12"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["json-schema"],
   },
   {
@@ -242,7 +242,7 @@ export const tools: readonly ToolDefinition[] = [
     },
     keywords: ["json", "mock", "fake", "faker", "random", "test data", "fixtures", "seed", "generator"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: [],
     messages: ["inputErrors"],
   },
@@ -258,7 +258,7 @@ export const tools: readonly ToolDefinition[] = [
     },
     keywords: ["json", "typescript", "ts", "interface", "type", "types", "quicktype", "generate", "convert"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: [],
     messages: ["inputErrors"],
   },
@@ -269,7 +269,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "json-to-csv", es: "json-a-csv", fr: "json-vers-csv", pt: "json-para-csv" },
     keywords: ["json", "csv", "excel", "spreadsheet", "convert", "table", "flatten", "tsv"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["csv"],
     messages: ["inputErrors"],
   },
@@ -292,7 +292,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "json-to-yaml", es: "json-a-yaml", fr: "json-vers-yaml", pt: "json-para-yaml" },
     keywords: ["json", "yaml", "yml", "convert", "docker-compose", "github actions", "openapi", "kubernetes"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["yaml"],
   },
   {
@@ -302,7 +302,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "xml-formatter", es: "formatear-xml", fr: "formater-xml", pt: "formatar-xml" },
     keywords: ["xml", "format", "beautify", "minify", "validate", "pretty print", "soap", "wsdl"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["xml"],
     messages: ["xmlErrors"],
   },
@@ -313,7 +313,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "xml-to-json", es: "xml-a-json", fr: "xml-vers-json", pt: "xml-para-json" },
     keywords: ["xml", "json", "convert", "soap", "attributes", "b2b", "parser"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: [],
     messages: ["xmlErrors", "inputErrors"],
   },
@@ -349,7 +349,7 @@ export const tools: readonly ToolDefinition[] = [
     },
     keywords: ["base64", "base64url", "encode", "decode", "data url", "image", "file", "atob", "btoa"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["base64"],
   },
   {
@@ -450,7 +450,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "url-encode-decode", es: "codificar-url", fr: "encoder-url", pt: "codificar-url" },
     keywords: ["url", "encode", "decode", "percent", "encodeURIComponent", "encodeURI", "escape", "uri"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["url-encoded"],
     messages: ["inputErrors"],
   },
@@ -461,7 +461,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "url-parser", es: "parametros-url", fr: "parametres-url", pt: "parametros-url" },
     keywords: ["url", "query", "parameters", "query string", "parse", "decode", "redirect_uri", "utm", "fragment"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["url"],
   },
   {
@@ -471,7 +471,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "curl-to-fetch", es: "curl-a-fetch", fr: "curl-vers-fetch", pt: "curl-para-fetch" },
     keywords: ["curl", "fetch", "axios", "angular", "httpclient", "convert", "devtools", "copy as curl", "request"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["curl"],
   },
   {
@@ -496,7 +496,7 @@ export const tools: readonly ToolDefinition[] = [
     },
     keywords: ["http", "headers", "security", "csp", "hsts", "cors", "cookies", "cache-control", "analyzer"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["http-headers"],
   },
   // add-doc:off user-agent start
@@ -523,7 +523,7 @@ export const tools: readonly ToolDefinition[] = [
     },
     keywords: ["meta tags", "open graph", "og", "twitter card", "seo", "preview", "social", "whatsapp", "linkedin"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: [],
   },
   // add-doc:off openapi-viewer start
@@ -545,7 +545,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "svg-optimizer", es: "optimizar-svg", fr: "optimiser-svg", pt: "otimizar-svg" },
     keywords: ["svg", "optimize", "svgo", "minify", "compress", "icon", "clean"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["svg"],
   },
   {
@@ -575,7 +575,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "qr-code-generator", es: "generador-codigo-qr", fr: "generateur-qr-code", pt: "gerador-qr-code" },
     keywords: ["qr", "qr code", "wifi", "vcard", "url", "barcode", "generator", "logo"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["qr-payload"],
   },
   {
@@ -585,7 +585,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "markdown-editor", es: "editor-markdown", fr: "editeur-markdown", pt: "editor-markdown" },
     keywords: ["markdown", "md", "readme", "preview", "gfm", "github", "editor", "mermaid", "html"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["markdown"],
   },
   {
@@ -605,7 +605,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "sql-formatter", es: "formatear-sql", fr: "formater-sql", pt: "formatar-sql" },
     keywords: ["sql", "format", "beautify", "minify", "postgresql", "mysql", "sql server", "sqlite", "query"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["sql"],
   },
   {
@@ -620,7 +620,7 @@ export const tools: readonly ToolDefinition[] = [
     },
     keywords: ["sql", "er diagram", "entity relationship", "create table", "schema", "database", "mermaid", "erd"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["sql-ddl"],
   },
   // add-doc:off html-entities start
@@ -995,7 +995,7 @@ export const tools: readonly ToolDefinition[] = [
     slugs: { en: "text-diff", es: "comparar-textos", fr: "comparer-textes", pt: "comparar-textos" },
     keywords: ["diff", "compare", "text", "code", "differences", "patch", "side by side", "comparar"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: [],
   },
   {
@@ -1021,7 +1021,7 @@ export const tools: readonly ToolDefinition[] = [
     },
     keywords: ["docker", "docker run", "docker-compose", "compose", "yaml", "container", "composerize"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["docker-run", "docker-compose"],
   },
   // add-doc:off regex-builder start
@@ -1073,7 +1073,7 @@ export const tools: readonly ToolDefinition[] = [
     },
     keywords: ["camelcase", "snake_case", "kebab-case", "pascalcase", "constant", "title case", "case", "identifier"],
     sensitive: false,
-    shareable: false,
+    shareable: true,
     detects: ["identifier"],
   },
 ];

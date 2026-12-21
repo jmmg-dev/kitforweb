@@ -125,11 +125,17 @@
     "output": "Output",
     "options": "Options",
     "invalid": "Invalid input",
-    "linkDamaged": "The link is incomplete or damaged and its content cannot be read. Copy the whole link again."
+    "linkDamaged": "The link is incomplete or damaged and its content cannot be read. Copy the whole link again.",
+    "share": "Share",
+    "linkCopied": "Link copied",
+    "shareTooLong": "The content is too long to fit in a link (8000 characters at most).",
+    "shareNoFile": "A file does not fit in a link: remove it to share the text.",
+    "shareNoLogo": "The link does not include the logo.",
+    "shareNoWifiPassword": "The link does not include the WiFi password.",
+    "shareFailed": "The link could not be copied to the clipboard."
   },
   "status": {
     "local": "100% local",
-    "localShort": "100%",
     "localHint": "The privacy of your information is 100% secure: everything runs on your machine. You can check it in the Network tab of DevTools.",
     "detected": "Detected: {kind}",
     "position": "Ln {line}, Col {column}",

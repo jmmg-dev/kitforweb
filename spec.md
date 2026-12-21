@@ -245,7 +245,12 @@ En la Home, en el buscador Ctrl+K y al pulsar Ctrl+V en la Home sin nada selecci
 
 ## 8. Compartir por enlace
 
-Solo en Mermaid, Playground, Regex Builder/Tester y generadores CSS: el contenido se comprime (`lz-string`) en el **hash** de la URL (`#…`), que no llega a ningún servidor. Desactivado en todas las herramientas marcadas como `sensitive`.
+Las herramientas con `shareable: true` tienen el botón **Compartir** al final de la barra de acciones. Copia un enlace a la página con el contenido y las opciones que hay en pantalla, comprimidos (deflate + base64url) en el **hash** de la URL (`#data=…`), que no llega a ningún servidor. Es el mismo formato de los enlaces que devuelve el servidor MCP, así que quien lo abre ve la herramienta igual.
+
+- `useToolInput` y `useToolOption` registran su valor en `lib/share-state.ts`; lo que no es contenido ni opción (filtros, paneles abiertos) no viaja.
+- Lo que no cabe en un enlace se avisa: un archivo cargado en Base64 impide compartir hasta quitarlo; el logo del QR y la contraseña de la WiFi se quedan fuera.
+- Límite de 8000 caracteres, como en el MCP; si se pasa, se avisa y no se copia.
+- Sin botón en las herramientas `sensitive`, en las de imagen (WebP, Favicon) ni en UUID y Códigos HTTP.
 
 ## 9. Arquitectura del código
 
@@ -299,7 +304,7 @@ export interface ToolDefinition {
   slugs: Record<Locale, string>; // slug por idioma
   keywords: string[]; // buscador y Ctrl+K
   sensitive: boolean; // sin persistencia ni enlace compartido
-  shareable: boolean; // contenido en el hash de la URL
+  shareable: boolean; // botón Compartir: enlace con el contenido en el hash de la URL
 }
 
 export interface Detection {

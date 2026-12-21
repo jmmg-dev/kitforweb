@@ -14,6 +14,12 @@ const PREFIX = "data=";
 /** State of a tool by field name: the text of its editors and the value of its options. */
 export type ToolLinkData = Record<string, unknown>;
 
+/**
+ * Longest link the MCP server and the Share button hand out: a longer one breaks in some chats
+ * and apps, and an assistant has to copy it character by character.
+ */
+export const MAX_TOOL_LINK = 8000;
+
 export const isToolLinkHash = (hash: string): boolean => hash.replace(/^#/, "").startsWith(PREFIX);
 
 /** The fragment (without "#") that carries `data`. */

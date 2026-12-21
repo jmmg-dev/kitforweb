@@ -125,11 +125,17 @@
     "output": "Saída",
     "options": "Opções",
     "invalid": "Entrada inválida",
-    "linkDamaged": "O link está incompleto ou danificado e o conteúdo não pode ser lido. Copie-o novamente por inteiro."
+    "linkDamaged": "O link está incompleto ou danificado e o conteúdo não pode ser lido. Copie-o novamente por inteiro.",
+    "share": "Compartilhar",
+    "linkCopied": "Link copiado",
+    "shareTooLong": "O conteúdo é longo demais para caber em um link (8000 caracteres no máximo).",
+    "shareNoFile": "Um arquivo não cabe em um link: remova-o para compartilhar o texto.",
+    "shareNoLogo": "O link não inclui o logotipo.",
+    "shareNoWifiPassword": "O link não inclui a senha do WiFi.",
+    "shareFailed": "Não foi possível copiar o link para a área de transferência."
   },
   "status": {
     "local": "100% local",
-    "localShort": "100%",
     "localHint": "A privacidade das suas informações é 100% segura: tudo é executado na sua máquina. Você pode verificar isso na aba Rede do DevTools.",
     "detected": "Detectado: {kind}",
     "position": "Lin {line}, Col {column}",

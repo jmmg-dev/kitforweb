@@ -59,6 +59,9 @@ console.log("README logos (docs/brand):");
 copy(source("logo-wordmark-dark.svg"), "docs/brand/logo-dark.svg");
 copy(source("logo-wordmark-light.svg"), "docs/brand/logo-light.svg");
 
+console.log("GitHub avatar (square, without border: GitHub rounds or circles it):");
+write("docs/brand/github-avatar.png", await png(fullBleed, 500));
+
 console.log("GitHub social preview (same card as the home Open Graph image):");
 const messages = JSON.parse(readFileSync(join(root, "src/i18n/messages/en.json"), "utf8"));
 const preview = new ImageResponse(

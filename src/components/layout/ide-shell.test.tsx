@@ -130,14 +130,12 @@ describe("IDE shell", () => {
   it("shows the editor status, switches theme and language from the status bar", async () => {
     const { user } = renderShell();
     expect(screen.getByText("100% local")).toBeInTheDocument();
-    // Short label for phones, swapped by CSS.
-    expect(screen.getByText("100%")).toBeInTheDocument();
     // The link to the source code closes the bar.
     expect(within(screen.getByRole("contentinfo")).getAllByRole("link").at(-1)).toHaveAccessibleName("GitHub");
     const signature = screen.getByRole("link", { name: "JMMG.dev" });
     expect(signature).toHaveAttribute("href", "https://jmmg.dev");
     expect(signature).toHaveAttribute("target", "_blank");
-    expect(signature.parentElement).toHaveTextContent("Powered by JMMG.dev · © 2026");
+    expect(signature.parentElement).toHaveTextContent("Powered by JMMG.dev · © 2027");
     act(() => statusStore.set({ line: 2, column: 5, chars: 1234, bytes: 1300, kind: "json" }));
     expect(screen.getByTestId("status-kind")).toHaveTextContent("Detectado: JSON");
     expect(screen.getByText("Lín 2, Col 5")).toBeInTheDocument();

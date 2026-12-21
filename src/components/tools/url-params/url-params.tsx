@@ -10,6 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
+import { useShareField } from "@/lib/share-state";
+import { toolLink } from "@/lib/tool-link";
 import { buildUrl, parseUrl, type ParsedUrl, type PathSegment, type UrlParam } from "@/lib/utils/encoding/url-params";
 import { matchesQuery } from "@/lib/utils/search/match";
 
@@ -17,6 +19,15 @@ const EXAMPLE =
   "https://shop.example.com/stores/1042/search?q=caf%C3%A9+con+leche&tag=coffee&tag=organic&filter=%7B%22price%22%3A%7B%22max%22%3A20%7D%7D&utm_source=newsletter&redirect_uri=https%3A%2F%2Fapp.example.com%2Fcallback%3Fstate%3Dxyz%26lang%3Des#access_token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiJ9.c2lnbmF0dXJl&expires_in=3600";
 
 type Edits = Record<string, string>;
+
+/** Edits that came in the link the page was opened with: values of a query, hash or path row. */
+function linkedEdits(): Edits {
+  const edits = toolLink.peek("url-params")?.edits;
+  if (typeof edits !== "object" || edits === null || Array.isArray(edits)) return {};
+  return Object.fromEntries(
+    Object.entries(edits).filter(([id, value]) => /^[qhp]:\d+$/.test(id) && typeof value === "string"),
+  );
+}
 
 /** One row of a table: a query parameter, or a path segment keyed by its position. */
 interface Row {
@@ -115,12 +126,17 @@ export default function UrlParams() {
   const tc = useTranslations("common");
   const [input, setInput] = useToolInput("url-params", "");
   const [query, setQuery] = useState("");
-  const [edits, setEdits] = useState<{ source: string; values: Edits }>({ source: "", values: {} });
+  // The edits of a shared link belong to the URL that came with it.
+  const [edits, setEdits] = useState<{ source: string; values: Edits }>(() => ({
+    source: input,
+    values: linkedEdits(),
+  }));
   const debounced = useDebounced(input, 200);
   const parsed = useMemo(() => (debounced.trim() ? parseUrl(debounced) : null), [debounced]);
   const url: ParsedUrl | null = parsed && "url" in parsed ? parsed.url : null;
   // Edits belong to the URL they were made on.
   const values = useMemo<Edits>(() => (edits.source === debounced ? edits.values : {}), [edits, debounced]);
+  useShareField("url-params", "edits", values);
 
   const rebuilt = useMemo(() => {
     if (!url || Object.keys(values).length === 0) return "";

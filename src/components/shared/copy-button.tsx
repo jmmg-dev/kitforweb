@@ -104,7 +104,7 @@ export function EditorHeader({
 }) {
   return (
     // Same as the panel headers of ToolShell: the label shrinks first, then the buttons wrap
-    <div className="touch-bar flex min-h-7 shrink-0 items-center justify-between gap-2 bg-surface-1 ps-3 pe-1.5">
+    <div className="touch-bar flex min-h-7 shrink-0 items-center justify-between gap-2 bg-surface-1 ps-3 pe-1.5 max-md:py-1">
       <span className="min-w-0 shrink-[999] truncate font-mono text-[11px] text-muted-foreground">{label}</span>
       <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-1">
         {actions}

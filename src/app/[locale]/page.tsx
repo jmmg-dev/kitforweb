@@ -76,7 +76,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       />
 
       <header className="max-w-4xl">
-        <Logo blink className="mb-6 h-8 w-auto md:h-10" />
+        <Logo blink typing className="mb-6 h-8 w-auto md:h-10" />
         <h1 className="font-heading text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl md:text-5xl">
           {t("home.title")}
         </h1>

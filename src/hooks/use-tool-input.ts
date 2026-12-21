@@ -4,6 +4,7 @@ import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { getTool, type ToolId } from "@/config/tools";
 import { handoff } from "@/lib/handoff";
 import { acceptLinked, toolLink } from "@/lib/tool-link";
+import { useShareField } from "@/lib/share-state";
 import { readStorage, writeStorage } from "@/lib/storage";
 import { workspaceStore } from "@/lib/workspace-store";
 import { useWorkspace } from "./use-workspace";
@@ -65,7 +66,10 @@ export function usePersistInput(toolId: ToolId, value: string, field = "main"): 
   }, [canPersist, toolId, field, value]);
 }
 
-/** Main text input of a tool: initial value from initialToolInput, persisted with usePersistInput. */
+/**
+ * Main text input of a tool: initial value from initialToolInput, persisted with usePersistInput
+ * and carried by the link of the Share button.
+ */
 export function useToolInput(
   toolId: ToolId,
   fallback: string,
@@ -73,5 +77,6 @@ export function useToolInput(
 ): [string, Dispatch<SetStateAction<string>>] {
   const [value, setValue] = useState<string>(() => initialToolInput(toolId, fallback, options));
   usePersistInput(toolId, value, options.field);
+  useShareField(toolId, options.field ?? "main", value);
   return [value, setValue];
 }

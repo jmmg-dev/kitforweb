@@ -12,6 +12,7 @@ import { useDebounced } from "@/hooks/use-debounced";
 import { useToolInput } from "@/hooks/use-tool-input";
 import { useToolOption } from "@/hooks/use-tool-option";
 import { handoff } from "@/lib/handoff";
+import { useShareNotice } from "@/lib/share-state";
 import { downloadBlob } from "@/lib/download";
 import { bytesToBase64, decodeBase64, encodeBase64 } from "@/lib/utils/encoding/base64";
 import { formatBytes } from "@/lib/utils/format/bytes";
@@ -52,6 +53,8 @@ export default function Base64Tool() {
   const [urlSafe, setUrlSafe] = useToolOption("base64", "urlSafe", false);
   const [dataUrl, setDataUrl] = useToolOption("base64", "dataUrl", false);
   const [file, setFile] = useState<LoadedFile | null>(null);
+  // A file does not fit in a link, and without it the link would open the text under it.
+  useShareNotice("base64", file ? { message: "shareNoFile", blocks: true } : null);
   const fileInput = useRef<HTMLInputElement>(null);
   const debounced = useDebounced(input, 150);
 

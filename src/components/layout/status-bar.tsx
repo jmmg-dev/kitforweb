@@ -39,9 +39,7 @@ export function StatusBar() {
           <TooltipTrigger asChild>
             <span className={`${item} text-accent-text`} tabIndex={0}>
               <ShieldCheck className="size-3.5" aria-hidden />
-              {/* Phones only fit the short label next to the signature; the tooltip has the details. */}
-              <span className="sm:hidden">{t("status.localShort")}</span>
-              <span className="hidden sm:inline">{t("status.local")}</span>
+              {t("status.local")}
             </span>
           </TooltipTrigger>
           <TooltipContent side="top" className="max-w-xs font-sans">
@@ -75,7 +73,7 @@ export function StatusBar() {
           >
             JMMG.dev
           </a>
-          {" · © 2026"}
+          {" · © 2027"}
         </span>
         <Popover open={langOpen} onOpenChange={setLangOpen}>
           <PopoverTrigger asChild>

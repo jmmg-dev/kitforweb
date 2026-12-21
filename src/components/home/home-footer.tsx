@@ -39,8 +39,8 @@ export async function HomeFooter() {
               className="hidden h-[18px] w-auto dark:block"
             />
           </a>
-          {/* Same in every language; 2026 is the year the site was created, not the current one. */}
-          <span className="text-xs text-muted-foreground">© 2026 JMMG.dev</span>
+          {/* Same in every language; 2027 is the year the site launched, not the current one. */}
+          <span className="text-xs text-muted-foreground">© 2027 JMMG.dev</span>
         </div>
         <ul className="flex items-center gap-1 sm:justify-self-end" aria-label={t("author")}>
           {authorLinks.map(({ href, label, Icon }) => (
