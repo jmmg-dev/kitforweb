@@ -8,3 +8,5 @@ playwright-report
 .lighthouseci
 coverage
 .claude/settings.local.json
+# Search engine verification files: served exactly as the engine issued them.
+public/google*.html
