@@ -132,7 +132,9 @@
     "shareNoFile": "Un archivo no cabe en un enlace: quítalo para compartir el texto.",
     "shareNoLogo": "El enlace no incluye el logo.",
     "shareNoWifiPassword": "El enlace no incluye la contraseña de la WiFi.",
-    "shareFailed": "No se ha podido copiar el enlace al portapapeles."
+    "shareFailed": "No se ha podido copiar el enlace al portapapeles.",
+    "fullscreen": "Ver {name} a pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa (Esc)"
   },
   "status": {
     "local": "100% local",

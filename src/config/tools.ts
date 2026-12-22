@@ -390,7 +390,7 @@ export const tools: readonly ToolDefinition[] = [
     icon: Asterisk,
     slugs: {
       en: "password-generator",
-      es: "generador-contrasenas",
+      es: "generador-password",
       fr: "generateur-mot-de-passe",
       pt: "gerador-senhas",
     },
@@ -1067,7 +1067,7 @@ export const tools: readonly ToolDefinition[] = [
     icon: CaseSensitive,
     slugs: {
       en: "case-converter",
-      es: "convertir-mayusculas-camelcase",
+      es: "conversor-de-case",
       fr: "convertisseur-casse",
       pt: "conversor-de-caixa",
     },

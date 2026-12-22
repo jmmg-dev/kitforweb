@@ -30,7 +30,7 @@ test.describe("3.9 Text and code", () => {
   // add-doc:off html-to-jsx end
 
   test("Case converter shows every style", async ({ page }) => {
-    await openTool(page, "/es/convertir-mayusculas-camelcase");
+    await openTool(page, "/es/conversor-de-case");
     await loadExample(page);
     await expect(page.getByTestId("case-camel")).toContainText("userFirstName");
     await expect(page.getByTestId("case-camel")).toContainText("getHttpResponseCode");

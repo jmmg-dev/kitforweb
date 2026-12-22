@@ -1,12 +1,14 @@
 "use client";
 
-import { type ReactNode } from "react";
-import { ArrowLeftRight, Eraser, FlaskConical, ShieldAlert } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowLeftRight, Eraser, FlaskConical, Maximize2, Minimize2, ShieldAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { getTool, type ToolId } from "@/config/tools";
 import { CodeCopyButton } from "./copy-button";
+import { Logo } from "./logo";
+import { cn } from "cn";
 import { ShareButton } from "./share-button";
 import { SplitPane } from "./split-pane";
 
@@ -42,17 +44,94 @@ export interface ToolShellProps {
   defaultInputSize?: number;
 }
 
-function PanelHeader({ label, actions, copy }: { label: string; actions?: ReactNode; copy?: string | (() => string) }) {
+function PanelHeader({
+  label,
+  actions,
+  copy,
+  full,
+  onToggleFull,
+}: {
+  label: string;
+  actions?: ReactNode;
+  copy?: string | (() => string);
+  full: boolean;
+  onToggleFull: () => void;
+}) {
+  const t = useTranslations("common");
+  const toggle = useRef<HTMLButtonElement>(null);
+  // The button is the only control both states share: focus stays on it when the panel opens or closes.
+  useEffect(() => {
+    if (full) toggle.current?.focus();
+  }, [full]);
   return (
     // In a narrow panel the label gives way first and then the buttons wrap: a wider header would
     // make the whole panel scroll sideways.
-    <div className="touch-bar flex min-h-9 shrink-0 items-center justify-between gap-2 border-b bg-surface-1 ps-3 pe-2 max-md:py-1">
-      <span className="min-w-0 shrink-[999] truncate font-mono text-xs text-muted-foreground">{label}</span>
+    <div className="touch-bar flex min-h-9 shrink-0 items-center justify-between gap-2 border-b bg-surface-1 ps-3 pe-2 group-data-full/panel:px-6 max-md:py-1">
+      <span className="flex min-w-0 shrink-[999] items-center gap-3">
+        {full && <Logo className="h-4 w-auto shrink-0" />}
+        <span className="truncate font-mono text-xs text-muted-foreground">{label}</span>
+      </span>
       <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-1">
         {copy !== undefined && <CodeCopyButton text={copy} name={label} />}
         {actions}
+        {/* Only on large screens: on phones and tablets the panels already take the whole width. */}
+        <Button
+          ref={toggle}
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          className="max-lg:hidden"
+          onClick={onToggleFull}
+          aria-label={full ? t("exitFullscreen") : t("fullscreen", { name: label })}
+          title={full ? t("exitFullscreen") : t("fullscreen", { name: label })}
+        >
+          {full ? <Minimize2 /> : <Maximize2 />}
+        </Button>
       </div>
     </div>
+  );
+}
+
+/**
+ * A panel of the shell. On large screens it can fill the window, like a modal, with the same
+ * controls in its header; Escape or the same button bring it back. It stays the same element,
+ * so the editor keeps its content, cursor and scroll.
+ */
+function Panel({
+  label,
+  actions,
+  copy,
+  children,
+}: {
+  label: string;
+  actions?: ReactNode;
+  copy?: string | (() => string);
+  children: ReactNode;
+}) {
+  const [full, setFull] = useState(false);
+
+  useEffect(() => {
+    if (!full) return;
+    const onKey = (e: KeyboardEvent) => {
+      // An editor or a menu that handles Escape itself (search panel, autocomplete, select) goes first.
+      if (e.key === "Escape" && !e.defaultPrevented) setFull(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [full]);
+
+  return (
+    <section
+      className={cn("group/panel flex flex-col", full ? "fixed inset-0 z-50 bg-background" : "h-full min-h-0")}
+      aria-label={label}
+      // Content can widen itself in full screen with group-data-full/panel: (the Markdown preview does).
+      data-full={full || undefined}
+      role={full ? "dialog" : undefined}
+      aria-modal={full || undefined}
+    >
+      <PanelHeader label={label} actions={actions} copy={copy} full={full} onToggleFull={() => setFull((f) => !f)} />
+      {children}
+    </section>
   );
 }
 
@@ -145,24 +224,22 @@ export function ToolShell({
         <SplitPane
           defaultStart={defaultInputSize}
           start={
-            <section className="flex h-full min-h-0 flex-col" aria-label={inputLabel}>
-              <PanelHeader label={inputLabel} actions={inputActions} copy={inputCopy} />
-              <div className="relative min-h-0 flex-1 overflow-auto">{input}</div>
-            </section>
+            <Panel label={inputLabel} actions={inputActions} copy={inputCopy}>
+              <div className="relative min-h-0 flex-1 overflow-auto group-data-full/panel:px-6">{input}</div>
+            </Panel>
           }
           end={
-            <section className="flex h-full min-h-0 flex-col" aria-label={outputLabel}>
-              <PanelHeader label={outputLabel} actions={outputActions} copy={outputCopy} />
+            <Panel label={outputLabel} actions={outputActions} copy={outputCopy}>
               {outputOptions && (
-                <div className="touch-bar flex shrink-0 flex-wrap items-center gap-1 border-b bg-surface-1 px-2 py-1">
+                <div className="touch-bar flex shrink-0 flex-wrap items-center gap-1 border-b bg-surface-1 px-2 py-1 group-data-full/panel:px-6">
                   {outputOptions}
                 </div>
               )}
               {/* On phones it has its own height, so the rows of options do not take lines from the result. */}
-              <div className="relative min-h-0 flex-1 overflow-auto max-md:h-[55vh] max-md:min-h-72 max-md:flex-none">
+              <div className="relative min-h-0 flex-1 overflow-auto group-data-full/panel:px-6 max-md:h-[55vh] max-md:min-h-72 max-md:flex-none">
                 {output}
               </div>
-            </section>
+            </Panel>
           }
         />
       </div>

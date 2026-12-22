@@ -29,8 +29,13 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    // The about page became a section at the end of the home page.
-    return [{ source: "/:locale(en|es|fr|pt)/about", destination: "/:locale#about", permanent: true }];
+    return [
+      // The about page became a section at the end of the home page.
+      { source: "/:locale(en|es|fr|pt)/about", destination: "/:locale#about", permanent: true },
+      // Renamed Spanish slugs, already published.
+      { source: "/es/generador-contrasenas", destination: "/es/generador-password", permanent: true },
+      { source: "/es/convertir-mayusculas-camelcase", destination: "/es/conversor-de-case", permanent: true },
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

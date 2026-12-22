@@ -132,7 +132,9 @@
     "shareNoFile": "Un fichier ne tient pas dans un lien : retirez-le pour partager le texte.",
     "shareNoLogo": "Le lien n’inclut pas le logo.",
     "shareNoWifiPassword": "Le lien n’inclut pas le mot de passe du WiFi.",
-    "shareFailed": "Impossible de copier le lien dans le presse-papiers."
+    "shareFailed": "Impossible de copier le lien dans le presse-papiers.",
+    "fullscreen": "Afficher {name} en plein écran",
+    "exitFullscreen": "Quitter le plein écran (Échap)"
   },
   "status": {
     "local": "100 % local",

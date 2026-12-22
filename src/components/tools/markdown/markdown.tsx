@@ -199,7 +199,7 @@ export default function MarkdownTool() {
           <div className="h-full overflow-auto">
             <div
               ref={previewRef}
-              className="prose-tool markdown-preview mx-auto max-w-3xl p-6"
+              className="prose-tool markdown-preview mx-auto max-w-3xl p-6 group-data-full/panel:max-w-none group-data-full/panel:px-0"
               data-testid="md-preview"
             >
               <ReactMarkdown

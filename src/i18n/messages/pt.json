@@ -132,7 +132,9 @@
     "shareNoFile": "Um arquivo não cabe em um link: remova-o para compartilhar o texto.",
     "shareNoLogo": "O link não inclui o logotipo.",
     "shareNoWifiPassword": "O link não inclui a senha do WiFi.",
-    "shareFailed": "Não foi possível copiar o link para a área de transferência."
+    "shareFailed": "Não foi possível copiar o link para a área de transferência.",
+    "fullscreen": "Ver {name} em tela cheia",
+    "exitFullscreen": "Sair da tela cheia (Esc)"
   },
   "status": {
     "local": "100% local",

@@ -132,7 +132,9 @@
     "shareNoFile": "A file does not fit in a link: remove it to share the text.",
     "shareNoLogo": "The link does not include the logo.",
     "shareNoWifiPassword": "The link does not include the WiFi password.",
-    "shareFailed": "The link could not be copied to the clipboard."
+    "shareFailed": "The link could not be copied to the clipboard.",
+    "fullscreen": "Show {name} full screen",
+    "exitFullscreen": "Exit full screen (Esc)"
   },
   "status": {
     "local": "100% local",

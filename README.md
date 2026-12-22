@@ -158,6 +158,8 @@ npm run dev          # http://localhost:3000 → redirects to /en, /es, /fr or /
 
 For a walkthrough of how the code fits together (routes, layouts, how a tool page is built), read the app flow guide: [English](./doc-app/app-flow.en.md) · [Español](./doc-app/app-flow.es.md).
 
+For how the MCP server works (the endpoint, each tool, errors and limits), read the MCP guide: [English](./doc-app/mcp.en.md) · [Español](./doc-app/mcp.es.md).
+
 ```
 src/
 ├── app/[locale]/            IDE layout, Home, [slug] (tools), about, OG images

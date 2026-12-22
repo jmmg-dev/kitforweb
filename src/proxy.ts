@@ -24,6 +24,11 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // "/" plus every path whose first segment is not a locale (keep in sync with i18n/routing),
-  // leaving out the MCP server, Next.js internals and files with an extension (icons, sitemap.xml, robots.txt…).
-  matcher: ["/", "/((?!(?:en|es|fr|pt)(?:/|$)|mcp$|_next/|_vercel/|.*\\..*).+)"],
+  // leaving out the MCP server, Next.js internals, root files with an extension (icons, sitemap.xml,
+  // robots.txt…) and the public/ folders (keep in sync). Deeper paths with a dot (/a/b.txt) must
+  // still go through here: Next.js would answer them with its bare default 404.
+  matcher: [
+    "/",
+    "/((?!(?:en|es|fr|pt)(?:/|$)|mcp$|_next/|_vercel/|__nextjs|(?:brand|examples|images)/|[^/]*\\.[^/]*$).+)",
+  ],
 };
